@@ -1,10 +1,23 @@
 # Locally irregular colorings of triangle-free snarks
 
+[![Verify research artifacts](https://github.com/averwyn/snark-coloring-notes/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/averwyn/snark-coloring-notes/actions/workflows/verify.yml)
+
+[Proof dependencies](docs/proof-map.md) · [Reproduction](REPRODUCTION.md) · [Open problems](docs/proof-map.md#open-in-this-collection) · [Citation](#citation-and-reuse) · [Changes](CHANGELOG.md)
+
 [中文导读](README.zh-CN.md) · [Latest paper](prescribed-exits/Exit.pdf) · [60-vertex graph](prescribed-exits/obstruction/G60.txt) · [Verification guide](prescribed-exits/README.md) · [Download v0.1.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.1.0)
 
 **A prescribed exit can fail in a bridgeless block.** The question on [page 14 of the preceding note](joint-extension/Joint.pdf#page=14) asks whether three separate boundary conditions always extend. A 60-vertex block and an infinite family of larger blocks rule out one of the three. The closed graphs all admit locally irregular two-edge-colorings. [Botler and Lomenha's Conjecture 2](https://arxiv.org/pdf/2612.37965#page=15) remains unresolved in this work.
 
 These are AI-assisted working papers and computational supplements. They have not undergone external peer review. The earlier [paper on bipartite index three](https://github.com/averwyn/snarks-bipartite-index-three/releases/tag/v1.0.0) is maintained separately.
+
+## Results and limits
+
+| Question | Result in these manuscripts | Where to start |
+|---|---|---|
+| Which independent sets can occur? | A necessary and sufficient criterion | [Independent, Proposition 1](independent-sets/independent/Independent.pdf) |
+| Can mixed paths always be limited to four vertices? | Some triangle-free snarks require five | [ShortPaths, Theorem 1](short-paths/ShortPaths.pdf) |
+| Do all three prescribed trials succeed? | Yes through order 18. Trial 7 fails at every order 60 + 28m for some block | [Exit, Corollary 12 and Theorem 2](prescribed-exits/Exit.pdf) |
+| Does a universal five-vertex bound hold? | Open here, with sufficient conditions for several families | [Proof map](docs/proof-map.md) |
 
 ## Check the counterexample
 
@@ -49,3 +62,11 @@ The [release](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.1.
 Run `python -B check_files.py` to check the seven file manifests after cloning. This checks file integrity. The proof checks are separate and documented in each guide.
 
 OpenAI Codex was used to develop the arguments, prepare the manuscripts and verification programs, run the computations and review the results in separate sessions. External mathematical review is welcome.
+
+## Citation and reuse
+
+For the verification collection, see [CITATION.cff](CITATION.cff). For a mathematical statement, give the paper title, result number and [release](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.1.0) or exact commit. For example,
+
+> *A prescribed exit can fail in a bridgeless block*, Theorem 2, in *Locally irregular colorings of triangle-free snarks*, v0.1.0, [archived manuscript](https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf).
+
+See [terms of use](LICENSE). To report a gap or contribute a counterexample, [open an issue](https://github.com/averwyn/snark-coloring-notes/issues) with the theorem number and relevant argument or edge list.

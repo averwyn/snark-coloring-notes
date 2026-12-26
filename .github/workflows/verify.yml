@@ -1,0 +1,36 @@
+name: Verify research artifacts
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Recompute the long enumerations in Exit
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Show toolchain
+        run: |
+          python3 --version
+          g++ --version
+      - name: Verify all seven file manifests
+        run: python3 -B check_files.py
+      - name: Check the obstruction, RUP certificate and width induction
+        if: ${{ !inputs.full }}
+        run: python3 -B prescribed-exits/verify.py --cert
+      - name: Include all finite checks in Exit
+        if: ${{ inputs.full }}
+        run: python3 -B prescribed-exits/verify.py --full --jobs 2

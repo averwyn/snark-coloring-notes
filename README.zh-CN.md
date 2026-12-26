@@ -6,6 +6,10 @@
 
 [Botler 与 Lomenha 的猜想 2](https://arxiv.org/pdf/2612.37965#page=15)讨论整张无三角形 snark 是否总能用两种颜色实现局部不规则边着色。上述反例的两个端口直接相连后，整图仍有满足要求的着色，最长混合路径仅有 4 个顶点。**一般猜想仍未解决。**
 
+[定理依赖图](docs/proof-map.md) · [复现说明](REPRODUCTION.md) · [自动验证记录](https://github.com/averwyn/snark-coloring-notes/actions/workflows/verify.yml) · [引用](CITATION.cff) · [使用许可](LICENSE) · [更新记录](CHANGELOG.md)
+
+图中实线表示证明用到的结果，虚线表示问题来源。自动验证检查七份清单和最新论文的反例、无解证书及切宽归纳。完整枚举需手动触发。其余论文的复核入口见英文目录。
+
 ## 复核 60 阶反例
 
 给顶点 0 施加输入集合 P。顶点 59 是出口，指定状态在出口外侧的另一端。每次测试允许分别选择着色。

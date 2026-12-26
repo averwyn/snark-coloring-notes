@@ -69,4 +69,6 @@ For the verification collection, see [CITATION.cff](CITATION.cff). For a mathema
 
 > *A prescribed exit can fail in a bridgeless block*, Theorem 2, in *Locally irregular colorings of triangle-free snarks*, v0.1.0, [archived manuscript](https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf).
 
-See [terms of use](LICENSE). To report a gap or contribute a counterexample, [open an issue](https://github.com/averwyn/snark-coloring-notes/issues) with the theorem number and relevant argument or edge list.
+Original verification code in Python and C++ is available under the [MIT License](LICENSE-MIT). Manuscripts, standalone documentation, data and certificates remain outside that grant. See [license scope](LICENSE), including for copies in v0.1.0.
+
+To report a gap or contribute a counterexample, [open an issue](https://github.com/averwyn/snark-coloring-notes/issues) with the theorem number and relevant argument or edge list.

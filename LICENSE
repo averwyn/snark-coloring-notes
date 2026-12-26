@@ -1,11 +1,21 @@
-Terms of use for snark-coloring-notes
+Licensing for snark-coloring-notes
 
-All rights reserved where applicable.
+Original verification software
 
-This notice covers the original manuscripts, source code, documentation,
-verification data and certificates in this collection, including copies in
-the release archives. No additional open-source or open-content license
-is granted by this notice.
+The original Python and C++ verification source files (.py, .cpp and
+.hpp), including check_files.py, are licensed under the MIT License.
+See LICENSE-MIT in this directory for the full terms and copyright
+notice. This grant also covers identical copies of these source files
+in the v0.1.0 release archives. Include LICENSE-MIT when redistributing
+copies or substantial portions of the software.
+
+Manuscripts, documentation and data
+
+All rights reserved where applicable. The MIT grant does not cover
+the manuscripts (PDF or LaTeX), standalone documentation, figures,
+datasets, edge lists, formulas, proof certificates, logs or other
+non-code materials. This distinction applies inside archives as well.
+Third-party material remains subject to its own terms.
 
 You may cite the results and link to the public materials. Nothing in
 this notice restricts rights already available under applicable law,

@@ -4,6 +4,7 @@
 
 - Added a theorem dependency map, open questions, reproduction guide, citation metadata and terms of use.
 - Added automated manifest and certificate checks, with optional full enumeration for the prescribed-exit paper.
+- Licensed original Python and C++ verification code under MIT, including identical copies in v0.1.0 archives. Manuscripts, documentation and data remain reserved.
 - The eight manuscripts and seven archived supplements are unchanged.
 
 ## [v0.1.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.1.0)

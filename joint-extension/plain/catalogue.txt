@@ -1,0 +1,7 @@
+Ordered records 6110 distinct 4271 minimal 530 up to port order 117
+equal bits records / distinct / minimal / minimal up to order 3974 2547 162 32
+flexible records / distinct / minimal / minimal up to order 4664 3022 162 32
+combined records / distinct / minimal / minimal up to order 5099 3418 264 51
+Non-Tait records in the combined class 73
+An obstruction to the opposite-type method LkGO_WI@?C_H?L 0x4ff0f000
+All catalogue checks passed.

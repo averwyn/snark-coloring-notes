@@ -1,0 +1,9 @@
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+Every mixed continuation and absorbing boundary verified.
+Z has 40 entries, including exactly two mixed pairs.
+Checked 18 compression identities and 6 one-vertex closures.
+B has 28 entries. Verified all 16 ordered contractions and four loops.
+K has 380 entries. Verified its 7 binary and 5 unary loop exits.
+Checked the extra charge H and unrestricted exterior bit choices.
+Verified both alternating-ring transitions and the repair choices.
+All recursive local checks passed.

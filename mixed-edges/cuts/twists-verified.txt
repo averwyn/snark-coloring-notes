@@ -1,0 +1,6 @@
+All eight adjacent block cases checked.
+Exact index shift holds under both twists.
+Block assignments 230 510 224
+Prefix states 90
+Prefix states 145
+No split block in a qualifying cut.

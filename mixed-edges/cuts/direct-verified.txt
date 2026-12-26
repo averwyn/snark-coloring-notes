@@ -1,0 +1,8 @@
+1 39 edge assignments verified
+2 75 edge assignments verified
+3 111 edge assignments verified
+4 147 edge assignments verified
+5 183 edge assignments verified
+First incoming vector [3, 4, 2, 3, 4, 3, 3, 4, 4, 3, 3, 4, 3, 2, 4, 3]
+Second incoming vector [6, 7, 5, 6, 7, 6, 6, 6, 6, 6, 6, 7, 6, 5, 7, 6]
+Verified base values 3, 6, 9 and additive shift by 3.

@@ -1,0 +1,234 @@
+Combined component logs. See README.md.
+== obstruction/check.py
+G60 checked, 60 vertices, 89 edges, ports 0 and 59, bridgeless and triangle-free.
+MSP@@?QCOS@C@Q@D? maximal state tuples retained 12
+G?iRIo maximal state tuples retained 72
+OqG___GA?H?a?g?a?IOAI maximal state tuples retained 32
+Inner states at 59 for offer P at 0 [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+Exterior offer at 59 4122429 [0, 2, 3, 4, 5, 8, 9, 10, 13, 14, 15, 17, 18, 19, 20, 21]
+trial 0 intersection [1, 2, 3, 4, 6, 7, 8, 9, 10]
+trial 3 intersection [9, 10]
+trial 7 intersection []
+Exact exterior rows from 0 to 59 (4194303, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4194303, 4122429, 4122429, 4122429, 4122429, 4194303, 4122429, 4122429, 4122429, 4122429, 4122429, 4194303)
+Reverse offer 4194303
+P,P feasible True
+reduced 23 False
+Closing edge 0-59 gives a snark with path orders [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 4, 4]
+== obstruction/series.py
+Path bound 4 exterior sizes of the first three chains 276 176 276
+First and third relations agree.
+Path bound 5 exterior sizes of the first three chains 428 284 428
+First and third relations agree.
+Intermediate sizes 172 60 22 86 474
+Final blockers (0,0), (1,11), (11,1) excluded.
+Input 3995577 source 2063358 forward 4122429 reverse 4194303
+Input 4122429 source 1048542 forward 4194303 reverse 4194303
+Two masks, isolated vertices and singleton joins checked.
+Even with the other two ports free, F excludes opposite saturated partners.
+All 332 internal pairs checked against explicit word assignments.
+Exactly these internal input states allow exterior 7: [1, 2, 16, 17]
+== obstruction/projection.py
+All three ingredients meet the bypass tests.
+profiles.txt 131 rows, both directions and both inputs contain 4126653
+seed218.txt 218 rows, both directions and both inputs contain 4126653
+a14.txt 134 rows, both directions and both inputs contain 4126653
+frames 74 ordinary rows send at least 4126653 in both directions.
+ring 175 ordinary rows send at least 4126653 in both directions.
+alternate 89 ordinary rows send at least 4126653 in both directions.
+All 74 original ordinary rows are covered by the enlarged certificate.
+== obstruction/clauses.py
+Rebuilt bad7.cnf matches. 391 variables, 3931 clauses.
+== routes/Guards.py
+Order 60, 89 edges, ports 0 and 59, bridgeless, triangle-free, non-Tait.
+Checked 10 assignments and their complements.
+Exterior pairs certified 376
+The rectangle N x N is contained with N = 4122429
+== routes/BipartiteN.py
+Link sizes [80, 236, 324, 484, 484]
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 2095166, 2033662]
+Closed prefix states 17 endpoint tests 2499
+Circuit steps 6 closed products 22
+All local changes verified.
+== routes/MixedN.py
+Length 2 class counts {None: 1, 2: 1}
+Length 3 class counts {None: 1, 5: 1, 6: 1, 3: 1}
+Length 4 class counts {2: 3, 4: 5}
+Length 5 class counts {3: 4, 4: 12}
+Length 6 class counts {4: 32}
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 2095166, 2033662, 473118, 983502, 1013774, 459742]
+Mixed prefix states 31 endpoint tests 18755
+Circuit steps 10 closed products 84
+Mixed split checks passed.
+== routes/Dense.py
+Length 2 words by number of failing endpoint pairs [(2, 2)]
+Length 3 words by number of failing endpoint pairs [(0, 3), (2, 1)]
+Length 4 words by number of failing endpoint pairs [(0, 8)]
+Length 5 words by number of failing endpoint pairs [(0, 16)]
+Length 6 words by number of failing endpoint pairs [(0, 32)]
+Verified 1550 endpoint tests and closure for both masks.
+== routes/Subdivided.py
+Base order 14 offsets (0, 1, 3) output requests 469 centers by size [(1, 357), (2, 105), (3, 7)]
+Base order 16 offsets (0, 1, 3) output requests 608 centers by size [(1, 480), (2, 120), (3, 8)]
+Base order 18 offsets (0, 1, 3) output requests 765 centers by size [(1, 621), (2, 135), (3, 9)]
+Base order 12 offsets (0, 1, -1) output requests 42 centers by size [(1, 18), (2, 18), (3, 6)]
+Base order 16 offsets (0, 1, -1) output requests 56 centers by size [(1, 24), (2, 24), (3, 8)]
+All requests gave the full parent mask. 1940 requests, 3880 explicit assignments.
+== routes/Insertions.py
+Order 2 profiles 4 tests 12 exceptions 0
+Order 3 profiles 6 tests 54 exceptions 0
+Order 4 profiles 8 tests 216 exceptions 0
+Order 5 profiles 10 tests 810 exceptions 4
+One exceptional pattern up to reversal and complementation.
+Every extra insertion meeting the path removes the exception.
+== ring/Witness56.py
+Simple connected bridgeless triangle-free non-Tait cubic graph on 56 vertices.
+The displayed edge bits certify mixed paths of order at most two.
+== frames/Tables.py
+profiles.txt 131 covered
+seed218.txt 218 covered
+a14.txt 134 covered
+Python checks passed.
+== obstruction/rup.cpp bad7.cnf bad7.rup
+UNSAT checked: 391 variables, 3931 clauses, 7853 RUP additions through empty clause
+== width.cpp
+Generation. Width 3, arities 2 and 3: 35 216, generated records 264, processed 252, generated 3343, end tests 54
+Final closure verified. Width 3, arities 2 and 3: 35 216, generated records 264, processed 251, generated 3334, end tests 54
+Generation. Width 4, arities 2 and 3: 76 2310, generated records 2682, processed 2491, generated 146680, end tests 138
+Final closure verified. Width 4, arities 2 and 3: 76 2310, generated records 2682, processed 2386, generated 140616, end tests 134
+== ports/check.cpp
+2 ports  n=2  generated 0   P/N   intersection
+2 ports  n=4  generated 0   P/N   intersection
+2 ports  n=6  generated 1   P/N  4194303 x 2   intersection  4194303 x 1
+2 ports  n=8  generated 5   P/N  4194303 x 10   intersection  4194303 x 5
+2 ports  n=10  generated 38   P/N  4194303 x 76   intersection  4194303 x 38
+2 ports  n=12  generated 382   P/N  4194303 x 764   intersection  4194303 x 382
+2 ports  n=14  generated 4685   P/N  4194303 x 9370   intersection  4194303 x 4685
+2 ports  n=16  generated 65637   P/N  4194303 x 131274   intersection  4194303 x 65637
+3 ports  n=3  generated 0   P/N   intersection
+3 ports  n=5  generated 1   P/N  4194303 x 4   intersection  4194303 x 1
+3 ports  n=7  generated 7   P/N  4194303 x 28   intersection  4194303 x 7
+3 ports  n=9  generated 59   P/N  4194303 x 236   intersection  4194303 x 59
+3 ports  n=11  generated 573   P/N  4194303 x 2292   intersection  4194303 x 573
+3 ports  n=13  generated 6572   P/N  4126653 x 1  4194303 x 26287   intersection  4126653 x 3  4194303 x 6569
+3 ports  n=15  generated 87566   P/N  4194303 x 350264   intersection  4194303 x 87566
+4 ports  n=4  generated 3   P/N  4194303 x 24   intersection  4194303 x 3
+4 ports  n=6  generated 12   P/N  4194303 x 96   intersection  4194303 x 12
+4 ports  n=8  generated 93   P/N  4194303 x 744   intersection  3179553 x 3  4194303 x 90
+4 ports  n=10  generated 898   P/N  4194303 x 7184   intersection  4194303 x 898
+4 ports  n=12  generated 10200   P/N  4194303 x 81600   intersection  4194303 x 10200
+4 ports  n=14  generated 131758   P/N  4194303 x 1054064   intersection  4194303 x 131758
+5 ports  n=5  generated 12   P/N  4194303 x 192   intersection  3179553 x 12
+5 ports  n=7  generated 120   P/N  4194303 x 1920   intersection  4194303 x 120
+5 ports  n=9  generated 1245   P/N  4194303 x 19920   intersection  4194303 x 1245
+5 ports  n=11  generated 14717   P/N  4126653 x 12  4194303 x 235460   intersection  4126653 x 18  4194303 x 14699
+5 ports  n=13  generated 194378   P/N  4194303 x 3110048   intersection  3179553 x 15  4126653 x 36  4194303 x 194327
+6 ports  n=6  generated 60   P/N  4194303 x 1920   intersection  4194303 x 60
+6 ports  n=8  generated 1230   P/N  4194303 x 39360   intersection  4126653 x 120  4194303 x 1110
+6 ports  n=10  generated 17385   P/N  4194303 x 556320   intersection  3179553 x 180  4126653 x 240  4194303 x 16965
+6 ports  n=12  generated 251574   P/N  4194303 x 8050368   intersection  4194303 x 251574
+7 ports  n=7  generated 360   P/N  4194303 x 23040   intersection  3179553 x 360
+7 ports  n=9  generated 13230   P/N  4194303 x 846720   intersection  4194303 x 13230
+7 ports  n=11  generated 252000   P/N  4194303 x 16128000   intersection  2097150 x 180  3991353 x 180  4194303 x 251640
+8 ports  n=8  generated 2520   P/N  4194303 x 322560   intersection  4194303 x 2520
+8 ports  n=10  generated 151200   P/N  4194303 x 19353600   intersection  3179553 x 5040  4126653 x 18900  4194303 x 127260
+9 ports  n=9  generated 20160   P/N  4194303 x 5160960   intersection  3179553 x 20160
+All P/N outputs contain the union.
+== frames/Closure.cpp --full
+Class 13 count 74
+Class 21 count 1
+Class 22 count 13
+Class 23 count 68
+Class 31 count 2
+Class 32 count 16
+Class 33 count 90
+Checked algebra, 140002 coverage tests and 158 exit tests
+4 ports, order 4, 3 leaves, 3 eligible, cumulative coverage 140788, exits 158
+4 ports, order 6, 12 leaves, 12 eligible, cumulative coverage 143947, exits 158
+4 ports, order 8, 93 leaves, 93 eligible, cumulative coverage 168451, exits 158
+4 ports, order 10, 898 leaves, 897 eligible, cumulative coverage 404860, exits 158
+4 ports, order 12, 10231 leaves, 10182 eligible, cumulative coverage 3089053, exits 158
+3 ports, order 5, 1 leaves, 1 eligible, cumulative coverage 3089056, exits 348
+3 ports, order 7, 7 leaves, 7 eligible, cumulative coverage 3089077, exits 1675
+3 ports, order 9, 59 leaves, 59 eligible, cumulative coverage 3089254, exits 12858
+3 ports, order 11, 576 leaves, 573 eligible, cumulative coverage 3090973, exits 121488
+3 ports, order 13, 6602 leaves, 6572 eligible, cumulative coverage 3110689, exits 1367831
+3 ports, order 15, 87873 leaves, 87566 eligible, cumulative coverage 3373387, exits 17978230
+2 ports, order 4, 0 leaves, 0 eligible, cumulative coverage 3373387, exits 17978230
+2 ports, order 6, 1 leaves, 1 eligible, cumulative coverage 3373388, exits 17978230
+2 ports, order 8, 5 leaves, 5 eligible, cumulative coverage 3373393, exits 17978230
+2 ports, order 10, 38 leaves, 38 eligible, cumulative coverage 3373431, exits 17978230
+2 ports, order 12, 383 leaves, 382 eligible, cumulative coverage 3373813, exits 17978230
+2 ports, order 14, 4700 leaves, 4685 eligible, cumulative coverage 3378498, exits 17978230
+2 ports, order 16, 65802 leaves, 65637 eligible, cumulative coverage 3444135, exits 17978230
+2 ports, order 18, 1034896 leaves, 1032945 eligible, cumulative coverage 4477080, exits 17978230
+All checks passed.
+== cover.cpp 14 4
+b=2, discovery kernels 1, representatives 1
+Certification calls 42, individual trials 39
+b=4, discovery kernels 3, representatives 3
+Certification calls 954, individual trials 888
+b=6, discovery kernels 16, representatives 12
+Certification calls 29681, individual trials 28205
+b=8, discovery kernels 128, representatives 64
+Certification calls 1222267, individual trials 1172180
+b=10, discovery kernels 1331, representatives 437
+Certification calls 68456680, individual trials 65706218
+b=12, discovery kernels 16626, representatives 3712
+Certification calls 18111553, individual trials 9930439
+b=14, discovery kernels 240771, representatives 37902
+Certification calls 8058145, individual trials 2498018
+All cases passed in 95879322 certification calls.
+== order18.cpp 4
+b=12, positions 5, assignments 5289515, witnesses 15868545
+b=14, positions 3, assignments 4028754, witnesses 12086262
+Order 18 residual cases passed.
+== audit.cpp
+b=12, positions 5, assignments 5289515, witnesses 15868545
+b=14, positions 3, assignments 4028754, witnesses 12086262
+== ring/Six.cpp --full
+The 40-vertex piece has 204 exterior pairs and contains no previous row.
+Initial inclusions 61952, non-Tait pairs 22704
+Ports 6 order 6 leaves 60 valid 60 checked 8 non-Tait 0 cumulative inclusions 306952
+Ports 6 order 8 leaves 1230 valid 1230 checked 105 non-Tait 0 cumulative inclusions 3522577
+Ports 4 order 4 leaves 3 valid 3 checked 3 non-Tait 0 cumulative inclusions 3523102
+Ports 4 order 6 leaves 12 valid 12 checked 12 non-Tait 0 cumulative inclusions 3525202
+Ports 4 order 8 leaves 93 valid 93 checked 93 non-Tait 0 cumulative inclusions 3541477
+Ports 4 order 10 leaves 898 valid 897 checked 897 non-Tait 5 cumulative inclusions 3698452
+Ports 4 order 12 leaves 10231 valid 10182 checked 10182 non-Tait 46 cumulative inclusions 5480302
+Ports 2 order 4 leaves 0 valid 0 checked 0 non-Tait 0 cumulative inclusions 5480302
+Ports 2 order 6 leaves 1 valid 1 checked 1 non-Tait 0 cumulative inclusions 5480303
+Ports 2 order 8 leaves 5 valid 5 checked 5 non-Tait 0 cumulative inclusions 5480308
+Ports 2 order 10 leaves 38 valid 38 checked 38 non-Tait 1 cumulative inclusions 5480346
+Ports 2 order 12 leaves 383 valid 382 checked 382 non-Tait 2 cumulative inclusions 5480728
+Ports 2 order 14 leaves 4700 valid 4685 checked 4685 non-Tait 17 cumulative inclusions 5485413
+Ports 2 order 16 leaves 65802 valid 65637 checked 65637 non-Tait 163 cumulative inclusions 5551050
+Ports 2 order 18 leaves 1034896 valid 1032945 checked 1032945 non-Tait 1729 cumulative inclusions 6583995
+All checks passed.
+== alternate/Larger.cpp
+Class 13 count 89
+Class 21 count 1
+Class 22 count 13
+Class 23 count 78
+Class 31 count 2
+Class 32 count 18
+Class 33 count 110
+Checked algebra, 194331 coverage tests and 188 exit tests
+4 ports, order 4, 3 leaves, 3 eligible, cumulative coverage 195258, exits 188
+4 ports, order 6, 12 leaves, 12 eligible, cumulative coverage 198981, exits 188
+4 ports, order 8, 93 leaves, 93 eligible, cumulative coverage 227856, exits 188
+4 ports, order 10, 898 leaves, 897 eligible, cumulative coverage 506424, exits 188
+4 ports, order 12, 10231 leaves, 10182 eligible, cumulative coverage 3669171, exits 188
+3 ports, order 5, 1 leaves, 1 eligible, cumulative coverage 3669174, exits 410
+3 ports, order 7, 7 leaves, 7 eligible, cumulative coverage 3669195, exits 1961
+3 ports, order 9, 59 leaves, 59 eligible, cumulative coverage 3669372, exits 15032
+3 ports, order 11, 576 leaves, 573 eligible, cumulative coverage 3671091, exits 141998
+3 ports, order 13, 6602 leaves, 6572 eligible, cumulative coverage 3690807, exits 1598645
+3 ports, order 15, 87873 leaves, 87566 eligible, cumulative coverage 3953505, exits 21011156
+2 ports, order 4, 0 leaves, 0 eligible, cumulative coverage 3953505, exits 21011156
+2 ports, order 6, 1 leaves, 1 eligible, cumulative coverage 3953506, exits 21011156
+2 ports, order 8, 5 leaves, 5 eligible, cumulative coverage 3953511, exits 21011156
+2 ports, order 10, 38 leaves, 38 eligible, cumulative coverage 3953549, exits 21011156
+2 ports, order 12, 383 leaves, 382 eligible, cumulative coverage 3953931, exits 21011156
+2 ports, order 14, 4700 leaves, 4685 eligible, cumulative coverage 3958616, exits 21011156
+2 ports, order 16, 65802 leaves, 65637 eligible, cumulative coverage 4024253, exits 21011156
+All checks passed.

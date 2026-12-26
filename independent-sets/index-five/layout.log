@@ -1,0 +1,8 @@
+E stab labeled_raw labeled_valid representatives parity_roots labeled_parity_roots
+- 768 12769665 2062979 6872 137514 43735510
+08 48 1170592 143407 5523 81714 2294178
+0819 96 123396 9249 358 4010 111322
+0829 16 123396 12718 1407 16790 161654
+Total on crossing representatives: 14187049 raw, 2228353 valid, 14160 layout orbits, 240028 parity roots.
+Total on 73 labeled crossing patterns: 38409313 raw, 5041947 valid.
+All input orbits are disjoint and their expansions agree exactly.

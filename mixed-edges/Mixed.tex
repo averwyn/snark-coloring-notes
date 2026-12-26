@@ -1,0 +1,951 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Mixed edge substitutions in cubic graphs}
+\hypersetup{pdftitle={Mixed edge substitutions and locally irregular colorings of cubic graphs}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathcal F}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\rowP}{\mathrm P}
+\newcommand{\rowQ}{\mathrm Q}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Mixed edge substitutions and locally\\[4pt] irregular colorings of cubic graphs\par}
+\medskip{\small Research note with finite verification files}
+\end{center}
+\begin{abstract}
+We give a sufficient condition for combining ordinary edges and disjoint
+two-terminal substitutions in a cubic graph. The condition separates
+components with a choice of equations from those requiring a fixed parity.
+For example, in a connected bipartite cubic core any nonempty set of
+edges may be replaced by non-three-edge-colorable pieces of order at
+most 20. In an arbitrary simple cubic core any matching may be kept
+direct if all other edges receive pieces of order at most 14, with the
+bound rising to 18 for non-three-edge-colorable pieces. A third
+result uses an edge cover and allows odd cycles of direct edges.
+All three results give locally irregular two-edge-colorings in which
+the mixed vertices induce paths on at most five vertices. We also give
+an obstruction to unrestricted substitution outside the snark hypothesis.
+The general triangle-free snark problem remains open here.
+\end{abstract}
+
+\section{The problem and the model}
+A snark here is a connected bridgeless simple cubic graph with no proper
+three-edge-coloring. Two-edge cuts are allowed. Botler and
+Lomenha~\cite[Conjecture~2]{BL} ask whether every triangle-free snark
+admits a locally irregular two-edge-coloring. In a cubic graph with bits
+on its edges the two color degrees at a vertex $v$ are $d(v)$ and
+$3-d(v)$, where $d(v)$ is the sum of its incident bits. Local irregularity
+is exactly the condition $d(u)\ne d(v)$ on every edge $uv$. Call $v$
+\emph{saturated} if $d(v)\in\{0,3\}$ and \emph{mixed} otherwise. Write
+$\pk_k$ if such bits exist with the mixed vertices inducing a union of
+paths of order at most $k$, counting isolated vertices. The bound $k=5$
+is an additional objective of this project.
+
+A core $K$ is a finite simple connected cubic graph. An edge is either
+\emph{direct} or deleted and replaced by a fresh copy of a \emph{piece},
+with its two terminals joined to the original endpoints by two new edges.
+An eligible piece is simple, connected and triangle-free. Its two distinct
+terminals have degree two, its other vertices have degree three, and each
+bridge separates the terminals. Its order counts all its own vertices.
+The order is even. In a proper three-edge-coloring with a free incidence
+at each terminal each color occurs an even number of times on the two
+free incidences, so both have the same color. Call a piece \emph{Tait}
+if it has such a coloring. The same criterion applies when testing the
+piece without free incidences, by filling the two missing colors.
+
+Thus the result of substitution is three-edge-colorable exactly when
+the core and every piece are. It is bridgeless if the core is, since
+a cycle through the replaced edge provides a return route between the
+terminals. It is triangle-free exactly when no core triangle is wholly
+direct. These observations specify when a conclusion below concerns a snark.
+
+\section{A common boundary relation}
+The capacity criterion of the preceding project note~\cite{cap} is
+included for clarity. Give an incidence a state $(b,d,a)$ with bit $b$,
+sum $d$ satisfying $0\le d-b\le2$, and capacity $a$. Use $a=0$ for a
+saturated state and $0\le a\le4$ otherwise. All values are integers.
+Number the 22 states lexicographically from 0. Complementation sends
+$(b,d,a)$ to $(1-b,3-d,a)$, exchanging the saturated states 0 and 21.
+The set $\W$ of 74 ordered vertex words consists of triples whose sums
+all equal the sum of the three bits, with capacities summing to four
+and having minimum zero at a mixed vertex. Write $M$ for the direct
+relation on states. It requires equal bits, distinct sums and, if both
+ends are mixed, a combined capacity of at least five.
+
+\begin{lemma}\label{local}
+A cubic graph has $\pk_5$ exactly when all words and direct relations
+can be satisfied.
+\end{lemma}
+\begin{proof}
+A mixed vertex has a zero capacity, so it has at most two mixed neighbors.
+In a mixed component with $p$ vertices and $e$ edges, $5e\le4p$. This
+excludes cycles and bounds the order of a path by five. Conversely number
+each mixed path from 1 to $p$ and use capacities $i-1,5-i,0$ in left,
+right and remaining order at vertex $i$. Use a spare incidence for a
+missing direction. Each internal edge attains equality.
+\end{proof}
+
+In an oriented substitution, the exterior relation $R$ records pairs
+of states at the two \emph{core} incidences that extend across the piece,
+including its attachment edges. If $I$ is the relation at the free
+incidences of the piece, then $R=M I M$ with Boolean multiplication.
+A direct edge has $R=M$. Reversing an edge transposes $R$. Simultaneous
+complementation preserves $R$. Any entrywise lower bound suffices, since
+interiors are disjoint and the capacities have already been assigned
+at the core. For sets $X,Y$ of states put
+\[
+ O(X,Y)=\{k\mid (i,j,k)\in\W,\ i\in X,\ j\in Y\},\qquad
+ R[X]=\{j\mid (i,j)\in R,\ i\in X\}.
+\]
+We use decimal masks, state $i$ contributing $2^i$.
+
+\section{An extension theorem with component constraints}
+Partition the core vertices into $A,B$. All incidences at $a\in A$ will
+use the saturated state for a common bit $x_a$. Require each edge in
+$K[A]$ to admit all four pairs of saturated states. In particular no such
+edge is direct. For a component $C$ of $K[B]$, let $h_C$ count its edges
+to $A$. Regard their $A$ ends as separate positions, even if two positions
+belong to the same vertex. A vector of $h_C$ bits is feasible if those
+saturated states extend through all the edges from $C$ to $A$, all
+vertices of $C$ and all edges inside $C$. Classify each component by
+one of the following rules.
+\begin{itemize}
+\item A \emph{free} component allows every vector.
+\item A \emph{choice} component has $h_C\ge3$ and allows every vector
+outside one specified complementary pair.
+\item A \emph{parity} component has $h_C\ge4$ and allows every vector
+of a specified total parity. Write $\F$ for this class.
+\end{itemize}
+Only the stated inclusions are needed. An instance with several valid
+classifications may use any one of them. At the end, positions at $a$
+receive the same bit $x_a$.
+
+\begin{thm}[Mixed extension]\label{mixed}
+Assume the preceding conditions. Either of the following suffices for
+$\pk_5$ after substitution.
+\begin{enumerate}
+\item $\F$ is empty and at least one of the following exists \textup{---}
+a free component, a choice component with at least four positions, or
+an edge of $K[A]$.
+\item $\F$ is nonempty. Let $t(a)$ count positions of $a$ at members of
+$\F$. Delete all the vertices of those components and all $a$ with
+$t(a)\ge2$ from $K$. The remaining graph $L$ is connected and bridgeless
+on at least two vertices. In addition, impose the rank condition below.
+\end{enumerate}
+For $J\subseteq\F$ let $c_J(a)$ count the positions of $a$ in $J$,
+and let $u_J(a)$ give those counts separately for each member of $J$,
+reduced modulo two. The rank condition in case 2 is that for every $J$
+and every $S\subseteq\{a\in A\mid c_J(a)\ge2\}$,
+\begin{equation}\label{charge}
+       \sum_{a\in S} c_J(a)\ \le\
+          4\rank_{\FF}\{u_J(a)\mid a\in S\}.
+\end{equation}
+The left side counts positions with multiplicity.
+\end{thm}
+
+\begin{proof}
+A parity component gives a mandatory equation in the variables $x_a$ over
+$\FF$. In a choice component with excluded pair $z,\bar z$, we may choose
+\emph{any} two distinct positions $i,j$ and require
+\[
+       x_{a(i)}+x_{a(j)}=1+z_i+z_j .
+\]
+This rules out both excluded inputs. A pair using the same variable
+twice has zero coefficient row and will never be selected as independent.
+
+We use the linear independent representatives lemma. One vector per
+list can be chosen independently if the union of each subfamily has
+rank at least the size of the subfamily. Indeed, if a nonempty proper
+subfamily is tight, solve it by induction and quotient by its span.
+The remaining rank inequalities follow by adjoining that subfamily.
+If none is tight, choose a nonzero representative of the first list and
+quotient by it. Every remaining nonempty subfamily had one dimension
+to spare. The single-list and empty cases are immediate.
+
+For an arbitrary subfamily $I$ of choice components make the incidence
+multigraph on all of $A$ and one node per member of $I$, using all their
+positions. Include isolated vertices of $A$. For a component $H$ write
+$p_H$ for its number of variables, $s_H$ for its number of choice nodes,
+and $r_H=p_H-s_H$. It has at most $3r_H$ unused incidences at $A$, since
+every selected component has at least three positions. Thus $r_H\ge0$.
+Equality would use all variable incidences and force each selected
+component there to have three positions. This would be a closed part of
+the connected core, impossible in either case of the theorem. Hence
+$r_H\ge1$.
+
+All available pair rows for $I$ span precisely the even-sum spaces on
+the variables of the respective components $H$, by spanning trees. Call
+their sum $U_I$. Let $D$ be the space of coefficient vectors on $\F$
+whose combinations of mandatory rows belong to $U_I$. Write $d=\dim D$.
+We prove
+\begin{equation}\label{rank}
+                   d\le\sum_H(r_H-1).
+\end{equation}
+For $I=\varnothing$ this gives independence of all mandatory rows.
+For general $I$ the quotient by their span then gives the pair lists
+rank $\sum_H(p_H-1)-d\ge |I|$. The lemma selects one independent pair
+per list modulo the mandatory rows. The equations are consistent for
+all their prescribed right sides. Local feasible extensions now give a
+global solution. When $\F$ is empty, \eqref{rank} is immediate.
+
+Suppose $\F\ne\varnothing$. Let $J$ consist of the coordinates nonzero
+somewhere on $D$. Call the positions at members of $J$ active. Each $H$
+has either zero or at least two active positions, since exactly one would
+force its coordinate to vanish on $D$. For intersections with $L$, expand
+the selected nodes of $H$ back into their entire $B$ components.
+An $H$ disjoint from $L$ must be a single variable with $t(a)\ge2$.
+For these singletons having active positions the rows $u_J(a)$ annihilate
+$D$ restricted to $J$. Their rank is at most $|J|-d$. By~\eqref{charge}
+they use at most $4(|J|-d)$ active positions. There are at least $4|J|$
+in total. Thus at least $4d$ occur in components meeting $L$.
+
+If $H$ meets a proper nonempty part of $L$, at least two edges of $L$
+leave that part. They use unused incidences at variables of $H$, since
+all incidences of selected components were included. Neither is active.
+There are at most $3r_H-2$ active positions. For $r_H=1$ there are then
+none. For $r_H\ge2$ the bound is at most $4(r_H-1)$. Summing proves
+\eqref{rank} unless some $H$ contains all of $L$. In that event this
+is the only component meeting $L$ and $4d\le3r_H$. Integrality and
+$r_H\ge1$ give $d\le r_H-1$, as required.
+\end{proof}
+
+\begin{cor}[Two forests]\label{two}
+In case 2 suppose $t(a)\le2$ for every $a$ and that the two contacts
+at any such variable with $t(a)=2$ meet distinct members of $\F$.
+For each such variable join its two members of $\F$ by an edge.
+If this multigraph is the union of two forests, \eqref{charge} holds.
+\end{cor}
+\begin{proof}
+After restriction to $J$ only edges within $J$ can contribute. At least
+half the chosen edges lie in one forest. Their rows are independent by
+leaf removal. Each edge contributes two positions.
+\end{proof}
+For three contacts one may instead certify \eqref{charge} by putting
+$c_J(a)$ copies of each qualifying row into four independent groups for
+each $J$. The groups may depend on $J$.
+\hd{A variant allowing bridges.}
+There is also a sufficient test independent of the graph $L$. Suppose
+$\F\ne\varnothing$ and the incidence graph on $A$ and all choice
+components is connected. For each bridge consider the side containing
+its variable endpoint. Retain this side if it has one more variable than
+choice nodes and exactly two positions at parity components. Require
+these positions to meet distinct parity components and join them as in
+Corollary~\ref{two}. A union of two forests suffices. The proof in
+\file{cuts/Bridges.md} counts the two possible excesses in the argument
+above. The cases $(r_H,t_H)=(1,2),(2,5)$, where $t_H$ counts active
+positions, are both bridge sides. The first supply equality rows.
+After identifying equal coordinates the second give odd rows and
+can be counted using independent columns. The supplement includes a
+74-vertex snark exhibiting the difference for a fixed partition.
+
+
+\section{Local tests and consequences}
+Two tables are used as finite sets of exterior relations. Write $\rowP_i$
+for row $i$ of \file{profiles.txt} and $\rowQ_i$ for row $i$ of
+\file{seed/seed218.txt}, numbered from one. They have 131 and 218 rows
+respectively, with unrelated indices. Each table is closed under
+transpose. The latter gives two orientations for each of 109 retained
+records. Every eligible piece of order at most 18 contains such a row
+in the required direction, with matching Tait status. The generation,
+coverage proof and independent export for this previous calculation are
+included in \file{induced/fullseeds/}. The former table is also used for
+larger pieces in~\cite{cap}. Inclusion alone suffices for our local tests.
+
+\subsection{Crossing edges and small components}
+Orient an edge from $A$ to $B$. Call $X$ an offer if $X\subseteq R[\{0\}]$.
+Its complemented set is then available at saturated bit one. Use the
+following eight offers, indexed from zero and read across rows,
+\[
+\begin{array}{rrrr}
+2046&3733377&4192317&2096897\\
+2148351&2160573&4193793&2097150.
+\end{array}
+\]
+The direct edge gives type 0. Call types 3 through 7 wide. For each
+position choose a type certified by the edge. Use the corresponding
+set or its complement according to the bit.
+
+\begin{lemma}\label{small}
+A singleton is free or a choice component. It is free whenever it has
+a wide offer. A two-vertex component with no external offer of type 1
+can be treated as a parity component if its internal edge is direct or
+contains a row of either table.
+\end{lemma}
+\begin{proof}
+For a singleton the test is $O(X,Y)\cap Z\ne\varnothing$. For unordered
+triples of types the only failures up to bit complementation occur for
+$000,002,011$, each missing just one complementary input pair.
+For a two-vertex component with internal relation $R$ the test is
+\[
+                R[O(X,Y)]\cap O(Z,T)\ne\varnothing .
+\]
+There are 28 unordered pairs of allowed types at each end. For every
+one of the $(219+132)28^2$ tests, fixing the first input bit to zero,
+the failing inputs, if any, all have the same parity. Complementation
+preserves four-bit parity, so the other parity works. The direct case
+is included with each table. These loops are in \file{check.py}.
+\end{proof}
+
+\begin{lemma}\label{wide}
+Every eligible non-Tait piece of order at most 20 gives a wide offer
+in either direction. For orders $6,8,10,16,18$ the same holds irrespective
+of Tait status.
+\end{lemma}
+\begin{proof}
+This is a finite calculation. The generator in \file{offer.cpp} fixes
+the ordered terminals 0 and 1. As detailed in \file{generation.md},
+it includes an adjacency string maximizing the upper triangle by rows
+for each ordered isomorphism class. Newly discovered neighbors get
+consecutive labels. Among indistinguishable future labels the earlier
+one is used first. Consecutive nonterminals with equal earlier
+neighborhoods cannot be adjacent by triangle exclusion and must have
+future rows in decreasing lexicographic order. Each pruning rule follows
+by exchanging labels. A virtual terminal edge in the low-link test
+checks the condition on bridges. Counts may include repetitions.
+\begin{center}
+\begin{tabular}{rrr@{\qquad}rrr}
+\toprule
+Order & Eligible leaves & Misses & Order & Eligible leaves & Misses\\
+\midrule
+4&0&0&14&4\,685&9\\
+6&1&0&16&65\,637&0\\
+8&5&0&18&1\,032\,945&0\\
+10&38&0&20&18\,049\,933&1\\
+12&382&1&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At the first terminal, a saturated exterior zero forces external bit
+zero and a mixed terminal. Its three possible local bit words have
+indices 1, 2 and 3, with the free bit most significant. Propagate
+agreement of shared bits and inequality of sums on internal edges.
+Reject forced mixed components with a branch, a cycle or more than five
+vertices. Branch over all remaining words at a nonsingleton domain.
+A completed assignment can contribute directly to the offer. If the
+second terminal is mixed at the end of a mixed path of order $p$, its
+maximum free capacity is $5-p$. The other end needs no external
+capacity because the first exterior state is saturated. The bound follows
+by summing capacities, and is attained by orienting the path toward the
+second terminal in Lemma~\ref{local}. An interior or saturated terminal
+has capacity zero. Apply the direct test to this terminal to add exterior
+states. We stop early only after a wide mask is contained. For the eleven
+misses in \file{projected.txt}, \file{check.py} finds a proper
+three-edge-coloring with both free incidences given color zero.
+\end{proof}
+
+\begin{thm}[Arbitrary positions on bipartite cores]\label{bp}
+In any connected simple bipartite cubic core replace an arbitrary nonempty
+set of edges by pieces each giving a wide offer toward the same side.
+Leave all other edges direct. The result has $\pk_5$. In particular,
+any nonempty set and independently chosen eligible non-Tait pieces of
+order at most 20 work.
+\end{thm}
+\begin{proof}
+Use the bipartition, with offers toward $B$. All components of $K[B]$
+are singletons. At least one is free, so Lemmas~\ref{small}
+and~\ref{wide} and case 1 of Theorem~\ref{mixed} apply.
+\end{proof}
+
+\begin{thm}[Arbitrary positions with a one-sided matching]\label{oneside}
+Suppose $A$ is independent, $K[B]$ consists of isolated vertices and a
+nonempty matching, and case 2 of Theorem~\ref{mixed} holds with the
+matching components as $\F$. Each crossing edge may be direct or
+replaced by any eligible non-Tait piece of order at most 20. Each
+matching edge may be direct or replaced by any eligible piece of order
+at most 18. The result has $\pk_5$. In particular every edge can
+independently be direct or receive an eligible non-Tait piece of order
+at most 18.
+\end{thm}
+\begin{proof}
+Use types 0 and 3 through 7 for crossing edges. Apply Lemma~\ref{small}
+to all components. The hypotheses concern the original core and do not
+change with the chosen subset of edges.
+\end{proof}
+
+If every edge is direct, we obtain $\pk_2$ in this theorem. At a
+singleton use a nonconstant triple. At a matching component impose odd
+parity. Choose the matching bit one at contact weight one and zero at
+weight three. The two sums are then one and two, so exactly the vertices
+of $B$ are mixed.
+
+\subsection{Larger components and a bipartite subgraph of direct edges}
+Define two families of masks
+\begin{align*}
+\Z={}&\{2131967,4193281,4126593,4065279,\\
+     &\hspace{12mm}4192317,2097151,4194302\},\\
+\V={}&\Z\cup\{3989504,2156289,2046,2095104\}.
+\end{align*}
+Say $R$ propagates if for each $X,Y\in\V$ there is a $Z\in\Z$ with
+$Z\subseteq R[O(X,Y)]$. Call $R$ strong if both $R$ and its transpose
+propagate and $R$ contains $X\times Y$ for some $X,Y\in\V$.
+
+\begin{lemma}\label{strong}
+Suppose the crossing edges have any of the eight offers and every
+edge inside a component of $K[B]$ is strong. At order two it is a
+choice or free component. At order at least three it is free.
+\end{lemma}
+\begin{proof}
+For two vertices even the rectangle condition can be omitted. For each
+of the $36^2$ pairs of unordered pairs of types, consider two distinct
+failing bit vectors normalized by their first bit being zero. Also
+include both complementary failures. Each such failure deletes the
+rectangle $O(X,Y)\times O(Z,T)$ from the complete relation on the
+internal edge. If the largest remaining relation cannot propagate both
+ways, neither can a subset. The program \file{strong.py} verifies this
+for $36^2\binom82=36\,288$ possibilities.
+
+For a larger component take a spanning tree rooted at a vertex with
+at least two children. On each nontree edge choose a rectangle and
+allow its two sides independently. Every crossing offer and its
+complement contain some member of $\V$. Moving toward the root, two
+available sets containing members of $\V$ give a set containing a member
+of $\Z$ at the parent. At the root two such sets and any third set
+containing a member of $\V$ admit a word. All $7^2\cdot11=539$ root
+tests are in \file{check.py}. Choose the states back down the tree.
+\end{proof}
+
+\begin{cor}\label{barebi}
+Suppose the direct edges form a bipartite subgraph, at least one edge
+is replaced, and each replacement admits all saturated pairs, gives
+wide offers both ways and is strong. Then $\pk_5$ holds. The tests
+succeed simultaneously on 152 rows of $\rowQ$ and 29 rows of $\rowP$,
+including the Petersen graph with an edge deleted
+$(\rowQ_{15}=\rowP_{25})$.
+\end{cor}
+\begin{proof}
+Take a bipartition of the direct subgraph, including isolated vertices.
+Only replacements occur within the two sides. A replacement within $A$
+supplies the first case of Theorem~\ref{mixed} directly as its extra
+condition. One inside $B$ gives a component that is free or has four
+positions by Lemma~\ref{strong}. If all replacements cross, a singleton
+is free by Lemma~\ref{small}. In all cases the components can be
+classified without parity constraints. The row intersections are
+printed by \file{check.py}.
+\end{proof}
+
+
+\section{Odd direct cycles via edge covers}
+We next allow direct odd cycles even when the substituted edges contain
+no perfect matching. Let
+\[
+                 \mathcal L=(2099005,2099129,4065278,4124673).
+\]
+Call a relation suitable for a cover if it contains $X\times Y$ with
+$X,Y\in\mathcal L$. A cover is a set of edges meeting every vertex.
+Choose an inclusion-minimal such set within the suitable edges. Its
+components are stars, since an edge with both endpoints of cover degree
+at least two could be removed.
+
+\begin{thm}[Edge cover]\label{cover}
+Let no triangle be entirely direct. On each substituted edge specify
+a contained row of $\rowP$ or $\rowQ$. Suppose there is a minimal
+cover of suitable rows. For a cover star with two edges, read both
+rows from the center to the leaves. Call its center exceptional if
+one row is in each of
+\[
+   \{\rowP_{25},\rowQ_{15},\rowQ_{16}\},\qquad
+   \{\rowP_{89},\rowP_{91},\rowP_{129},\rowQ_{37},\rowQ_{60}\}.
+\]
+If no nontrivial path left after deleting the cover edges has two
+exceptional endpoints, the substituted graph has $\pk_5$.
+In particular the cover may consist entirely of Petersen pieces,
+with all other edges independently direct or substituted by eligible
+pieces of order at most 18, subject only to the triangle condition.
+\end{thm}
+
+\begin{proof}
+Choose one rectangle per cover edge, leaving independent sets of states
+at its ends. At each leaf of a cover star use one mask $Y\in\mathcal L$.
+At its center use
+\[
+              X_R(Y)=\{i\mid Y\subseteq R[\{i\}]\},
+\]
+requiring this set to contain at least one mask from $\mathcal L$.
+On a one-edge star designate either endpoint as its center. Deleting
+the cover edges leaves isolated vertices, paths and cycles. Every triple
+of masks from $\mathcal L$ permits a word, which treats isolated vertices.
+
+For a nontrivial path start from either end with an outgoing set
+$O(X,Y)$ for its two cover masks. It suffices to use contained masks
+from $\mathcal L$ at this first end. Cross any allowed residual edge by
+taking its image. At each interior vertex combine the arriving set with
+its cover mask by $O$, and continue. The operations preserve inclusion,
+so supersets can be discarded in computing worst cases. Starting with
+five minimal outgoing sets, closure gives twelve minimal outgoing sets
+and six minimal arriving sets,
+\[
+        4120576,\quad 2047,\quad 2095105,\quad
+        2160569,\quad3672062,\quad2156542 .
+\]
+It suffices that $O(X,Y)$ at the last vertex meet all six. For the two
+center incidences there, \file{cover.py} computes all inclusion-maximal
+options $X_R(Y)$ above. There are 43 distinct families of options across
+the 42 suitable $\rowP$ rows and 164 suitable $\rowQ$ rows. Of the 946
+unordered pairs of families, just the displayed exceptional combination
+fails this sufficient test. A nonexceptional end can therefore be made
+the last vertex. These choices are independent across stars. At each
+other end all we assumed was containment of a mask from $\mathcal L$.
+
+For a cycle let $V(X)_{ij}=1$ when some $k\in X$ gives $(i,j,k)\in\W$.
+The product of the Boolean steps $V(X)R$, with $R$ the departing edge
+relation, needs a nonzero diagonal entry. Use the four cover masks and
+all direct and table relations. The program \file{cycles.cpp} retains
+inclusion-minimal products, giving 216 steps, 710 pairs and 919 triples.
+Triangles are checked separately by putting a substituted edge last.
+Starting with products of length four, close under right extension and
+retain minimal products, as in~\cite{cap}. Each retained matrix has a
+diagonal entry. The final 1\,073 matrices cover all their right extensions.
+This suffices inductively for arbitrary cycle length. Once the remaining
+components have been solved, the rectangles allow simultaneous extension
+on the cover. The Petersen row contains the rectangle on the first two
+masks of $\mathcal L$.
+\end{proof}
+
+\hd{Example.}
+For odd $h\ge3$ take a cycle of length $3h$ with labels modulo $3h$.
+For $0\le i<h$ add a vertex joined to $i,i+h,i+2h$. Replace just these
+$3h$ spokes by Petersen pieces. The cover consists of $h$ disjoint
+three-edge stars. Each spoke lies on a cycle and the core is bridgeless.
+The result is a triangle-free snark of order $34h$. Its direct subgraph
+contains an odd cycle, and the substituted edges contain no perfect
+matching. Theorem~\ref{cover} applies.
+
+\section{Consecutive direct edges and arbitrary matchings}
+The next method uses vertex selection and path tests. Its order bounds
+for a direct matching do not require any structural condition on the
+core. We first state the more general rule allowing consecutive edges.
+
+Use the 18 ordinary relations listed in \file{matching14/Proof.md}.
+These are $\rowQ$ rows
+\[
+  13,15,17,18,19,21,33,35,41,55,57,123,127,129,215,216
+\]
+and rows 29 and 30 in \file{matching14/a14.txt}. Write $P=3995577$,
+$Q=2097150$ for two \emph{masks}, distinct from the indexed table
+notation. On a substituted edge we may instead use any of the rectangles
+$P\times P,P\times Q,Q\times P,Q\times Q$. Delete such an edge for the
+computation and give the corresponding independent masks to its ends.
+We call this splitting the edge. All assignments of relations or
+rectangles below require containment in the actual exterior relation.
+
+\begin{thm}[Direct paths and cycles]\label{runs}
+Let $D$ consist of the direct edges and let $F$ be the set of vertices
+of degree three in $D$. Suppose there is no triangle in $D$.
+Assign an ordinary relation or split each substituted edge as above.
+Assume the following conditions.
+\begin{enumerate}
+\item At each vertex of degree two in $D$, the third edge is split
+and gives this vertex mask $P$.
+\item No two vertices of $F$ are adjacent in $D$ or joined by a
+three-edge path in $D$ whose two internal vertices have degree two in
+$D$.
+\end{enumerate}
+Then the result has $\pk_5$. In particular, if $D$ has maximum degree
+two, its paths and cycles can have arbitrary lengths subject to the
+triangle exclusion and the indicated mask condition.
+\end{thm}
+
+\begin{proof}
+Call a vertex available if it is incident with no split edge. Among
+available vertices keep the original adjacencies and add a conflict
+between the endpoints of every three-edge path in $D$ with two internal
+vertices of direct degree two. The endpoints are distinct by the
+triangle exclusion. An internal vertex of such a path is unavailable.
+Choose a maximum independent set $A$ of this conflict graph subject
+to including $F$, minimizing among the choices the number of pairs
+having identical original neighborhoods in $K$. This is possible by
+the second hypothesis. Saturate every vertex in $A$ with its own bit.
+
+Compress only the indicated three-edge paths with one end in $A$
+and the other end available. The latter end lies outside $A$ by
+construction. The two internal vertices of each compressed path
+each have a separate offer $P$. Starting with the direct relation $M$,
+apply twice the operation
+\[
+                  R_i \longmapsto M[O(R_i,P)]
+\]
+to every row. The resulting rows at 0 and 21 are $4194302$ and
+$2097151$, respectively. Both contain $Q$, so we can delete the two
+internal vertices and offer $Q$ at the other end, independently of the
+selected bit. The compressed interiors are disjoint because
+both endpoints are available and the two internal vertices have direct
+degree two. Any other such path containing one of those internal vertices
+must follow the same two direct edges there and cannot have an available
+vertex as an internal vertex. An unavailable far endpoint already has a
+split offer and requires no compression.
+
+Now remove $A$, giving the prescribed offers at its remaining neighbors.
+Every remaining vertex has an external offer from a split edge, a
+compression or an actual neighbor in $A$, by maximality in the conflict
+graph. Thus the remaining graph consists of paths and cycles.
+The ordinary offers at an incidence are the masks
+\[
+      2096897,\quad4193793,\quad2156542,\quad2148351,\quad Q,\quad P.
+\]
+The offers from actual direct edges to $A$ are $Q_0=2046$ and
+$Q_1=2095104$. The test in \file{matching14/verify.py} verifies the
+ordinary offers for both saturated bits. A remaining vertex has at
+most one direct incidence unless it has two and the third offer is $P$.
+
+Here are the local checks in \file{runs.py}. They include all ordinary
+relations in both directions. Every isolated vertex works. On a path
+with at least two vertices a sufficient start is any pair of offers
+outside the five unordered pairs
+\[
+\begin{gathered}
+ (2096897,2156542),\quad(2096897,Q_0),\quad(4193793,Q_0),\\
+ (2156542,Q_1),\quad(2148351,Q_1).
+\end{gathered}
+\]
+The only failures from such a start consist of just one direct edge,
+with the same pair $(P,Q_b)$ at each end for $b=0$ or $1$. In an actual
+failure the two $P$ offers would be at vertices of direct degree two
+and the two $Q_b$ offers would come from selected direct neighbors.
+The neighbors cannot coincide because there is no direct triangle.
+This gives precisely a prohibited conflict in $A$.
+
+For reproducibility, begin with $O$ at the starting pair, retaining a
+flag for whether the outgoing edge may be direct. For each allowed edge
+take the image and either test intersection with the final $O$ set or
+combine the image with the next offer by $O$. A second direct incidence
+is permitted only with $P$ on the other incidence. The 150 states include
+28 tagged starts so the two short failures cannot hide longer paths.
+For cycles use the Boolean steps of Theorem~\ref{cover} with flags for
+the incoming and outgoing direct edges. At length three rotate to end
+in a substitution and test the products with both boundary flags zero.
+For all lengths from four onward require a diagonal entry for equal
+boundary flags. The four families of minimal products close under right
+extension with sizes $469,789,339,533$ in flag order $00,01,10,11$.
+
+An endpoint with a split or compressed offer always qualifies, since
+neither $P$ nor $Q$ occurs in the five exceptional pairs. Consider
+only paths with neither endpoint so supplied. Each endpoint has two
+distinct actual neighbors in $A$. The finite check in
+\file{matching14/verify.py} verifies for all 189 unordered incident
+type pairs that one prescribed parity of the two neighbors' bits
+guarantees a qualifying start. We need one of the two endpoint
+equations per such path.
+
+Draw the candidate equations as edges between variables. This multigraph
+is subcubic, since every use of a variable consumes a distinct neighbor.
+A triple edge would mean that two variables $a,b$ have the same
+three original neighbors $x,y,z$, all candidate endpoints. First
+suppose neither variable is in $F$. All three endpoints are
+available and none has a selected neighbor in the conflict graph other
+than $a,b$, since a selected neighbor by a virtual conflict would have
+given a compressed offer. Each has at most one conflict with the other
+two. Indeed its remaining original incidence can give either an actual
+adjacency or a virtual conflict through an unavailable vertex, and
+the latter path is determined by its first edge. If the three are
+independent, replace $a,b$ by all three to increase the size of $A$.
+Otherwise let $xy$ be the unique conflict. Replace $a,b$ by $x,z$.
+Their original third neighbors differ. For a real edge $xy$, vertex
+$y$ already has neighbors $a,b,x$. For a virtual conflict the first
+internal vertex after $x$ has its next direct neighbor unavailable and
+its split neighbor unavailable, so it cannot be adjacent to $z$.
+Neither new vertex can have the neighborhood of a retained vertex since
+it is adjacent to $a$. This contradicts the tie-breaking choice.
+
+It remains to eliminate triples with $a\in F$. Each of $x,y,z$ has
+a direct edge to $a$ and no split incidence. None belongs to $F$,
+so each has direct degree one. Thus all three edges to $b$ and all
+their third edges are ordinary. No compression involves these five
+vertices. The only possible edges among $x,y,z$ form a matching.
+Perform the following changes locally, using a fresh variable for each
+specified group of equal or complementary bits.
+\begin{itemize}
+\item If $x,y,z$ are independent, remove $a,b$ from the saturated set
+and saturate all three of $x,y,z$, giving $x,y$ opposite bits and $z$
+its own bit. Vertex $a$ now sees a nonconstant triple and $b$ is
+feasible on any three ordinary offers. Both are solved locally.
+\item If $xy$ is present, remove $a,b$ from the saturated set and
+saturate $x,z$ with the same bit. The path $a,y,b$ can be completed
+locally. For $d=Q_0$ or $Q_1$, any ordinary masks $u,v,w$ and any
+ordinary relation $R$ oriented from $b$ to $y$, the check is
+\[
+       M[O(d,d)]\cap O\bigl(w,R[O(u,v)]\bigr)\ne\varnothing.
+\]
+Here $u,v$ come from $x,z$ at $b$, and $w$ from $x$ at $y$.
+All $2\cdot6^3\cdot18=7\,776$ weak tests pass in \file{runs.py}.
+\end{itemize}
+In either case the remaining path system only loses endpoints or
+whole paths. All original incidences of $a,b$ went to the three named
+vertices, so other external offers persist. Each new external offer
+comes from a new saturated vertex by an ordinary edge. A new candidate
+endpoint uses such a variable. It cannot use two newly supplied
+incidences from this operation, since it had at least one external
+offer already and would then be isolated. Each new variable supplies
+at most two incidences to the remaining system, so it cannot participate
+in a triple. A pair of complementary bits is accounted for by changing
+the constant in its candidate equation. The coefficient variables at
+a candidate endpoint are still distinct. Existing variables keep the
+degree bound of three. Thus triples left between old variables were
+already present before the operation and can be treated successively.
+The local completions work for either value of every new variable.
+
+For any $r$ paths the $2r$ candidate edges span rank at least $r$ over
+$\FF$. Indeed a nontrivial connected component on $m$ variables has
+rank $m-1$ and at most $2(m-1)$ edges. Use the triple-edge exclusion
+for $m=2$ and $\lfloor3m/2\rfloor\le2(m-1)$ for $m\ge3$. The independent
+representatives lemma in Theorem~\ref{mixed} chooses one equation per
+path. Solve these independent equations, complete the components and
+undo the compressions and splits.
+\end{proof}
+
+\begin{cor}[Arbitrary direct matching]\label{matching}
+Keep any matching of the simple cubic core direct. Independently on
+each remaining edge put any eligible piece of order at most 14 or any
+eligible non-Tait piece of order at most 18. Then $\pk_5$ holds.
+\end{cor}
+\begin{proof}
+Neither degree condition in Theorem~\ref{runs} is needed for a matching.
+The verifier \file{matching14/verify.py} regenerates the 134 oriented
+records through order 14 and covers every one by the 18 ordinary
+relations and three rectangles other than $P\times P$. For $\rowQ$
+the same test covers 212 of 218 rows. The six exceptions
+$3,4,25,26,139,140$ all have the Tait flag, so every non-Tait piece
+through order 18 is covered. This last implication uses the flag-preserving
+enumeration of \file{induced/fullseeds/Seeds.md}.
+\end{proof}
+
+For example, 70 records of $\rowQ$, including 40 non-Tait records,
+contain $P\times P$. One such non-Tait piece is row 97, given by
+\file{MSP@PGOC?Q?o?M?L?} with terminals 0 and 1.
+Any selection of direct edges satisfying the
+two structural exclusions for $F$ and the triangle condition works
+when all substitutions use this piece.
+
+\begin{thm}[Independent uncovered vertices]\label{chain}
+Suppose no direct triangle exists and the core vertices incident with
+no substituted edge form an independent set. Split every substituted
+edge using masks $P,Q$ as above, giving $P$ at every vertex of direct
+degree two. Then $\pk_5$ holds. In particular, if all substitutions
+contain $P\times P$, their positions can be arbitrary subject only to
+the triangle and independence conditions.
+\end{thm}
+\begin{proof}
+Work in $D$ and write $F$ for its vertices of degree three as before.
+An isolated vertex admits a word on any three of the two masks.
+Separate the edges into cycles of degree-two vertices and chains with
+endpoints of degree one or three and all internal vertices of degree
+two. Endpoints in $F$ may coincide. A chain of length $j$ has the
+relation $T_j$ given by $T_1=M$ and
+\[
+               T_{j+1}[\{i\}]=M[O(T_j[\{i\}],P)].
+\]
+The program \file{chains.py} gives the sizes of $T_2$ through $T_6$
+as 232, 312, 464, 434 and 484. The last relation stays complete under
+further steps. Except at length three, every length at least two
+permits all four saturated pairs. At length three a saturated state
+permits every state except itself at the other end. Every length at
+least two admits some mixed partner for either saturated state, and
+some mixed--mixed pair. Pure cycles of length at least four therefore
+close by a saturated diagonal entry. From a degree-one end supplied
+with two split masks $X,Y$, the set $M[O(X,Y)]$ contains both saturated
+states and some mixed state. It meets every other such endpoint's
+$O$ set and becomes complete after a further step. This treats paths
+without branch vertices and gives the required one-ended offers.
+
+Between vertices of $F$ all chains have length at least two. Form an
+auxiliary graph on $F$ using only the chains of length three. It is
+loopless by the triangle exclusion. Choose a maximal independent set
+$X$ there and a maximal independent set $Y$ in the remaining graph.
+Saturate $X$ at zero and $Y$ at one. All chains with both ends assigned
+now work. Every remaining vertex has at least one chain of length three
+to each of $X,Y$ by the two maximality conditions. These two incidences
+permit \emph{every} mixed state at that vertex. Reserve these two
+incidences and use a mixed state on its third incidence. Such a state
+exists on a chain to a leaf or to a saturated vertex. On a chain between
+two remaining vertices choose a mixed--mixed pair. A loop cannot use
+just one remaining incidence. Any mixed state occurs in a vertex word,
+and the two reserved positions can complete that word. Expand all
+chains and then the splits independently.
+\end{proof}
+
+\hd{A different matching criterion.}
+The supplement \file{paired18/Proof.md} uses 17 representatives that
+cover 188 rows of $\rowQ$, including the six missed by the first
+matching calculation. All substitutions must admit this second list.
+Among the endpoints of direct edges keep only their nondirect edges.
+Each odd cycle of length at least five in this graph must have an edge
+represented by a row other than $\rowQ_{25}$. Under these hypotheses
+$\pk_5$ holds. It also holds when every substitution is represented by
+$\rowQ_{25}$. The supplement pairs consecutive vertices along paths
+and cycles and selects one end of each direct edge. The remaining
+components have at most three vertices. These two matching criteria
+are separate. Their row counts cannot be combined to justify arbitrary
+mixtures of the 218 rows.
+
+\begin{prop}\label{induced}
+If the direct edges form an induced matching, the order bound may
+instead be 14 on pieces incident to the matching and 18 elsewhere.
+\end{prop}
+\begin{proof}
+We summarize the reduction in \file{induced/Proof.md}. At a direct edge
+with four substituted arms compute the relation on the four exterior
+incidences by $O$ at each end and $M$ between them. A sufficient reduction
+pairs the four incidences and assigns a lower relation from a fixed
+list of 27 to each pair, with their product contained in the four-place
+relation. Among 61\,776 unordered tests on 26 possible arm relations,
+61\,726 allow pairing on the original sides and 50 need a crossing.
+Shared outside vertices may create loops. The supplement eliminates
+them with 66 one-vertex and 33 two-vertex checks, retaining universally
+extendible sets at the remaining incidences. Because the matching is
+induced, no central vertex or arm is used twice. The remaining loopless
+cubic multigraph with possible free incidences is solved by the
+all-substituted argument in \file{induced/fullseeds/Proof.md}, with
+the parallel-edge and free-incidence details in \file{induced/Proof.md}.
+Undo each reduction. Every piece extends independently.
+\end{proof}
+
+The bound 14 in this particular reduction matters. On the larger
+27-type list, 1\,345 of 71\,631 tests lack an independent pairing.
+The six forbidden quadruples in \file{limits/README.md} certify such a
+failure with four copies of the same order-16 piece. This obstructs the
+pairing rule alone.
+
+\hd{An independent three-link test.}
+The supplement \file{links/ThreeLinks.md} considers two connected simple
+triangle-free graphs of order at most 15, with three distinct degree-two
+terminals, all other vertices cubic, and every bridge leaving terminals
+on both sides. Join corresponding terminals by three links, independently
+direct or admitting $\rowP$ rows. With at least one replacement the result
+has $\pk_5$ without a Tait condition. One side may instead be a single
+vertex with three free incidences if at least two links are replaced.
+The supplement also treats fewer replacements when the result is a
+triangle-free snark and the rows have matching Tait flags. In particular
+this handles replacements incident to just one vertex of a bridgeless
+core of order at most 16 under those hypotheses. The largest loop in
+\file{links/mixed.cpp} tests $8\,054\,612\,880$ combinations of reduced
+relations. This count is for that interface computation.
+
+
+\section{An infinite family and an obstruction}
+
+\hd{Applications without small bipartite index.}
+The two-forest condition can hold for snarks with many odd cycles.
+For each $k\ge1$ the files \file{cuts/Chain.md} and
+\file{cuts/ChainIndex.md} specify a girth-five snark $T_k$ of order
+$24k+2$ and bipartite index exactly $3k$. This index is the minimum
+number of edges whose deletion makes the graph bipartite. For $k\ge2$
+the smallest cyclic edge cut has size four. In the indicated partition,
+there are three matching edges per block on average. Each seam yields
+a disjoint three-vertex path with both edges doubled in the auxiliary
+multigraph, one copy of each edge for each forest. Deleting the matching
+ends alone leaves $4(k-1)$ degree-one vertices. Removing the double
+contacts restores a connected bridgeless graph. Theorem~\ref{oneside}
+therefore permits arbitrary mixed placements of the specified pieces,
+including no substitutions. With all edges direct the optimal path bound
+is two, since a bound of one would make the saturated and mixed sets a
+bipartition.
+
+The construction starts from the 26-vertex block in \file{cuts/Splices.py}.
+At each seam remove edges $3\,8$ and $5\,4$ on the left and adjacent
+vertices $0,18$ on the right, then add the four links
+$3\,16$, $8\,19$, $5\,8$, $4\,12$ from left to right. The local proof
+of connectivity, the absence of a proper three-edge-coloring, and the
+cut checks are given in \file{cuts/Chain.md}. For the exact index,
+record the sixteen possible labelings of four boundary vertices at a
+seam. For fixed labels eliminate each interior vertex by minimizing the
+sum of its incident cost terms over its two labels, charging one for
+equal labels. This preserves the minimum for every assignment of the
+remaining vertices. An incoming vector is updated by the same minimum
+cost transfer $F$ at every interior block. The first three indices are
+$3,6,9$. The second incoming vector is
+\[
+             b=(6,7,5,6,7,6,6,6,6,6,6,7,6,5,7,6).
+\]
+The finite equality $F(b)=b+3\mathbf 1$ and invariance under addition
+of constants prove the formula by induction. The program
+\file{cuts/ChainBits.py} checks a direct bit formula independently.
+The family in \file{cuts/Splices.md} also allows triple contacts.
+
+\hd{Independent choices at the seams.}
+In fact, at each seam one may interchange the two right ends of
+$3\,16$ and $8\,19$. The two-forest proof is unchanged. For $k\ge2$,
+\file{cuts/Twists.md} proves that all $2^{k-1}$ choices are pairwise
+nonisomorphic with the same parameters. Briefly, the new transfer also
+permits swapping the first two boundary bits. The two versions of $b$
+have the same final cost and both map to $b+3\mathbf1$ before a possible
+swap. Each suffix of $m$ blocks is identified by its order $24m$, a cut
+of size at most four and a five-cycle count divisible by seven. The
+cut calculation reaches a closed set of 145 prefix states. Across each
+identified cut, the number of crossing six-cycles distinguishes the two
+choices. Thus Theorem~\ref{oneside} applies to all these cores as well.
+
+\hd{A limit to unconditional substitution.}
+An initially colorable core can lose all locally irregular two-edge-colorings
+after just one insertion. Here is a short obstruction from
+\file{links/OddRings.md}. Use the order-12 piece with graph6 code
+\file{KSP@P?UCOQ?b} and terminals 0 and 1. Around a ring of copies join
+terminal 1 of each to terminal 0 of the next. With boundary bits $b_i$
+and sums $d_i$, normalize $b_0=0$. Exhausting internal bit assignments
+with unequal adjacent sums, without imposing any path bound, gives
+\[
+ (b_0,d_0,b_1,d_1)\in
+ \{(0,0,0,0),(0,0,1,2),(0,1,0,1),(0,1,1,3)\}.
+\]
+The numbers are $4,4,8,4$ respectively, verified in \file{links/odd.py}.
+Let $s_i$ indicate saturation. On each piece $s_i+b_i$ modulo two
+agrees at the terminals, including for complemented assignments. Across
+a joining edge the bits coincide and the sums must differ. A mixed end
+has sum $b_i+1$ and a saturated end has sum $3b_i$. Hence the two phases
+differ across every join. An odd ring is impossible. On an even ring,
+alternate a witness for $(0,0,1,2)$ and its complement to obtain $\pk_2$.
+Inserting one more copy on a joining edge makes the ring odd. The same
+supplement gives a girth-five version with an order-14 piece and initial
+bound four. In both constructions all graphs are Tait, as certified by
+the common terminal color in the supplied witnesses.
+
+\hd{Remaining question.}
+The mixed theorem requires a suitable core partition and locally
+certified input sets. Neither their existence on every triangle-free
+snark nor a substitute for them is established. Even the case with
+no pieces contains all triangle-free snarks without two-edge cuts.
+The odd-ring obstruction concerns a stronger statement allowing Tait
+graphs. The universal five-vertex assertion and Conjecture~2
+of~\cite{BL} are unresolved by these results.
+
+\hd{Verification status.}
+The companion archive contains the finite loops, proofs, tables and
+run records. Its README distinguishes checks on stored tables from
+regeneration. These arguments and programs were developed with AI
+assistance. This is a working document without external peer review.
+
+\begin{thebibliography}{2}
+\bibitem{BL}
+F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{cap}
+Local capacities and five-vertex paths in cubic graphs.
+Earlier project note. Source, PDF and verification files are included
+in \file{Capacity.zip}.
+\end{thebibliography}
+\end{document}

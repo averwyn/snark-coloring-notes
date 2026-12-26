@@ -1,0 +1,988 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\markright{\small\itshape Independent sets and locally irregular edge-colorings}
+\hypersetup{pdftitle={Independent sets and locally irregular edge-colorings of cubic graphs}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Independent sets and locally irregular\\[4pt]
+edge-colorings of cubic graphs\par}
+\medskip{\small Working paper}
+\end{center}
+\begin{abstract}
+An independent set in a cubic graph is feasible if it is precisely
+the set of vertices with three equal incident colors in a locally
+irregular two-edge-coloring. For a given independent set we prove
+that feasibility reduces to the constraints indexed by a unique
+smallest subfamily of maximum rank deficiency. Solutions on this
+subfamily always extend. We construct feasible sets without an
+index bound when the uncut edges form an induced matching and
+deleting their endpoints leaves a connected bridgeless graph of
+minimum degree two. We allow certain bridges as well. Every triangle-free cubic
+graph admits a maximum independent set whose deletion leaves paths
+of order at most 21. The shape of these components alone does not
+guarantee feasibility. On an infinite family of cyclically
+4-edge-connected snarks of girth five and order $26k$, the largest
+feasible independent set has size $11k-\lceil k/2\rceil$, whereas
+the independence number is $11k$. We derive this gap from an exact
+formula for arbitrary directed interconnections of a fixed block.
+\end{abstract}
+
+\section{Saturated vertices and exceptional incidences}
+All graphs are finite. Except for the directed graphs used to specify
+constructions, they are simple. A snark is a connected bridgeless
+cubic graph with no proper three-edge-coloring. Botler and Lomenha
+ask whether every triangle-free snark has a locally irregular
+edge-coloring with two colors~\cite[Conjecture~2]{BL}. In each
+color class adjacent vertices must have different degrees in that
+class. If edges of a cubic graph $G$ are labeled by bits and $d(v)$
+is the sum of the three bits at $v$, the condition is exactly
+\begin{equation}\label{goal}
+                 d(u)\ne d(v)\qquad(uv\in E(G)),
+\end{equation}
+since the number of zeros at $v$ is $3-d(v)$.
+
+Call a vertex \emph{saturated} when its three bits agree.
+Two adjacent saturated vertices would have the same degree in ones.
+Consequently the saturated vertices form an independent set $S$.
+We call $S$ \emph{feasible} if it occurs as precisely this set in
+a labeling satisfying~\eqref{goal}. We use $s(G)$ for the largest
+size of a feasible set when one exists and $\alpha(G)$ for the
+independence number. The following characterization is the starting
+point of the paper. We include its proof to fix the treatment of
+repeated external neighbors.
+
+\begin{prop}\label{char}
+An independent set $S$ is feasible if and only if both of the
+following hold.
+\begin{enumerate}
+\item Each component of $G-S$ is a tree or a unicyclic graph with
+even cycle.
+\item Assign a bit $a(s)$ to each $s\in S$ and opposite bits $m(v)$
+to the sides of each component, choosing its orientation independently.
+The assignments can be made so that the links $sv$ with
+$a(s)\ne m(v)$ number exactly one per tree and zero per unicyclic
+component. Here $s\in S$ and $v\notin S$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+At every unsaturated vertex there is a majority bit $m(v)$ and a
+single minority incidence. Its degree is $1+m(v)$, so on each edge
+of $G-S$ the two majority bits differ and precisely one minority
+incidence is used. A component on $p$ vertices with $e$ edges
+has $p-e$ minority incidences left for links. This proves necessity.
+Conversely put $a(s)$ on the three links at $s$. Orient each tree
+toward the endpoint of its exceptional link. Orient each cycle
+cyclically and the branches toward it. Give each directed edge the
+minority bit at its tail, which is the majority bit at its head.
+This gives each vertex outside $S$ precisely one minority incidence
+and verifies~\eqref{goal}.
+\end{proof}
+
+Write $b(G)$ for the least number of uncut edges in any cut, or
+equivalently the least number of edges to delete to obtain a
+bipartite graph. There is a simple necessary size bound
+\begin{equation}\label{size}
+                 |S|\ \ge\ |V(G)|/4+b(G)/2 .
+\end{equation}
+Indeed, take sides $m(v)$ outside $S$ and $1-a(s)$ on $S$.
+The uncut edges are exactly the exceptional links. There are
+$|V(G)|-|S|-(3|V(G)|/2-3|S|)=2|S|-|V(G)|/2$ trees.
+Section~\ref{gap} gives examples where the other end of the
+possible size interval, $\alpha(G)$, is far from attainable.
+
+\section{Which constraints must be solved together?}\label{rank}
+Fix $S$ satisfying the first condition of Proposition~\ref{char}.
+For a component $C$ choose a reference bipartition $b_v$ and list
+its $m_C$ links as $s_i v_i$, counting incidences separately.
+Work over $\FF$ and put $z_i=a(s_i)+b_{v_i}$. The word $z$
+must be constant on a unicyclic component. On a tree it must have
+weight $1$ or $m_C-1$, with $m_C=|C|+2$.
+Form the system $M$ of mandatory affine equations consisting of
+all $z_i=z_j$ for unicyclic components and $\sum_i z_i=1$ for
+trees with $m_C$ even. When $m_C=4$ this last condition suffices.
+
+Let $\mathcal F$ consist of the remaining trees, that is, all trees
+with $m_C\ne4$. For $I\subseteq\mathcal F$ let $r(I)$ be the
+increase in coefficient rank over $M$ when all expressions
+$z_i+z_j$ from components in $I$ are included as rows. Constants
+are omitted in this rank calculation. Define
+\[
+ h_C=m_C-2-\mathbf1_{\{m_C\text{ even}\}},
+ \qquad \Delta(I)=\sum_{C\in I}h_C-r(I).
+\]
+In particular $\Delta(\varnothing)=0$.
+
+\begin{thm}\label{core}
+There is a unique inclusion-minimal family $I_*$ maximizing
+$\Delta$. The set $S$ is feasible if and only if $M$ has a solution
+giving the required weights on the trees of $I_*$. Every such
+solution can be extended in the sense that all pairwise differences
+on $I_*$ can be preserved while changing the other variables.
+If $\max\Delta=0$, consistency of $M$ suffices.
+\end{thm}
+
+We first prove the extension criterion used in this theorem.
+For a tree word of length $m\ge3$, the weight condition is equivalent
+to the existence of two positions $i,j$ for which
+\begin{equation}\label{pair}
+ z_i+z_j=1,\qquad z_k+z_l=0\quad(k,l\notin\{i,j\}).
+\end{equation}
+One may pair the unique exception with any other position.
+Conversely exactly one of a differing pair disagrees with the
+remaining common value. This characterization concerns positions.
+Two of the $s_i$ can be the same vertex.
+
+\begin{lemma}\label{sel}
+Let $\phi_C:V_C\to W$ be linear maps indexed by a finite family
+$F$, and let $L_C$ be a nonempty spanning set of $V_C^*$. Suppose
+\[
+ \dim\sum_{C\in I}\phi_C(V_C)
+                 \ \ge\ \sum_{C\in I}(\dim V_C-1)
+                     \quad (I\subseteq F).
+\]
+There are $\lambda_C\in L_C$ for which the sum map $\Phi$ from
+$\bigoplus V_C$ to $W$ is injective on $\bigoplus\ker\lambda_C$.
+\end{lemma}
+\begin{proof}
+Put $K=\ker\Phi$ and $d=\dim K$. Extend the forms by zero on the
+other summands and restrict to $K$. For $J\subseteq F$ the annihilator
+in $K$ of all forms from $J$ is $K\cap\bigoplus_{C\notin J} V_C$.
+Its dimension is at most $|F\setminus J|$ by hypothesis, so the
+rank of those forms is at least $d-|F\setminus J|$.
+Also $d\le|F|$. Adjoin to each family the same $|F|-d$ new basis
+vectors in a separate summand. The union over any $J$ now has rank
+at least $|J|$. By the independent representative theorem there
+are independent representatives, one per family. At least $d$ of
+them are original forms, so they span $K^*$. Replace the dummy
+representatives arbitrarily by original ones. Their common kernel
+in $K$ is zero, as required.
+
+For completeness, the independent representative theorem here
+follows by induction. For one family choose a nonzero vector.
+If some nonempty proper subfamily has rank equal to its size,
+choose representatives there, quotient by their span and apply
+induction to the rest. The rank condition descends by taking unions
+with the tight subfamily. Otherwise choose a nonzero vector from
+one family and quotient by it. Every remaining nonempty subfamily
+had at least one rank to spare.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{core}]
+Coefficient rank is submodular, as follows by taking the sum and
+intersection of the two row spaces in the quotient by the mandatory
+rows. Consequently $\Delta$ is supermodular. The intersection and
+union of two maximizers are maximizers, so their total intersection
+$I_*$ is the unique least maximizer.
+
+Given a solution on $I_*$ as in the theorem, fix all pairwise
+differences there by adding their affine equations to $M$. Write
+$M'$ for this consistent system. For $J\subseteq\mathcal F\setminus I_*$
+the coefficient rank gain over $M'$ is
+\[
+ r(I_*\cup J)-r(I_*)\ \ge\ \sum_{C\in J}h_C
+\]
+by maximality of $\Delta(I_*)$.
+
+To see why this is enough, let $D_m$ be the even-weight subspace
+of $\FF^m$. For each remaining tree $C$ of word length $m$, use
+$V_C=D_m$ if $m$ is odd and $V_C=D_m/\langle\mathbf1\rangle$ if
+$m$ is even. Map a formal row $x$ to the coefficient row of
+$\sum_i x_i z_i$, modulo the row space of $M'$. This map $\phi_C$
+is well defined since in even length the all-ones row is mandatory.
+The images have the ranks just computed since pairs span $D_m$.
+In both cases $\dim V_C-1=h_C$.
+
+The functionals $\lambda_{ij}(x)=x_i+x_j$, for $i<j$, descend to
+$V_C$ and span its dual. Indeed a common zero has all entries equal,
+which gives the zero class in either parity. The rows of
+\eqref{pair} span the kernel of $\lambda_{ij}$ in $V_C$: before
+taking the quotient they span exactly the even rows with equal
+entries at $i,j$. Apply Lemma~\ref{sel} with these functionals.
+It gives one pair per tree so that the images of bases of the chosen
+kernels are jointly independent modulo $M'$.
+
+The constants cause no extra obstruction. Within a single formal
+word the chosen equations are consistent, witnessed by putting
+a single one at $i$. In even length this word also satisfies the
+mandatory parity equation. Thus all dependencies within a formal
+kernel, including the all-ones relation, have the required constants.
+After substitution, independence modulo $M'$ rules out any other
+dependencies among the basis equations. Adding them to $M'$ is
+therefore consistent and forces the required weights. This proves
+sufficiency, and necessity follows by restriction. If the maximum
+deficiency is zero then the empty family is a maximizer.
+\end{proof}
+
+\subsection{Finding the least maximizer and constructing the coloring}
+The following algorithm avoids testing all subfamilies. For each
+$C$ take generators of its coefficient space modulo $M$ and a quota
+$h_C$. Maintain a linearly independent list of generators, using at
+most the quota in each family. Start with an empty list.
+
+From all families below quota perform a breadth-first search. In a
+reached family, any generator outside the span of the list gives
+an exit. A generator in the span has a unique expansion in the list.
+Draw an arc to the family of each list entry with nonzero coefficient,
+recording the generator and the entry. Use a shortest path to an
+exit, replacing each recorded entry by the generator on its arc,
+and adding the exit generator. To check independence, express the
+arc generators in the old list, restricting to the entries to be
+replaced in path order. The resulting matrix is triangular with ones
+on the diagonal. Any coefficient at a strictly later entry would
+give a shortcut. The exit adds a further dimension. The initial
+family gains one generator and the quotas elsewhere are unchanged.
+
+If no exit is reachable, let $I$ comprise all reached families.
+Their generators are spanned by the list entries in $I$. Thus
+$\Delta(I)$ equals the total unused quota, which bounds every
+deficiency from above. Equality for any family requires it to contain
+every underfilled family, and its list entries must span all its
+generators. Uniqueness of expansions forces it to contain all
+reachable families. Hence $I=I_*$. The procedure takes polynomial
+time by Gaussian elimination and the bound on the length of the list.
+
+For $C\in I_*$ branch over its $m_C$ possible exceptional positions,
+fixing the differences to the first position and discarding inconsistent
+systems. There are at most $\prod_{C\in I_*}m_C$ complete choices.
+For a surviving choice, apply the same list algorithm with quota
+one to the restrictions of the pair functionals to $K$ in
+Lemma~\ref{sel}. A maximum list has size $\dim K$ by that lemma.
+Choose any pair in each unused family and solve the resulting affine
+system. Proposition~\ref{char} then constructs the edge bits.
+The running time is polynomial times the displayed product for a
+\emph{given} independent set. The theorem gives no general bound on
+the size of $I_*$ or the number of independent sets to consider.
+
+\section{The shape of a maximum independent set}\label{shape}
+\begin{lemma}\label{forest}
+Every maximum independent set in a triangle-free cubic graph can be
+changed by single exchanges into a maximum independent set whose
+complement induces a linear forest. The number of cycles never increases.
+\end{lemma}
+\begin{proof}
+Let $S$ be maximum and $B=G-S$. Each vertex of $B$ has degree at
+most two in $B$, by maximality. For each degree-two vertex $x$ let
+$f(x)$ be its unique neighbor in $S$. This map is injective. Two
+preimages would be nonadjacent by triangle-freeness and could replace
+their common neighbor to increase $|S|$.
+
+Fix the initial paths and cycles of $B$ for one round of exchanges.
+Choose $x$ on a cycle and exchange $f(x)$ for $x$ in $S$. The cycle
+is opened. Both other neighbors of $f(x)$ had degree at most one
+in $B$ by injectivity, and neither is adjacent to $x$. A cycle is
+created only if they are the ends of a common path. This cannot
+be the path just opened.
+
+If a cycle was created, take it as the next cycle to open. It consists
+of the newly inserted vertex and a previously untouched initial path.
+The path has order at least three by triangle-freeness. Choose $x$
+internal to that path and repeat. Its original $f(x)$ is still in
+the independent set by the initial injectivity. No path opened earlier
+in this round can be closed. Just before it was opened, both its
+future ends had degree two on the cycle, and the still unexchanged
+$f(x)$ was then in the independent set. Injectivity at that time
+forbids it from being adjacent to both ends. While the number of
+cycles is preserved no other paths are modified. Thus each new cycle
+uses up a fresh initial path. Eventually the number of cycles drops,
+and we restart the argument until there are none.
+\end{proof}
+
+\begin{thm}\label{bounded}
+Every triangle-free cubic graph has a maximum independent set $S$
+such that all components of $G-S$ are paths of order at most $21$.
+If the graph has no cycle of length five, $15$ suffices.
+\end{thm}
+\begin{proof}
+Start from Lemma~\ref{forest}. For each internal vertex $x$ of a path
+of $B$ call the two other neighbors of $f(x)$ its \emph{targets}.
+By injectivity they have degree at most one in $B$. For any independent
+collection of internal vertices we may exchange them simultaneously
+for their distinct images. In such a collection an endpoint of degree
+one can be targeted at most once, and an isolated vertex at most twice.
+Otherwise exchange just the sources targeting that vertex. None is
+adjacent to it, by triangle-freeness. It loses all neighbors in the
+independent set and could be added, a contradiction. Hence a path
+receives at most two target incidences in total.
+
+Number each path from $1$ to its order $\ell$. Call paths of order
+at least five long. On each long path form pairs of candidates
+\[
+ (a,a+2),\ (a+4,a+6),\ (a+8,a+10),\ldots,\qquad
+ a=\begin{cases}3&4\mid\ell,\\2&4\nmid\ell.\end{cases}
+\]
+Use every complete pair internal to the path. There is at least one.
+On short paths of order three or four mark position 2. All candidates
+and marks together are independent. Choosing one candidate per pair
+cuts each long path into pieces of order at most five. Indeed the
+first cut is at most 5, the gaps are at most 6 and the last cut is
+at least $\ell-5$, by the four residues of $\ell$ modulo 4.
+
+If both targets of a candidate or mark $x$ lie on the same short
+path, that path has order three or four by simplicity and
+triangle-freeness. Draw an arrow from $x$ to its mark. Each vertex
+has at most one outgoing arrow and at most one incoming arrow by
+the target bound. Candidates have no incoming arrows. Thus from
+each candidate starts a finite chain, possibly trivial, disjoint
+from all the others. Choosing a candidate selects its entire chain.
+
+Make a multigraph on candidates by joining two whenever their chain
+ends target the same short path, with one edge per such path.
+It has maximum degree two and no loops, since a chain end has no
+outgoing arrow. In each component pair consecutive vertices along
+the path or cycle, leaving one unmatched for odd order. In a double
+edge pair its two vertices. These pairs and the original candidate
+pairs are two matchings, so their union admits a proper red-blue
+coloring. Choose the red candidates. The multigraph induced on red
+vertices has only paths of order at most three. Every four consecutive
+vertices contain a new pair, and every cycle contains one.
+
+Perform the selected exchanges. Each inserted $f(x)$ joins precisely
+its two targets. For a selected arrow $x\to y$, the short path
+containing $y$ has been cut at $y$ and its two pieces are rejoined
+by $f(x)$. Both targets there are used up, so the resulting path
+has its original order and no other attachments. Each end piece
+from a long path contains only one original endpoint, and internal
+pieces contain none. The remaining insertions, corresponding to chain
+ends, can therefore meet only via uncut short paths, as in the red
+multigraph. An isolated original vertex with two attachments counts
+as one such path. A component with $r$ remaining insertions is a
+path of order at most
+\[
+                  5+4(r-1)+5+r\le21,\qquad 1\le r\le3.
+\]
+
+In the absence of five-cycles, the target bounds hold for all
+internal vertices together. Two adjacent sources with a common
+target $z$ would form the five-cycle $x,f(x),z,f(y),y,x$. Thus
+the sources at each target are independent. Call paths long from
+order four onward. Use consecutive pairs $(a,a+1),(a+3,a+4),\ldots$
+internal to each long path, with $a=3$ if $3\mid\ell$ and $a=2$
+otherwise. Mark the middle of each short path of order three.
+The selected sources are independent since only one vertex per
+pair is chosen and successive pairs have a separating vertex.
+All cut pieces now have order at most three by inspection modulo
+three. The chain argument gives $3+3(r-1)+3+r\le15$.
+\end{proof}
+
+\section{A sufficient cut condition with no index bound}\label{lift}
+There is also a way to construct feasible sets without guessing their
+vertices in advance. We use the following elementary fact throughout.
+In a connected graph with some fixed exterior half-edges, vertex sum
+parities can be realized on its internal edges if and only if their
+total equals the exterior bit sum modulo two. Put zero on non-tree
+edges and successively solve from the leaves of a spanning tree.
+The total parity makes the last equation hold.
+
+\begin{prop}\label{evencut}
+Let $p$ be a maximum cut of a triangle-free cubic graph. Write
+$D$ for the endpoints of its uncut edges. If the number of vertices
+on side 1 is even and $G-D$ is connected and nonempty, there is a
+feasible independent set.
+\end{prop}
+\begin{proof}
+The uncut edges are a matching by single-vertex switches. The crossing
+edges of $G[D]$ are also a matching. A length-two path of such edges
+would have three distinct uncut edges leaving it by triangle-freeness.
+Switching its three vertices gains three and loses two. Hence $G[D]$
+consists of alternating paths and even cycles. Choose bits $h(v)$
+alternating on each. At $v\in D$ put $p(v)$ on the uncut edge
+and $p(v)+h(v)\pmod 2$ on both other incidences. The bits agree
+on crossing edges within $D$ because both summands change. On
+an uncut edge exactly one end is saturated. The sum parities
+on $D$ equal $p$, so the parity prescription extends over the
+connected remainder by the preceding fact. All comparisons hold.
+\end{proof}
+
+Let $p:V(G)\to\{0,1\}$ be a cut. Suppose its nonempty set $M$ of
+uncut edges is an induced matching. Denote its endpoints by $D$
+and put $H=G-D$. Suppose $H$ is connected with minimum degree
+at least two. Each $u\in D$ has two distinct neighbors $x_u,y_u$
+in $H$, called its contacts. They have the same side $1-p(u)$,
+have degree two in $H$, and all these contacts are distinct. For
+$e=uw\in M$ put $Q_e=\{x_u,y_u,x_w,y_w\}$.
+
+Call a bridge of $H$ even if one side, equivalently each side,
+contains an even number of members of every $Q_e$.
+Delete all bridges of $H$. An end block is a resulting component
+incident with exactly one deleted bridge. If there is no bridge, take $H$ as the only end block.
+For an end block $L$, a contact $x_u$ in $L$ is exceptional if
+$y_u$ is a cut vertex of $H$ outside $L$ and the bridge at $y_u$
+leading away from $L$ is even. The definition is symmetric in
+$x_u,y_u$. A degree-two cut vertex is incident with two bridges.
+
+\begin{thm}\label{liftthm}
+Under the above hypotheses a feasible independent set exists in
+each of the following cases.
+\begin{enumerate}
+\item The number of vertices on side 1 is even.
+\item Some end block has no exceptional contact, or has at most
+one exceptional contact and at least two contacts in total.
+\end{enumerate}
+In particular the conclusion holds for either parity if $H$ is
+bridgeless, or if no bridge of $H$ is even. Neither a maximum cut
+nor a bound on $|M|$ is needed.
+\end{thm}
+\begin{proof}
+Initially prescribe the sum parity $p(v)$ at each vertex. On
+$e=uw\in M$ with $p(u)=p(w)=z$ use bit $z$, and at one endpoint
+put $z$ on its other two edges, at the other put $1-z$ on both.
+The two degrees differ and have the right parities. All other edges
+join opposite parities. If the total is even the connected graph $H$
+can now be filled by the spanning tree argument.
+
+Suppose the total is odd. For each possible choice of $u\in D$
+consider the following adjustment. Complement the side names if
+necessary to take $p(u)=0$, which preserves total parity since a
+cubic graph has even order. Put 1 on all edges at $u$ and one bit
+of each kind on the two remaining edges at its mate $w$. At
+$x=x_u,y=y_u$ put 0 on both remaining edges. These two vertices
+are nonadjacent. The degrees at $u,w,x,y$ are $3,2,1,1$. Only $u$
+has changed its prescribed parity. Consequently all comparisons
+will hold once the unchanged parities are realized on $H-\{x,y\}$,
+and the total parity condition there holds.
+
+If the remainder is connected, this succeeds. If there are two
+components and some component meets $Q_f$ oddly for any $f\in M$,
+it also succeeds. For $f\ne uw$ exchange the roles of the endpoints
+of $f$ if needed. For $f=uw$ interchange the two free bits at $w$.
+Either action toggles the boundary parity of both components.
+We show that, under the second hypothesis, one of these tests succeeds.
+
+Fix the specified end block $L$. It is nontrivial by minimum
+degree, and it has no cut vertex, since a cut vertex in a bridgeless
+subcubic graph would require at least four edges. If $L$ has one
+attachment to the rest of $H$, its endpoint in $L$ has degree three
+in $H$ and is not a contact. There is at least one contact in $L$.
+Otherwise, for a proper end block the bipartite graph $G[L]$ has
+just one edge leaving it, impossible since the numbers of outgoing
+edges on its two sides differ by a multiple of three. For $L=H$
+use $M\ne\varnothing$.
+
+Suppose all choices fail. If $x\in L$ and $y\notin L$, deleting $x$
+keeps $L$ connected and has no effect on the attachments outside.
+Hence $y$ must be a cut vertex with an even bridge on its far side,
+as otherwise one of the two tests succeeds. Thus all but at most
+one contact in $L$ are paired within $L$ and at least one such pair
+exists by the hypothesis.
+
+For each pair $x,y$ in $L$ the failure implies that $H-\{x,y\}$
+has exactly two components $A,B$, each joined once to each of $x,y$.
+Indeed deleting one contact alone leaves $H$ connected and both
+have degree two. Each component meets every $Q_f$ evenly.
+Choose $A$ of minimum order among such sides avoiding the attachment
+of $L$ if there is one. In particular $A\subseteq L$ and $H-A$ is
+connected.
+
+Let $t$ be any nonexceptional contact in $A$. Its partner $t'$ is
+in $L$. It cannot be in $A$, since then one component of
+$H-\{t,t'\}$ would lie strictly inside $A$ and avoid the attachment.
+Thus $t'\in B$. Every $x$--$y$ path through $A$ must contain $t$.
+Otherwise $x$ and $y$ remain connected on deleting $t,t'$. Every
+component of $A-t$ touches $x$ or $y$ since $H-t$ is connected,
+and likewise for $B-t'$. This would give connectivity after both
+deletions, a contradiction.
+
+Take a simple $x$--$y$ path through $A$. Its nonexceptional contacts
+are therefore separating vertices in their path order. They each have
+degree two in $H$. The portions between consecutive separators,
+including $x,y$ as endpoints of the list, contain all of $A$ except
+the separators themselves, when off-path components are included in
+their respective portions. Indeed an off-path component meeting two
+different portions would bypass a separator. Each nonempty portion
+excluding its two endpoints has just two edges to those endpoints in
+$H$.
+
+A portion without an exceptional contact has opposite-colored
+endpoints under $p$. For a single edge this is immediate, and
+otherwise it follows because a bipartite cubic piece with two exits
+has one on each side. If a portion contains the unique exceptional
+contact, it has three exits in $G$ and all three leave the same side,
+so its endpoints in the list have equal colors. Both assertions
+follow by subtracting the two class degree sums. Write $r$ for the
+number of listed internal separators and $\epsilon\in\{0,1\}$ for
+the number of exceptional contacts in $A$. The number of contacts
+$r+\epsilon$ is even, since all $Q_f$ meet $A$ evenly. Thus the
+number of side changes $r+1-\epsilon$ is odd, contrary to $x,y$
+being on the same side. This gives the desired labeling. Its
+saturated vertices form a feasible set by Proposition~\ref{char}.
+\end{proof}
+
+\begin{cor}\label{few}
+Suppose also that $H$ has $\ell\ge2$ end blocks and every end block
+contains at least two contacts. If $H$ has fewer than $\ell$ even
+bridges then a feasible set exists.
+\end{cor}
+\begin{proof}
+Failure would require at least two exceptional contacts per end
+block. Assign each such contact the incidence of its partner with
+the even bridge leading away. These incidences are distinct, since
+each degree-two contact has just one partner. An even bridge gives
+at most two incidences.
+\end{proof}
+
+\hd{An application to snarks.}
+Start with a simple 3-edge-connected snark $F$ and a maximum cut.
+There is an uncut edge since cubic bipartite graphs are Tait-colorable by successive perfect matchings. The uncut edges form a matching, since otherwise switching one
+vertex improves the cut. Deleting the uncut edges leaves a connected
+bridgeless graph. Indeed any nontrivial cut contains at least as
+many crossing as uncut edges by switching its entire side, hence
+at least two crossing edges by 3-edge-connectivity.
+
+Replace each endpoint of an uncut edge by a copy of $K_{2,3}$, using
+its three degree-two vertices as separate terminals for the three
+old edges. The resulting graph is simple, cubic and bridgeless,
+since the pieces are bridgeless and cycles in $F$ lift through them.
+A proper three-edge-coloring would use all three colors on every
+three-edge boundary by counting each perfect matching there. Contracting
+the pieces would give a proper three-edge-coloring of $F$. Orient
+each piece with its terminals on the original side. Every original
+triangle has an uncut edge, and no triangle can use a new piece,
+so the graph is triangle-free. The uncut edges are an induced matching.
+Removing their endpoints leaves the crossing graph described above
+with the affected vertices replaced by four-cycles with two distinct
+attachments. This is connected, bridgeless and of minimum degree
+two. Theorem~\ref{liftthm} applies.
+
+This replacement preserves $b(F)$. The extended cut gives the upper
+bound. Conversely, for any cut of the expansion give each old vertex
+the majority side of its three terminals. In a nonconstant triple
+at most one new loss is incurred on old edges, and at least one
+internal edge was uncut since otherwise all terminals were on the
+same side. Summing proves the lower bound.
+
+\hd{Constructing the set.}
+The supplementary program \texttt{cut.py} uses one variable per edge.
+It fixes the vertex parities, makes the two exterior bits at each
+ordinary matched endpoint equal, and makes these common bits differ
+across the matched edge. In the odd case it tries each adjustment
+above, replacing those equations for the adjusted pair. Gaussian
+elimination handles all remaining choices. Whenever it succeeds,
+the program returns both the saturated set and the edge bits.
+Failure of this particular construction is inconclusive.
+
+\section{A linear gap in snarks of girth five}\label{gap}
+The exchanges above cannot guarantee feasible sets. The following
+construction measures how far one may have to move from maximum
+cardinality, even when a maximal feasible set exists.
+\begin{thm} Let \(D\) be a finite nonempty weakly connected directed
+multigraph with indegree and outdegree two at each vertex. Loops and
+parallel arcs are allowed. Write \(k=|V(D)|\) and define
+
+\[
+g(D)=\min\{|T|:\ T\subseteq V(D),\ \text{each }u\notin T
+\text{ has an arc }u\to v\text{ with }v\in T\}.
+\]
+
+Use one 26-vertex block defined below per vertex of \(D\).
+Assign the two outgoing arcs bijectively to the ports \(5,11\),
+and the two incoming arcs bijectively to \(1,19\), independently at
+each vertex. Add an edge for each arc between its assigned ports.
+For every such wiring the resulting graph \(G\) is a snark of
+girth five, with
+
+\[
+\alpha(G)=11k,\qquad s(G)=11k-g(D),
+\]
+\[
+b(G)=\begin{cases}
+5k & D\text{ has an even directed cycle},\\
+5k+1 & \text{otherwise}.
+\end{cases}
+\]
+
+An optimal feasible independent set can be chosen maximal under inclusion.
+If the underlying undirected multigraph of \(D\) is 4-edge-connected
+and \(k\ge2\), then \(G\) has cyclic edge connectivity exactly four.
+In particular the independence gap is at least \(\lceil k/3\rceil\),
+since each vertex of \(T\) can receive at most two arcs from outside \(T\).
+
+\end{thm}
+
+\subsection{Graph properties}
+
+Let \(B(a,b,c,d,e,f;x,y)\) be the six-cycle \(abcdefa\) with two
+additional paths \(bxe\) and \(cyf\). Its four degree-two ports are
+\(a,d,x,y\). Each block has vertices \(0,\dots,25\), with two disjoint
+copies
+
+\[
+L=B(0,4,2,7,3,8;5,9),\qquad R=B(21,18,23,22,13,20;1,19).
+\]
+
+On the other ten vertices put the graph \(C\) given by the paths
+
+\[
+(24,25),\quad (24,6,10,12,25),\quad (24,14,17,16,25),\quad
+(10,15,17),\quad (15,11).
+\]
+
+Add the five edges \((0,12),(7,6),(9,11),(21,14),(22,16)\).
+These complete the 37 internal edges of the block.
+
+Distinct ports are assigned to distinct arc ends and there are no internal
+edges between an outgoing and an incoming port. Thus even loops or parallel
+arcs give a simple cubic graph. In each of \(L,R\) the four ports have
+four distinct external neighbors and are pairwise nonadjacent. A cycle
+using a port edge must have at least two edges inside that copy and at
+least three outside, counting both port edges. Both \(B\) and \(C\)
+have girth five, and deleting all \(B\) copies leaves just the disjoint
+copies of \(C\). Hence \(G\) has girth five.
+
+To see the connectivity of a block, first close it to a cubic graph \(H\)
+with edges \((5,1),(11,19)\). We claim that cuts of \(H\) of size at
+most three isolate a vertex. For any \(U\) contained in one of \(L,R,C\)
+with \(|U|\ge2\), its boundary has size
+\(|U|+2c-2\beta\), where \(c\) and \(\beta\) are the number of components
+and cycle rank of \(H[U]\). Each of \(L,R,C\) has cycle rank three.
+Rank one requires at least five vertices, rank two at least six since a
+pentagon cannot have a chord, and rank three requires the entire cyclic
+core. Indeed every edge of that core lies on a cycle, so deleting even one
+reduces the rank. The cores are \(L,R,C-11\), with orders \(8,8,9\).
+In each case the boundary has size at least four.
+
+A cut splitting \(L\) uses at least two edges there because \(L\) is
+bridgeless. The remainder \(H-L\) is connected and bridgeless as well.
+Its bridgeless parts \(C-11\) and \(R\) are joined by the three paths
+\((14,21),(16,22),(15,11,19)\). Here \(C-11\) consists of three
+internally disjoint paths between 24 and 25 plus the ear \((10,15,17)\).
+Consequently a cut of size at most three that splits \(L\) puts all of
+\(H-L\) on one side. The previous paragraph applies, and the same holds
+for \(R\), with joining paths \((6,7),(12,0),(15,11,9)\).
+If neither part is split, the four edge-disjoint paths
+
+\[
+(5,1),\quad (9,11,19),\quad (7,6,24,14,21),\quad (0,12,25,16,22)
+\]
+
+force \(L,R\) onto the same side of any cut of size at most three.
+The other side lies in \(C\), proving the claim. Since the two removed
+edges of \(H\) are disjoint, deleting them reduces each singleton cut
+by at most one and every other cut by at most two. Every proper cut in
+the block therefore has size at least two.
+
+The host is strongly connected since its indegrees equal its outdegrees
+and its underlying graph is connected. Each new edge belongs to a cycle
+obtained by following a directed cycle of the host through connected blocks.
+Together with the internal cut bound this proves bridgelessness.
+
+Suppose the underlying multigraph is 4-edge-connected and \(k\ge2\).
+It then has no loops. A proper union of whole blocks has boundary at least
+four, and splitting two blocks costs at least four internal edges. If only
+the block \(v\) is split, with the others all on one side, let \(U\)
+be the opposite side contained in \(v\). Its boundary has size
+\(|\delta_H(U)|\) plus two per removed edge internal to \(U\).
+If \(U\) omits only one vertex of \(v\), at least one removed edge lies
+in \(U\). Thus only a singleton can cost less than four. Otherwise the other
+blocks fall in two nonempty classes \(X,Y\). The sum of their boundaries
+in the host is at least eight. At most four of these incidences go to
+\(v\), leaving at least two edges between \(X,Y\). Together with the
+internal cut of \(v\) this gives four. The four edges leaving \(L\)
+witness equality.
+
+\subsection{The obstruction to a Tait coloring}
+
+In a proper three-edge-coloring of a cubic graph each color class is a
+perfect matching. Each color therefore appears on the boundary of a
+vertex set with the same parity as the size of the set. Applied to
+\(B\), this forces the two outgoing edges at \(a,d\) to have equal
+colors. Indeed, if they had distinct colors, the two at \(x,y\)
+would use that same pair. Add one vertex adjacent to \(a,d\), a
+second adjacent to \(x,y\), and join the two vertices with the missing
+color. This would give a proper three-edge-coloring of the Petersen graph.
+
+For completeness, the resulting graph is a hexagon numbered \(0,\dots,5\),
+a common neighbor \(m_j\) for each opposite pair \(j,j+3\), and a center
+\(z\) adjacent to all three \(m_j\). In any perfect matching let \(z\)
+be matched to \(m_0\) by symmetry. The hexagon vertices matched to
+\(m_1,m_2\) must have opposite parity to leave a matchable remainder,
+so by symmetry we may take 1 and 2. Then the matching uses \((3,4)\)
+and \((5,0)\). Its complement contains the odd cycle
+\((z,m_1,4,5,m_2,z)\), impossible if it is the union of two color
+classes.
+
+The five edges leaving \(C-11\) include two equal-color pairs, one
+from \(L\) and one from \(R\). Only one color can have odd multiplicity,
+though all three must do so because \(|C-11|=9\). Hence \(G\) has
+no Tait coloring.
+
+\subsection{The feasible independence number}
+
+In an independent set call a part \(L\) or \(R\) full if all four ports
+are selected. Four is the maximum number of independent vertices in \(B\)
+and is attained only this way. Selecting neither \(x\) nor \(y\) leaves
+the six-cycle, selecting one deletes an opposite pair of hexagon vertices
+and leaves two disjoint edges, and selecting both leaves only \(a,d\).
+A triple avoiding \(a,d\) is either \(\{b,e,y\}\) or \(\{c,f,x\}\).
+
+In \(C\), the paths \((6,10,12),(14,17,16)\) and the edge \((11,15)\)
+give at most five independent vertices if neither 24 nor 25 is selected.
+If one is selected each path loses an endpoint, so the bound drops to
+four. Thus attaining five requires all of \(6,12,14,16\). If one pair
+\(\{6,12\}\) or \(\{14,16\}\) is excluded, at most four vertices can
+be selected. Excluding 11 as well brings this down to three, since
+the remaining middle vertex of the excluded path is adjacent to 15.
+
+If neither part is full then at most \(3+3+5=11\) vertices are selected.
+If \(L\) is full then \(6,12,11\) are excluded, giving at most
+\(4+4+3=11\). If just \(R\) is full, the vertices \(14,16\) are
+excluded, giving at most \(3+4+4=11\). The independent set
+
+\[
+\{3,4,6,9,12,13,14,15,16,18,19\}
+\]
+
+avoids both outgoing ports, so repeating it attains \(\alpha(G)=11k\).
+
+Now let the selected vertices be precisely the saturated ones of a valid
+labeling, with common bits \(q(v)\). If adjacent unselected vertices
+have their other neighbors selected, their four outer bits have odd
+sum. Indeed their two degrees are 1 and 2 and their shared edge is
+counted twice.
+
+Suppose 11 vertices are selected in a block and neither part is full.
+Then each part contributes three and \(C\) contributes five.
+In particular \(6,12,14,16\) are selected and each \(B\) avoids \(a,d\).
+For the triple \(\{b,e,y\}\), the two unselected pairs \(a,f\)
+and \(d,c\) see the same three bits from \(b,e,y\) besides their
+respective outside neighbors at \(a,d\). Their odd-sum equations
+force these outside neighbors to have equal bits. The other triple
+\(\{c,f,x\}\) gives the same conclusion from the pairs \(a,b\)
+and \(d,e\). Applying this to \(L,R\) gives
+
+\[
+q(6)=q(12),\qquad q(14)=q(16).
+\]
+
+Yet the unselected adjacent pair \(24,25\) requires these four bits to
+have odd sum. This contradiction shows that every block with 11 selected
+vertices has \(R\) full and either \(L\) full or vertex 11 selected.
+In particular both incoming ports and at least one outgoing port are
+saturated. Such a saturated outgoing port cannot lead to another 11-vertex block, since
+adjacent saturated vertices are impossible. Hence the set \(T\) of
+blocks with fewer than 11 saturated vertices meets the out-neighborhood
+of each block outside it. Thus \(s(G)\le11k-g(D)\).
+
+For equality, fix a minimizing \(T\). Call vertices of \(T\) low and the
+others high. Use bit zero on every interconnection. Give each edge
+corresponding to an arc \(u\to v\) the following endpoint degrees
+
+\begin{center}\small
+\begin{tabular}{cccc}\toprule
+Type of \(u\) & Type of \(v\) & Outgoing degree at \(u\) & Incoming degree at \(v\) \\\midrule
+Low & Low & 1 & 0 \\
+Low & High & 1 & 0 \\
+High & Low & 0 & 1 \\
+High & High & 1 & 0 \\
+\bottomrule\end{tabular}
+\end{center}
+
+At a low block the two outgoing degrees are 1 and the incoming degrees
+can be arbitrary bits. At a high block the two incoming degrees are 0
+and the outgoing degrees are bits with at least one zero. In the
+lexicographic order of the 37 internal edges \((u,v)\) with \(u<v\),
+the following table realizes all cases.
+
+\begin{center}\small
+\begin{tabular}{ccc}\toprule
+Type & Degrees at \(1,19,5,11\) & Internal edge bits \\\midrule
+High & \texttt{0000} & \texttt{1110011100101110001001100100100100010} \\
+High & \texttt{0010} & \texttt{0000011100011111001011001000011100101} \\
+High & \texttt{0001} & \texttt{0000010100100101111011110011100100010} \\
+Low & \texttt{0011} & \texttt{1110010011101000000111110011100100010} \\
+Low & \texttt{0111} & \texttt{0000011100010001011100111110101001010} \\
+Low & \texttt{1011} & \texttt{0001011100010001011100111110100000110} \\
+Low & \texttt{1111} & \texttt{0001011100010001011100111110100001010} \\
+\bottomrule\end{tabular}
+\end{center}
+
+Direct summation verifies all comparisons, with 11 saturated vertices
+in every high block and 10 in every low block. Every unsaturated vertex
+has an internal saturated neighbor. This gives \(11k-g(D)\) saturated
+vertices forming a maximal independent set.
+
+In fact any superset of a minimizing \(T\) still meets the
+out-neighborhood of every vertex outside it. Applying the same
+construction gives a maximal feasible independent set of every size
+from \(10k\) through \(11k-g(D)\), inclusive.
+
+\subsection{Bipartite index}
+
+Each part \(B\) costs at least two uncut edges. If the six-cycle
+alternates then each two-edge path between opposite vertices loses
+one edge. Otherwise the six-cycle itself loses at least two.
+The pentagons in \(C\) cost at least one further edge.
+
+At exactly five losses the unique uncut edge of \(C\) must be
+\((24,25)\), common to its two pentagons. All other edges of \(C\)
+and all five links to the two parts cross, so \(0,7,21,22,11\) have
+the same side and 9 is opposite. In each part \(a,d\) are on the
+same side, so the six-cycle incurs two losses and the two additional
+paths cross throughout. The six-cycle sides thus repeat a nonconstant
+triple. At least one of \(x,y\) must have the side of \(a,d\).
+It follows that both outgoing ports have the same side and at least
+one incoming port has that side. Conversely every pattern of this kind is
+realizable at cost five. Here are the three side words with outgoing
+side zero in vertex order, complemented for side one.
+
+\begin{center}\small
+\begin{tabular}{cc}\toprule
+Sides at \(1,19,5,11\) & Vertex sides \\\midrule
+\texttt{0000} & \texttt{00011010010011111010100100} \\
+\texttt{0100} & \texttt{00011010010011111011000000} \\
+\texttt{1000} & \texttt{01011010010010111000100100} \\
+\bottomrule\end{tabular}
+\end{center}
+
+Thus equality at \(5k\) is possible precisely when one can give each
+host vertex an outgoing side so that every vertex has a predecessor
+on the opposite side. Indeed, in that case set each incoming port
+opposite to the outgoing side of its predecessor. Conversely such a
+predecessor must exist if all interconnections cross and each block
+costs five.
+
+Following opposite-side predecessors until the first repetition gives
+an even directed cycle. Conversely, if an even directed cycle exists,
+alternate sides around it. Extend the assignment by repeatedly reaching
+a new vertex via an arc from an already assigned vertex and assigning
+the opposite side. Strong connectivity guarantees that this process
+covers the host. If there is no even directed cycle, begin instead
+with an odd directed cycle, alternating except at its closing arc.
+The same extension gives the required predecessor everywhere except
+possibly at the head of that closing arc. At that vertex one may put
+the incoming port of the closing arc on its own outgoing side, costing
+one interconnection instead. This also works for a loop. The formulas
+follow.
+
+\subsection{A ring with a larger gap}
+
+Take two arcs from each \(i\) to \(i+1\bmod k\). Then no two consecutive
+vertices can be outside \(T\), while choosing alternate vertices suffices
+with one additional choice at the seam for odd \(k\). This includes the
+single-vertex host with two loops. Hence \(g(D)=\lceil k/2\rceil\).
+The only directed cycles have length \(k\). It follows that
+
+\[
+\alpha(G)=11k,\qquad s(G)=10k+\lfloor k/2\rfloor,\qquad
+b(G)=5k+(k\bmod2).
+\]
+
+For \(k\ge2\) the underlying doubled cycle is 4-edge-connected. For \(k=1\)
+the closure giving \(H\) has the same conclusion by the direct argument
+above. Thus the gap can be at least \(|V(G)|/52\) within cyclically
+4-edge-connected snarks of girth five.
+
+The companion verifier \texttt{verify\_wiring.py} reads the seven degree patterns
+and three side patterns from the accompanying text file. It checks the internal sums,
+port compatibility, maximality, minimum side costs, the small cuts of \(H\),
+and the local exclusions among maximum independent sets of an open block.
+It also checks connectivity, girth and attainment of the bipartite index
+bound on all connected wirings with up to three labeled blocks.
+
+\section{A sharper question and finite tests}
+The gap in Section~\ref{gap} suggests searching over independent
+sets that are maximal under inclusion. For such a set every vertex
+outside it has a neighbor in it. The remaining components are paths
+or cycles. It is natural to ask how small one can make them while
+still meeting all of the bit constraints.
+
+\hd{Question.}
+Does every triangle-free snark admit a feasible independent set
+whose deletion leaves only paths of order at most four?
+
+With this bound the local equations are particularly short. In a
+path of order $j$, count links in path order and use alternating
+reference bits starting at zero. Write $z$ for the resulting word
+from Section~\ref{rank}. The following table lists all permitted
+weights, including complementary choices.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$j$ & Links & Permitted weights & Mandatory parity\\\midrule
+1&3&1, 2& none\\
+2&4&1, 3& odd\\
+3&5&1, 4& none\\
+4&6&1, 5& odd\\\bottomrule
+\end{tabular}
+\end{center}
+The case $j=4$ also requires exclusion of weight three.
+
+\hd{A lower bound for the question.}
+Three cannot replace four. The following graph of order 24 is
+specified by its graph6 string.
+\begin{center}
+\verb|W??Y?EO??CCAP??Bo@A?`G???_HO???_G@?G???{O??AG?@|
+\end{center}
+The script \texttt{path24.py} checks simplicity, degree, triangle
+exclusion and connectivity after each edge deletion. Each of the 50
+perfect matchings has an odd cycle in its complement, which excludes
+a proper three-edge-coloring. Among 34,089 independent sets, 590 are
+maximal and only six leave paths of order at most three. All 1,536
+assignments to these six sets up to complementation fail. With
+vertices numbered from zero, the feasible set
+$\{7,8,10,11,12,15,16,18,19,22\}$ leaves paths of order at most
+four. The edge bits in lexicographic order are
+\texttt{101100101110011001001100111000001011}.
+
+\hd{Larger sample.}
+We used the nine graph6 files specified in the supplement, from the
+cyclically 4-edge-connected snark collection of House of Graphs
+\cite{HoG}. Each of the 1,918,813 input records admitted a witness
+for the question above. The inventory is included to specify the
+denominator of the test.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrrr}
+\toprule
+Order&10&18&20&22&24&26&28&30&32\\\midrule
+Records&1&2&6&31&155&1,297&12,517&139,854&1,764,950\\
+\bottomrule\end{tabular}
+\end{center}
+The program \texttt{sample.cpp} branches on the three incident bits
+at vertices, filtering neighbors by edge agreement and degree
+inequality. A second pass recomputes all endpoint sums, checks that
+each mixed vertex has a saturated neighbor and counts the edges and
+vertices in each mixed component. The sample is restricted to the
+listed files. No completeness claim for other definitions of snark
+or for higher orders is needed.
+
+For the fixed-set algorithm, \texttt{check\_independent.py} compares
+the answer for each of 792 independent sets in nine small cubic
+graphs with direct enumeration of edge bits, and compares the
+rank algorithm with exhaustive tests on 1,200 small linear instances.
+These tests supplement the proofs. The existence of an appropriate
+independent set for every triangle-free snark, even without any
+restriction on component size, remains unresolved here.
+
+\hd{Status.}
+This is a working paper. The arguments, computational searches and
+writing used AI assistance. The proofs and the programs have not
+undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{HoG} House of Graphs.
+\href{https://houseofgraphs.org/meta-directory/snarks}{Snarks}.
+The companion file \texttt{input.sha256} identifies the decompressed inputs.
+\end{thebibliography}
+\end{document}

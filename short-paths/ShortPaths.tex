@@ -1,0 +1,578 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Short paths in locally irregular edge-colorings of snarks}
+\hypersetup{pdftitle={How short can the mixed paths of a snark be?}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries How short can the mixed paths\\[4pt] of a snark be?\par}
+\medskip{\small Working paper with computational certificates}
+\end{center}
+
+\begin{abstract}
+In a locally irregular two-edge-coloring of a cubic graph, call a vertex
+mixed if it sees both colors. We disprove the proposed strengthening
+that in every triangle-free snark the mixed vertices can be made to
+induce paths of order at most four. The smallest example presented has
+56 vertices. Two local tables reduce its obstruction to alternation on an
+odd cycle of pieces. We also give girth-five snarks on $202h$ vertices
+for which the minimum number of five-vertex components, among colorings
+with mixed paths of order at most five, is exactly $h$. A separate
+finite-state calculation establishes the five-vertex bound for several
+classes of unbounded order. The unrestricted conjecture of Botler and
+Lomenha remains open here.
+\end{abstract}
+
+\section{The question and the counterexamples}
+A snark here is a finite simple connected bridgeless cubic graph with
+no proper three-edge-coloring. This definition permits two-edge cuts.
+Botler and Lomenha~\cite[Conjecture~2]{BL} ask whether every snark of
+girth at least four admits a locally irregular two-edge-coloring.
+Each color must induce a subgraph in which adjacent vertices have
+different degrees. For edge bits $b_e$ write $d(v)=\sum_{e\ni v}b_e$.
+Since the two color degrees are $d(v)$ and $3-d(v)$, the requirement is
+\begin{equation}\label{eq:d}
+                    d(u)\ne d(v)\quad(uv\in E).
+\end{equation}
+Vertices with $d=0,3$ are \emph{saturated}. All others are \emph{mixed}.
+Write $\pk_k$ for the existence of a labeling satisfying \eqref{eq:d}
+in which the induced mixed graph consists of paths of order at most $k$,
+counting isolated vertices as paths. Put $\ell(G)=\min\{k:G\text{ has }\pk_k\}$
+and use infinity when the set is empty. Order always counts vertices.
+
+\begin{thm}\label{main}
+The following triangle-free snarks all have $\ell=5$.
+\begin{enumerate}
+\item $G_r$ has order $28+28r$ and girth four, for $r\ge1$.
+\item $H(k_1,\ldots,k_h)$ has order $192h+10\sum_i k_i$ and girth
+five, for $h\ge1$ and $k_i\ge1$.
+\item $J_j$ has order $80+26j$ and girth four, for $j\ge0$.
+\end{enumerate}
+For these three families the minimum number of paths of order five
+in a $\pk_5$ labeling is respectively $1,h,1$.
+\end{thm}
+
+
+\section{From independent sets to two-terminal tables}
+The saturated set $S$ is independent, since adjacent saturated vertices
+would have equal sums. For clarity, the strengthening tested here also
+requires feasibility of $S$. On each path of $G-S$ choose alternating
+majority bits $m(v)$ and assign one bit $a(s)$ to each $s\in S$.
+Exactly one link $sv$ per path must satisfy $a(s)\ne m(v)$.
+Indeed, each mixed vertex has one minority incidence and
+$d(v)=1+m(v)$. Each internal path edge uses exactly one minority
+incidence, leaving just one for the links. Conversely give links their
+bits $a(s)$ and orient the path toward the vertex incident with its
+unique exceptional link. Give each internal edge the majority bit at
+its head. Each vertex now has the required three incidences. This also
+works when a saturated vertex occurs on several links of the same path.
+
+A \emph{piece} has distinct ordered terminals of degree two, each with
+an extra half-edge. The other vertices have degree three. Juxtaposition
+joins consecutive pieces by a single edge between the corresponding
+terminals. Closing a sequence joins its last terminal back to its first.
+Inside a piece count both half-edge bits in the relevant sums and test
+\eqref{eq:d} only on internal edges. The mixed graph inside the piece
+must be an induced subgraph of the global mixed graph. This gives
+necessary local tests for $\pk_4$.
+
+\hd{Notation for a table.}
+A terminal record $cdt$ gives its external bit $c$, its sum $d$, and
+$t=0$ at a saturated terminal. For a mixed terminal use its internal
+mixed path order for $t$, except that $t=4$ also denotes a terminal
+with two mixed neighbors inside the piece. Either kind of $t=4$
+precludes another mixed neighbor. Join the two records by a hyphen
+when both terminals lie on one mixed path, and a slash otherwise.
+We set the first external bit to zero. Bit complementation sends
+$cdt$ to $(1-c)(3-d)t$. For terminals of disjoint pieces joined by an
+edge, $c$ must agree and $d$ must differ. If both are mixed, then
+$t+t'\le4$ is necessary. We use these tests only as necessary conditions.
+
+\hd{Reproducible enumeration.}
+At each step choose an unassigned vertex having the largest number
+of assigned neighbors, breaking ties by smallest index. A word is a
+binary assignment to its three incidences, including any half-edge.
+\begin{quote}\small
+\begin{tabbing}
+\quad\=\quad\=\quad\=\kill
+If all vertices have words, record the terminal pair and return.\\
+Choose the next vertex $v$. For each of its eight words do the following.\\
+\>Skip a nonzero first half-edge, or disagreement on a shared edge.\\
+\>Skip a sum equal to that at an assigned neighbor.\\
+\>Set the word and inspect the graph induced by assigned mixed vertices.\\
+\>Recurse if it is a union of paths of order at most four. Undo the word.
+\end{tabbing}
+\end{quote}
+Every rejection persists under extension. Every accepted labeling has a
+unique branch. The test in \file{blocks.py} need only examine the
+component containing the newly assigned vertex. The separate script
+\file{tables.py} gives the full counts.
+
+
+\section{The odd cycle of pieces}
+We specify small pieces in graph6, with terminals 0 and 1. To decode
+a string, subtract 63 from each character code. The first number
+gives the order. Read the remaining numbers as six bits apiece, most
+significant first, for the pairs $(0,1),(0,2),(1,2),(0,3),\ldots$ in
+increasing larger, then smaller, endpoint order. A one denotes an edge.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule Piece & Order & Girth & Code\\\midrule
+$C$&14&5&\verb|MSP@@?QCOS@C@Q@D?|\\
+$W$&12&4&\verb|KSP@P?UCOQ?b|\\
+$A$&16&5&\verb|OSP@@?QCOQ@?@H@A?O_?b|\\
+$B$&16&5&\verb|OqG___GA?H?a?g?a?IOAI|\\
+$P$&10&5&\verb|ISP@PGXD_|\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $Z$ have vertices $0,\ldots,9$ and edges
+\[
+ 04,\ 05,\ 16,\ 17,\ 24,\ 26,\ 35,\ 37,\ 48,\ 59,\ 69,\ 78,\ 89.
+\]
+Here $ij$ denotes the edge $\{i,j\}$. The graph $Z+01+23$ is the
+Petersen graph. For a two-terminal piece $Q$, let $D(Q)$ add two
+adjacent new terminals joined respectively to its old terminals.
+Let $X(Q)$ add a square, joining one opposite pair respectively to the
+old terminals and using the other pair as new terminals.
+
+\hd{Numbering for $U$ and $G_r$.}
+Start from $Z$. Insert $W$ on vertices $10,\ldots,21$, joining its
+terminals to 0 and 1 respectively. On vertices $22,\ldots,27$ use
+the following edges, written with local indices $0,\ldots,5$.
+\[
+                    01,\ 02,\ 13,\ 24,\ 25,\ 34,\ 35.
+\]
+Join 2 to 22 and 3 to 23. This gives $U$ with terminals 26 and 27.
+Join 26 to the start of a chain of $2r$ copies of $C$, in consecutive
+vertex order starting at 28, and join the last terminal to 27. Thus
+$G_r$ replaces edges $01,23$ of the Petersen graph by $W$ and
+$D(X(C^{2r}))$. In all replacements the corresponding old endpoints
+are linked to the two terminals, without vertex identification.
+
+\hd{Snark conditions.}
+The small pieces in the table are simple, connected and bridgeless,
+as can be checked by deleting one edge at a time. The same holds for
+$U$. A cycle crossing a link of a closed chain must go around the
+chain. Each link lies on such a cycle. The graph $G_r$ is cubic and
+has girth four. In a proper three-edge-coloring each color forms a
+perfect matching, which meets a two-edge cut bounding an even number
+of vertices in an even number of edges. The two edges of the cut
+must therefore agree in color. Restoring each of $01,23$ in its cut
+color would properly three-edge-color the Petersen graph, an
+impossibility.\footnote{For example, in the standard outer pentagon
+and inner pentagram drawing, a perfect matching uses one, three or
+five spokes. Three would require the two remaining indices to be
+consecutive on both pentagons. For one spoke, its position determines
+the other four matching edges. In both possible cases the complement
+is two pentagons, which cannot be colored alternately.}
+
+\begin{lemma}\label{odd}
+No $G_r$ admits a $\pk_4$ labeling.
+\end{lemma}
+\begin{proof}
+Here are the complete normalized tables. Parentheses count assignments.
+\begin{center}\small
+\begin{tabular}{cl}
+\toprule
+$C$ & \texttt{000/000(2) \ \ 000/130(2) \ \ 012/014(4)}\\
+    & \texttt{012/124(4) \ \ 014/012(4) \ \ 014/122(4)}\\\midrule
+$U$ & \texttt{000/000(32) \ 000/130(64) \ 011/011(64) \ 011/121(64)}\\
+    & \texttt{013-013(32) \ 013-113(80) \ 023-123(80)}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both terminals of each piece have the same status, mixed or
+saturated. Two saturated terminals cannot meet. At a mixed terminal
+of $C$ we have $d=c+1$ and $t\ge2$. Thus two mixed terminals of
+different copies of $C$ cannot meet, as their sums would be equal.
+For a mixed terminal of $U$ facing a mixed terminal of $C$, unequal
+sums force $d\ne c+1$ on the $U$ side. The table then gives $t=3$,
+so the joined path would have order at least $3+2=5$. Every adjacent
+pair of pieces must consequently have opposite statuses. There are
+$2r+1$ pieces on the cycle.
+\end{proof}
+
+\hd{Why feasibility matters.}
+For $G_1$ the following independent set is feasible with one path
+of order five. The numbering is the one above.
+\[
+ \{0,1,2,3,8,13,15,16,17,24,25,31,32,34,35,41,42,43,49,50,52,55\}.
+\]
+The component counts in orders one through five are $5,7,2,1,1$.
+The long path in order is $11,14,20,21,19$. The bits certifying
+feasibility are given in Section~\ref{upper}.
+Replacing 16 by 14 gives another independent set of the same size,
+now leaving $5,6,3,2$ components of orders one through four. By the
+lemma it is infeasible. In particular, imposing the path bound on the
+shape alone misses the obstruction.
+
+
+\section{Forcing five-vertex paths at girth five}
+We need only a few consequences of the local tables. Call a mixed
+terminal \emph{neutral} if $d=c+1$. Use two conditions on records
+of mixed terminals, relative to the piece already considered.
+\[
+  R:\quad t\ge2\ \text{or the terminal is neutral},\qquad
+  T:\quad t=4\ \text{or }(t=3\ \text{and neutral}).
+\]
+An $R$ terminal and a $T$ terminal in disjoint pieces cannot meet.
+Indeed, when the $T$ terminal has $t=3$ and is neutral, the other
+terminal cannot be neutral, so the path order would be at least five.
+
+\begin{lemma}\label{prop}
+The following rules hold in either direction in a putative $\pk_4$
+labeling.
+\begin{enumerate}
+\item A mixed terminal of $A$ satisfies $R$. When an exterior mixed
+vertex meets $A$, its far terminal satisfies $R$. If the near terminal
+is saturated, the far one is neutral with $t=4$.
+\item An $R$ terminal meeting $B$ forces the far terminal of $B$ to
+satisfy $T$ in the union with the incoming piece.
+\item A mixed terminal of $C$ satisfies $R$. Its two terminals
+are either both saturated or both mixed.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the following projection write $s$ for saturated, $n_i$ for neutral
+with $t=i$, and $m_i$ for other mixed records with $t=i$. For $A$ the
+52 normalized assignments give the following unordered pairs after
+forgetting the actual external bits.
+\[
+ \{s,n_4\},\quad \{n_1,n_2\},\quad\{n_1,m_2\},\quad
+ \{n_2,n_2\},\quad\{n_2,n_4\},\quad\{n_2,m_2\},\quad\{n_4,m_2\}.
+\]
+This list is obtained by the word recursion above. An incoming mixed
+vertex excludes $t=4$ at the near end, giving the first rule.
+For $B$ the normalized table is
+\begin{center}\small
+\texttt{000/013(4) \ 012-022(2) \ 012-122(4) \ 013/000(4) \ 022-012(2)}.
+\end{center}
+If its near terminal is saturated, its far terminal is neutral with
+$t=3$. A saturated far terminal would put $T$ against $R$ at the
+near end. In the remaining case the two terminals form a path of
+order two with at least one neutral terminal. The incoming path
+brings the order to at least three. If the result has order three,
+the incoming $R$ terminal is an isolated neutral vertex in its piece.
+Thus the near terminal is nonneutral and the far one neutral.
+This proves the second rule. The table for $C$ proves the third.
+\end{proof}
+
+\hd{A piece with a forced saturated terminal.}
+Make a 96-vertex piece $K$ with terminals $x,y$. Run two disjoint
+chains $ABA$ and $ABC$ between them. Each chain is joined to $x$ at
+its first terminal and to $y$ at its last terminal by a single edge.
+Suppose $x$ is mixed. In each chain the first $A$ sends $R$ to $B$,
+so $B$ sends $T$ toward the last piece. In the first chain, the last
+$A$ must start saturated. Its other end has $t=4$, forcing $y$
+saturated. In the second chain, the last $C$ must start saturated
+as well, so it ends saturated, forcing $y$ mixed. This contradiction
+forces $x$ saturated. All these applications can be made separately
+inside the indicated chain prefixes, ignoring any additional mixed
+vertices outside them.
+
+\hd{The family $H$.}
+For $i=1,\ldots,h$ take copies $K_i^+,K_i^-$ and join their
+$x$ terminals. Run a chain of $k_i\ge1$ copies of $P$ from
+$y_i^+$ to $y_{i+1}^-$, with indices modulo $h$. Each copy of $P$
+is the Petersen graph with one edge removed. Its cut rules out
+a proper three-edge-coloring by the even-cut argument. The pieces
+are linked cyclically. Every link lies on a cycle, as does every
+edge within a piece. A cycle using links within $K$ traverses both
+branches, and a cycle leaving $K$ traverses the outer ring.
+Together with the girths of the small pieces this gives girth five.
+
+The induced subgraph on each pair $K_i^+,K_i^-$, with the two
+external bits retained, cannot satisfy the local $\pk_4$ test, since
+both $x$ terminals would be saturated and adjacent.
+Consequently, under $\pk_5$, each pair must contain a whole mixed
+path of order five. The pairs are disjoint. This proves a lower
+bound of $h$ and even forces $h$ disjoint five-vertex subpaths if
+arbitrarily long mixed paths are allowed.
+
+\hd{Another ring.}
+Put $F=X(D(X(CC)))$. Close the sequence $F(BP)^{j+1}B$ to obtain
+$J_j$. It is cubic, simple, connected and bridgeless, has a square
+and no triangle, and contains a copy of $P$ between two cut edges.
+The normalized table for $F$ is
+\begin{center}\small
+\texttt{011/011 \quad 011/121 \quad 013-013 \quad 013-113 \quad 023-123}
+\end{center}
+with 128 assignments each. Both ends satisfy $R$. For $P$ we get
+\begin{center}\small
+\texttt{000/012(6) \ 000/022(2) \ 011/021(2) \ 011/111(2)}\\
+\texttt{012/000(6) \ 021/011(2) \ 021/121(2) \ 022/000(2)}.
+\end{center}
+At least one end satisfies $R$. Starting from $F$ in one direction,
+each successive $B$ sends $T$ toward $P$, forcing that $P$ to send
+$R$ toward the next $B$. The final $B$ sends $T$ toward the starting
+$F$. To avoid any double counting, observe that the $T$ condition
+on this last $B$ uses only the immediately preceding $P$ and this
+$B$, since $R$ holds inside $P$ alone. These are disjoint from $F$.
+The last link is impossible.
+
+
+\section{Explicit colorings attaining the bounds}\label{upper}
+Here are all the words needed for Theorem~\ref{main}. Sort the edges
+within each indicated part lexicographically, smaller endpoint first.
+Use the given order of pieces and increasing local vertex numbers.
+Each row gives only the internal bits of a part. Concatenate continued
+lines of a word. All links \emph{between these parts} have bit zero
+for $G_r,J_j$ and bit one for $H$. The last column uses the record
+convention above with bound five in place of four.
+
+For $G_r$ take parts $U$ and $r$ consecutive copies of $V=CC$.
+In $U$ use the numbering of Section~3 and list the terminal records
+in order $26,27$. In $V$ the terminals are 0 and 15. For $H$ put
+$x,y$ first in each copy of $K$, followed by the pieces in $ABA$,
+then in $ABC$. For $J_j$ the part $B_*$ is the last copy of $B$.
+To number $F$, first swap labels 1 and 15 in $CC$ so the free
+terminals are 0 and 1. At each $D$ put the two new terminals first
+and shift old labels by two. At each $X$ shift by four, adding
+$02,03,12,13,24,35$ in the new numbering.
+\begin{center}
+\begin{tabular}{clc}
+\toprule
+Part&Internal word&Records\\\midrule
+$U$&\texttt{00000000011110111101010001000100110111111}&\texttt{021/021}\\
+$V$&\texttt{10101010011100011100011000110011010111000}&\texttt{012/000}\\
+\midrule
+$K^+$&\texttt{01011000111000011011010111110101110001100110101110}&\texttt{125/123}\\
+&\texttt{00100111000010010111011010010111000000111110100001}&\\
+&\texttt{1010110101110000100011011110110100100000000}&\\
+$K^-$&\texttt{11010111100000010011001000110110111101101001000000}&\texttt{130/122}\\
+&\texttt{00111000111100000010101000111100000010011001000111}&\\
+&\texttt{0000000100101101111111100110110011000011011}&\\
+$P$ in $H$&\texttt{11001010110011}&\texttt{130/112}\\
+\midrule
+$F$&\texttt{01010101111110000010110100010111111110011111000111}&\texttt{011/011}\\
+&\texttt{000101}&\\
+$B$&\texttt{11011001001100111100100}&\texttt{022-012}\\
+$P$ in $J_j$&\texttt{11000011010100}&\texttt{022/000}\\
+$B_*$&\texttt{10100110110011000011011}&\texttt{012-022}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Direct summation gives the displayed records and unequal sums on
+internal edges. Within the parts there is one path of order five in
+$U$ and one in each $K^+$, and none elsewhere. For $G_r$ the only
+mixed join is of orders $1+2$. In $H$ only the last $P$ of each
+chain joins mixed vertices to $K^-$, giving $2+2$. In $J_j$ the
+first $B$ joins a singleton of $F$ to a path of order two in $P$,
+giving $1+2+2=5$. Later ordinary copies of $B$ give $2+2$, and
+$B_*$ gives $2+1$ at the other terminal of $F$. The records show
+unequal sums on every link. This proves all upper bounds and completes
+Theorem~\ref{main}. The file \file{witness.py} implements these words.
+
+
+\section{Positive results for the five-vertex bound}
+This section uses an independent calculation. None of its large
+certificates are needed for Theorem~\ref{main}.
+
+\begin{lemma}\label{capacity}
+Fix bits satisfying \eqref{eq:d} and let $k\ge2$. The mixed graph is a
+union of paths of order at most $k$ if and only if nonnegative integer
+capacities can be assigned to incidences as follows. At a saturated
+vertex all capacities vanish. At a mixed vertex they sum to $k-1$
+and at least one is zero. On an edge between mixed vertices the two
+capacities sum to at least $k$.
+\end{lemma}
+\begin{proof}
+A zero capacity cannot face a mixed neighbor at a mixed vertex.
+Thus the mixed degree is at most two. In a mixed component with $p$
+vertices and $e$ edges, $ke\le(k-1)p$, ruling out a cycle and giving
+$p\le k$ for a path. Conversely, number each path $1,\ldots,p$ and
+use capacities $i-1,k-i,0$ at vertex $i$ for the preceding, following
+and third incidences. Use spare incidences for missing directions at
+the ends. Each internal edge has capacity sum exactly $k$.
+\end{proof}
+
+\hd{The class of pieces.}
+Begin with all simple connected triangle-free two-terminal pieces of
+order at most 18 in which every bridge separates the two terminals.
+Take the closure under reversal, series, $D$, $X$ and parallel
+composition. In parallel composition add two new terminals, joining
+one to the two first terminals and one to the two last terminals of
+disjoint pieces. Each construction keeps distinct terminals and
+introduces no triangle. All resulting bridges separate the terminals.
+
+\begin{thm}[Computer assisted]\label{positive}
+Every snark obtained in any of the following ways has $\pk_5$.
+\begin{enumerate}
+\item Close a sequence of at least two pieces of this class.
+\item In $K_4$, $K_{3,3}$ or the triangular prism replace any selection
+of edges by pieces of this class, meeting every original triangle.
+\item In the Petersen graph replace any set of at most three edges
+by pieces of this class, including adjacent edges if desired.
+\end{enumerate}
+Copies are taken disjointly, in arbitrary orientations.
+\end{thm}
+
+\begin{proof}
+A piece is called colorable here if it admits a proper three-edge-coloring
+including its half-edges. The two half-edges necessarily agree by parity
+and their common color can be prescribed. In each operation the result
+is colorable exactly when all children are colorable. In parallel give
+the two branches different colors. For $D$ do the same with a direct
+edge as second branch. For $X$ color the square alternately in the two
+other colors. All three cores in part 2 are colorable, so that
+part and part 1 require a noncolorable piece. The Petersen core needs
+no such condition.
+
+\hd{Relations.}
+An incidence state is $(c,d,a)$ with bit $c$, sum $d$ and capacity
+$a$ as in Lemma~\ref{capacity} for $k=5$. Thus $c\le d\le c+2$ and
+there are 22 states. At a vertex there are 74 ordered triples of
+states, two saturated and six mixed bit words each with twelve possible
+capacity triples. Let $M$ be the symmetric Boolean compatibility matrix
+of a direct edge. The two bits must agree, the sums must differ, and
+the capacities must satisfy the lemma. For a piece let $I$ relate its
+two free incidences using legal vertex triples and internal edges.
+The exterior relation $E=MIM$ concerns the incidences at the two
+neighboring vertices. Matrix products are Boolean.
+
+We may substitute a piece with larger exterior relation and the
+same colorability wherever the smaller one works. In series the
+exterior relation is $MI_1MI_2M$, which is both $E_1I_2M$ and
+$MI_1E_2$. In parallel the two new vertex words test the two exterior
+relations directly. The same argument applies to $D$ and $X$.
+Reversal transposes the relation. It therefore suffices to retain
+inclusion-minimal representatives with the two colorability flags
+kept separate. Along an internal mixed path of order $p$ at most
+$5-p$ units of capacity remain for external incidences. An interior
+vertex of that path cannot send any capacity outside. At its ends
+every split of $5-p$ is possible, by replacing $i-1,5-i$ in the
+lemma by $i-1+z,5-i-z$ with $0\le z\le5-p$. Hence it suffices
+to retain coordinatewise maximal terminal capacities for fixed bits
+and sums.
+
+\hd{Finite checks.}
+The seed enumeration in the companion package fixes terminal labels
+0 and 1 and generates adjacency rows in order. For completeness
+choose, among all labelings of the other vertices, the lexicographically
+largest upper triangle read by rows, with $1$ preferred. Newly reached
+vertices must then occupy the next consecutive labels. Of two future
+nonterminals with the same earlier neighborhood the smaller label is
+used first. Two consecutive nonterminals with equal earlier neighborhoods
+must have the earlier row first at the first differing future column.
+Indeed their common earlier neighborhood is nonempty, so they are
+nonadjacent by triangle exclusion. Each rule follows by exchanging
+the offending labels. Connectedness prevents exhaustion of the
+discovered vertices before the end. The bridge test adds a virtual
+link between terminals for the low-link test only.
+
+The enumeration discards a partial search only if both orientations
+already contain stored relations with the same flag, or if the local
+constraints preclude completion. The former test is monotone as more
+solutions are found. The supplement details the equivalent path-length
+representation used for this step. There are 109 retained oriented
+rows, reduced by exterior inclusion and reversal to 40 representatives.
+Closing under the operations gives successive list sizes
+$61,64,71,74,77,77$. The final check tests all seeds and operations
+on the final list. For each ordered pair with a noncolorable member
+it checks that $I_1MI_2M$ has a nonzero diagonal entry. This proves
+part 1 by grouping the sequence into two pieces.
+
+For a core, a template specifies a legal vertex word at each vertex.
+It works whenever every edge admits the prescribed pair of states.
+There are 78 choices per edge, including a direct edge. For part 2 the
+certificate tests whether some allowed choice defeats all templates.
+Use exactly one choice per edge, at least one noncolorable piece, and
+a replacement on each triangle. For each template require at least one
+edge to choose a type forbidding its prescribed pair. The resulting
+formulas are unsatisfiable by the supplied reverse unit propagation
+proofs.
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule Core & Templates & Clauses & Checked additions\\\midrule
+$K_4$&778&19,130&24,115\\
+$K_{3,3}$&9,995&37,726&113,226\\
+Triangular prism&12,344&40,111&173,434\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the Petersen graph, permit direct edges in the three designated
+positions. Permuting the five symbols of its two-subset representation
+partitions the 455 edge triples into nine orbits. A direct check with
+114 templates covers all $78^3$ assignments for each representative.
+The scripts also verify the orbits and reversal of the relations.
+This proves part 3.
+\end{proof}
+
+\section{Verification and scope}
+For orders 56, 80 and 202, independent whole-graph certificates exclude
+a proper three-edge-coloring and $\pk_4$. The latter formulas use edge
+bits, four sum indicators per vertex and a saturation indicator per
+vertex. Each incident word forces its true sum indicator and its exact
+saturation status. Equal indicators on adjacent vertices are forbidden
+for each sum. Every closed neighborhood must contain a saturated
+vertex, as must each cycle of length at most four and each simple
+path of order five. These conditions are necessary and sufficient. The last tests exclude branching, cycles and excessive path order.
+A longer cycle contains a five-vertex path. The true indicator is
+forced and all spurious ones may be set false.
+The three formulas have 1,834, 2,610 and 6,702 clauses, respectively.
+The verifier checks each added clause by unit propagation under its
+negation, through the empty clause. The local tables are a separate
+proof of nonexistence.
+
+\hd{A second local computation.}
+For $G_r$ the script \file{shortcheck.py} also recovers the two
+tables in Lemma~\ref{odd} without the vertex recursion. It tries the
+$2^{21}$ bit masks for $C$ and $2^{18}$ for $W$, with one external
+bit fixed. For $W$ there are 12 normalized assignments of three
+types. Attach $W$ to $Z$ at 0 and 1 and leave 2 and 3 as terminals.
+Restoring both orientations of the bits by complementation gives
+six input types for the $2^{14}$ masks on $Z$ per type. The result
+has 96 normalized assignments and six types. Both before and after
+this step no input path joins the two terminals. Thus whenever two
+mixed vertices are linked, one may attach a separate dummy path of
+the recorded order at the socket. An input record with $t=4$ precludes
+a mixed extension in either interpretation. Carry the multiplicities
+through each step. Attaching the remaining six vertices of $U$ takes
+$2^8$ masks for each of twelve input types after complementation.
+This recovers exactly the 416 assignments in the table.
+
+\hd{Remaining questions.}
+The bipartite index, the fewest edges whose removal gives a bipartite
+graph, is unbounded in each family. Indeed the disjoint copies of
+$C$ in $G_r$ and of $P$ in $H$ and $J_j$ each contain an odd cycle.
+All constructions in Theorem~\ref{main} have two-edge cuts. They
+do not settle the four-vertex question under higher connectivity
+hypotheses. In particular they admit the two colors sought in
+\cite{BL}. Theorem~\ref{positive} gives no reduction of arbitrary
+triangle-free snarks to the stated class of pieces and cores.
+Whether $\pk_5$ holds in general is also open here.
+
+\hd{Status.}
+This is a working paper. The proofs, computations and writing used
+AI assistance. The results have not undergone external peer review.
+\begin{thebibliography}{1}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\end{thebibliography}
+\end{document}

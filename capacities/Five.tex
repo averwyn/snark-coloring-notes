@@ -1,0 +1,741 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Five-vertex paths in locally irregular edge-colorings}
+\hypersetup{pdftitle={Local capacities and five-vertex paths in cubic graphs}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\Class}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\V}{\mathcal V}
+\newcommand{\T}{\mathcal T}
+\newcommand{\res}{\mathcal X}
+\newcommand{\sat}{\mathrm{sat}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Local capacities and five-vertex paths\\[4pt] in cubic graphs\par}
+\medskip{\small Working paper with finite certificates}
+\end{center}
+\begin{abstract}
+We study locally irregular two-edge-colorings in which the vertices
+incident with both colors induce paths of order at most five. We give
+a sufficient condition with no upper bound on the order of the core.
+Replace every edge of any simple cubic graph by an independently chosen
+connected triangle-free two-terminal piece of order at most 18, with
+each bridge separating its terminals. The resulting graph has the required
+coloring. We also treat larger pieces using a table of 131 relations
+and allow direct edges on a complementary two-factor under a separate
+condition. We also construct a 138-vertex snark showing
+why one cannot always saturate a maximal independent set of the original
+core. Its optimal path bound is four. Neither the five-vertex assertion
+nor the unrestricted snark conjecture is settled here.
+\end{abstract}
+
+\section{Incidences and a local criterion}
+A snark here is a finite simple connected bridgeless cubic graph with
+no proper three-edge-coloring. Two-edge cuts are allowed.
+Botler and Lomenha~\cite[Conjecture~2]{BL} ask whether every triangle-free
+snark admits a locally irregular two-edge-coloring. With bits on the edges,
+let $d(v)$ be their sum at $v$. The two color degrees are $d(v)$ and
+$3-d(v)$, so the requirement is $d(u)\ne d(v)$ on every edge $uv$.
+A vertex is \emph{saturated} when $d\in\{0,3\}$ and \emph{mixed} otherwise.
+We write $\pk_k$ if such a labeling exists in which the mixed vertices
+induce paths on at most $k$ vertices, including isolated vertices. The
+five-vertex bound is our additional requirement.
+
+Give each incidence a state $(b,d,a)$, with bit $b$, sum $d$ and
+capacity $a$. Here $d-b\in\{0,1,2\}$, and $a$ ranges from 0 to 4
+at a mixed vertex and is zero otherwise. Index the 22 states from 0 in
+lexicographic order. At a vertex the three sums agree with the sum of the
+bits. At a mixed vertex the capacities sum to 4 and at least one is zero.
+These conditions give a set $\W$ of $2+6\cdot12=74$ ordered words.
+The direct edge relation $M$ requires equal bits and unequal sums. On a
+mixed--mixed edge it also requires $a+a'\ge5$.
+
+\begin{lemma}\label{cap}
+A cubic graph has $\pk_5$ if and only if it admits these words and edge relations.
+\end{lemma}
+\begin{proof}
+A zero-capacity incidence cannot lead from one mixed vertex to another.
+Hence the mixed degree is at most two. Summing capacities in a mixed
+component with $p$ vertices and $e$ edges gives $5e\le4p$. This excludes
+cycles and implies $p\le5$ on a path. Conversely, number each mixed path
+from 1 to $p$ and use capacities $i-1,5-i,0$ at vertex $i$ in left, right
+and remaining order. A missing direction uses a spare incidence. All
+internal edges achieve equality.
+\end{proof}
+
+\newpage
+\section{Relations of two-terminal pieces}
+A \emph{piece} is a connected simple triangle-free graph with two ordered,
+distinct terminals of degree two. All other vertices are cubic, and each
+bridge separates the terminals. Complete each terminal by a free half-edge.
+A replacement of an edge $uv$ uses a disjoint copy of a piece and joins
+$u,v$ to its first and second terminal, respectively. We call the original
+graph the \emph{core}. Throughout, the core is finite, simple and cubic.
+
+Let $I$ record the state pairs possible at the two free incidences under
+the word and internal edge tests. Boolean multiplication gives the
+\emph{exterior relation}
+\[
+                              E=M I M.
+\]
+It records states at the original vertices $u,v$. The direction of an edge
+specifies the order of the coordinates. Reversal transposes $E$. A bare
+edge has exterior relation $M$. If one picks a word at every core vertex
+and every edge accepts its two states, one can extend independently through
+all the pieces. In particular, every sufficient test on these relations
+persists under entrywise enlargement.
+
+For a fixed bit assignment inside a piece, a mixed path of order $p$ has
+at most $5-p$ capacity left outside its internal edges. At a vertex of
+internal mixed degree two the third incidence must have zero capacity.
+For a path with two free ends, each split of $5-p$ is attained by using
+\[
+                      i-1+h,\quad 5-i-h,\quad 0
+             \qquad(0\le h\le5-p)
+\]
+at vertex $i$. With one free end it can take the entire budget. At an
+isolated mixed terminal give the free incidence all four units. Thus
+retaining just the maximal free capacities for each assignment gives
+the exact exterior relation. This observation also works for four distinct
+terminals, treating paths separately.
+
+\hd{The common table.}
+In \file{profiles.txt} each row gives a flag, a construction, an entry
+count and 22 decimal masks for the rows of its exterior matrix.
+Bit $j$ of a mask specifies column $j$. The 131 records are numbered
+from 1. Their construction and scope are proved in Section~\ref{ringsec}.
+For now write $\T$ for the list of matrices. A piece \emph{admits} a row
+if its exterior relation contains the matrix of that row. The flag can
+be ignored until the ring theorem. Neither the row count nor a fraction
+of it measures a proportion of graphs.
+
+\hd{The four exceptional records.}
+We will use the two lists
+\[
+ \res=\T\setminus\{20,72,110,131\},\qquad
+ L=\T\setminus\{20,72,131\},
+\]
+where numbers denote record positions. The lists are closed under
+transposition as sets of matrices. All records respect simultaneous
+color complementation $(b,d,a)\mapsto(1-b,3-d,a)$. The two saturated
+states are 0 and 21. States $1=(0,1,0)$ and $15=(1,1,4)$ will give a
+second method in Section~\ref{directed}.
+
+\newpage
+\section{Extending partial assignments through paths}\label{paths}
+For a matrix $R$ put $R[S]=\{j:R_{ij}=1\text{ for some } i\in S\}$.
+Let $O(U,V)$ be the possible third entries of words in $\W$ whose
+first two entries belong to $U,V$. Let $\min$ retain the inclusion-minimal
+members of a family. Define
+\[
+     \D=\min\{R[\{0\}]:R\in\res\},\qquad
+     \mathcal F=\min\{O(U,V):U,V\in\D\}.
+\]
+Each family has five members. For example, $\D$ consists of the sets
+\[
+ \{0,9,10,14,15,21\},\ \{0,4,5,19,20,21\},\
+ \{0,9,10\}\cup[11,20],\ \{0,10\}\cup[11,21],\ [1,21].
+\]
+Intervals contain all integers between their endpoints.
+
+\begin{thm}\label{partial}
+Fix legal words on any subset $Z$ of the core, compatible on its internal
+edges. Suppose each edge from $Z$ offers its outside end a set containing
+a member of $\D$, and each edge outside $Z$ admits a row of $\res$.
+Then these words extend to a solution of $\pk_5$.
+In particular, an arbitrary core works if every edge admits a row of $\res$.
+\end{thm}
+\begin{proof}
+The verifier \file{paths/check.py} constructs the families and checks
+the following three statements for $U,V,W\in\D$, $S,T\in\mathcal F$,
+$R\in L$.
+\begin{align*}
+ O(U,V)\cap W&\ne\varnothing,\\
+ O(R[S],U)&\supseteq S'\quad\text{for some } S'\in\mathcal F,\\
+ R[S]\cap T&\ne\varnothing.
+\end{align*}
+These are 125, 3200 and 3200 tests. They solve any path with independent
+offers of the stated kind at each free incidence and internal edges in
+$L$. The first test treats isolated vertices. At the first endpoint the
+possible outgoing states include some $S\in\mathcal F$. The second test
+propagates this property. The third joins the last endpoint. All chosen
+states have predecessors by construction.
+
+Add vertices to $Z$ while a vertex outside it has no neighbor in it.
+Give each added vertex the saturated state 0 on all incidences. By the
+definition of $\D$, all new offers qualify. The remainder consists of
+paths and cycles. On a cycle, if a vertex can take 0 toward $Z$, saturate
+it at 0 and use the path test. Otherwise all offers contain $[1,21]$.
+Saturate one cycle vertex at 21. The new end offers contain complements
+of members of $\D$. Each old offer contains the complement of
+$\{0,9,10\}\cup[11,20]$, namely $[1,10]\cup\{14,15,21\}$.
+Apply the path test after complementing the offers and then complement
+the answer back. This does not change the words on $Z$.
+\end{proof}
+
+\noindent Taking $Z$ empty gives the last assertion. The empty initial choice
+leads to a maximal independent set saturated at 0. Section~\ref{obstruction}
+shows why this last prescription can fail outside the stated hypotheses.
+
+\newpage
+\section{Using mixed vertices from the start}\label{directed}
+The following test needs only three states. It does not depend on
+the table $\T$. Call an edge \emph{flexible} if its relation contains
+$\{1,15\}\times\{1,15\}$. Call it \emph{orientable} here if its relation
+contains both orders of each of
+\[
+                            (0,1),\quad(0,15),\quad(1,15).
+\]
+These names refer only to the two stated tests on a matrix.
+
+\begin{thm}\label{orient}
+If every edge is flexible or orientable, the expanded graph has $\pk_5$.
+The two tests accept 26 and 28 rows of $\T$, respectively. Their union
+has 51 rows and includes all of $20,72,110,131$.
+\end{thm}
+\begin{proof}
+Choose a type for each edge passing both tests. Among vertices with
+three orientable edges choose a maximal independent set $A$ in the
+induced graph. Give the vertices of $A$ the word $(0,0,0)$.
+On the remaining vertices retain only the orientable edges.
+This graph has maximum degree two. Indeed, a vertex with all three
+edges orientable originally is either in $A$ or has a neighbor in $A$.
+
+Orient each remaining path consistently and each cycle cyclically.
+Give every tail state 1 and every head state 15 on that edge. Each
+remaining vertex with no incoming edge has at most one incidence
+assigned so far. Choose one of its unassigned incidences for state 15.
+Use state 1 elsewhere on the remaining vertices. Each has a permutation
+of the legal word $(1,1,15)$. A flexible edge has both ends outside
+$A$ and accepts any such pair. An orientable edge meeting $A$ accepts
+both remaining possibilities, and the other orientable edges carry 1
+and 15. This proves the assertion. The counts follow by testing the
+specified entries in \file{example.py}.
+\end{proof}
+
+\begin{cor}\label{combined}
+Partition the core into $Y$ and $B$. Suppose all edges within $Y$ pass
+one of the two tests in Theorem~\ref{orient}, and all edges within $B$
+admit rows of $\res$. Orient each crossing relation $R$ from $Y$ to $B$.
+Suppose both $R[\{1\}]$ and $R[\{15\}]$ contain a member of $\D$, possibly
+different members. Then the expanded graph has $\pk_5$.
+\end{cor}
+\begin{proof}
+Run the preceding construction in $Y$, counting the crossing incidences
+as flexible when deciding membership in $A$ and assigning the spare
+states. No vertex incident with a crossing edge belongs to $A$.
+Consequently the resulting words on $Y$ satisfy the hypotheses of
+Theorem~\ref{partial} with $Z=Y$.
+\end{proof}
+
+Given the matrices, the partition test is a 2-SAT instance. Give each
+vertex one Boolean side variable. For every forbidden ordered pair of
+sides on an edge, insert the clause excluding that pair. The verifier
+\file{partition.py} finds 62 table rows allowing a crossing in the listed
+direction, 23 in both directions. For exact relations 110 and 25 the only
+possibilities are $YY$ and $BB$ respectively. If they meet, this test
+fails. This says nothing about infeasibility of $\pk_5$.
+
+\newpage
+\section{A limitation of prescribing saturation}\label{obstruction}
+Let $C$ be the 14-vertex piece with terminals 0 and 1 given in graph6 by
+\file{MSP@@?QCOS@C@Q@D?}. Write $S(C,C)$ for two copies in series.
+Let $P$ denote the Petersen graph with one edge deleted, taking its ends
+as terminals. These three pieces give rows 111, 20 and 25, respectively.
+
+\begin{prop}\label{g138}
+In a core $K_{3,3}$ with parts $u_0,u_1,u_2$ and $v_0,v_1,v_2$ replace
+$u_0v_0$ by $S(C,C)$, replace $u_1v_1,u_2v_2$ by $P$, and replace the six
+other edges by $C$. The resulting graph $G_{138}$ is a triangle-free
+snark with $\pk_4$ and without $\pk_3$. In every $\pk_5$ labeling, each
+maximal independent set of the original core contains a mixed vertex.
+\end{prop}
+\begin{proof}
+The pieces contribute $28+20+84$ vertices besides the original six.
+The graph is cubic, simple, connected, triangle-free and bridgeless.
+These facts can also be checked directly from the 207 edges in
+\file{G138.txt}. In any proper three-edge-coloring of a cubic piece with
+two dangling edges their colors agree by parity. Restoring the deleted
+Petersen edge would then properly color the Petersen graph, an impossibility.
+
+For the saturation obstruction we need exact exterior relations. Direct
+enumeration in \file{example.py} gives 40 admissible bit assignments on
+$C$ and 48 on $P$, including the exposed bits. The exterior matrices of
+$C,S(C,C),P$ have 428, 284 and 312 entries. For either saturated input
+$s\in\{0,21\}$ the offers in either direction are
+\[
+ E_C[\{s\}]=J=\{0,8,9,10,13,14,15,21\},\qquad
+ E_{S(C,C)}[\{s\}]=[1,20].
+\]
+Two incidences from $J$ force saturation. In a mixed word both would
+have to use the minority bit. Thus $O(J,J)=\{0,21\}$.
+The only maximal independent sets of the core are its two parts.
+If all $u_i$ are saturated, the two off-diagonal edges to $v_0$ force it
+to be saturated, contradicting the diagonal offer. The reverse argument
+applies to the other part. The saturated bits need not be equal.
+
+For a direct $\pk_5$ construction use state 15 at both ends of every
+diagonal and state 1 at both ends of every off-diagonal. These entries
+are present in the indicated matrices. A shorter solution in
+\file{G138P4.txt} has respectively 3, 35, 2 and 1 mixed paths of orders
+one through four. For $\pk_3$, a Boolean formula with 897 variables
+and 4002 clauses has a checked refutation of 3775 additions by reverse
+unit propagation. Its encoding is described in Section~\ref{checks}.
+\end{proof}
+
+The obstruction concerns saturation of a maximal independent set of
+the \emph{core}. It places no such restriction on how the saturated set
+of the expanded graph is chosen.
+
+\newpage
+\section{Two-factors with prescribed matching relations}\label{factors}
+A mask is identified with the set of its nonzero bit positions, starting
+at zero. For a family $\mathcal A$ of masks, an edge passes its rectangle
+test if $A\times B\subseteq E$ for some $A,B\in\mathcal A$.
+The two masks may be different. Put
+\begin{align*}
+ \mathcal A_1={}&\{2047,2096897,2099198,3933952,3965953,\\
+                 &\hspace{22mm}3989504,4064768,4096000\},\\
+ \mathcal A_2={}&\{2099005,2099129,4065278,4124673\}.
+\end{align*}
+
+\begin{thm}\label{factor}
+Let the core have a perfect matching. In either of the following two
+cases the resulting graph has $\pk_5$.
+\begin{enumerate}
+\item Every matching edge passes the $\mathcal A_1$ test. All other
+edges admit rows of $\T$.
+\item Every matching edge passes the $\mathcal A_2$ test. Each other
+edge is direct or admits a row of $\T$. On each triangle of the
+complementary two-factor at least one edge admits a row.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Choose a rectangle on each matching edge. This gives independent masks
+at its ends. For vertex mask $A$ define $V(A)_{ij}=1$ when
+$(i,j,h)\in\W$ for some $h\in A$. On a directed cycle let $E_i$ be the
+relation on the edge leaving vertex $i$. The cycle can be completed
+exactly when the Boolean product of the steps $V(A_i)E_i$, in order,
+has a nonzero diagonal entry. The step indices are the arriving states.
+
+The program \file{factors.cpp} discards supersets in every family of
+matrices. Boolean multiplication is monotone, and a diagonal entry
+persists under enlargement. In the second case rotate each triangle so
+that a substituted edge is last. Check all minimal products of two steps
+followed by a step using a table row. Start the general test with all
+minimal products of length three in the first case and four in the
+second. Repeatedly adjoin right extensions by every minimal step,
+retaining minimal matrices. Every retained product has a diagonal entry.
+At stabilization each extension contains a retained product. Induction
+now covers every greater length. The finite counts are as follows.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Case & Matching rows & Steps & Pairs & Triples & Final set & Extensions\\
+\midrule
+1 &103&411&567&329&191&495666\\
+2 &42&216&710&919&1073&1329696\\
+\bottomrule
+\end{tabular}
+\end{center}
+The chosen states extend independently on the matching edges.
+\end{proof}
+
+\noindent In particular, replace just a perfect matching of any connected
+bridgeless triangle-free cubic core by copies of $P$. Row 25 contains
+$2099005\times2099129$ in mask notation. The result is a snark by the
+Petersen parity argument, and case 2 gives $\pk_5$.
+
+\newpage
+\section{A class of pieces closed under composition}\label{ringsec}
+Define $\Class$ starting with every piece of order at most 18 and the
+specific 20-vertex piece $H$ encoded by the graph6 string
+\file{SSXPGoA?O@?C?E?C?@??I?@G?A??AW?@g} with terminals 0 and 1.
+Allow reversal and the following operations on disjoint copies.
+\begin{enumerate}
+\item In series join consecutive terminals by an edge. In parallel add
+two new terminals and join them respectively to the first and second
+terminals of each of two pieces. Direct parallel uses a single piece
+and joins the new terminals by an edge.
+\item For a square extension attach the old terminals to opposite
+vertices of a new square and leave the other pair free.
+\item Take the diamond with edges $xu,xv,uv,yu,yv$, leaving $x,y$ free.
+Replace any subset by pieces so that each triangle is hit.
+\item Take a connected simple triangle-free frame of order at most 14
+with four distinct ordered degree-two terminals $0,1,2,3$ and remaining
+vertices cubic. Require that deletion of any frame edge followed by
+adding the virtual links $01,23$ leaves a connected graph. Join the
+ends of a piece to $2,3$ respectively, leaving $0,1$ free.
+\end{enumerate}
+Each operation preserves the definition of a piece. To see the bridge
+condition add a virtual link across the free terminals. A bridge inside
+a child lies on a terminal path, which now has a return route. In the
+frame case the child supplies the virtual $23$ route and the added
+$01$ link supplies the other. The attachment edges lie on cycles since
+the frame is connected. No new triangle passes through a nonempty
+replacement, which takes at least three edges to traverse.
+
+A piece is \emph{Tait} if it has a proper three-edge-coloring including
+its half-edges. Its order is even. Each color occurs evenly often on the
+two half-edges so their colors agree, and the common color may be
+prescribed. The first three operations therefore take the conjunction of
+the child flags. For the diamond use a proper coloring of $K_4$ with
+one edge cut open. For the frame also require the frame with edge $23$
+added and two free half-edges at $0,1$ to be Tait. The added edge can
+be parallel to an existing one in this auxiliary test.
+
+\begin{thm}\label{ring}
+Every member of $\Class$ admits a row of $\T$ with the same Tait flag.
+Close a chain of at least two members of $\Class$ by joining the last
+terminal back to the first. If at least one piece is non-Tait, the
+result is a triangle-free snark with $\pk_5$.
+\end{thm}
+
+\noindent The size limits are local. Both the nesting depth and the total
+order are unrestricted. We give the finite verification and the
+induction in the next section.
+
+\newpage
+\section{Verifying the composition theorem}
+\begin{proof}[Proof of Theorem~\ref{ring}]
+For each flag separately retain minimal exterior relations. This is sound
+for series because
+\[
+ M I_1 M I_2 M=E_1 I_2 M=M I_1 E_2.
+\]
+One can thus enlarge either exterior relation in turn. On the other
+skeletons the test simply asks for legal words satisfying all child or
+direct relations. It is monotone in every such input.
+
+\hd{Seeds and frames.}
+To generate all small pieces fix the terminal labels first and consider a
+lexicographically greatest upper triangular adjacency string among
+relabelings of the other vertices. Expose rows in order. Newly discovered
+vertices are consecutive by exchanging labels. Among consecutive known
+nonterminals with identical earlier neighborhoods one may not take the
+later alone. For two such rows with equal predecessors preceding both,
+the earlier row must win at the first differing future entry. Their
+common predecessor exists by connectivity and the discovery order, so
+they cannot be adjacent by triangle exclusion. These exchanges justify
+the pruning for either two or four fixed terminals. At leaves check
+connectivity and the required bridge or virtual-link condition.
+
+The two-terminal enumeration keeps 109 oriented seed records through
+order 18. We add $H$ and the five framed examples listed in \file{closure/frames.md}. The latter
+are used to find the finite list. Their matrices are recomputed.
+For the general frame test enumerate the incident bit triples, fixing
+one exposed bit by complementation. Reject unequal copies of an edge bit,
+equal adjacent sums, mixed branching, cycles and paths of order above
+five. Split the residual budgets as in Section~2. For each child relation
+retain those frame assignments whose states at $2,3$ it accepts, and
+apply $M$ at both remaining ends. For orders $4,6,8,10,12,14$ we obtain
+respectively $3,12,93,897,10182,131520$ eligible outputs, with isomorphic
+duplicates possible. All $142707\cdot131=18694617$ results contain
+a listed matrix of the correct flag.
+
+\hd{Other operations.}
+For a diamond first combine the two arms at $x$ into the relation
+$F(s,t,r)=\bigvee_{(i,j,h)\in\W}A(i,s)B(j,t)M(h,r)$.
+Here $s,t$ are states at $u,v$ and $r$ is external. Use the same rule
+at $y$. Keep smaller relations only when the flag and the triangle rule
+allow the substitution. Join the two sides through words at $u,v$ and
+the central edge. The final round retains 4676 arm relations and tests
+1443392356 combinations without a new record. The other operations
+also stabilize. There are 73 Tait and 58 non-Tait records. The detailed
+calculations are in \file{closure/diamond.md} and \file{closure/seeds.md}.
+
+Induction on construction now gives the first assertion. Group a ring
+into two nonempty series pieces. For every pair of representatives with
+a non-Tait member, $I_1 M I_2 M$ has a diagonal entry. Its Boolean trace
+is that of $I_1 E_2$ and also that of $I_2 E_1$. Thus either exterior
+relation can be enlarged in turn. The flag and bridge rules prove the
+remaining assertions.
+\end{proof}
+
+
+\newpage
+\section{Every edge replaced by a small piece}\label{allseed}
+The next theorem imposes a size bound on individual insertions but
+no tests on their relative placement. This section uses a different
+table, \file{fullseeds/seed218.txt}, and only its row numbers.
+
+\begin{thm}\label{allpieces}
+Replace every edge of an arbitrary finite simple cubic graph by a
+nonempty piece of order at most 18. The resulting graph has $\pk_5$.
+The pieces and their orientations may be chosen independently.
+\end{thm}
+\begin{proof}
+By Section~\ref{ringsec} and its seed enumeration it suffices to use the
+109 oriented seed representatives and their reversals. Their exterior
+matrices are recomputed by \file{fullseeds/export.cpp}. Under inclusion
+there are 27 minimal matrices if we ignore flags. On each edge pick a
+contained one and its transpose for the reverse direction. The special
+rows are 81, 83, 84, 99 and 100. All others among the 27 are called
+ordinary. Rows 25, 33 and 81 are symmetric, while 83 and 99 have
+transposes 84 and 100 respectively. A row read at a vertex points
+\emph{away} from that vertex.
+
+\hd{Offers.}
+Let $W$ be all 22 states, $Q=[1,20]$ the mixed states, and $Q_c$ the
+members of $Q$ with bit $c$. Use the following masks in the convention
+of Section~\ref{factors}.
+\begin{align*}
+ T&=3995577,&F&=2156289,& U_0&=4194233,&U_1&=3995647,\\
+ D_1&=2096897,&D_2&=2148351,&D_3&=4193793,&D_4&=4192317.
+\end{align*}
+Write $\mathcal L=\{Q,T,F,D_1,D_2,D_3,D_4\}$. When an incidence
+has a prescribed set of possible states we call the set its offer.
+A product of two offers contained in the edge relation permits
+independent choices. The following entries are checked by
+\file{fullseeds/check.py}.
+\begin{itemize}
+\item Starting an ordinary edge at 0 offers a $D_i$ at the other end,
+except that row 33 offers $Q$ and rows 55 and 127 offer $Q\cup\{21\}$.
+\item Rows 81, 99 and 100 allow $Q\times Q$ and $(0,0)$. Row 83 allows
+$T\times Q$, $F\times W$ and $U_c\times Q_c$ for $c=0,1$.
+\item Starting a row 81, 84 or 99 at 0 offers $F$. Starting row 100
+at 0 offers $D_3$.
+\end{itemize}
+
+\hd{Local tests.}
+For paths and cycles of ordinary edges with free offers from
+$\mathcal L$, use the following six facts. At an endpoint its two
+offers form an unordered pair. Unless explicitly enlarged, every offer
+can be restricted to the indicated set.
+\begin{enumerate}
+\item An isolated vertex is feasible except possibly for $Q,F,F$.
+\item A path of order at least two is feasible if an endpoint pair
+lies outside $(F,F),(Q,T),(Q,F)$.
+\end{enumerate}
+
+\newpage
+\noindent\textbf{Local tests continued.}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item A starting pair $(U_c,Q)$ suffices with any ordinary offers
+elsewhere. If a path starts with $(F,Q)$ and ends with $(F,Q)$ or
+$(T,Q)$, enlarging a single $Q$ anywhere to $W$ suffices.
+\item Fix all internal edges and interior offers. If four $F$ offers
+at the ends fail, every other assignment of $F,T,Q$ to these same four
+positions succeeds.
+\item Every cycle of length at least three works unless all offers are
+$Q$ and all edges are row 25.
+\item On a cycle of row 25, saturate any nonempty subset of its vertices
+independently at 0 or 21, leaving $Q$ on the others. This is feasible.
+\end{enumerate}
+For verification use the path recursion of Section~\ref{paths}.
+Start at $O(a,b)$, replace $S$ by $O(R[S],p)$ for each ordinary $R$ and
+offer $p\in\mathcal L$, and test joins to the last endpoint. Close under
+these transitions until no set is new. Test 3 handles $W$ separately at
+the first end, in the interior and at the far end. Test 4 propagates
+all six starting pairs together on the same path, giving 340 reachable
+tuples. For test 5 rotate a step different from $(Q,25)$ to the last
+position. Use the minimal products of Section~\ref{factors} for the
+preceding steps. The successive family sizes are $69,61,74,64,58,56$.
+For test 6 start with the row of either saturated state in matrix $R_{25}$
+and iterate $S\mapsto R_{25}[O(S,Q)]$. Every set up to repetition
+contains both saturated states, so all gaps between prescriptions work.
+
+\hd{Separating exceptional cycles.}
+In the graph consisting of row-25 edges list those components which
+are cycles and whose third incidences all read $33,81,84,99$ or $100$.
+While a listed cycle has a vertex $v$ with an edge of row 33 leaving
+the union of the currently listed cycles, select $v$ and remove that
+cycle from the list. The selected vertices are independent. The third
+edge of an earlier choice already missed all later cycles, and its two
+other neighbors belong to its own cycle. No selection meets a special edge.
+
+Call the cycles still listed protected. All their row-33 edges stay
+within their union. Extend the selections to a maximal independent set
+among vertices outside the protected cycles meeting no special edge.
+Give this set the word $(0,0,0)$ and supply the offers above to its
+neighbors. Set the protected cycles aside and remove the special edges,
+using the default rectangles $Q\times Q$ for 81 and 99, and $T\times Q$
+for 83, in the stated orders. Every remaining vertex lost a special edge
+or a neighbor in the independent set. Hence the remaining graph consists
+of paths and cycles, called the exterior components.
+
+\newpage
+\hd{Coordinating the protected cycles.}
+Each protected cycle needs at least one saturation at 0, with $Q$ at all
+remaining vertices. For a special edge between two protected vertices
+prescribe both. Only 81 and 99 or its reverse can occur there. For row
+100 from a protected vertex to the exterior, prescribe that vertex
+and give $D_3$ to the exterior end. Every row-33 edge between protected
+vertices, including a chord, will have exactly one end prescribed.
+For a remaining edge from a protected vertex to the exterior the row
+read on the protected side is 81, 84 or 99. We may prescribe that vertex
+and offer $F$ outside, or leave both default offers in place.
+
+Make these choices by a capacitated matching. Each row-33 edge is one
+group of capacity one. For the optional exterior incidences just
+described, make one group per isolated vertex, one per individual
+interior path or cycle incidence, and one for both ends together of
+each nontrivial path. Each group has capacity one, except that a path
+with four optional endpoint incidences gets capacity two. Any $s$
+protected cycles still needing a prescription have at least $3s$
+incidences to these groups. Each group accounts for at most three times
+its capacity. Hall's theorem with repeated slots therefore assigns each
+needy cycle an incident slot. Use the corresponding prescription,
+choosing either end of every unused row-33 edge.
+
+This fixes all interior offers. On a path with four optional endpoint
+incidences try offering $F$ on all four. If that fails, retain only the
+at most two selected prescriptions there. Test 4 guarantees success.
+Extra prescriptions affect no other exterior component. Solve the
+protected cycles by test 6.
+
+\hd{Finishing the paths.}
+Test 1 handles isolated vertices, which have at most one $F$. For a
+cycle exceptional in test 5, use 21 from row 55 or 127 if available and
+apply test 6. Otherwise each third incidence reads $33,81,84,99$ or
+$100$, so the cycle was on the original list. It would be protected or
+would meet a selected vertex, both impossible.
+
+Each remaining path has at most one $F$ at its ends. After test 2 every
+unsettled path has an end $(T,Q)$ and the other end $(T,Q)$ or $(F,Q)$.
+Choose one such $T$ and point along its row-83 edge to its $Q$ target.
+For a solved target, including a protected vertex, its bit $c$ allows
+the source offer $U_c$.
+Use test 3 and repeat. If paths remain, the directed choices contain a
+cycle, possibly a loop. On its chosen edges replace $T\times Q$ by
+$F\times W$. Each participating path changes one $T$ to $F$ and
+enlarges a different $Q$ to $W$. Test 3 now solves all of them.
+Repeat to exhaustion. All changes respect the selected relations, giving
+the desired extensions.
+\end{proof}
+
+\newpage
+\section{A cut criterion without a core decomposition}\label{cuts}
+The next result is independent of the finite list. It requires no particular decomposition at two-edge cuts.
+
+\begin{thm}\label{oneside}
+Let $A,B$ partition a connected simple cubic graph. Suppose $A$ is
+independent and $G[B]$ consists of a nonempty matching $F$ and isolated
+vertices. If $H=G-V(F)$ is connected and bridgeless with at least two
+vertices, the graph has $\pk_2$ with saturated set exactly $A$.
+\end{thm}
+\begin{proof}
+Use one bit $x_a$ for all edges incident with $a\in A$. For each edge of
+$F$ impose odd parity on the four contacts in $A$ of its ends. They are
+distinct across all positions since $H$ has minimum degree at least two.
+The rows are independent. If the four bits have weight one, put 1 on the
+matching edge, otherwise put 0. The end sums are 1 and 2. At each
+remaining $B$ vertex require a nonconstant triple of neighbor bits.
+
+We claim one pair difference can be chosen per triple, all independent
+modulo the parity rows. For a subset $I$ of triples form the graph on
+$A\cup I$ with all edges between these sets, retaining isolated vertices.
+For a component $C$ put $p=|C\cap A|$, $s=|C\cap I|$, $r=p-s$.
+Its boundary has size $3r>0$. The span of all available differences
+on $C$ is the even-sum space on its $p$ variables, by connectivity.
+Let $D$ be the space of combinations of the parity rows summing to
+zero on each component. The loss of rank on taking the quotient is
+$d=\dim D$. Select $d$ coordinates on $F$ whose restrictions form a
+basis of $D^*$ and mark all four contacts of each selected edge.
+
+At most $4(r-1)$ marks occur in $C$. For $r\ge4$ use $3r\le4(r-1)$.
+For $r=3$, nine marks would give an odd multiset of basis functionals
+summing to zero. For $r\le2$, at least two boundary edges remain in $H$.
+Indeed $C$ cannot be all of $H$ since the full boundary has size
+$4|F|\ge12$, a positive multiple of three. A single remaining edge
+would be a bridge. Hence $r=2$ gives at most four marks. For $r=1$
+there is at most one contact, whose coordinate vanishes on $D$ and so
+cannot be selected. Summing gives
+\[
+                 d\le\sum_C(r_C-1),\qquad
+                 \sum_C(p_C-1)-d\ge |I|.
+\]
+This is the independent representative criterion for vectors. For
+completeness, if a proper nonempty subfamily attains equality, solve it
+by induction and take the quotient by its span. The remaining inequalities
+follow by adjoining that subfamily. If none is tight, select any nonzero
+first vector and quotient by it, losing at most one dimension in every
+remaining inequality. The one-family case is immediate.
+Setting the selected differences to one together with the parity rows
+is therefore consistent. The resulting labeling has the claimed sums.
+\end{proof}
+
+\newpage
+\section{Reproducibility and limits}\label{checks}
+\hd{The finite obstruction.}
+In the formula for $G_{138}$ use a variable per edge and five per vertex,
+four for its possible sums and one for saturation. Every bit triple
+implies its actual sum indicator and the correct value of the saturation
+bit. Forbid a common sum indicator across an edge. No additional
+at-most-one clauses on the indicators are needed since a real solution
+can set just the true indicators. Require a saturated vertex in every
+closed neighborhood, excluding mixed degree three, and on every simple
+four-vertex path and every shorter cycle. This is equivalent to $\pk_3$.
+The program regenerates the formula, compares it with
+\file{G138P3.cnf}, and verifies each clause of \file{G138P3.rup} by unit
+propagation after negating that clause. The last clause is empty.
+
+\hd{A separate Petersen calculation.}
+In the Petersen core designate any five edges. At each designated
+position allow either the direct edge or any member of $\Class$.
+At the remaining ten positions require the direct relation restricted
+as follows, or any superset of it. On a mixed--mixed edge the end seeing
+its minority bit must have capacity at least three. This leaves 68
+ordered pairs, all available on a direct edge.
+
+For these substitutions $\pk_5$ holds. Indeed, permutations of the five
+symbols in the disjoint-pair model of the Petersen graph reduce the
+3003 choices to 37 orbits. The restricted relation is symmetric and the table
+is closed under transposition, so reversal is harmless. Each of 14602 templates gives ten legal
+vertex words and passes the restricted test on the ten ordinary edges.
+At each designated position record which of the 132 choices accept
+the two states. The five sets give a Cartesian product. To verify cover,
+intersect the surviving template set successively with the acceptance
+sets at the next position, branching over all choices. A smaller
+intersection suffices to certify a larger one. Every final intersection
+is nonempty. The two verifiers in \file{petersen/} implement this
+calculation with different recursion rules.
+
+\hd{Running the checks.}
+Use \file{python -B verify.py} in the archive with Python 3.10 or newer
+and a C++20 compiler. The default checks use the supplied table.
+Add \file{--full} to regenerate the seeds, composition tests and frames.
+The optional \file{--twenty} runs a separate criterion for induced
+matchings of the Petersen graph. It does not enlarge the seed range of
+Theorem~\ref{ring}.
+
+\hd{What remains open.}
+Theorems~\ref{partial} and~\ref{orient} do not cover arbitrary mixtures
+of the 131 records. Theorem~\ref{allpieces} only uses the small pieces, and we do not have
+a covering theorem for all possible pieces. In particular, a core with only direct edges
+has no general reduction to these tests. The five-vertex assertion for
+all triangle-free snarks and Conjecture~2 of~\cite{BL} remain unresolved
+in this work. The arguments, programs and writing used AI assistance
+and have not undergone external peer review.
+
+\begin{thebibliography}{1}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\end{thebibliography}
+\end{document}

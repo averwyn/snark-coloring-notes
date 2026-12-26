@@ -1,0 +1,295 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Small cuts and locally irregular binary labels}
+\hypersetup{pdftitle={Small cuts in a width-six order and locally irregular binary labels}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Small cuts in a width-six order and locally\\[4pt]
+irregular binary labels\par}
+\medskip{\small Supplementary research note}
+\end{center}
+We give a sufficient condition for the existence of a locally
+irregular two-colouring in the setting of
+\href{https://arxiv.org/abs/2612.37965}{Botler and Lomenha, Conjecture~2}.
+A snark here is a simple connected bridgeless cubic graph without
+a proper three-edge-colouring.
+
+A graph has cutwidth at most \(w\) if its vertices can be put in a linear
+order such that at most \(w\) edges cross any gap. For a cubic graph let
+\(d(v)\) count incident edges labelled 1. Call a labelling by bits \emph{good}
+when \(d(u)\ne d(v)\) on each edge. The degrees in the zero class are
+\(3-d(v)\), so these are exactly the locally irregular two-colourings.
+
+\section{Claim and scope}
+
+\begin{thm}[Computer-assisted] Let \(G\) be a finite connected simple
+bridgeless triangle-free cubic graph. Suppose some vertex order has
+all gaps of size at most six and no more than nine consecutive gaps
+of size greater than three. Then \(G\) has a good labelling or a
+proper three-edge-colouring (a Tait colouring), possibly both.
+Separately, if \(G\) has cutwidth at most five then it always has a
+Tait colouring. The latter claim has no restriction on runs of gaps.
+\end{thm}
+
+Thus the first assertion gives a good labelling on every triangle-free
+snark admitting the specified order, with no restriction on its size or
+bipartite index. The unrestricted width-six computation has not been
+certified. A separate hand argument below resolves the case of
+cyclic edge connectivity at least five for the full width-six class.
+
+\section{Normalising an order}
+
+For \(w=5,6\) take an order of width at most \(w\) minimising the sum
+of all its gap sizes, imposing the consecutive-gap bound when applicable.
+The exchanges below never increase any individual gap size, so they
+preserve that bound. A vertex with \(r\) earlier neighbours changes
+the gap size by \(3-2r\). Every non-end gap has at least two crossing
+edges by bridgelessness.
+
+Suppose a vertex \(v\) other than the first has no earlier neighbour.
+Let \(t\) be the preceding gap size. Then \(2\le t\le3\). If the next
+vertex \(x\) is not adjacent to \(v\), move \(v\) to just after \(x\).
+This strictly decreases the sum unless \(x\) also has no earlier
+neighbour, which would give a gap of size at least eight. If \(x\) is
+adjacent to \(v\) and has another earlier neighbour, the same swap
+strictly decreases the sum. Thus \(x\) sees only \(v\) among its
+predecessors. We must have \(t=2\), \(w=6\), and the two next gaps have
+sizes five and six. A further vertex \(y\) exists and must have at least
+two earlier neighbours. It cannot be joined to both \(v,x\), because
+they are adjacent and triangles are forbidden. Move \(y\) immediately
+before \(v,x\). Its earlier neighbours now include at least one vertex,
+so the two intermediate gaps have sizes at most three and six. All
+other gaps stay fixed. This contradicts minimality. Reversing the order
+gives the analogous result at the right end.
+
+Thus every internal vertex has one or two earlier neighbours. Call these
+steps a growth and a contraction. The first vertex creates three free
+legs. A growth consumes one leg and creates two. A contraction consumes
+two legs and creates one. The last vertex consumes three. At a peak
+of size \(w\), a growth is immediately followed by a contraction. The
+two new vertices are joined since otherwise interchanging them decreases
+the gap sum. They use two distinct old endpoints since a common endpoint
+would give a triangle. Thus a visit from \(w-1\) to \(w\) and back can
+be treated as one operation on an unordered pair of old legs. Switching
+which leg goes first merely exchanges the two new legs.
+
+\section{Finite induction}
+
+A prefix has \(k\) free legs ordered arbitrarily. Record the following
+four relations on this ordered boundary.
+
+\begin{enumerate}
+\item \(A\) contains pairs of legs incident with the same prefix vertex.
+\item \(B\) contains pairs whose prefix vertices are equal or adjacent.
+\item \(T\subseteq\{0,1,2\}^k\) contains the possible Tait colours on the
+   legs, using all three colours at each prefix vertex.
+\item \(E\subseteq\{0,\ldots,5\}^k\) contains \emph{exterior tests}. A leg
+   with bit \(c\) and sum \(s\) of the other two bits at one end has
+   state \(q=3c+s\). A test word specifies these states at the
+   \emph{future} ends. It belongs to \(E\) if the prefix has a labelling
+   that passes every internal comparison and each leg comparison, with
+   the prescribed bits on the legs. Two end states pass a comparison
+   exactly when their integer quotients by three coincide and their
+   remainders differ. Tests may be specified independently.
+\end{enumerate}
+
+These relations update exactly. When two or three legs are consumed at
+a single new vertex, no consumed pair may be in \(B\). This is precisely
+the rule excluding a parallel edge or a triangle at that vertex. Old
+relations \(A,B\) restrict to the untouched legs. New legs share their
+vertex, and each new leg is blocked with precisely those untouched old
+legs that shared an endpoint with a consumed leg.
+
+For \(T\), try all six permutations of the colours at a new vertex.
+On consumed legs test membership in the previous table, leaving
+untouched coordinates as they were. Record the remaining colours on
+the new legs. For \(E\), try all eight incident bit patterns at that
+vertex. Feed its end states directly to the previous table on consumed
+coordinates. For each new leg record all future states passing the
+comparison against the new vertex. This gives precisely all possible
+extensions because the new constraints meet the old prefix solely at
+the consumed legs.
+
+In the run-bounded version keep a counter \(h\) for the number of
+consecutive gaps larger than three so far at the end of this prefix.
+It resets to zero at any gap of size at most three. Each growth or
+contraction updates \(h\) separately, including inside a peak. From
+gap size \(k\ge4\), at least \(k-4\) more high gaps are needed before
+returning to three. Hence \(h+k-4\le L\) is necessary for a run limit
+\(L\). A growth from such a gap, or a two-step peak, increases
+\(h+k\) by two, so it can be omitted if \(h+k-2>L\).
+
+Call one record \emph{harder} than a second of the same arity when a single
+permutation of the legs makes all four relations of the first subsets
+of those of the second, and its counter, if used, is no larger.
+Every permitted next step for the second is
+permitted for the first, since its blocking relation is smaller. Each
+update preserves the four inclusions. This also holds for a two-step
+peak, up to exchanging its two new legs. In particular, if both colour
+tables are empty after closing the second record, they are empty after
+the same closure of the first.
+
+Start with the one-vertex prefix. Store a record if no harder record
+has already been stored. For each stored record process every permitted
+growth, contraction, peak and final closure, keeping the gap sizes from
+two through \(w\). There are finitely many possible records. When the
+queue empties every normalised prefix has a harder stored record by
+induction on its operations (a peak counts as one operation). The
+verifier checks each possible closing step. At zero legs a nonempty
+table contains just the empty word. If no closure has two empty tables,
+the first assertion follows. If no closure has empty \(T\), the second
+assertion follows for that width by the same induction.
+
+\section{Reproducing the finite check}
+
+Compile \texttt{cutwidth6.cpp} and \texttt{gap.cpp} with a C++20 compiler. No graph
+catalogues or third-party libraries are used.
+
+\begin{verbatim}
+g++ -O3 -std=c++20 cutwidth6.cpp -o cutwidth6
+./cutwidth6 5
+g++ -O3 -std=c++20 gap.cpp -o gap
+./gap 6 7
+./gap 6 9
+\end{verbatim}
+
+The inverted index searches for a harder record using absent tuples.
+It may omit complement-redundant tuples and skip some permutations.
+Before discarding any record, \texttt{State::audit} explicitly checks \emph{all}
+entries of the four tables under the proposed permutation, including
+both complements. A missed opportunity to discard a record only adds
+work. The index has no power to discard without this check.
+
+The counts below measure records and calls in the induction.
+
+\begin{center}\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrr}\toprule
+Width, limit & Stored & Calls & Inclusions & Closures & Binary only & Tait only & Both & Neither \\\midrule
+5 & 1,110 & 11,421 & 10,275 & 36 & 0 & 1 & 35 & 0 \\
+6, \(L=7\) & 12,615 & 115,058 & 102,359 & 84 & 54 & 1 & 29 & 0 \\
+6, \(L=9\) & 76,794 & 779,313 & 702,346 & 173 & 85 & 5 & 83 & 0 \\
+\bottomrule\end{tabular}
+\end{center}
+
+The completed runs are recorded in width5.txt, gap7.log and gap9.log.
+All unrestricted width-six searches were stopped without reaching the
+end of the queue. They provide no additional theorem here.
+
+\section{Why width six already includes large-index snarks}
+
+Take \(k\ge2\) disjoint Petersen graphs. In copy \(i\) delete a spoke
+\(x_i y_i\) between its two disjoint five-cycles and add
+\(y_i x_{i+1}\), with indices modulo \(k\). This is a simple
+triangle-free connected cubic graph. Each remaining spoke belongs to a
+cycle through another surviving spoke, the two five-cycles persist,
+and the new links belong to a cycle through all copies. A Tait colouring
+would have equal colours on both links of every copy, because every
+perfect matching crosses an even vertex set evenly. Restoring a spoke
+would then Tait-colour the Petersen graph. For completeness, a perfect
+matching of the Petersen graph has one, three or five spokes. Three
+would leave the same pair of indices adjacent in the outer cycle and
+in the inner star, which is impossible. Five leaves both five-cycles in
+its complement. With a single spoke, rotation puts it at 0 and forces
+both remaining matchings on the two four-vertex paths. The complement
+contains the five-cycle \(0,1,1',4',4,0\) with prime labels on the inner
+cycle (inner steps are of size two). Thus no matching has an even
+complement as a Tait colouring would require.
+
+Order copies consecutively. Within each copy walk around the first
+five-cycle starting at \(x_i\), then around the other five-cycle ending
+at \(y_i\). At every internal gap of a copy exactly one new link crosses,
+replacing the deleted spoke. Its gap sizes are those of the intact
+Petersen graph, namely \(3,4,5,6,5,6,5,4,3\). Gaps between copies have
+size two. Runs of gaps above three have length at most seven.
+The \(2k\) disjoint five-cycles give bipartite index at least
+\(2k\). Thus the theorem includes triangle-free snarks of unbounded
+bipartite index.
+
+\section{An exact description at cyclic edge connectivity five}
+
+\begin{prop} Among triangle-free snarks
+with no cut of fewer than five edges separating two subgraphs containing
+cycles, the Petersen graph is the only graph of cutwidth at most six.
+\end{prop}
+\begin{proof}
+For an induced forest of \(m>0\) vertices with \(c\) components in a
+cubic graph, the boundary has size \(m+2c\). Consequently a four-cycle
+would leave a forest on at most two vertices, as its boundary has size
+four. The resulting triangle-free cubic graph on at most six vertices
+can only be \(K_{3,3}\), which has a Tait colouring. Indeed, the
+neighbours of any vertex are independent and each needs two more
+neighbours. Thus our graph has girth at least five and at least ten
+vertices by counting vertices within distance two of any vertex.
+
+Take the normalised order proved above. At every gap with at least five
+vertices on each side, neither side can be a forest. The gap size is
+therefore five or six and has the parity of the number of preceding
+vertices. The first and last five vertices each induce a five-cycle.
+The intervening vertices come in pairs, each giving a peak from five to
+six and back. Each such pair is a rung with one leg entering and one
+leg leaving at each of its endpoints.
+
+In any Tait colouring of a five-leg prefix every colour occurs an odd
+number of times on the boundary, by counting incidences of that colour.
+Thus the counts are \(3,1,1\). Encode a boundary word by the unordered
+pair of positions of its two rare colours. A realisable pair permits
+every assignment of the three colour names by permutation. An initial
+five-cycle permits exactly its five adjacent pairs. To see this, let
+three legs have colour A. At their vertices both cycle edges must
+avoid A. At the two remaining vertices one cycle edge must have colour A,
+so those two vertices must be adjacent. Conversely give their common
+edge colour A, alternate the other two colours along the remaining
+four-edge path, and give each leg the missing colour.
+
+Consider a rung using positions \(i,j\). Exchange the names of its two
+output positions. A rare pair meeting \(\{i,j\}\) has distinct input
+colours there. The rung edge must take the third colour, so this pair
+is unchanged after the exchange. A rare pair disjoint from \(\{i,j\}\)
+is one of three pairs on the remaining three positions. Both inputs
+at the rung have the frequent colour. Both outputs may have either
+one of the two other colours, provided they agree. Hence that rare pair
+can be replaced by either of the other two pairs among the three
+remaining positions. The count of allowed pairs there changes as
+\[
+        0\longmapsto 0,\qquad 1\longmapsto 2,\qquad
+        2\longmapsto 3,\qquad 3\longmapsto 3 .
+\]
+No rung decreases the total count. At the first rung the three positions
+induce either one or two edges of the initial five-cycle, so the total
+increases from five to six. The final five-cycle allows five of the ten
+pairs, which must meet a set of at least six. This gives a Tait colouring,
+a contradiction. If there is no rung, the two sets of five adjacent
+pairs must be disjoint. The two cycles on the common set of matched
+positions are then complementary, giving exactly the Petersen graph.
+
+Conversely, in the Petersen graph any two disjoint cycles have length
+five each, and neither can have a chord. Their boundary has size five.
+The preceding argument on perfect matchings excludes a Tait colouring,
+and the two-cycle order has width six as above. \end{proof}
+
+This is a proof for bounded cutwidth. The unrestricted conjecture remains open here.
+
+\hd{Status.} The finite induction and the accompanying programs
+were developed with AI assistance. External review is pending.
+\end{document}

@@ -1,0 +1,57 @@
+C order 14 girth 5 normalized assignments 20 profiles 6
+000/000(2) 000/130(2) 012/014(4) 012/124(4) 014/012(4) 014/122(4)
+U order 28 girth 4 normalized assignments 416 profiles 7
+000/000(32) 000/130(64) 011/011(64) 011/121(64) 013-013(32) 013-113(80) 023-123(80)
+A order 16 girth 5 normalized assignments 52 profiles 23
+000/014(2) 000/124(2) 011/012(2) 011/022(2) 011/112(2) 011/122(2) 012/011(2) 012/012(4) 012/014(2) 012/022(2) 012/121(2) 012/124(4) 014/000(2) 014/012(2) 014/022(2) 014/112(2) 014/122(4) 014/130(2) 022/011(2) 022/012(2) 022/014(2) 022/121(2) 022/124(2)
+B order 16 girth 5 normalized assignments 16 profiles 5
+000/013(4) 012-022(2) 012-122(4) 013/000(4) 022-012(2)
+P order 10 girth 5 normalized assignments 24 profiles 8
+000/012(6) 000/022(2) 011/021(2) 011/111(2) 012/000(6) 021/011(2) 021/121(2) 022/000(2)
+F order 38 girth 4 normalized assignments 640 profiles 5
+011/011(128) 011/121(128) 013-013(128) 013-113(128) 023-123(128)
+graph 56 simple, connected, cubic, bridgeless, girth 4
+graph 80 simple, connected, cubic, bridgeless, girth 4
+graph 202 simple, connected, cubic, bridgeless, girth 5
+graph 414 simple, connected, cubic, bridgeless, girth 5
+C 20 [('000/000', 2), ('000/130', 2), ('012/014', 4), ('012/124', 4), ('014/012', 4), ('014/122', 4)]
+W 12 [('000/000', 4), ('000/122', 4), ('012/130', 4)]
+Z with W 96 [('011/021', 16), ('011/111', 16), ('013/013', 24), ('021/011', 16), ('021/121', 16), ('023/023', 8)]
+U 416 [('000/000', 32), ('000/130', 64), ('011/011', 64), ('011/121', 64), ('013-013', 32), ('013-113', 80), ('023-123', 80)]
+P5 witness, order 56 000000000111101111010100010001001101111110010101010011100011100011000110011010111000
+short 2 84 mixed component orders and multiplicities [(1, 6), (2, 13), (3, 2), (4, 2), (5, 1)]
+  part 0 order 28 ports 26 27 021/021
+  part 28 order 28 ports 0 15 012/000
+  part 56 order 28 ports 0 15 012/000
+P5 witness, order 80 010010010111111000001011010001011111111001111100011100010111001100100110011110010011000001101010010100110110011000011011
+ring 1 106 mixed component orders and multiplicities [(1, 2), (2, 22), (3, 2), (4, 2), (5, 1)]
+  part 0 order 38 ports 0 1 011/011
+  part 38 order 16 ports 0 1 022-012
+  part 54 order 10 ports 0 1 022/000
+  part 64 order 16 ports 0 1 022-012
+  part 80 order 10 ports 0 1 022/000
+  part 90 order 16 ports 0 1 012-022
+P5 witness, order 202 011011100011100001101101011111010111000110011010111000100111000010010111011010010111000000111110100001101011010111000010001101111011010010000000011011011110000001001100100011011011110110100100000000111000111100000010101000111100000010011001000111000000010010110111111110011011001100001101111001010110011
+longring 2 212 mixed component orders and multiplicities [(1, 8), (2, 33), (3, 4), (4, 10), (5, 1)]
+  part 0 order 96 ports 0 1 125/123
+  part 96 order 96 ports 0 1 130/122
+  part 192 order 10 ports 0 1 130/112
+  part 202 order 10 ports 0 1 130/112
+chain sizes [1, 1] checked, exactly 2 five-vertex paths
+chain sizes [1, 3, 2] checked, exactly 3 five-vertex paths
+chain sizes [2, 4, 1, 3] checked, exactly 4 five-vertex paths
+chain sizes [1, 1, 1, 1, 1, 1, 1, 1, 1, 1] checked, exactly 10 five-vertex paths
+G56-tait 840 clauses, DIMACS matches
+G56-p4 1834 clauses, DIMACS matches
+G80-tait 1200 clauses, DIMACS matches
+G80-p4 2610 clauses, DIMACS matches
+G202-tait 3030 clauses, DIMACS matches
+G202-p4 6702 clauses, DIMACS matches
+UNSAT checked: 364 variables, 1834 clauses, 6218 RUP additions through empty clause
+UNSAT checked: 252 variables, 840 clauses, 285 RUP additions through empty clause
+UNSAT checked: 520 variables, 2610 clauses, 12249 RUP additions through empty clause
+UNSAT checked: 360 variables, 1200 clauses, 42 RUP additions through empty clause
+UNSAT checked: 1313 variables, 6702 clauses, 38064 RUP additions through empty clause
+UNSAT checked: 909 variables, 3030 clauses, 28 RUP additions through empty clause
+Invalid proof rejected.
+All checks passed.

@@ -1,0 +1,13 @@
+K signature 0, normalized sets 1
+K signature 14, normalized sets 13
+K signature 15, normalized sets 2211
+K total 131072, normalized 2225, solver calls 28920
+C signature 9, normalized sets 1
+C signature 11, normalized sets 4
+C signature 13, normalized sets 4
+C signature 15, normalized sets 8041
+C total 1048576, normalized 8050, solver calls 104642
+All checks passed.
+profiles.txt permutations and P propagation 131 three supported 124 free permutation 53 three free 31
+seed218.txt permutations and P propagation 218 three supported 214 free permutation 188 three free 154
+a14.txt permutations and P propagation 134 three supported 130 free permutation 108 three free 78

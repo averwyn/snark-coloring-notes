@@ -1,0 +1,13 @@
+Rebuilt 67 seed records through order 14 and their two orientations.
+Re-exported all 218 orientations, checking the Tait flags.
+Uncovered rows of seed218, all Tait: [3, 4, 25, 26, 139, 140]
+All 134 oriented records contain one of 18 representatives or three rectangles. Checked the six ordinary masks.
+Verified a sufficient parity for 189 endpoint types.
+Verified isolated triples and 119 reachable path states.
+Cycle antichains 1 [48, 6, 84, 0]
+Cycle antichains 2 [366, 131, 395, 207]
+Cycle antichains 3 [491, 507, 319, 417]
+Cycle antichains 4 [561, 796, 343, 545]
+Cycle antichains 5 [575, 880, 343, 587]
+Cycle antichains 6 [575, 930, 343, 587]
+All matching checks passed.

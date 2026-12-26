@@ -1,0 +1,7 @@
+4 leaves 3 valid 3
+6 leaves 12 valid 12
+8 leaves 93 valid 93
+10 leaves 898 valid 897
+12 leaves 10231 valid 10182
+14 leaves 132108 valid 131520
+Verified 142707 frames and 18694617 substitutions.

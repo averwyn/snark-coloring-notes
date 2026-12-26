@@ -1,0 +1,6 @@
+block 26 match [(3, 8), (22, 23), (24, 25)] rows [] backbone 20
+block 22 match [(16, 17), (18, 19), (20, 21)] rows [3, 6, 5] backbone 13
+block 20 match [(14, 15), (16, 17), (18, 19)] rows [3, 6, 7] backbone 11
+base non-Tait proof checked on 56 perfect matchings
+splice 46 3-edge-connected, girth five, backbone 31
+splice 44 3-edge-connected, girth five, backbone 29

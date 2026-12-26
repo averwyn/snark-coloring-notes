@@ -1,0 +1,23 @@
+Full rerun of seed5.cpp, export.cpp and check.py
+Build flags: g++ -O3 -std=c++20
+seed5 18
+4 leaves 0 valid 0 hard 0 kept 0 seconds 8.37e-05
+6 leaves 1 valid 1 hard 0 kept 1 seconds 0.0001983
+8 leaves 5 valid 5 hard 0 kept 4 seconds 0.0001373
+10 leaves 38 valid 38 hard 1 kept 23 seconds 0.0016363
+12 leaves 383 valid 382 hard 2 kept 49 seconds 0.0251556
+14 leaves 4700 valid 4685 hard 17 kept 67 seconds 0.369699
+16 leaves 65802 valid 65637 hard 163 kept 84 seconds 7.9017
+18 leaves 1034896 valid 1032945 hard 1729 kept 109 seconds 207.069
+
+Seed lines equal, in order: 109 of 109
+Exterior rows equal, in order: 218 of 218
+check.py on the regenerated exterior table:
+218 oriented seed rows, 27 minimal rows, 22 ordinary rows
+Verified anchor offers and special rectangles.
+Path frontier counts 49 40 39 81 48
+Four-port path test checked 340 synchronized frontiers.
+Cycle transfer antichains [69, 61, 74, 64, 58, 56]
+Saturated gap from 0 closed in 3 steps.
+Saturated gap from 21 closed in 3 steps.
+All checks passed.

@@ -1,0 +1,5 @@
+Link sizes [80, 236, 324, 484, 484]
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 2095166, 2033662]
+Closed prefix states 17 endpoint tests 2499
+Circuit steps 6 closed products 22
+All local changes verified.

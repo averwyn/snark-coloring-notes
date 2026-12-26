@@ -1,0 +1,5 @@
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+Leaf arrivals PP, PQ and QQ: [4194303, 3729201, 4126653]
+Forced set at each center of the four-PQ-leaf obstruction: [0, 21]
+Verified 40 paired templates and the two special repairs.
+All local checks passed.

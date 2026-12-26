@@ -1,0 +1,6 @@
+profiles.txt 131 rows send U to a superset of T
+seed218.txt 218 rows send U to a superset of T
+a14.txt 134 rows send U to a superset of T
+Ordered representatives 6110 P,P output counts {4126653: 1, 4194303: 6109}
+Ordinary pairs 97760 pairs with Q 12220
+All bank checks passed.

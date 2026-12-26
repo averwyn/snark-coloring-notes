@@ -1,0 +1,17 @@
+The 40-vertex piece has 204 exterior pairs and contains no previous row.
+Initial inclusions 61952, non-Tait pairs 22704
+Ports 6 order 6 leaves 60 valid 60 checked 8 non-Tait 0 cumulative inclusions 306952
+Ports 6 order 8 leaves 1230 valid 1230 checked 105 non-Tait 0 cumulative inclusions 3522577
+Ports 4 order 4 leaves 3 valid 3 checked 3 non-Tait 0 cumulative inclusions 3523102
+Ports 4 order 6 leaves 12 valid 12 checked 12 non-Tait 0 cumulative inclusions 3525202
+Ports 4 order 8 leaves 93 valid 93 checked 93 non-Tait 0 cumulative inclusions 3541477
+Ports 4 order 10 leaves 898 valid 897 checked 897 non-Tait 5 cumulative inclusions 3698452
+Ports 4 order 12 leaves 10231 valid 10182 checked 10182 non-Tait 46 cumulative inclusions 5480302
+Ports 2 order 4 leaves 0 valid 0 checked 0 non-Tait 0 cumulative inclusions 5480302
+Ports 2 order 6 leaves 1 valid 1 checked 1 non-Tait 0 cumulative inclusions 5480303
+Ports 2 order 8 leaves 5 valid 5 checked 5 non-Tait 0 cumulative inclusions 5480308
+Ports 2 order 10 leaves 38 valid 38 checked 38 non-Tait 1 cumulative inclusions 5480346
+Ports 2 order 12 leaves 383 valid 382 checked 382 non-Tait 2 cumulative inclusions 5480728
+Ports 2 order 14 leaves 4700 valid 4685 checked 4685 non-Tait 17 cumulative inclusions 5485413
+Ports 2 order 16 leaves 65802 valid 65637 checked 65637 non-Tait 163 cumulative inclusions 5551050
+All checks passed.

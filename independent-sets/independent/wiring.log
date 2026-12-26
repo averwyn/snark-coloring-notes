@@ -1,0 +1,14 @@
+High 0000 30312032212012111010103220 11
+High 0010 00302132122011111020230123 11
+High 0001 00211010233122122310103201 11
+Low 0011 30132112200122122310103201 10
+Low 0111 00302101122111331211023210 10
+Low 1011 01302101122112331200123110 10
+Low 1111 01302101122112331201013210 10
+Checked all 800 compatible directed local incidences.
+All minimum-loss side patterns ['0000', '0100', '0111', '1000', '1011', '1111']
+H has no cuts of size 1 or 2 and only the 26 singleton cuts of size 3.
+Maximum sets of one block: 27 ; excluded by local equations: 6
+Connected labeled wirings for 1 blocks: 2
+Connected labeled wirings for 2 blocks: 20
+Connected labeled wirings for 3 blocks: 592

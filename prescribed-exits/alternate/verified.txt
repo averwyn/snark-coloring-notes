@@ -1,0 +1,27 @@
+Class 13 count 89
+Class 21 count 1
+Class 22 count 13
+Class 23 count 78
+Class 31 count 2
+Class 32 count 18
+Class 33 count 110
+Checked algebra, 194331 coverage tests and 188 exit tests
+4 ports, order 4, 3 leaves, 3 eligible, cumulative coverage 195258, exits 188
+4 ports, order 6, 12 leaves, 12 eligible, cumulative coverage 198981, exits 188
+4 ports, order 8, 93 leaves, 93 eligible, cumulative coverage 227856, exits 188
+4 ports, order 10, 898 leaves, 897 eligible, cumulative coverage 506424, exits 188
+4 ports, order 12, 10231 leaves, 10182 eligible, cumulative coverage 3669171, exits 188
+3 ports, order 5, 1 leaves, 1 eligible, cumulative coverage 3669174, exits 410
+3 ports, order 7, 7 leaves, 7 eligible, cumulative coverage 3669195, exits 1961
+3 ports, order 9, 59 leaves, 59 eligible, cumulative coverage 3669372, exits 15032
+3 ports, order 11, 576 leaves, 573 eligible, cumulative coverage 3671091, exits 141998
+3 ports, order 13, 6602 leaves, 6572 eligible, cumulative coverage 3690807, exits 1598645
+3 ports, order 15, 87873 leaves, 87566 eligible, cumulative coverage 3953505, exits 21011156
+2 ports, order 4, 0 leaves, 0 eligible, cumulative coverage 3953505, exits 21011156
+2 ports, order 6, 1 leaves, 1 eligible, cumulative coverage 3953506, exits 21011156
+2 ports, order 8, 5 leaves, 5 eligible, cumulative coverage 3953511, exits 21011156
+2 ports, order 10, 38 leaves, 38 eligible, cumulative coverage 3953549, exits 21011156
+2 ports, order 12, 383 leaves, 382 eligible, cumulative coverage 3953931, exits 21011156
+2 ports, order 14, 4700 leaves, 4685 eligible, cumulative coverage 3958616, exits 21011156
+2 ports, order 16, 65802 leaves, 65637 eligible, cumulative coverage 4024253, exits 21011156
+All checks passed.

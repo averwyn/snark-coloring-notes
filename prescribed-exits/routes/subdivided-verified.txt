@@ -1,0 +1,6 @@
+Base order 14 offsets (0, 1, 3) output requests 469 centers by size [(1, 357), (2, 105), (3, 7)]
+Base order 16 offsets (0, 1, 3) output requests 608 centers by size [(1, 480), (2, 120), (3, 8)]
+Base order 18 offsets (0, 1, 3) output requests 765 centers by size [(1, 621), (2, 135), (3, 9)]
+Base order 12 offsets (0, 1, -1) output requests 42 centers by size [(1, 18), (2, 18), (3, 6)]
+Base order 16 offsets (0, 1, -1) output requests 56 centers by size [(1, 24), (2, 24), (3, 8)]
+All requests gave the full parent mask. 1940 requests, 3880 explicit assignments.

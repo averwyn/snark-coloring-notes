@@ -1,0 +1,411 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Bipartite index five and small bipartite cuts}
+\hypersetup{pdftitle={Locally irregular two-colorings at bipartite index five}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Locally irregular two-colorings at bipartite\\[4pt]
+index five under a small-cut condition\par}
+\medskip{\small Computer-assisted working paper}
+\end{center}
+\begin{abstract}
+We prove that a connected simple bridgeless triangle-free cubic
+graph of bipartite index five admits a locally irregular
+two-edge-coloring if every induced bipartite subgraph containing a
+cycle has at least five edges leaving it. This includes all cyclically
+5-edge-connected triangle-free snarks of bipartite index five.
+We encode the pieces outside the endpoints of a maximum cut's
+uncut edges by their boundary incidences and one parity bit each.
+A finite verification covers all but two of 240,028 initial states.
+In both exceptions three uncut edges join two disjoint stars.
+Repeated changes of the cut would close a component disjoint from
+the other two uncut edges.
+\end{abstract}
+
+\section{Statement}
+Graphs are finite and simple. A snark is a connected bridgeless cubic
+graph with no proper three-edge-coloring. The bipartite index $b(G)$
+is the minimum number of uncut edges in a vertex bipartition.
+For an edge labeling by bits, let $d(v)$ be the sum of the bits
+at $v$. In a cubic graph the number of zeros there is $3-d(v)$.
+Thus a locally irregular two-edge-coloring is precisely a labeling
+satisfying
+\begin{equation}\label{goal}
+                      d(u)\ne d(v)\quad(uv\in E(G)).
+\end{equation}
+Botler and Lomenha ask for such a labeling for every triangle-free
+snark~\cite[Conjecture~2]{BL}. The proof below does not require
+exclusion of proper three-edge-colorings.
+
+\begin{thm}\label{main}
+Let $G$ be a connected bridgeless triangle-free cubic graph with
+$b(G)=5$. Assume
+\begin{equation}\label{condition}
+ |\delta(U)|\ge5\quad\text{if $G[U]$ is bipartite and contains a cycle},
+\end{equation}
+where $\delta(U)$ is the set of edges with exactly one endpoint
+in $U$. Then $G$ satisfies~\eqref{goal}.
+\end{thm}
+
+\begin{cor}
+The conclusion holds in particular for cyclically 5-edge-connected
+triangle-free snarks of bipartite index five.
+\end{cor}
+\begin{proof}
+If~\eqref{condition} fails, the complement of $U$ is a nonempty
+forest by cyclic connectivity and $b(G)>0$. A forest on $v$ vertices
+in $c$ components has boundary $v+2c$ in a cubic graph. Thus the
+complement has at most two vertices. Extending a bipartition of $U$
+arbitrarily to the complement and also trying its reversal there
+costs at most one internal loss and half the boundary, at most three
+in total.
+\end{proof}
+
+\hd{Relation to feasible independent sets.}
+In any successful labeling the vertices of degree in ones zero or
+three form an independent set, since adjacent such vertices would
+share their common bit. On the remaining vertices the majority bits
+alternate. Each remaining edge uses exactly one minority incidence.
+Consequently each remaining component is a tree with one external
+minority incidence or a unicyclic graph with even cycle and none.
+Thus the theorem also supplies the required kind of independent set,
+with no maximality assertion.
+
+\section{Recording a maximum cut}
+Fix any maximum cut with side bits $p(v)$. The uncut edges $M$
+are a matching, since switching a vertex incident with two such
+edges improves the cut. If $m_i$ is their number on side $i$ and
+$n_i$ the side order, then $3(n_0-n_1)=2(m_0-m_1)$ and $m_0+m_1=5$.
+After reversal we have $m_0=4,m_1=1$. Label the ten endpoints $D$
+so that the uncut edges are
+\[
+              01,\quad 23,\quad 45,\quad 67,\quad 89,
+\]
+with the first four on side zero.
+The crossing edges $E$ in $G[D]$ also form a matching. Otherwise a
+path of two of them has three different uncut edges leaving its
+vertices, since a triangle is forbidden. Switching the path gains
+three and loses only two crossing edges. Up to swaps of mates and
+permutations of the first four pairs, the possibilities for $E$
+are
+\[
+       \varnothing,\qquad 08,\qquad 08\ 19,\qquad 08\ 29.
+\]
+
+Each component $W$ of $G-D$ is bipartite and all its exits are
+crossing. Record the multiset of exterior labels of its exits
+as a sorted word and put
+\[
+               t_W=|\delta(W)|,\qquad
+               \sigma_W=\sum_{v\in W}p(v)\pmod2.
+\]
+The multiplicity of each label across all words is its remaining
+degree $2-d_E(v)$. In each word the difference in counts of the two
+sides is divisible by three, by subtracting the degree sums in $W$.
+Also $|W|\equiv t_W\bmod 2$. By~\eqref{condition} and the forest
+boundary formula, $t_W\ge3$. A triple is a singleton, with distinct
+exterior labels on one side. A word of length four is a single
+edge, with two exits on each side. The same facts hold for every
+connected induced piece encountered later. A four-cycle is excluded
+by triangle-freeness and~\eqref{condition}.
+
+For a nonempty proper $U\subset D$, let $a_W$ count its occurrences
+in the word of $W$. Set
+\[
+ q=|\delta_E(U)|+\sum_W\min(a_W,t_W-a_W),\qquad
+ m=|\delta_M(U)|.
+\]
+Switch $U$ and choose for each whole piece whether to switch it,
+minimizing the number $q$ of crossing edges lost. The number gained
+is $m$. Maximality and bridgelessness respectively require
+\begin{equation}\label{switch}
+                     q-m\ge0,\qquad q+m\ge2 .
+\end{equation}
+This is a necessary filter. We keep every layout passing it, with
+all parity bits, even when some choices cannot be realized.
+
+\section{A finite extension test}\label{test}
+A state records explicit vertices with their side bits and all
+edges among them, and disjoint connected hidden pieces with no
+edges to each other. The original ten vertices remain explicit.
+All edges except the five in $M$ cross the cut. Each hidden piece
+has a word on explicit vertices and a bit $\sigma$ as above.
+Each state represents every graph satisfying the hypotheses with
+these data. If a piece has three or four exits, expose it completely
+as described above. Reject impossible states with the wrong parity
+bit for such a piece, multiple edges, triangles or four-cycles in
+the explicit graph. A singleton's bit is its side and a single
+edge has bit one.
+
+\subsection{A local labeling}
+Choose three incidence bits at each explicit vertex, with agreement
+and different endpoint sums on each explicit edge. For each hidden
+piece $W$ independently choose a bit $f$ and prescribe vertex
+sum parities
+\[
+ r(v)=p(v)+f\pmod2,\qquad
+ \sum_{\text{exits of }W}c\equiv\sigma_W+t_W f\pmod2,
+\]
+where $c$ is the bit already assigned to the exit. An exit from
+an explicit vertex $u$ to $v\in W$ passes automatically if
+$d(u)\not\equiv r(v)\pmod2$. Otherwise call the exit a pin.
+Require that for some $a\in\{0,1\}$
+\begin{equation}\label{pin}
+        c+2a\equiv r(v)\pmod2,\qquad c+2a\ne d(u).
+\end{equation}
+Such an $a$ is unique when it exists. Allow at most two pins in
+a piece, and require the same $a$ for two pins whose internal
+ends have opposite sides. All tests use the known exterior side
+to compute $p(v)=1-p(u)$.
+
+\begin{lemma}\label{extend}
+The choice extends over $W$ if every pinned internal end has
+exactly one exit and deleting these ends leaves a nonempty connected
+graph.
+\end{lemma}
+\begin{proof}
+Put the required $a$ on both internal edges at each such end.
+If two ends are adjacent they are on opposite sides, so the
+requirements agree. Equation~\eqref{pin} enforces the degree
+comparisons on pinned exits and realizes the prescribed parities
+there. Removing these vertices preserves the equality of total
+prescribed parity and boundary bit sum, since internal edges
+contribute twice. In the remaining connected graph put zero on
+non-tree edges of a spanning tree construction and solve the
+parity equations from leaves to root. The last equation holds
+by the total parity. All internal edges of $W$ have opposite
+endpoint parities, giving every required comparison.
+\end{proof}
+
+\subsection{Refining every possible failure}
+When a graph realizing the state has no labeling, some pinned piece
+must fail the sufficient test of Lemma~\ref{extend}. We branch on
+every such possibility. When exposing a vertex we forget the
+previous labeling and solve the new state afresh.
+
+\begin{enumerate}
+\item A pinned end with another exit is a leaf of the piece, as
+$t\ge5$ and the piece is connected. Expose it with the two exits
+to distinct labels of the same side, trying every possible second
+occurrence. Replace these occurrences by one copy of the leaf as
+an exterior neighbor of the remaining connected piece. Its new
+length is $t-1$.
+
+\item A pinned end with one exit whose removal disconnects the
+piece has two internal neighbors. Expose the end and partition
+the other $t-1$ exits between two components, each with one new
+link to that end. The lengths sum to $t+1$.
+
+\item If neither of the preceding events holds but deletion of
+two pinned ends disconnects the piece, the ends are distinct and
+nonadjacent. Indeed with adjacent ends only one internal edge at
+each reaches the rest, so a disconnection would already occur
+on deleting one end. Each remaining component must meet both ends
+since neither alone disconnects. Thus there are exactly two
+components, each with one link to each exposed end. Partition the
+remaining $t-2$ exits accordingly. The lengths sum to $t+2$.
+\end{enumerate}
+
+Deletion cannot leave an empty graph when $t\ge5$ and each deleted
+end has just one exit. The new sides are known, and the sum modulo
+two of the child bits is the previous bit minus the side bits of the
+exposed vertices. In both split cases try both possible bit
+assignments and every multiset partition for which both lengths
+are at least three and the side count differences are multiples
+of three. It suffices to test divisibility on one child because the
+two differences sum to a multiple of three by degree counting at
+the exposed vertices. The smaller part of the old exits can be
+taken first. Single exposures from two pins at an identical
+exterior label are equivalent up to permuting the occurrences.
+
+\begin{lemma}\label{termination}
+This procedure terminates independently of the orders of the hidden
+pieces. Success of the procedure at a state rules out a graph
+without a labeling realizing that state.
+\end{lemma}
+\begin{proof}
+Initially $\sum_W(t_W-3)\le17$. Each recursive step decreases this
+nonnegative integer by at least one, using the length formulas
+above. Complete exposure of triples or words of length four cannot
+increase it. Moreover $\sum_W(t_W-2)\le18$ never increases, and
+complete exposure of a triple or a word of length four decreases it
+by the number of exposed vertices. There are at most $10+2\cdot17+
+18=62$ explicit vertices and at most 18 pieces. No word grows
+beyond length 20. For the second claim use induction on the first
+sum, applying Lemma~\ref{extend} when possible and the exhaustive
+failure list otherwise. A state without a local choice is reported
+as a failure of the procedure, never accepted by default.
+\end{proof}
+
+\section{Reproducible finite verification}\label{verify}
+The source files and the exact list of initial word multisets
+accompany this paper. The computation is an exhaustive finite
+check, with no bound on graph order.
+
+\hd{Coverage of the input.}
+The group of independent endpoint swaps and permutations of the
+first four pairs has order $2^5\cdot4!=768$. For each of the four
+crossing representatives the program \texttt{layout\_audit.cpp}
+expands the supplied rows under the stabilizer of $E$, removing
+repetitions within each orbit. It checks disjointness and compares
+the full sorted list against a separate labeled enumeration.
+The matching option is used. The four orbits account for
+$1+16+8+48=73$ labeled crossing matchings.
+
+The enumeration first lists possible multisets of word shapes
+$(t,r)$, with $r$ the number of labels from $\{8,9\}$. Their totals
+are $20-2|E|$ and $4-|E|$ respectively, and $t-2r$ must be
+divisible by three. There are at most six words. Fill words with
+all allowed multiplicities in $\{0,1,2\}$, using nondecreasing
+ternary codes among equal shapes. The remaining multiplicities
+force the final word. This enumerates each labeled multiset once.
+For~\eqref{switch} one may instead fix the switched pieces and the
+switch bits on 8 and 9. The four pairs on the other side then
+contribute independently to $q-m$ and $q+m$ before minimizing.
+Exclude the unchanged switch, and omit one piece by complementation.
+A nonempty proper family of switched pieces with constant boundary
+bits already has boundary at least three. The table reports the
+labeled counts for the displayed crossing representatives before
+and after the switch filter, and the orbit and parity counts used
+for the next stage.
+
+\begin{center}\small
+\begin{tabular}{crrrrr}
+\toprule
+$E$ & Stabilizer & Before & After & Orbits & Parity states\\
+\midrule
+$\varnothing$ &768&12,769,665&2,062,979&6,872&137,514\\
+$08$ &48&1,170,592&143,407&5,523&81,714\\
+$08\ 19$ &96&123,396&9,249&358&4,010\\
+$08\ 29$ &16&123,396&12,718&1,407&16,790\\
+\midrule
+Total&&14,187,049&2,228,353&14,160&240,028\\
+\bottomrule\end{tabular}
+\end{center}
+
+\hd{Local verification.}
+For each layout the program \texttt{cover.cpp} reads one parity bit
+per word, in input order starting with the low bit of the mask.
+The search in \texttt{local.hpp} tries incidence words and piece
+orientations, preferring fewer pins. The separate function
+\texttt{audit} decodes the chosen words in edge order, checks every
+explicit comparison, reconstructs the pins using~\eqref{pin} and
+checks each boundary sum. Assertions are required. Every pin
+refinement is tried as in Section~\ref{test}. The program may
+reuse states already proved successful for the same initial state.
+For this purpose each hidden piece is a node of type $2+\sigma_W$
+joined to the explicit vertices with its full incidence
+multiplicities. An explicit vertex has type $p(v)$. The cache key
+stores the entire typed adjacency list, including degrees and
+repetitions, after a relabeling. Color refinement only suggests
+the order. Equal keys give a type-preserving isomorphism, and
+hash collisions alone cannot cause identification. Entries are
+inserted only after all required children succeed.
+
+\begin{lemma}\label{finite}
+Except for the following two initial states, every initial state
+is excluded from a graph without a labeling by the finite check.
+\begin{center}
+\normalfont\begin{tabular}{ccccc}
+\toprule
+$E$ & Word 1 & Word 2 & Word 3 & $(\sigma_1,\sigma_2,\sigma_3)$\\
+\midrule
+$\varnothing$ & \texttt{01234566778899} & \texttt{024}& \texttt{135}& $(0,1,1)$\\
+$08$ & \texttt{011234567899} & \texttt{246}& \texttt{357}& $(0,1,1)$\\
+\bottomrule\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}[Computer-assisted proof]
+Run the two programs in order as in the supplement. The input
+comparison is exact. The second program sets aside precisely the
+two rows with the indicated mask 6, and completes all other
+240,026 initial states with zero failures. It makes 9,454,084
+recursive calls including the roots, checks 3,922,548 local choices,
+accepts 2,452,041 of these without pins and reuses 752,869 completed
+states. The largest number of explicit vertices is 27.
+The remaining calls that do not reach a local choice are excluded
+by the structural and parity tests of Section~\ref{test}.
+Lemma~\ref{termination} proves the implication of these checks.
+\end{proof}
+
+\section{Changing the cut in the two remaining states}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $G$ has no labeling. By Lemma~\ref{finite} \emph{every}
+maximum cut has one of the two displayed forms. In either form there
+are exactly two singleton components after removing $D$. Their
+centers $s_0,s_1$ have disjoint neighborhoods $T_0,T_1$ of size
+three, and three edges of $M$ form a perfect matching between
+$T_0$ and $T_1$. Denote the two remaining uncut edges by $F$.
+
+Switch the entire star $\{s_1\}\cup T_1$. The three matching edges
+become crossing, and the three other outward edges at $T_1$ become
+uncut. These outward edges are distinct since the leaves are
+independent. The cut is again maximum. Their three other endpoints
+$T_2$ are distinct and avoid the endpoints of $F$ because uncut
+edges in a maximum cut form a matching. The old center $s_1$ is
+still a singleton after removing the new uncut endpoints. The
+second singleton must have neighborhood $T_2$, since the two
+triples in either row of the table are matched to one another.
+The same reasoning applies whenever the last star is switched,
+leaving $F$ unchanged.
+
+Suppose disjoint stars with leaf sets $T_0,\ldots,T_j$ have been
+obtained, with successive triples joined by perfect matchings.
+The last matching is uncut. All centers and all intermediate leaf
+sets already have all their edges in this chain. On switching the
+last star, its three unused edges can meet earlier vertices only in
+$T_0$. If a leaf of $T_0$ is reached, the next singleton center
+has to be $s_0$. Indeed the other neighbors of that leaf are its
+newly reached partner in $T_j$, an uncut endpoint, and its original
+partner in $T_1$, which is adjacent to $s_1$ outside the new triple.
+Thus the entire next triple is $T_0$. This closes a component with
+all degrees filled, disjoint from the endpoints of $F$. Connectivity
+forbids such a closure.
+
+If no old leaf is reached then the new center cannot be old either,
+since no old vertex has three neighbors outside the chain. It
+cannot be an endpoint of $F$, since it is a singleton outside the
+new uncut endpoints. The chain therefore extends by a disjoint
+star, still avoiding $F$. Finiteness forces a closure, the final
+contradiction.
+\end{proof}
+
+\hd{Scope.}
+The argument leaves open both the general index-five case with
+small bipartite sides and the unrestricted snark conjecture. It
+adapts the maximum-cut method and the star argument from the
+index-three working paper~\cite{I3}. The finite programs check
+the enumerations and local choices. The reductions and the last
+switch are mathematical arguments. The work used AI assistance
+and awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha. Locally irregular coloring
+of some cubic graphs. Preprint (2026).
+\href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{I3} \emph{Locally irregular two-colorings of triangle-free
+snarks of bipartite index three}. Working paper and verification
+package. \href{https://github.com/averwyn/snarks-bipartite-index-three/tree/v1.0.0}{GitHub, version 1.0.0}.
+\end{thebibliography}
+\end{document}

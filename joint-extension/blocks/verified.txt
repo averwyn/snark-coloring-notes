@@ -1,0 +1,33 @@
+python -B bridge.py
+Checked both cubic graphs, bridge edges, and the non-Tait piece.
+k 5 H offer 3991353 V offer 3179553 A inner 0 piece pairs 480
+k 6 H offer 65511033 V offer 67108863 A inner 67108863 piece pairs 672
+Both graphs satisfy P6 and fail P5. The piece contains P x P.
+python -B tables.py
+profiles.txt P propagation [4126653, 4194303]
+    3995577 3995577 rows 2 both positions passed.
+    3995577 2097150 rows 10 both positions passed.
+    2097150 3995577 rows 10 both positions passed.
+    2097150 2097150 rows 22 both positions passed.
+seed218.txt P propagation [4194303]
+    3995577 3995577 rows 70 both positions passed.
+    3995577 2097150 rows 65 both positions passed.
+    2097150 3995577 rows 65 both positions passed.
+    2097150 2097150 rows 100 both positions passed.
+a14.txt P propagation [4194303]
+    3995577 3995577 rows 32 both positions passed.
+    3995577 2097150 rows 24 both positions passed.
+    2097150 3995577 rows 24 both positions passed.
+    2097150 2097150 rows 42 both positions passed.
+All table checks passed.
+g++ -std=c++20 -O3 -march=native -Wall -Wextra blocks.cpp -o ../blocks.exe
+../blocks.exe
+Cross-check b=2 rooted isomorphism classes 1, labelled with root neighbours fixed 1
+cubic vertices 2, rooted kernels 1, length assignments 43, tests 129
+Cross-check b=4 rooted isomorphism classes 3, labelled with root neighbours fixed 5
+cubic vertices 4, rooted kernels 3, length assignments 3879, tests 11637
+Cross-check b=6 rooted isomorphism classes 12, labelled with root neighbours fixed 270
+cubic vertices 6, rooted kernels 16, length assignments 512720, tests 1538160
+Cross-check b=8 rooted isomorphism classes 64, labelled with root neighbours fixed 51300
+cubic vertices 8, rooted kernels 128, length assignments 105221425, tests 315664275
+All 105738067 assignments passed.

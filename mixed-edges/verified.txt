@@ -1,0 +1,140 @@
+Checking check.py
+Exceptional triples modulo complement: {(0, 0, 0): (0,), (0, 0, 2): (1,), (0, 1, 1): (0,)}
+Root tests: 539
+218 records. Interior of A: 202 crossing: 214 free in both orders: 204
+Strong internal records: 162 unconditional on the three placements: 152
+All four-contact parity tests without type 1 passed: 171696
+Three-placement list [5, 6, 7, 8, 9, 10, 11, 12, 15, 16, 23, 24, 27, 28, 39, 40, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 75, 76, 77, 78, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 119, 120, 125, 126, 131, 132, 133, 134, 135, 136, 137, 138, 141, 142, 143, 144, 145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200, 203, 204, 205, 206, 207, 208, 209, 210, 213, 214, 215, 216, 217, 218]
+Checked all 209952 two-vertex tests on strong records.
+131 records. Interior of A: 113 crossing: 122 free in both orders: 109
+Strong internal records: 41 unconditional on the three placements: 29
+All four-contact parity tests without type 1 passed: 103488
+Three-placement list [25, 73, 74, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 96, 97, 98, 100, 102, 103, 105, 106, 107, 108, 109, 123, 124, 125, 130]
+Checked all 53136 two-vertex tests on strong records.
+Eligible leaves through order 20: 19153626
+All listed exceptions admit proper 3-edge-colorings: {4192317: 1, 2156289: 4, 3733377: 4, 2160513: 1, 1849: 1}
+Local tests passed.
+Checking strong.py
+Two-way propagation alone excludes two exceptional pairs in 36288 tests.
+Checking cover.py
+Path closure. Starts, outgoing, incoming: 5 12 6
+Minimal arriving masks: (4120576, 2047, 2095105, 2160569, 3672062, 2156542)
+P cover records 42
+Q cover records 164
+Exceptional pair of classes toward leaves: [('P', 25), ('Q', 15), ('Q', 16)] [('P', 89), ('P', 91), ('P', 129), ('Q', 37), ('Q', 60)]
+Distinct center options: 43 unordered pairs checked: 946
+Edge cover endpoint tests passed.
+Checking cuts/Splices.py
+block 26 match [(3, 8), (22, 23), (24, 25)] rows [] backbone 20
+block 22 match [(16, 17), (18, 19), (20, 21)] rows [3, 6, 5] backbone 13
+block 20 match [(14, 15), (16, 17), (18, 19)] rows [3, 6, 7] backbone 11
+base non-Tait proof checked on 56 perfect matchings
+splice 46 3-edge-connected, girth five, backbone 31
+splice 44 3-edge-connected, girth five, backbone 29
+Checking cuts/Chain.py
+Base block has 56 perfect matchings and no Tait coloring.
+No nontrivial cut of size at most three.
+k 1 order 26 matching 3 double contacts 0 backbone 20
+k 2 order 50 matching 6 double contacts 4 backbone 34
+k 3 order 74 matching 9 double contacts 8 backbone 48
+k 4 order 98 matching 12 double contacts 12 backbone 62
+Checking cuts/ChainBits.py
+1 39 edge assignments verified
+2 75 edge assignments verified
+3 111 edge assignments verified
+4 147 edge assignments verified
+5 183 edge assignments verified
+Checking cuts/ChainIndex.py
+First incoming vector [3, 4, 2, 3, 4, 3, 3, 4, 4, 3, 3, 4, 3, 2, 4, 3]
+Second incoming vector [6, 7, 5, 6, 7, 6, 6, 6, 6, 6, 6, 7, 6, 5, 7, 6]
+Verified base values 3, 6, 9 and additive shift by 3.
+Checking cuts/Twists.py
+All eight adjacent block cases checked.
+Exact index shift holds under both twists.
+Block assignments 230 510 224
+Prefix states 90
+Prefix states 145
+No split block in a qualifying cut.
+Checking cuts/Bridges.py
+order 74 girth 5, edge connectivity 3, matching size 9
+two-forest edges [[0, 2], [0, 4], [0, 4], [0, 6], [2, 8]]
+other bridges with shore values [((2, 19), (0, 18), [5, 7]), ((2, 19), (2, 18), [4, 8])]
+both other bridges survive in L
+Checking links/odd.py
+K Tait witness 12212010102001221
+K normalized count 20 [((0, 0, 0, 0), 4), ((0, 0, 1, 2), 4), ((0, 1, 0, 1), 8), ((0, 1, 1, 3), 4)]
+Even ring witness (0, 0, 1, 2) 00011101000001100
+C Tait witness 12120201020121011220
+C normalized count 20 [((0, 0, 0, 0), 2), ((0, 0, 1, 3), 2), ((0, 1, 0, 1), 8), ((0, 1, 1, 2), 8)]
+Even ring witness (0, 0, 0, 0) 00001001011011111111
+Even ring witness (0, 1, 0, 1) 10011111001010011010
+Odd-ring obstruction and even-ring witnesses verified.
+Checking limits/six.py seed/seed218.txt
+(0, 13, 15, 18) left [0, 1, 2, 21] right [21]
+(0, 14, 4, 12) left [0, 1, 2, 3, 4, 5, 16, 17, 18, 19, 20, 21] right []
+(0, 1, 2, 9) left [0] right [0]
+(0, 8, 13, 21) left [0, 21] right [0, 21]
+(8, 0, 21, 13) left [0, 21] right [0, 21]
+(0, 1, 1, 0) left [0] right [0]
+All 729 ordered products fail for each pairing, using symmetry for the last pairing.
+Checking matching14/verify.py
+Rebuilt 67 seed records through order 14 and their two orientations.
+Re-exported all 218 orientations, checking the Tait flags.
+Uncovered rows of seed218, all Tait: [3, 4, 25, 26, 139, 140]
+All 134 oriented records contain one of 18 representatives or three rectangles. Checked the six ordinary masks.
+Verified a sufficient parity for 189 endpoint types.
+Verified isolated triples and 119 reachable path states.
+Cycle antichains 1 [48, 6, 84, 0]
+Cycle antichains 2 [366, 131, 395, 207]
+Cycle antichains 3 [491, 507, 319, 417]
+Cycle antichains 4 [561, 796, 343, 545]
+Cycle antichains 5 [575, 880, 343, 587]
+Cycle antichains 6 [575, 930, 343, 587]
+All matching checks passed.
+Checking runs.py
+Uncovered rows of seed218, all Tait: [3, 4, 25, 26, 139, 140]
+All 134 oriented records contain one of 18 representatives or three rectangles. Checked the six ordinary masks.
+Isolates and both directions of a three-edge path checked.
+seed/seed218.txt P x P 70 P x Q 65
+profiles.txt P x P 2 P x Q 10
+Forced twin tests passed on 7776 weak offers and relations.
+Path states 150 including 28 tagged starts. Only two short failures.
+Path and cycle extension, length 1 [48, 6, 84, 1]
+Path and cycle extension, length 2 [366, 132, 384, 203]
+Path and cycle extension, length 3 [491, 517, 317, 411]
+Path and cycle extension, length 4 [419, 614, 294, 442]
+Path and cycle extension, length 5 [469, 739, 339, 519]
+Path and cycle extension, length 6 [469, 789, 339, 533]
+Direct paths and cycles passed.
+Checking chains.py
+Leaf arrivals [3729201, 4126653, 4194303] full after one more step.
+Length 2 pairs 232
+Length 3 pairs 312
+Length 4 pairs 464
+Length 5 pairs 434
+Length 6 pairs 484
+Length 7 pairs 484
+Independent degree-three vertex tests passed.
+Checking paired18/verify.py
+Compatible saturated pairs and three boundary pairs verified.
+Covered 188 of 218, omitting [1, 2, 33, 34, 35, 36, 43, 44, 55, 56, 75, 76, 81, 82, 83, 84, 85, 86, 91, 92, 99, 100, 101, 102, 127, 128, 129, 130, 211, 212]
+Path vertices 1 boundary and interior combinations verified 9
+Path vertices 2 boundary and interior combinations verified 153
+Path vertices 3 boundary and interior combinations verified 2592
+Uniform row 25 passes all three lengths with zero bits.
+Reproduced cycles.txt
+Reproduced limits/uncovered.txt
+Checking induced/verify.py
+218 oriented seed rows, 27 minimal rows, 22 ordinary rows
+Verified anchor offers and special rectangles.
+Path frontier counts 49 40 39 81 48
+Four-port path test checked 340 synchronized frontiers.
+Cycle transfer antichains [69, 61, 74, 64, 58, 56]
+Saturated gap from 0 closed in 3 steps.
+Saturated gap from 21 closed in 3 steps.
+All checks passed.
+All 134 oriented order-14 records are covered by the 26 arm types.
+Local rows 61776, straight 61726, crossed 50
+Additional one-vertex folds 66, two-vertex folds 33
+Induced-matching checks passed.
+All requested mixed-edge checks passed.

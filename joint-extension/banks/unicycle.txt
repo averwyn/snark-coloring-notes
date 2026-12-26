@@ -1,0 +1,12 @@
+profiles.txt 131 rows send U to a superset of T
+seed218.txt 218 rows send U to a superset of T
+a14.txt 134 rows send U to a superset of T
+Ordered representatives 6110 P,P output counts {4126653: 1, 4194303: 6109}
+Ordinary pairs 97760 pairs with Q 12220
+All bank checks passed.
+One input 3729201 (supported,free) {(3, 1): 1, (3, 2): 19, (3, 3): 762, (4, 1): 1, (4, 2): 38, (4, 3): 837, (4, 4): 4452}
+One input 3733425 (supported,free) {(3, 1): 1, (3, 2): 19, (3, 3): 756, (4, 1): 1, (4, 2): 36, (4, 3): 823, (4, 4): 4474}
+One input 3991353 (supported,free) {(3, 2): 8, (3, 3): 696, (4, 1): 1, (4, 2): 29, (4, 3): 692, (4, 4): 4684}
+One input 4097085 (supported,free) {(3, 2): 9, (3, 3): 685, (4, 2): 33, (4, 3): 647, (4, 4): 4736}
+One input 2097150 (supported,free) {(2, 1): 3, (2, 2): 3, (3, 1): 1, (3, 2): 40, (3, 3): 781, (4, 1): 2, (4, 2): 66, (4, 3): 1203, (4, 4): 4011}
+All unicyclic checks passed.

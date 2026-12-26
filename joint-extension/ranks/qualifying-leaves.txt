@@ -1,0 +1,8 @@
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+Three masks [984000, 983070, 30750]
+Reachable prefix masks from an extra endpoint 7
+All marked-port tests passed.

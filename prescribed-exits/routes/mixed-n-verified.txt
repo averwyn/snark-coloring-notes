@@ -1,0 +1,9 @@
+Length 2 class counts {None: 1, 2: 1}
+Length 3 class counts {None: 1, 5: 1, 6: 1, 3: 1}
+Length 4 class counts {2: 3, 4: 5}
+Length 5 class counts {3: 4, 4: 12}
+Length 6 class counts {4: 32}
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 2095166, 2033662, 473118, 983502, 1013774, 459742]
+Mixed prefix states 31 endpoint tests 18755
+Circuit steps 10 closed products 84
+Mixed split checks passed.

@@ -1,0 +1,14 @@
+G60 checked, 60 vertices, 89 edges, ports 0 and 59, bridgeless and triangle-free.
+MSP@@?QCOS@C@Q@D? maximal state tuples retained 12
+G?iRIo maximal state tuples retained 72
+OqG___GA?H?a?g?a?IOAI maximal state tuples retained 32
+Inner states at 59 for offer P at 0 [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+Exterior offer at 59 4122429 [0, 2, 3, 4, 5, 8, 9, 10, 13, 14, 15, 17, 18, 19, 20, 21]
+trial 0 intersection [1, 2, 3, 4, 6, 7, 8, 9, 10]
+trial 3 intersection [9, 10]
+trial 7 intersection []
+Exact exterior rows from 0 to 59 (4194303, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4194303, 4122429, 4122429, 4122429, 4122429, 4194303, 4122429, 4122429, 4122429, 4122429, 4122429, 4194303)
+Reverse offer 4194303
+P,P feasible True
+reduced 23 False
+Closing edge 0-59 gives a snark with path orders [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 4, 4]

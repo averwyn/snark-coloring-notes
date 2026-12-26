@@ -1,0 +1,6 @@
+Compatible saturated pairs and three boundary pairs verified.
+Covered 188 of 218, omitting [1, 2, 33, 34, 35, 36, 43, 44, 55, 56, 75, 76, 81, 82, 83, 84, 85, 86, 91, 92, 99, 100, 101, 102, 127, 128, 129, 130, 211, 212]
+Path vertices 1 boundary and interior combinations verified 9
+Path vertices 2 boundary and interior combinations verified 153
+Path vertices 3 boundary and interior combinations verified 2592
+Uniform row 25 passes all three lengths with zero bits.

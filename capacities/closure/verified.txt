@@ -1,0 +1,58 @@
+Normalized H assignments 78 [('000/000', 16), ('000/130', 16), ('012/012', 30), ('012/022', 8), ('022/012', 8)]
+verified frame [M?qA@o_C?H?a?h?e?](S(MSP@@?QCOS@C@Q@D?:0,MSP@@?QCOS@C@Q@D?:0)) 370
+verified frame [EGuo](OqG___GA?H?a?g?a?IOAI:0) 392
+verified frame [EOto](OqG___GA?H?a?g?a?IOAI:0) 392
+verified frame [G?iRIo](D(X(S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,OqG___GA?H?a?g?a?IOAI:0))))) 410
+verified frame [EQow](S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,OqG___GA?H?a?g?a?IOAI:0))) 412
+small round 1 new 45 total 72
+small round 2 new 38 total 76
+small round 3 new 35 total 94
+small round 4 new 30 total 102
+small round 5 new 12 total 110
+small round 6 new 1 total 111
+small round 7 new 0 total 111
+forks 3537 reps 112
+center 0 found 0
+found 1 1 308 K(H,e,e,H,e)
+found 2 1 450 K(OqG___GA?H?a?g?a?IOAI:0,e,e,OqG___GA?H?a?g?a?IOAI:0,e)
+found 4 1 396 K(OqG___GA?H?a?g?a?IOAI:0,e,e,e,S(KSP@P?UCOQ?b:0,KSP@P?UCOQ?b:0))
+found 6 0 458 K(OqG___GA?H?a?g?a?IOAI:0,e,e,D(S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,MSP@@?QCOS@C@Q@D?:0))),e)
+center 10 found 6
+found 8 1 340 K(e,e,OqG___GA?H?a?g?a?IOAI:0,S(OqG___GA?H?a?g?a?IOAI:0,MSP@@?QCOS@C@Q@D?:0),e)
+found 10 0 340 K(e,e,OqG___GA?H?a?g?a?IOAI:0,S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,MSP@@?QCOS@C@Q@D?:0)),e)
+found 11 1 324 K(e,e,OqG___GA?H?a?g?a?IOAI:0,MSP@@?QCOS@C@P@E?:0,e)
+found 13 1 272 K(e,e,OqG___GA?H?a?g?a?IOAI:0,MSP@@?QCOS@C@Q@D?:0,e)
+found 15 0 372 K(e,e,OqG___GA?H?a?g?a?IOAI:0,e,X(S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,OqG___GA?H?a?g?a?IOAI:0))))
+found 17 1 412 K(e,e,OqG___GA?H?a?g?a?IOAI:0,H,H)
+center 20 found 17
+found 19 0 404 K(e,e,S(MSP@@?QCOS@C@Q@D?:0,MSP@@?QCOS@C@Q@D?:0),S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,MSP@@?QCOS@C@Q@D?:0)),S(OqG___GA?H?a?g?a?IOAI:0,S(QqKoOKA?O@?C?C?C?@O?Q?@c?D_:0,MSP@@?QCOS@C@Q@D?:0)))
+center 30 found 19
+center 40 found 19
+center 50 found 19
+center 60 found 19
+center 70 found 19
+center 80 found 19
+center 90 found 19
+center 100 found 19
+center 110 found 19
+tested 700775199 added 19
+small round 1 new 12 total 131
+small round 2 new 0 total 131
+forks 4676 reps 132
+center 0 found 0
+center 10 found 0
+center 20 found 0
+center 30 found 0
+center 40 found 0
+center 50 found 0
+center 60 found 0
+center 70 found 0
+center 80 found 0
+center 90 found 0
+center 100 found 0
+center 110 found 0
+center 120 found 0
+center 130 found 0
+tested 1443392356 added 0
+all closed 131 tested 2144167555
+Matched all 131 labelled matrices

@@ -1,0 +1,1012 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.04}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Joint extension at adjacent cubic vertices}
+\hypersetup{pdftitle={Joint extension at adjacent cubic vertices}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\NAE}{\operatorname{NAE}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Joint extension at adjacent cubic vertices\par}
+\medskip
+{\bfseries Mixed edge substitutions and short paths\par}
+\medskip
+{\small Research note with proofs and reproducible finite checks}
+\end{center}
+\begin{abstract}
+Theorem 13 of an earlier note allows ordinary edges and two-terminal
+substitutions when the vertices missed by the substitutions are independent.
+We allow a matching among those vertices and treat paths of interacting
+leaf constraints by an exact matrix identity. We also give extension
+criteria for forests and cycles, including odd cycles with two suitable
+consecutive positions. For bridgeless cores we allow arbitrary adjacency
+in each block having at most eight vertices of internal degree three.
+A core with bridges shows that the unrestricted version of Theorem 13
+fails even with one genuine substitution. Its 106-vertex expansion
+requires a mixed path of order at least six in any solution in which
+the mixed vertices induce a linear forest. The example leaves the
+conjecture for triangle-free snarks open. We also give a vertex
+substitution that yields three-edge-connected examples by replacing
+a set meeting all odd cycles of a three-edge-connected cubic graph.
+\end{abstract}
+
+\section{The independence condition}
+A snark here is a connected bridgeless simple cubic graph with no proper
+three-edge-coloring. Botler and Lomenha~\cite[Conjecture~2]{BL} ask
+whether every triangle-free snark has a locally irregular two-edge-coloring.
+Assign bits to the edges and write $d(v)$ for their sum at $v$. The two
+color degrees are $d(v)$ and $3-d(v)$, so the requirement is exactly
+$d(u)\ne d(v)$ on each edge $uv$. A vertex is \emph{saturated} for
+$d\in\{0,3\}$ and \emph{mixed} otherwise. Write $\pk_k$ if in addition
+the mixed vertices induce paths of order at most $k$, allowing isolated
+vertices. The path bound is our strengthening of the question.
+
+Let $K$ be a finite connected simple cubic core. Keep some edges direct,
+forming the spanning subgraph $D$. Replace each other edge by a fresh
+two-terminal graph, joining its distinct degree-two terminals to the old
+endpoints. Each piece is simple, connected and triangle-free, all other
+vertices are cubic, and each of its bridges separates the terminals.
+Assume $D$ contains no triangle. Define
+\[
+          F=\{v:\deg_D(v)=3\},\qquad H=D[F].
+\]
+The vertices in $F$ are the branch vertices. The old independence hypothesis
+is $E(H)=\varnothing$. It concerns vertices missed by the replacements.
+The set of saturated vertices in a solution is always independent.
+
+A bridgeless core yields a bridgeless expansion, since a cycle through
+a replaced edge gives a return path. In any proper three-edge-coloring
+of the expansion the two edges entering a piece have the same color.
+Indeed the piece has even order and each color crosses its boundary an
+even number of times. A non-three-edge-colorable piece therefore suffices
+to make the expansion a snark when the core is bridgeless.
+
+\section{The common incidence calculation}\label{local}
+A state at an incidence is a triple $(b,d,h)$ with bit $b$, sum $d$
+satisfying $0\le d-b\le2$, and integer capacity $0\le h<k$, set to zero
+when $d=0$ or $3$. A vertex word has common sum equal to the sum of its
+three bits. At a mixed vertex its capacities sum to $k-1$ and their
+minimum is zero. Across a direct edge require equal bits, distinct sums
+and, for two mixed ends, total capacity at least $k$. Denote the resulting
+relation by $M$.
+
+\begin{lemma}\label{capacity}
+The words and edge relations characterize $\pk_k$ for $k\ge2$.
+\end{lemma}
+\begin{proof}
+Every mixed--mixed edge uses positive capacity at both ends, so the mixed
+degree is at most two. In a mixed component of order $p$ and size $e$,
+$ke\le(k-1)p$. Thus it is a path and $p\le k$. Conversely, at vertex $i$
+of such a path use capacities $i-1,k-i,0$ in the previous, next and
+remaining directions, using spare incidences at the ends.
+\end{proof}
+
+Hereafter $k=5$ unless specified. The 22 states are numbered from 0 in
+lexicographic order. The saturated ones are 0 and 21. There are 74 words.
+Encode a set of indices by the sum of their powers of two. Write
+\[
+         P=3995577,\qquad Q=2097150,\qquad U=4194303 .
+\]
+Thus $Q$ contains all mixed states and $U$ contains every state. The
+exterior relation of a piece records the two states on the \emph{core}
+incidences extendible across its attachments and interior.
+We impose the following split hypothesis from~\cite[Theorem~13]{Mixed}
+unless stated otherwise. Choose on each replacement a contained rectangle
+with each factor $P$ or $Q$, using $P$ at every vertex of degree two
+in $D$. The offers at its ends may be used independently because the
+entire rectangle extends. Some statements also require equal offers
+at specified leaves of $D$.
+
+For masks $A,B$ let $O(A,B)$ collect third entries of words beginning
+in $A,B$. Write $R[A]$ for relational image and $R[i]$ for a row.
+Suppress the vertices of degree two in $D$. A chain of $j$ edges
+between branch vertices has relation
+\[
+ T_1=M,\qquad T_{j+1}[i]=M[O(T_j[i],P)].
+\]
+Call such a chain of length at least two a \emph{link}. A chain from a
+branch vertex to a leaf is a \emph{terminal chain}. Lengths count edges.
+The following table lists sufficient rules. A star denotes capacity
+at least three at one mixed end. A minority bit at a mixed vertex
+differs from its other two bits.
+\begin{center}
+\begin{tabular}{@{}crlll@{}}
+\toprule
+$j$ & $|T_j|$ & Both saturated & One mixed & Both mixed\\
+\midrule
+2&232&all&opposite bits$^*$&equal bits\\
+3&312&opposite bits&all&opposite bits$^*$ or minority$^*$\\
+4&464&all&opposite bits or $*$&all\\
+5&434&all&all&opposite bits or $*$\\
+$\ge6$&484&all&all&all\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular a marked minority on a three-edge link accepts every mixed
+partner. The arrivals $M[O(A,B)]$ at a branch vertex from a one-edge
+terminal chain with leaf masks $PP,PQ,QQ$ are respectively
+\[
+                U,\qquad X=3729201,\qquad Y=4126653 .
+\]
+Both $X$ and $Y$ contain both saturated states and all mixed states with
+capacity at least three. Moreover $X\subseteq Y$ and $Y$ accepts every
+positive mixed capacity. One more step gives $U$ in all cases.
+All isolated vertices and leaf-to-leaf paths work by direct intersection
+of the word and arrival masks. Pure degree-two cycles close at a saturated
+diagonal entry since their length is at least four. These finite facts
+follow by enumerating the words, including the equality $T_6=T_7$.
+See \file{pairs/release/verify.py}, \file{pairs/supplement/Prescribed.py}
+and \file{cycles.py}.
+
+
+\section{Joint extension for adjacent pairs}
+\begin{thm}\label{pair}
+Suppose $\Delta(H)\le1$. If each leaf of $D$ adjacent to a branch
+vertex receives equal offers, then $\pk_5$ holds. There is no restriction
+on link lengths. More generally the test in the proof permits some leaves
+with unequal offers.
+\end{thm}
+\begin{proof}
+Call the edges of $H$ pair edges. Call a terminal position charged
+if its arrival is $X$ or $Y$. A branch vertex is eligible if all
+positions other than a possible pair edge are charged or belong to
+three-edge links. Take a maximal independent set of eligible vertices
+using pair edges and three-edge links for adjacency. A three-edge loop
+at an original vertex is excluded by triangle-freeness.
+
+Saturate the selected vertices. Their bits are still free, since every
+three-edge link from them allows any mixed state. A mate of a selected
+vertex can use any two other bits, by subsequently choosing the selected
+bit to keep the mate mixed. Different such choices concern different
+selected vertices.
+
+Group each surviving pair into a single four-valent vertex with two
+original sides. For now keep all unselected vertices mixed. A single
+vertex needs a nonconstant triple of bits, except for the unconstrained
+two positions of a mate just described. At a pair use odd parity on the
+four outside bits. Exactly one side has two equal bits. Taking the
+pair-edge bit opposite to that repeated value gives sums one and two.
+One outside position may be marked to receive capacity three. Give the
+rest of its side's capacity and all four units of the other side to
+the pair edge. With no mark put four there on both sides. A single may
+put four units on one mark, or anywhere if unmarked.
+
+In the remaining multigraph of three-edge links, count each charge as
+an extra position. The degree after grouping is at most two. Indeed
+a surviving side with two such original positions was eligible and
+lost a three-edge neighbor by maximality. A single with three such
+positions also lost a neighbor, or had a mate selected. Hence two such
+positions on a surviving pair lie on different sides.
+
+The promised more general test is that \emph{each component of this
+multigraph has at most one $X$ charge}. Components with at most one
+charge are easy to mark. Direct their paths consistently, away from the
+charge if present, and direct cycles cyclically. Mark each head and
+each charge. At most one mark falls on any vertex. We require opposite
+bits across each remaining three-edge link.
+
+\hd{Two charges.}
+A component with two charges is a path, possibly a single vertex.
+Start at a $Y$ end. A state $i$ can send one bit with all mixed
+capacities and sums to the next vertex if
+\[
+     M[0]\subseteq T_3[i]\quad\hbox{or}\quad M[21]\subseteq T_3[i].
+\]
+The set of these $i$ is exactly $X$. Beyond the start, the outside
+positions may have arbitrary bits on mixed states. Indeed at an interior
+pair use odd parity to determine the outgoing bit from the incoming bit
+and the two outside bits. Mark the output. At an interior single choose
+a nonconstant triple and put capacity four on the output.
+The final charge serves as the last output, accepting either bit at
+high capacity. Thus one initial transmission suffices for all choices
+of the other outside bits.
+
+At a single start give one unit to $Y$ and three to the output,
+choosing the $Y$ bit to prevent constancy. For a path of length zero
+the output is the second charge. At a paired start use words
+$(a,b,l),(c,d,r)$ with $M(l,r)$ on the pair edge. Require $a\in Y$
+and $c\in X$. The latter serves either as the first transmission or as
+the second charge when the path has length zero. The resulting relation
+$Z$ on $b,d$ has 40 entries. Its only mixed--mixed entries are $(1,16)$
+and $(16,1)$ in state indices. Hence it may temporarily be used as a
+degree-two vertex requiring opposite bits.
+
+\hd{Bit equations.}
+Take equality across links of length two and opposition across links
+of length three or five. All other mixed positions are free, subject to
+the marks already assigned. No retained three-edge link touches $Z$.
+Beyond a two-charge start, every outside position removed above can
+receive any mixed bit. A link to it therefore gives the retained end a
+free position. When both ends were removed choose bits respecting their
+sign. All these interfaces stay mixed. A contact with a selected vertex
+on a three-edge link also gives a free position.
+
+In the signed multigraph a component with a free position or unconstrained
+vertex is solvable by a spanning tree rooted there. Assign the nontree
+edges with their signs and work up to the root, leaving one bit at each
+step adjustable. A closed component containing a three-valent vertex
+has a cycle through such a vertex. If there is a bridge, a smallest
+side of any bridge is internally bridgeless and contains an odd number
+of odd-degree vertices. Its minimum internal degree is at least two.
+Otherwise take any cycle through an odd-degree vertex. Solve towards
+this cycle. Each parity constraint now gives a bijection on the two
+cycle positions. Each nonconstant triple permits three of the four
+pairs, including a bijection. Restrict all but one of these latter
+relations to bijections. The product around the cycle has three entries
+and therefore a diagonal entry.
+
+\hd{Exact elimination.}
+The remaining closed components have only pairs and temporary vertices.
+The latter can now use the entire relation $Z$, since no outside
+mixed-bit interface remains at them. For $A=Z$ or $Z^{\mathrm T}$ and
+$L,R$ from $T_2,T_5$ and the complete relation $J$, Boolean composition gives
+\[
+  L A R=
+   \begin{cases}
+     T_5 & L=R=T_2,\\
+     J & \text{otherwise}.
+   \end{cases}
+\]
+Also $L A$ always has a diagonal entry. These 18 identities and six
+loop tests, as well as the transmission calculations, are checked in
+\file{pairs/supplement/Virtual.py}. Suppress each temporary vertex by
+these products, closing a last loop by the diagonal test. This creates
+no new two- or three-edge link. Complete relations supply free positions.
+Reverse each product after solving. A recovered $c$ still allows a
+transmission whatever outside bits were set on the rest of its path.
+
+It remains to solve closed four-regular components on ordinary pairs.
+The next lemma gives the required repairs. All surviving values can
+then be expanded through their chains and the independent rectangles.
+\end{proof}
+
+
+\begin{lemma}\label{repair}
+Every closed four-regular component left in the proof of
+Theorem~\ref{pair} has a solution, allowing some original vertices
+to become saturated.
+\end{lemma}
+\begin{proof}
+The signs are zero for $T_2$ and one for $T_3,T_5$. The sum of signs
+must equal the number of pair vertices modulo two for the odd equations
+to hold. This condition suffices by the spanning tree argument, since
+the last equation follows from the others. Assume it fails.
+There is no $T_2$ loop. Such a loop would repeat an edge on one side or
+make a direct triangle across the two sides. A $T_3$ loop must cross
+between the sides. A $T_5$ loop on one side permits saturating that
+side with either bit. Its mate is then unconstrained, so solve towards it.
+This also works for a $T_5$ created by elimination.
+
+If a non-cut vertex meets a $T_3$, orient its path or cycle so that the
+vertex receives a mark there. The present component contains no charge,
+so this is possible. Place the four bits
+$(a,1-a\,;\,a,a)$ with the mark in the first position.
+The marked bit is a minority, so change the marked sign to equality.
+A marked loop closes with equality. Any other loop there is a cross-side
+$T_5$ and closes with opposition. This restores global parity. Deleting
+the chosen vertex leaves a connected remainder or none. With its bits
+fixed, the remaining equations have exactly the consistency condition
+just restored. If instead a non-cut vertex meets a $T_5$ and no $T_3$,
+give its $T_5$ endpoint capacity three and drop that edge equation.
+Each resulting component has a free position.
+
+We may now assume that every non-cut vertex meets only $T_2$ edges.
+Take $B$ to be the entire component if there is no cut vertex. Otherwise
+choose a smallest component $B$ left by deleting a cut vertex $c$,
+minimizing over all cuts. Its vertices are non-cut, since a cut inside
+would give a smaller side away from $c$. Even degrees force exactly
+two edges from $B$ to $c$. There are no loops in $B$, so it has at least
+two vertices, and the two attachments are distinct on the $B$ side
+since a common attachment would be a cut vertex.
+
+If two links join the same two original sides in $B$, saturate those
+sides. Both bits can be chosen independently since $T_2$ accepts all
+saturated pairs. After deleting the two links every component contains
+a freed mate. Otherwise suppose a side of $v\in B$ sends its two links
+to distinct vertices of $B$. Saturate it at zero, and give both remote
+positions bit one and capacity three. They were unmarked and occur at
+different vertices. The other side of $v$ can use either parity on its
+two positions while avoiding $00$. The connected remainder after deleting
+$v$ imposes just one parity equation on the boundary, which this choice
+meets.
+
+In the remaining case a vertex of $B$ away from $c$ sends both links
+of each side to one neighbor in $B$. If both sides use the same
+neighbor, the component consists of two vertices and four equality
+edges, already consistent. Otherwise each of the two neighbors receives
+exactly two links from it. At a neighbor away from $c$ they must land
+on one side. At a neighbor touching $c$, the side away from $c$ still
+sends both links to one neighbor, and the other side has only one
+position left. Thus both links again land together, a case already
+treated.
+
+It follows that $c$ exists and $B$ consists of two vertices with three
+links between them. Name the two sides $a,b$ and $a',b'$, with $a,a'$
+incident to $c$. The three links must be $ab',ba',bb'$.
+Saturate $b,b'$ at one. At $a,a'$ put bit one on the pair edge and
+bit zero with capacity four toward the opposite saturated side. The
+remaining bit at each is arbitrary with capacity zero. The two
+$T_2$ links now transmit unrestricted mixed bits at $c$. Solve the
+rest towards these free positions.
+\end{proof}
+
+\hd{Why some leaf control is necessary in the split model.}
+Attach two leaves to each end of an edge and give all four leaves
+$P,Q$. Since $O(X,X)=\{0,21\}$ both centers must be saturated, which
+is impossible. The core is completed by an alternating cycle of
+$P\times P$ and $Q\times Q$ replacements through the leaves. This
+only disproves unrestricted feasibility of \emph{fixed rectangles}.
+A finite test in \file{blocks/tables.py} succeeds if even one of those four
+edges instead uses the whole of any supplied row containing its
+rectangle. Section~\ref{negative} gives a different obstruction with
+a genuine piece.
+
+
+\hd{An exact special case.}
+Suppose a component consists of $2m$ branch vertices on a cycle
+alternating between a pair edge and a link, with a terminal chain
+at every one of the $2m$ vertices. For $m\ge2$ the fixed-mask
+component fails exactly when $m$ is odd, all links have length two
+and every terminal arrival is $X$. In that case each pair changes
+saturation status, since two mixed ends would have capacity at most
+two each on their pair edge. Each two-edge link preserves status.
+A change there would need at least two units both on the link and
+at the terminal, with both bits minority at equality. The resulting
+odd number of changes is impossible. For the converse and an additional
+reduction for two $X$ charges see \file{pairs/supplement/Recursive.md}.
+
+\section{Odd and even branch cycles}\label{cycles}
+At a vertex of degree two in $H$ call its third position \emph{open}
+if it leads to a terminal arrival $U$ or to a link of length at least
+six. Call it \emph{admissible} if it is open or leads to a link of
+length at least three.
+
+\begin{thm}\label{odd}
+Suppose $H$ is a union of cycles. On every odd cycle choose an edge
+whose endpoints both have admissible third positions, or which has
+at least one open third position. Then $\pk_5$ holds. There is no
+restriction on the third positions on even cycles.
+\end{thm}
+
+We first give a short form of the linear selection argument used here
+and in the forest criterion. A signed list consists of variables over
+$\FF$, possibly complemented and with repetitions. It requires that
+its entries be nonconstant.
+\begin{lemma}\label{rank}
+If every nonempty subfamily uses strictly more distinct variables than
+lists, all the nonconstancy constraints can be satisfied.
+\end{lemma}
+\begin{proof}
+Offer each list the coefficient vectors of differences of its pairs
+of entries. Within each component of the incidence graph of a subfamily
+the vectors span the even-sum space on the variables, by a spanning
+tree on the graph of co-occurring variables. Thus every subfamily has
+rank at least its cardinality. Choose independent representatives by
+induction. If a nonempty proper subfamily is tight, solve it first
+and quotient by its span. Adding that subfamily verifies the remaining
+rank inequalities. Otherwise choose one nonzero representative and
+quotient by it, using the spare dimension of every remaining nonempty
+subfamily. The empty and one-list cases are immediate. Require the
+selected signed pairs to differ. The independent equations admit every
+right side.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{odd}]
+Alternate saturated and mixed vertices on every cycle except for the
+chosen edge of each odd cycle, where both ends are mixed. Call those
+two vertices a pair. Every other mixed vertex is a single with two
+saturated neighbors. Under this rule an odd cycle of length at least
+five gives two distinct saturated neighbors to its pair.
+
+\hd{Singles.}
+Let $s_0=0,s_1=21$. If the two neighbors have bits $x,y$, a single
+offers $E(x,y)=O(M[s_x],M[s_y])$ at its third position. Direct
+calculation in \file{cycles.py} gives
+\begin{itemize}
+\item $E(x,y)$ meets every terminal mask, and $T_j[E(x,y)]$ contains
+both saturated states for $j\ge2$ and is full for $j\ge3$.
+\item For a link of length two between two singles with neighbor
+bits $x,y$ and $u,v$, the sole condition is
+$\NAE(x,y,1-u,1-v)$, where $\NAE$ requires nonconstancy.
+\end{itemize}
+Saturated vertices joined by three-edge links need opposite bits.
+These links form a matching on the saturated vertices. Use one variable
+per matched pair, with opposite signs, and one for each unmatched
+saturated vertex. Each variable occurs at most four times in the
+four-entry lists, counting repetitions. Any subfamily thus has at
+least as many variables as lists.
+
+In an equality case, every variable is used four times, so both of
+its saturated vertices supply both their cycle incidences to singles
+in the subfamily. Each of those singles uses its two cycle neighbors
+and its two-edge link within the subfamily. These vertices therefore
+form complete even cycles, closed under their exterior links.
+Interchange saturated and mixed roles on these cycles. The two-edge
+links now have two saturated ends and the three-edge links have two
+single ends. All constraints there can be met independently. Remove
+these components and apply Lemma~\ref{rank} to the rest. Any new
+equality case would already have been such a component before removal.
+
+\hd{Pairs with an open position.}
+Fix the saturated bits just obtained. At a pair the two cycle bits from
+saturated neighbors are fixed. The two outside bits are subject only to
+odd parity together with those fixed bits, and one outside position can
+receive three units as in Theorem~\ref{pair}. Thus a pair with an open
+position can adapt its other mixed bit to any chosen state at the far
+end, using the mark if necessary. For $T_2$ use equality against a mixed
+state and a marked opposite bit against a saturated state. For a terminal,
+a mark always suffices. If two such pairs meet, choose compatible
+mixed bits and then complete them at their open positions. Remove these
+pairs, leaving free mixed bits where they met other pairs.
+
+\hd{The remaining pairs.}
+Make an auxiliary multigraph on the remaining pairs, joining their
+positions linked by $T_3$ or $T_5$. Each vertex has degree at most two.
+At a free end, any prescribed bit works without cost except possibly
+at $T_4$ toward a saturated vertex. There one bit works without cost
+and either works with a mark. Indeed $T_4$ between mixed states is full,
+and the calculation for singles handles their contacts independently.
+
+On a path choose a cost-free bit at its last end. Propagate backwards,
+using the odd pair equations and opposite bits across the links.
+Mark the end of each link closer to that last end, leaving the first
+pair's mark available for its outside bit. This also handles an isolated
+pair. On a cycle mark each head in a cyclic orientation. If $a_i,b_i$
+are the fixed cycle bits at pair $i$, the equations with opposition on
+every link are consistent precisely when
+$\sum_i(a_i+b_i)=0$ in $\FF$, by adding the equations around the cycle.
+If the sum is one, choose a pair with $a_i\ne b_i$. Write its two sides
+as $(a,x)$ and $(b,y)$ with $x$ marked. Put $x=y=b$. The internal
+pair bit is $a$, so $x$ is a marked minority. Change its link to
+equality. This works for either length and restores consistency.
+The fixed bits $x,y$ have the required parity and hence propagate all
+the way around, also for a loop or parallel links. This proves the claim.
+\end{proof}
+
+\begin{prop}\label{twoonly}
+Suppose $H$ consists of cycles and all exterior links have length two.
+Assume all terminal arrivals are $U$. Choose a collection of those
+links and some terminal positions. On each cycle, the number of chosen
+positions must have the parity of the cycle length. Require that each
+chosen position can be paired with an adjacent unchosen position,
+disjointly, leaving a positive odd number of vertices in each gap
+between successive pairs. A cycle with no choices needs only be even.
+Then $\pk_5$ holds. In particular it suffices to pair up all odd cycles
+by links between them.
+\end{prop}
+\begin{proof}
+Use words in the order incoming, outgoing, outside. On each chosen
+position and its partner use $(1,15,1),(17,6,19)$ in state indices,
+reading from the chosen end and interchanging incoming and outgoing
+when reversing. In each gap alternate $(0,0,0)$ and $(1,1,15)$
+starting and ending at the first word. For an untouched even cycle
+use just this alternation. All cycle adjacencies satisfy $M$.
+The ordinary outside states $0,15,19$ form a clique with loops in
+$T_2$, and chosen positions give $T_2(1,1)$. Thus every link works.
+\end{proof}
+
+
+\section{Branch forests}\label{forests}
+The next criterion permits adjacent vertices of degree three even
+\emph{in} $H$. We state its cleanest form. The supplementary notes
+also treat unequal leaf offers and more general bipartite graphs.
+
+\begin{thm}\label{forest}
+Suppose every replacement contains $P\times P$ and $H$ is a forest.
+Choose parts $A,B$ of $H$ with its isolated vertices and the centers
+of its components $K_{1,2},K_{1,3}$ in $A$. Subscripts denote degree
+in $H$. Trace the exterior links through each $B_1$ by pairing its
+two exterior positions. Stop at each incidence of $A$, at $B_2$ or
+at a terminal chain. Suppose no resulting route between positions
+of $A$ has length sequence
+\[
+                    2\,\underbrace{3,\ldots,3}_{r}\,2
+                    \qquad(r\ge0).
+\]
+Then $\pk_5$ holds. In particular this works for every forest when all
+links have length at least three.
+\end{thm}
+\begin{proof}
+Start with $A$ saturated and $B$ mixed. On $A$ make a multigraph $J$
+using the three-edge links within $A$. There are no loops. Among its
+vertices of degree at least two take a maximal independent set $Z$.
+Each is in $A_0\cup A_1$. In $J-Z$ the maximum degree is two and
+any remaining vertex of degree two was of degree three in $J$, hence
+in $A_0$. Choose one vertex of each remaining odd cycle to form $Z'$.
+Change $Z\cup Z'$ to mixed.
+
+Each member of $Z'$ can use state 9 toward its neighbor in $Z$ and
+complete a mixed word on the other two positions facing saturated
+vertices. Row 9 of $T_3$ is full. Each member of $Z$ thus has two
+positions accepting any mixed states. At a switched $A_0$ this permits
+any mixed state at its third position. A switched $A_1$ has its own
+bit variable on its edge in $H$. Give that edge capacity four there
+and choose its sum opposite to the mixed sum at its neighbor in $B$.
+Either mixed sum works with either bit. At the neighbor reserve positive
+capacity on that edge. A $B_3$ has at most two switched neighbors and
+a $B_2$ at most one, by the choice of star centers. Consequently a
+$B_2$ may allow capacities through three at its exterior position.
+Each component of $J-(Z\cup Z')$ is bipartite. The three-edge
+oppositions on the remaining saturated vertices use one variable per
+component up to complements. Each such variable represents at most two
+vertices of positive $H$-degree, since internal vertices of paths and
+vertices of cycles in this graph belong to $A_0$.
+
+We detail the finite transition argument to make the scope of its
+verification explicit. Set $C_x=M[s_x]$, with $s_0=0,s_1=21$.
+At a $B_1$ with incoming bit $x$ from $H$ the transition between
+the two exterior positions has row $O(\{i\},C_x)$ at $i$. If its
+neighbor switched, first restrict $C_x$ to positive capacities.
+At $B_2$ use $O(C_x,C_y)$ restricted to capacities at most three.
+A spare unit is then available toward a switched neighbor and one
+position can remain zero. The possible starting masks include these
+three $B_2$ masks, the saturated singletons, the mixed mask and terminal
+arrivals after either version of a $B_1$ transition. Terminal chains
+here all supply $U$.
+
+The programs \file{ranks/PathRanks.py} and \file{ranks/SwitchLeaves.py}
+also allow the two other terminal masks. They propagate the vector of
+reachable masks from all 18 starts, appending a link and a transition.
+A finite descriptor tracks the empty prefix, sequences of threes,
+a two followed by threes, and alternating bit patterns along sequences
+of twos. At every reached vector try all five final link types and
+all ends. Closure gives 37 augmented vectors and 59,940 endpoint tests.
+For circuits the 20 possible steps close at 44 products, each with a
+diagonal entry. Closure, rather than a maximum tested length, justifies
+arbitrary routes. For terminal mask $U$ the only further constraints
+after the excluded routes and the saturated oppositions are as follows.
+\begin{enumerate}
+\item The three neighbor bits at each $B_3$ must be nonconstant.
+\item On a route of twos between two $B_2$ vertices, take one group
+of two neighbor bits at each end and a one-bit group for each internal
+$B_1$ in order. Complement the even-numbered groups starting with
+group two. The resulting list must be nonconstant.
+\end{enumerate}
+For a nonempty selection of $t$ triples and $r$ route lists, keep the
+edges in $H$ supplying their entries. Each triple contributes three
+edges and one $B$ vertex. A list with $m$ internal vertices contributes
+$4+m$ edges and $2+m$ vertices in $B$. These $B$ vertices are disjoint
+across lists. The forest inequality gives at least $2(t+r)+1$ distinct
+vertices of $A$, hence at least $t+r+1$ variables. Apply
+Lemma~\ref{rank}, complete the routes and restore the reserved positions.
+\end{proof}
+
+\hd{Allowing some excluded routes.}
+A result in
+\file{ranks/QualifyingLeaves.md} applies if every excluded
+route has an end in $A_1$ whose neighbor belongs to $B_3$ and has no
+other neighbor in $A_1$. It permits arbitrary links, for example, in
+trees with degrees one and three, no component $K_2$ and at most one
+leaf neighbor at every $B_3$. The other criterion in
+\file{ranks/CoverRoutes.md} permits certain $A_2$ ends.
+Changing such a vertex to mixed together with its two $B_3$ neighbors
+uses capacities two at the center toward each neighbor and three in
+return. It suffices that the four remaining neighbor bits do not sum
+to two. Two independent differences on these four positions enforce
+this condition by taking three bits equal if the pairs overlap, and
+one equal pair and one unequal pair otherwise. The supplement gives
+the disjointness and rank conditions. The explicit 118-vertex snark
+in \file{G118.txt} has a branch tree with an excluded route in either
+orientation. This repair succeeds, and the displayed witness
+has maximum mixed path order four.
+
+
+\section{Bridgeless cores and unrestricted local adjacency}
+Remove all bridges of $D$. Call the resulting components blocks, including
+single vertices. A port of a nonsingleton block is an incidence missing
+at a vertex of internal degree two, either a split incidence or a bridge
+of $D$. In the following theorem all degrees within a block are counted
+\emph{after} the bridges are removed.
+
+\begin{thm}\label{blocks}
+Let $K$ be bridgeless and suppose at least one edge is replaced.
+Require equal split offers at every leaf of $D$. Each nonsingleton
+block may independently satisfy any of the following conditions.
+\begin{enumerate}
+\item It has at most eight vertices of internal degree three.
+\item It has exactly three ports and at most twelve vertices of internal
+degree three.
+\item It has two ports and, viewed as a two-terminal piece, its exterior
+relation contains a row of one of the three tables in \file{blocks/}.
+\end{enumerate}
+Then $\pk_5$ holds. In particular the first condition allows arbitrarily
+many blocks, arbitrary adjacencies of the branch vertices consistent
+with the hypotheses, and arbitrarily long subdivisions.
+\end{thm}
+\begin{proof}
+Each edge retained in a nonsingleton block lies on a cycle, giving
+minimum internal degree two. There are at least two ports. Zero would
+contradict connectivity and a nonempty substitution set. Just one
+would correspond to a bridge of $K$, since any internal split edge
+uses two ports.
+
+Root the tree of blocks in each component of $D$ at a block with a
+split incidence. Such a block exists by connectedness of $K$.
+At a nonroot block choose its parent bridge as output. We show that
+each nonsingleton block can offer every state of $P$ at the \emph{parent}
+end if all other ports accept $P$. At a root take a split incidence as
+output and prescribe state 3 at a fictitious parent. Indeed $3\in P$
+and $M[3]\subseteq P$. For a nonroot singleton the two other inputs
+can use $P,P$ or $Q,Q$ by the leaf hypothesis, and both arrivals contain
+$P$. A root singleton has a word for any three input masks from $P,Q$.
+
+\hd{The rooted test in case 1.}
+A cycle of length at least four offers every state by the chain table
+and direct enumeration at its output vertex. Otherwise retain the
+degree-two output vertex and the $b$ internal cubic vertices. Suppress
+all other degree-two vertices using $T_j$. Here $b=2,4,6,8$.
+The connected bridgeless multigraph obtained has no loop, since a
+loop either isolates the root or leaves one bridge at its vertex.
+Triple edges would use up a component without the root.
+
+The inclusions $T_2\subseteq T_4$ and $T_3\subseteq T_5$ and the
+completeness of $T_6$ reduce single edges to lengths $1,2,3$.
+For two parallel edges keep $1,3$ or $1,4$ if one is direct. The other
+original length is at least three. If neither is direct keep unordered
+pairs from $2,3$ with repetition. These reductions preserve a second
+port and create no all-direct triangle. No rooted case with all lengths
+one is needed.
+
+The program \file{blocks/blocks.cpp} generates the root first,
+introducing later vertices in discovery order. At each row the future
+neighbors are taken in nondecreasing order. Interchangeable unused
+choices with the same column in the prefix can be skipped by permuting
+their still unassigned incidences. A depth-first search using edge
+indices excludes bridges. Each length assignment is tested by
+intersecting the word domains at neighbors after fixing a word,
+backtracking on failure. At the root the third state must lie in $M[i]$
+for prescribed exterior $i$. The three trials $i=0,3,7$ and their
+complements suffice since every row for $i\in P$ contains one of
+those six rows. These inclusions are checked before the search.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$b$ & Rooted multigraphs & Length assignments & Prescribed states tested\\
+\midrule
+2&1&43&129\\
+4&3&3,879&11,637\\
+6&16&512,720&1,538,160\\
+8&128&105,221,425&315,664,275\\
+\bottomrule
+\end{tabular}
+\end{center}
+All 105,738,067 assignments pass. The counts include isomorphic
+repetitions. The header \file{blocks/audit.hpp} fixes the two root
+neighbors at labels 1 and 2. They are distinct, as otherwise the third
+edge of the common neighbor is a bridge. Independently fill the upper
+triangle of a multiplicity matrix subject to the degrees and check every
+nonempty cut with the root outside. The resulting sets of 1, 5, 270 and
+51,300 labeled matrices agree exactly with the relabelings from the main
+search. There are 1, 3, 12 and 64 rooted isomorphism classes. For each
+kernel a second count of assignments by inclusion-exclusion over
+all-direct triangles agrees as well. The details are in
+\file{blocks/Proof.md}.
+
+\hd{Two and three ports.}
+Put $S_P=\{i:M[i]\subseteq P\}=2063358$. Then $M[S_P]=P$.
+In case 3, \file{blocks/tables.py} checks $R[S_P]\supseteq P$
+in both directions for each of the 483 supplied lower relations $R$.
+The exterior state at the input forces the interior incidence into $P$,
+as required. Containment in the true exterior relation is a hypothesis.
+
+In case 2 the order is at most 15. Use the enumeration of ordered
+three-terminal graphs in \cite[three-link supplement]{Mixed}.
+For internal ternary relation $I$ its exterior is $M^{\otimes3}I$.
+Restrict the first two exterior coordinates to $S_P$ and project onto
+the third. Since $M[S_P]=P$ this is precisely the desired offer.
+Thus retaining minimal exterior tensors under inclusion suffices.
+The regeneration in \file{banks/check.py} gives 6,110 ordered
+representatives. With inputs $P,P$ the output is $U$ for 6,109
+and $Y$ for one. Both contain $P$. The enumeration proof and the
+more general assembly rule are in \file{banks/Proof.md} and its cited
+source in the companion archive. Restoring the tree from the root down
+completes the extension.
+\end{proof}
+
+\hd{An additional class with no bound on the number of branch vertices.}
+The supplement \file{rings/Proof.md} considers rings of the order-12
+and order-14 pieces with graph6 codes \file{KSP@P?UCOQ?b} and
+\file{MSP@@?QCOS@C@Q@D?}, using terminals 0 and 1.
+An odd homogeneous ring has no locally irregular two-edge-coloring
+before substitution~\cite[odd-ring supplement]{Mixed}. On any ring of
+at least two of these pieces, in either orientation and any mixture,
+substitute a nonempty set of edges by pieces admitting $P\times P$.
+The chosen edges may be internal or between pieces. The result has
+$\pk_5$. With at least one non-three-edge-colorable replacement this
+gives a triangle-free snark.
+
+For the main mechanism, record the two terminal types, saturated or
+mixed. Join opposite types with equal bits. Each unchanged piece
+supports a permutation of the types. For every internal nonempty split
+set, at least three type pairs admit all four boundary bit pairs.
+This follows from \file{rings/rings.cpp}, reducing the $2^{17}+2^{20}$
+subsets to 2,225 and 8,050 cases respectively. A nonterminal with two
+splits can have its third edge split as well since its original offer
+there was full. On an uncut ring the composition of one three-entry
+relation with permutations retains three entries and therefore has a
+diagonal entry. Complement bits successively and close at the flexible
+piece. A split seam instead gives paths, for which the end tests allow
+both types and both bits at the inward position while using $P$ at the
+outward one. The supplement proves the path case and an extension
+to additional table pieces.
+
+
+\section{Why the literal unrestricted statement fails}\label{negative}
+\begin{prop}
+There is a connected simple cubic core of order 92 with one substituted
+edge such that $D$ has no triangle, the substituted piece is
+non-three-edge-colorable and admits $P\times P$, but the expansion
+fails $\pk_5$. The core and its 106-vertex expansion both have
+$\pk_6$ and both have bridges.
+\end{prop}
+\begin{proof}
+Let $L$ be $K_{3,3}$ with one edge subdivided once. Its new vertex
+has a free incidence. For four one-port graphs $B_1,\ldots,B_4$
+let $C(B_1,B_2,B_3,B_4)$ be a pentagon on $0,1,2,3,4$ in cyclic
+order with fresh copies of $B_i$ joined by an edge to $i$,
+leaving one free incidence at 0. Set
+\[
+         V=C(L,L,L,L),\qquad A=C(V,L,L,V).
+\]
+Their orders are 33 and 85. Join $A$ to one more $L$ by a bridge.
+Replace this bridge by the order-14 piece with graph6 string
+\file{MSP@PGOC?Q?o?M?L?} and terminals 0 and 1.
+
+For a one-port graph the inner mask records the feasible states at its
+free incidence. Its offer to the neighbor is the direct image of this
+mask. To compose the pentagon, start with $M$ on edge $01$ and,
+for each successive offer $B$, replace each current row $r$ by
+$M[O(r,B)]$. After edge $40$ take all third entries of words whose
+first two entries are in the resulting relation. This gives the
+inner mask at 0. The decisive computation is independent of the
+attachment at that position.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $L$ offer & $V$ offer & $A$ inner mask & Piece exterior pairs\\
+\midrule
+5 & 3991353 & 3179553 & 0 & 480\\
+6 & 65511033 & 67108863 & 67108863 & 672\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The bit enumeration in \file{blocks/bridge.py} checks the small graphs
+and the piece, including its degrees, absence of triangles and bridges,
+failure of proper three-edge-colorability, and all 256 pairs of
+$P\times P$ at $k=5$. For the small fragments a mixed path of order $p$
+has $k-p$ units left at most after paying its internal edges.
+Any split of this slack between its two ends is attained by adding a
+constant between 0 and $k-p$ to the left capacities and subtracting
+it from the right capacities in Lemma~\ref{capacity}. Interior
+positions have zero spare capacity. The resulting maximal budgets
+suffice by monotonicity.
+
+Independently, \file{examples.py} searches the vertex words for every
+exact outgoing state on $L,V,A$ in turn. The last graph admits none
+of the 22 states for $k=5$ and all 26 for $k=6$. The empty mask rules
+out $\pk_5$ for \emph{any} attachment at $A$. The explicit bit witnesses
+\file{G92.txt} and \file{G106.txt} have longest mixed path order six.
+The two graphs have 13 and 14 bridges, respectively.
+\end{proof}
+
+
+\section{A construction without two-edge cuts}\label{vertex}
+Here we change the operation. A three-terminal graph replaces a
+\emph{vertex}, so the split hypothesis of Section~\ref{local} is
+not used. Let $L$ have vertices $0,\ldots,12$, terminals $0,1,2$,
+and edge set
+\[
+\begin{aligned}
+ &03,\ 04,\ 15,\ 16,\ 27,\ 28,\ 35,\ 39,\ 46,\ 47,\ 57,\ (6,10),\\
+ &(8,11),\ (8,12),\ (9,11),\ (9,12),\ (10,11),\ (10,12).
+\end{aligned}
+\]
+Here $ij$ denotes the edge with endpoints $i,j$ for single-digit
+indices. At a replaced vertex assign its three former incidences
+bijectively to the three terminals in any order. Each original edge
+remains one edge.
+
+\begin{thm}\label{transversal}
+Let $K$ be a connected bridgeless simple cubic graph. Choose any
+nonempty $T\subseteq V(K)$ such that $K-T$ is bipartite. Replace each
+vertex of $T$ by $L$. The result is a triangle-free snark with
+$\pk_5$ of order $|V(K)|+12|T|$. If $K$ is three-edge-connected, so
+is the result.
+\end{thm}
+
+\begin{proof}
+We give the finite properties of $L$ first. The bit search in
+\file{plain/check.py} verifies connectivity, absence of triangles
+and bridges, and impossibility of a proper three-edge-coloring.
+Assign a bit to each of the three free incidences and prescribe
+saturated or mixed type at each terminal. All 56 choices in which
+at least one terminal is mixed can be realized with $\pk_5$ inside
+the piece. For this test sums include the free bits. The search assigns
+bit triples vertex by vertex, checks consistency on every internal
+edge, and measures the mixed paths in each complete assignment.
+
+We need two additional properties when two terminals are saturated
+and the other terminal faces a mixed exterior state $(b,d,h)$.
+The bit at the latter terminal must be $b$. The following rules give
+a mixed state there with sum $3-d$ and capacity at least $5-h$.
+\begin{enumerate}
+\item At terminal 2, if $h\ge2$, the other two terminals can carry
+either common saturated bit.
+\item At terminal 0 or 1, if $h\ge1$, the other two saturated bits
+may be any equal pair for a minority exterior bit and any unequal
+pair for a majority exterior bit.
+\end{enumerate}
+The test in \file{ports.py} checks all 88 requests. With only one
+mixed terminal, the maximum capacity available there is $5-p$
+if it is an endpoint of a mixed path of order $p$, and zero if it
+is internal. This follows from the slack calculation in
+Section~\ref{negative}. With several mixed terminals we use only
+the type and bit test, as each then faces a saturated vertex.
+
+\hd{The unexpanded vertices.}
+Bipartition $K-T$ as $A,B$ with isolated vertices in $A$. Make $A$
+saturated and $B$ mixed. Use one variable for all incidences of each
+$a\in A$ and a separate variable on each $B$--$T$ edge, with the
+following identifications. At any isolated vertex of $K[T]$ with
+all three neighbors in $B$, identify the variables on the two edges
+entering terminals 0 and 1. Require the triple at each $b\in B$ to
+be nonconstant.
+
+For any nonempty collection of $r$ triples there are $3r$ entries.
+Each variable occurs at most three times and the variables on edges into
+$T$ occur at most twice. Equality with only $r$ variables would use all
+three incidences of every contributing $A$ vertex and no edge into $T$.
+The selected vertices and their neighbors would form a component of
+$K$ disjoint from $T$. This is impossible. Apply Lemma~\ref{rank}.
+Each vertex of $B$ has at least one neighbor in $A$, so it has at most
+two edges into $T$. Give at least two units of capacity to each of the
+latter edges, keeping a zero and distributing all four units.
+
+\hd{Choosing the terminal types.}
+In each component of $K[T]$ take a rooted spanning tree. At each
+nonroot piece use a mixed terminal on its edge to the parent and a
+saturated terminal at the parent end. Other internal edges can use
+opposite types. On edges from $A$ use mixed terminals, and on edges
+from $B$ initially use saturated terminals. If the component meets
+$A$, root it at such a contact. Otherwise, if it contains a cycle,
+choose the root on an edge outside the spanning tree and give the root a
+mixed terminal there. Either rule provides every piece with a mixed
+terminal. All bits on internal edges
+of this component may be chosen freely.
+
+The only remaining components are trees with all exterior contacts
+in $B$. For an isolated vertex make terminal 2 mixed and terminals
+0 and 1 saturated. Their bits agree by the identification above, so
+rule 1 applies. Otherwise root the tree at a leaf. The root has two
+contacts with $B$, at least one of which uses terminal 0 or 1. Make
+that terminal mixed. Keep the other contact and the edge to the
+child saturated at the root. The child's mixed terminal accepts either
+bit, so set the latter edge bit to meet rule 2. All nonroot pieces
+still have a mixed terminal. This completes the assignment, with
+the direct edge test enforced even at the exceptional mixed contacts.
+
+\hd{Connectivity.}
+Any triangle outside a piece would have to avoid all replaced vertices,
+since traversing a piece uses distinct terminals. This would give a
+triangle in $K-T$. Each old edge lies on a cycle that lifts through the
+connected pieces. The internal edges are already on cycles. The
+nonempty collection of copies of $L$ rules out a proper three-edge-coloring.
+
+Finally close $L$ by adding one vertex adjacent to the three terminals.
+The minimum of the 8,191 nontrivial cut sizes with this vertex on a
+fixed side is three, as checked by \file{ports.py}. Splicing two
+three-edge-connected cubic graphs at vertices by matching their three
+neighbors preserves three-edge-connectivity. If a cut splits just one
+of the two vertex-deleted sides, place its deleted vertex with the
+uniform opposite side and recover a cut of the same size. If it splits
+both, each side has at least two internal crossing edges, by placing
+its deleted vertex with a majority of its neighbors. Separating the
+two whole sides costs three edges. Repeated splicing proves the
+last assertion.
+\end{proof}
+
+For a concrete infinite family one may take the entire vertex set of
+any three-edge-connected cubic core for $T$. The more general statement
+also leaves any prescribed proper induced bipartite subgraph unchanged.
+Two certificates exercise the exceptional contacts in the proof.
+Replacing a single vertex in $K_{3,3}$ gives \file{G18.txt}.
+For \file{G56.txt} use a four-vertex path as $K[T]$, join its
+vertices in order to $\{4,5\},\{6\},\{5\},\{4,6\}$ and join
+vertex 7 to $4,5,6$. These witnesses have mixed path orders at most
+three and two, respectively. The program \file{instances.py} checks
+every pair of edge deletions on the two expansions. The
+supplement \file{plain/Proof.md} gives other three-terminal graphs
+for the all-vertices operation. The notes in \file{banks/} treat trees
+and cacti of pieces with split offers on the remaining connections.
+
+\clearpage
+\section{Scope and reproducibility}
+Thus deleting the independence condition from Theorem 13 of~\cite{Mixed}
+with all its original quantifiers is impossible. The counterexample uses
+a one-port obstruction forbidden by bridgelessness. Even for bridgeless
+cores with a nonempty split set, the rooted test for arbitrarily large
+blocks with many adjacent branch vertices remains unsettled here.
+Moreover a snark without a two-edge cut does not have a nonempty
+decomposition of this form with a bridgeless cubic core.
+The vertex operation in Section~\ref{vertex} handles some graphs without
+such a cut but still requires a particular three-terminal structure.
+The general five-vertex assertion for triangle-free snarks and
+Conjecture~2 of~\cite{BL} remain unresolved by these results.
+
+\hd{A smaller unresolved test.}
+Consider a connected simple bridgeless triangle-free graph with at
+least two degree-two vertices and all remaining vertices cubic.
+Distinguish a degree-two vertex $r$ and give the other degree-two
+vertices a free incidence with offer $P$. Is it always possible,
+separately for $i=0,3,7$, to realize a state in $M[i]$ at the
+remaining incidence of $r$?
+
+A positive answer would remove all three block size and table conditions
+in Theorem~\ref{blocks}. In fact the proof uses only this test at
+nonsingleton blocks. If a bridgeless counterexample to that extension
+exists, with the same nonempty split and leaf hypotheses, it must
+contain a block failing at least one of the three trials. By the tests
+above it has at least ten internal cubic vertices, and at least
+fourteen if it has exactly three ports, since the number of cubic
+vertices is even. This is a necessary feature of a counterexample,
+not a converse. An unsuccessful trial may be avoidable by a different
+boundary choice in the whole graph.
+
+\hd{Guide to the results.}
+The following table separates the operations and essential restrictions.
+\begin{center}
+\begin{tabular}{@{}lp{97mm}@{}}
+\toprule
+Result & Scope beyond the common local test\\
+\midrule
+Theorem~\ref{pair} & $H$ a matching with isolated vertices, equal leaf offers or the two-charge test\\
+Theorem~\ref{odd} & $H$ a union of cycles, qualifying positions on each odd cycle\\
+Theorem~\ref{forest} & $H$ a forest, $P\times P$ and a route condition\\
+Theorem~\ref{blocks} & Bridgeless core, nonempty split set, equal leaf offers and a test within each block\\
+Proposition~9 & A genuine single substitution in a core with bridges\\
+Theorem~\ref{transversal} & Vertex substitutions on a set meeting every odd cycle, using a fixed three-terminal graph\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The archive includes all supplementary arguments, explicit examples,
+programs and run records. Run \file{python -B verify.py -{}-full} with
+Python 3.10 or later and a GNU-compatible C++20 compiler supporting
+unsigned 128-bit integers. See the README for finite checks versus
+combinatorial deductions and for table provenance. This AI-assisted
+working note has not undergone external peer review.
+
+\begin{thebibliography}{2}
+\bibitem{BL}
+F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{Mixed}
+Mixed edge substitutions and locally irregular colorings of cubic graphs.
+Earlier project note, Theorem~13 and verification supplements.
+The companion archive is included as \file{Mixed.zip}.
+\end{thebibliography}
+\end{document}

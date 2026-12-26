@@ -1,0 +1,6 @@
+Base block has 56 perfect matchings and no Tait coloring.
+No nontrivial cut of size at most three.
+k 1 order 26 matching 3 double contacts 0 backbone 20
+k 2 order 50 matching 6 double contacts 4 backbone 34
+k 3 order 74 matching 9 double contacts 8 backbone 48
+k 4 order 98 matching 12 double contacts 12 backbone 62

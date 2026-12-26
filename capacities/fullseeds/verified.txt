@@ -1,0 +1,8 @@
+218 oriented seed rows, 27 minimal rows, 22 ordinary rows
+Verified anchor offers and special rectangles.
+Path frontier counts 49 40 39 81 48
+Four-port path test checked 340 synchronized frontiers.
+Cycle transfer antichains [69, 61, 74, 64, 58, 56]
+Saturated gap from 0 closed in 3 steps.
+Saturated gap from 21 closed in 3 steps.
+All checks passed.

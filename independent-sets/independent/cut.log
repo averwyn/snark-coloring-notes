@@ -1,0 +1,4 @@
+One cycle with two-terminal insert {'covered': 500}
+Two cycles joined by a path {'outside_no_even_bridge_test': 231, 'also_passed': 231, 'covered': 269}
+Petersen and its terminal expansions, all oriented maximum cuts 10
+Every reported witness has the required component and link counts.

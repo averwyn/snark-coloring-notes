@@ -1,0 +1,11 @@
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+Mixed length-two and flexible link rules and the four-bit calculation passed.
+Core order 20, direct branch tree order 11, both orientations see a forbidden route.
+Core sums [2, 1, 1, 0, 0, 0, 3, 2, 1, 2, 1, 3, 1, 2, 1, 1, 0, 0, 0, 0]
+Non-Tait piece order 14 verified state pairs 256
+Verified cubic bridgeless triangle-free snark 118 edges 177 largest mixed path 4
+Bits on lexicographically sorted edges 101000100000011111010001010100000000001000000000011000011000001110111010000000101001100111100000001010011000111101011010100110001111010110101001100011110101100011001000110001111

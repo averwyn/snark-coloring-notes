@@ -1,0 +1,6 @@
+# Keep the exact published bytes used in the per-directory manifests.
+* -text
+*.pdf binary
+*.zip binary
+*.cnf linguist-generated=true
+*.rup linguist-generated=true

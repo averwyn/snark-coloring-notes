@@ -1,0 +1,1189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+
+\markright{\small\itshape Prescribed exits in cubic graph colorings}
+\hypersetup{pdftitle={A prescribed exit can fail in a bridgeless block}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\na}{\operatorname{NAE}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A prescribed exit can fail in a bridgeless block\par}
+\medskip
+{\bfseries Boundary conditions for locally irregular colorings of cubic graphs\par}
+\medskip
+{\small Research note with finite certificates}
+\end{center}
+
+\begin{abstract}
+The rooted question on page 14 of \emph{Joint extension at adjacent
+cubic vertices} asks for three separate extensions at a prescribed
+port. We construct a bridgeless triangle-free two-port graph on
+$60+28m$ vertices for every $m\ge0$ in which trials 0 and 3 succeed
+and trial 7 fails. We compute the entire two-terminal relation.
+Closing the ports gives a snark admitting a coloring in which the
+mixed vertices induce paths of order at most four. We replace the
+single boundary condition by a choice between two sets and prove
+extension results for several classes of unbounded order, including
+recursively assembled blocks containing the obstruction. We also give
+a certificate for all 22 exterior states under a bipolar ordering of
+cutwidth at most four. The unrestricted block extension and the
+triangle-free snark conjecture remain open in this work.
+\end{abstract}
+
+\section{The question and its quantifiers}
+
+Botler and Lomenha~\cite[Conjecture~2]{BL} ask whether every
+triangle-free snark has a locally irregular two-edge-coloring. Here
+a snark is a connected simple bridgeless cubic graph without a proper
+three-edge-coloring. All graphs are finite. Write a coloring as bits
+on the edges and let $d(v)$ be their sum at $v$. Since the two color
+degrees are $d(v)$ and $3-d(v)$, the desired condition is
+$d(u)\ne d(v)$ on every edge $uv$. A vertex is saturated if its sum
+is 0 or 3 and mixed otherwise. We use the stronger property $\pk_k$
+that also requires the mixed vertices to induce paths of order at most
+$k$, allowing isolated vertices.
+
+For a block with degrees two and three, add a free incidence at
+each vertex of degree two, called a port. At an incidence use a state
+$(b,d,h)$ with bit $b$, incident sum $b\le d\le b+2$ and integer capacity
+$0\le h\le k-1$, with $h=0$ at a saturated vertex. A \emph{word} consists
+of three states of common sum equal to the sum of their bits. At a mixed
+vertex the three capacities sum to $k-1$ and their minimum is zero.
+The symmetric direct relation $M$ asks for equal bits, different sums
+and, on a mixed--mixed edge, total capacity at least $k$.
+
+\begin{lemma}\label{local}
+These rules on a closed cubic graph characterize $\pk_k$ for $k\ge2$.
+\end{lemma}
+\begin{proof}
+Both ends of a mixed--mixed edge need positive capacity, so each mixed
+vertex has at most two mixed neighbors. A connected mixed component
+of order $p$ and size $e$ satisfies $ke\le(k-1)p$. It is a path with
+$p\le k$. Conversely give its $j$-th vertex capacities $j-1,k-j,0$ in
+the preceding, following and third directions, using spare incidences
+at the ends.
+\end{proof}
+
+Take $k=5$ unless stated otherwise. The 22 states in lexicographic
+order have indices starting at 0. There are 74 ordered words, forming
+a set $W$. A mask denotes the sum of $2^i$ over its indices. We write
+$M[i]$ for a row, $M[X]$ for a union of rows and $O(X,Y)$ for possible
+third states of words beginning in $X,Y$.
+\[
+ \begin{array}{c|c|c}
+ b&d&\text{indices in order of increasing }h\\ \hline
+ 0&0,1,2& 0\quad|\quad 1,\ldots,5\quad|\quad 6,\ldots,10\\
+ 1&1,2,3&11,\ldots,15\quad|\quad16,\ldots,20\quad|\quad21
+ \end{array}
+\]
+Use $\Omega$ for all states, $Q$ for all mixed states, and set
+\[
+ P=3995577,\qquad N=4122429,\qquad Y=P\cup N=4126653 .
+\]
+Both $P$ and $N$ contain the saturated states and the mixed states
+of capacity at least two. At capacity one, $P$ admits a minority bit
+(the bit occurring once) and $N$ a majority bit. Thus
+$P\setminus N=\{7,12\}$ and $N\setminus P=\{2,17\}$.
+
+The question of~\cite[p.~14]{Joint} concerns a connected, simple,
+bridgeless, triangle-free block with at least two ports. Choose a
+port $r$ as the exit and impose $P$ at every other free incidence.
+Let $D_r$ be the attainable states at $r$ and $A_r=M[D_r]$ the
+\emph{exterior offer}. Trial $i$ asks whether $D_r\cap M[i]$ is
+nonempty. The three trials may use different assignments.
+Complementing all bits sends $(b,d,h)$ to $(1-b,3-d,h)$ and preserves
+all input sets in this note. By row inclusion and complementation,
+\[
+ P\subseteq A_r\ \Longleftrightarrow\ \{0,3,7\}\subseteq A_r,
+ \qquad
+ N\subseteq A_r\ \Longleftrightarrow\ \{0,2,8\}\subseteq A_r .
+\]
+For example $M[2]=\{0,10\}$ and $M[8]=\{0,4,5\}$.
+The two equivalences apply also to arbitrary mixtures of $P,N$ inputs.
+
+\begin{thm}\label{negative}
+For every $m\ge0$ there is such a block $G_m$ of order $60+28m$
+with two ports $u,r$. With input $P$ at $u$ its response is
+\[
+ D_r=Q\setminus\{5,20\},\qquad A_r=N.
+\]
+The exterior relation from $u$ to $r$ is
+\[
+ R=(\{0,10,15,21\}\times\Omega)\ \cup\ (\Omega\times N).
+ \tag{1}
+\]
+The graph $G_m+ur$ is a triangle-free snark with $\pk_4$.
+\end{thm}
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Exterior index $i$ & Exterior state & $M[i]$ & $D_r\cap M[i]$\\
+\midrule
+0 & $(0,0,0)$ & $1,\ldots,10$ & $1,2,3,4,6,7,8,9,10$\\
+3 & $(0,1,2)$ & $0,9,10$ & $9,10$\\
+7 & $(0,2,1)$ & $0,5$ & $\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here and below a set of states at an actual port differs from a
+set at the far end of an added edge. For instance state 7 can occur
+\emph{at} the exit of $G_m$. It cannot be prescribed across the edge
+with the input $P$.
+
+
+\section{The obstruction and the repeatable part}
+
+\hd{Construction.}
+Use the following three graphs in graph6 notation, with local numbering
+starting at zero. The indicated ports precede the cubic vertices.
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+Graph & Code & Order & Ports\\ \midrule
+$C$ & \file{MSP@@?QCOS@C@Q@D?}&14&2\\
+$F$ & \file{G?iRIo}&8&4\\
+$J$ & \file{OqG\_\_\_GA?H?a?g?a?IOAI}&16&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+In $G_0$ the two copies of $C$ start at 1 and 15. The copies of $F$
+and $J$ start at 33 and 41. Add vertices $0,29,30,31,32,57,58,59$
+and the following edges.
+\[
+\begin{array}{rrrr}
+(0,29)&(0,30)&(1,29)&(16,30)\\
+(2,15)&(29,31)&(30,32)&(31,32)\\
+(31,35)&(32,36)&(33,57)&(34,58)\\
+(41,57)&(42,58)&(57,59)&(58,59)
+\end{array}
+\]
+Take $u=0$ and $r=59$. To obtain $G_m$, replace the two copies
+of $C$ between 29 and 30 by $2m+2$ copies in series. Use their first
+ports on the left and their second ports on the right. Each connection
+is one edge. This description retains the names of the vertices
+outside the series.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begingroup
+\normalsize
+\setlength{\fboxsep}{1.5pt}
+\newcommand{\hbarline}[3]{\put(#1,#2){\rule{#3mm}{.21mm}}}
+\newcommand{\vbarline}[3]{\put(#1,#2){\rule{.21mm}{#3mm}}}
+\newcommand{\vertexid}[3]{\put(#1,#2){\makebox(0,0){\colorbox{white}{\textbf{#3}}}}}
+\newcommand{\nodebox}[3]{\put(#1,#2){\makebox(0,0){\fcolorbox{ink}{white}{\makebox[9mm]{\strut $#3$}}}}}
+\begin{picture}(150,38)
+\hbarline{6}{19}{8}
+\vbarline{14}{6}{26}
+\hbarline{14}{6}{51}
+\hbarline{14}{32}{51}
+\vbarline{33}{6}{26}
+\vbarline{52}{6}{26}
+\hbarline{87}{6}{46}
+\hbarline{87}{32}{46}
+\vbarline{107}{6}{26}
+\vbarline{133}{6}{26}
+\hbarline{133}{19}{9}
+\vertexid{14}{19}{0}
+\vertexid{33}{32}{29}
+\vertexid{33}{6}{30}
+\vertexid{52}{32}{31}
+\vertexid{52}{6}{32}
+\vertexid{107}{32}{57}
+\vertexid{107}{6}{58}
+\vertexid{133}{19}{59}
+\nodebox{33}{23.5}{C_1}
+\nodebox{33}{14.5}{C_2}
+\nodebox{107}{19}{J}
+\put(65,3){\color{ink}\framebox(22,32){$F$}}
+\put(69,32){\makebox(0,0){35}}
+\put(69,6){\makebox(0,0){36}}
+\put(83,32){\makebox(0,0){33}}
+\put(83,6){\makebox(0,0){34}}
+\put(2,19){\makebox(0,0){\color{ink}$P$}}
+\put(146,19){\makebox(0,0){\color{ink}$i$}}
+\end{picture}\par
+\small Figure 1. The two-port block $G_0$. Boxes are graphs.
+Numbers in $F$ identify its ports.\\
+The left free incidence carries $P$. Trial $i$ is prescribed beyond vertex 59.
+\endgroup
+\end{center}
+
+\begin{proof}[Proof of Theorem~\ref{negative}]
+The edge list for $G_0$ is \file{obstruction/G60.txt}. The program
+\file{check.py} in that directory reconstructs all 89 edges, checks
+degrees and triangle exclusion, and verifies connectivity after
+each edge deletion. Every edge in a copy of $C$ has a bypass locally
+or via the two ports. The return path through vertex 0 works for
+any number of copies. All other bypasses persist by replacing a
+traversal of the series by a path through the new series.
+There are no new triangles at the connections. The order is
+$32+14(2m+2)$.
+
+\hd{The finite relations.}
+Enumerate the eight bit triples at each vertex of $C,F,J$.
+As soon as both endpoint triples are known, reject inconsistent
+bits and equal sums. Reject any mixed component that fails the path
+test of Lemma~\ref{local}. On a path of order $p$, at most
+$k-p$ capacity units remain for incidences off the path. Every
+internal vertex has both positive capacities on the path.
+A port at one end can receive all $k-p$ units. If both ends carry
+ports, every split is possible by using
+\[
+              j-1+t,\quad k-j-t,\quad 0,
+              \qquad 0\le t\le k-p
+\]
+in the path construction. A singleton has at most one port in these
+graphs. Thus every feasible tuple is dominated by a recorded tuple
+with the same bits and sums. Increasing a capacity at fixed bit
+and sum preserves direct compatibility. We retain only these upper
+choices on the three ingredients. The final vertex 59 is evaluated
+with \emph{all} words, so its free state is computed exactly.
+At $k=5$ the tuple counts for $C,F,J$ are $12,72,32$.
+
+Write $I_C,I_J$ for the recorded two-port relations and let
+$E(I)=MIM$ using Boolean products. For a mask $X$ and two relations
+$A,B$ put
+\begin{align*}
+ B_X&=\{(i,j): (i,j,k')\in W\text{ for some }k'\in X\},\\
+ L(A,B)&=\{(s,t): (i,j,s),(i',j',t)\in W,\
+                    (i,i')\in A,\ (j,j')\in B
+                    \text{ for some }i,j,i',j'\}.
+\end{align*}
+Let $F[A]$ keep ports 0 and 1 of a recorded tuple when ports 2 and
+3 form a pair in $A$. If $X$ acts at vertex 0, compute
+\begin{align*}
+ a&=L(E(B_X),E(I_C M I_C)), & b&=L(E(a),M),\\
+ f&=F[E(b)],                 & g&=L(E(f),E(I_J)), \qquad y=E(g).
+\end{align*}
+The pairs are on vertices $(29,30),(31,32),(33,34),(57,58)$,
+respectively, followed by the two incidences of 59.
+All interior choices being combined are disjoint. The exit set is
+\[
+             D(X)=\{s:(i,j,s)\in W,\ (i,j)\in y
+                                  \text{ for some } i,j\}.
+\]
+At $X=P$, the five sizes for $a,b,f,g,y$ are $172,60,22,86,474$.
+The final exclusion can be seen in just three missing entries.
+The only pairs of the other two states at 59 for a free state in
+$M[7]=\{0,5\}$ are
+\[
+                 (0,0),\quad(1,11),\quad(11,1).
+\]
+None belongs to $y$. In fact $g$ misses $M[0]\times M[0]$ as well as
+$(0,21),(21,0)$. Here $M[1]=\{0\}$ and $M[11]=\{21\}$.
+The full calculation gives $D(P)=Q\setminus\{5,20\}$.
+For each $i$, row $i$ of $R$ is $M[D(M[i])]$.
+Four rows are full and the other eighteen are $N$, giving (1) and
+$4\cdot22+18\cdot16=376$ pairs. The ten assignments and their
+complements checked by \file{routes/Guards.py} also supply direct
+witnesses covering all these pairs.
+
+\hd{Exactly what would enable trial 7.}
+Let $D_*=Q\setminus\{5,20\}$. Repeating the calculation at all
+single input states gives the full internal relation
+\[
+ D(\{a\})=
+ \begin{cases}
+ \varnothing & a\in\{5,10,15,20\},\\
+ D_*\cup\{0,21\} & a\in\{1,2,16,17\},\\
+ D_* & \text{otherwise}.
+ \end{cases}
+\]
+All 332 positive pairs have direct word witnesses in
+\file{obstruction/pairs.txt}, using 166 rows and their complements.
+The first case also follows because capacity four at 0 forces
+both 29 and 30 saturated, which the even series forbids. State 5
+at 59 would force 57 and 58 saturated with opposite bits. Even
+ignoring the inputs on ports 2 and 3 of $F$, none of its 72 tuples
+permits this. Consequently trial 7 succeeds for an input set $X$
+exactly when $X$ contains a mixed majority state of capacity zero
+or one. The four enabling indices are disjoint from $P$.
+
+\hd{Repetition and closure.}
+At either path bound let $E_j=M(I_C M)^j$. The script
+\file{obstruction/series.py} verifies entrywise $E_3=E_1$.
+At bound five the sizes for $j=1,2,3$ are $428,284,428$ and at
+bound four they are $276,176,276$. Right multiplication by $I_C M$
+therefore gives $E_{j+2}=E_j$ for all $j\ge1$. The even series is
+interchangeable at either bound.
+
+The two ports have no common neighbor. Closing them preserves
+simplicity, triangle exclusion and bridgelessness. The subgraph on
+vertices 33 through 59 has no proper three-edge-coloring, as checked
+by branching on available colors in \file{routes/Guards.py}. A second
+test in \file{check.py} uses the parity rule for the two even shores
+occupied by the series and by $J$. Each shore forces its two leaving
+edges to have the same color. Replacing the shores by edges gives
+a 16-vertex subgraph with 23 edges even before closure, and exhaustive
+coloring fails there as well. For $G_0+ur$, \file{check.py} checks an
+explicit 90-bit coloring. The mixed path counts at orders one through
+four are $4,7,1,4$. The equality of the even series relations at
+bound four transfers existence to every closed graph in the family.
+\end{proof}
+
+\hd{A separate unsatisfiability certificate.}
+The program \file{obstruction/clauses.py} starts from the 89 edges
+and two free bits. For each triple it forces the correct sum indicator
+and saturation flag. It prohibits equal adjacent sums, mixed vertices
+with three mixed neighbors, all-mixed cycles of order at most five,
+and mixed paths on six vertices. A mixed input at 0 needs
+$h=1$ or 2 according to minority or majority, so it has at most
+one mixed neighbor and no mixed path from it can have more than
+$5-h$ vertices. Trial 7 forces bit zero at the exit and either sum
+zero or sum one with capacity four. The latter forbids any mixed
+neighbor. All clauses are necessary, which suffices for the negative
+claim. The file has 391 variables and 3,931 clauses.
+The independent checker \file{rup.cpp} refutes the formula by
+7,853 additions including the empty clause. Each addition is
+verified by assuming its negation and obtaining a contradiction
+by unit propagation. No solver is needed to check the certificate.
+
+
+\section{A choice of two boundary sets}
+
+A useful substitute for the failed test is
+\[
+                  P\subseteq A_r\quad\hbox{or}\quad N\subseteq A_r .
+                  \tag{2}
+\]
+The choice may depend on the exit and all incoming sets. Equivalently,
+test 0, 3 and 8, and require at least one of trials 2 and 7.
+Replacing each input by $P\cap N$ would lose information.
+On an odd cycle with such an input at every vertex, a mixed vertex
+has at most two units for either cycle edge. Thus two mixed vertices
+cannot be neighbors. Two saturated vertices cannot be neighbors
+either, so this system is impossible.
+
+\begin{thm}\label{glue}
+Let $K$ be a connected simple bridgeless cubic graph. Keep a
+triangle-free spanning subgraph $D$ of direct edges. On each of the
+nonempty set of remaining edges insert a fresh two-terminal piece
+as in~\cite{Joint}. Its exterior relation must contain a chosen
+product with factors from $P,N,Q$. At a vertex of degree two in
+$D$ the factor must be $P$ or $N$. At a leaf of $D$ the two factors
+must be equal.
+
+Delete the bridges of $D$. Suppose each nonsingleton block satisfies
+(2) at every choice of exit, with an arbitrary independent choice of
+$P,N$ at its other ports. Then the expansion has $\pk_5$.
+It suffices to test the exit selected by rooting each component as
+in the proof.
+\end{thm}
+\begin{proof}
+The product hypothesis makes the exterior choices independent.
+Each edge remaining in a nonsingleton block lies on a cycle, so the
+block has degrees two and three. Every port corresponds to a split
+incidence or to a bridge. There are at least two ports. None would
+make the block the entire core without any replacement. A unique
+one would give a bridge of $K$ since an edge with both ends in the
+block uses two incidences.
+
+In each component of $D$ root the tree of blocks at a block with a
+split incidence. Such a block exists by connectivity of $K$ and the
+nonempty replacement set. Each nonroot block sends a set to the
+parent end of its parent bridge. A nonsingleton sends either $P$ or
+$N$ by hypothesis. For a nonroot singleton the other two sets may
+both be chosen from $P,N$, or may be $Q,Q$ at a leaf. The finite
+word rules give
+\[
+ M[O(X,Z)]=\Omega\quad(X,Z\in\{P,N\}),\qquad M[O(Q,Q)]=Y.
+\]
+A root singleton accepts every triple of sets from $P,N,Q$. At a
+nonsingleton root use a split incidence as exit. The fictitious
+exterior state 3 belongs to both possible offers, and
+$M[3]\subseteq P\cap N$. Hence the actual split restriction is met.
+Reading the choices back down the tree gives compatible words, and
+the product inclusions provide the interior extensions.
+\end{proof}
+
+This retains the assumptions of~\cite[Theorem~8]{Joint} on the core
+and allows $N$ in addition to the original split factors. The
+hypothesis on blocks will be verified below in several ways. As an
+example, (1) contains $N\times N$ in both orientations. As a block,
+$G_m$ sends $N$ forward on input $P$, sends $\Omega$ forward on
+input $N$, and sends $\Omega$ backward on either input. For the
+backward calculation one can use
+\[
+ S_X=\{i:M[i]\subseteq X\},\qquad
+ S_P=2063358,\quad S_N=1048542,\qquad M[S_X]=X
+ \quad (X=P,N).
+\]
+Projecting an exterior relation on inputs $S_X$ implements the
+internal input $X$ exactly.
+
+\hd{Chains with either input.}
+For a chain of $j$ direct edges, let $T$ be the relation on the
+end incidences. Start at $M$ and for each intermediate port with
+input $X$ update every current row $V$ to $M[O(V,X)]$.
+Let $L_j$ be the intersection of $T$ over \emph{all} $2^{j-1}$
+input sequences. This gives a symmetric lower bound usable in
+either orientation, even when the actual sequence is asymmetric.
+Direct computation in \file{width.cpp} and \file{cover.cpp} gives
+\[
+\begin{array}{c|rrrrrrr}
+ j&1&2&3&4&5&6&7\\ \hline
+ |L_j|&80&228&282&464&434&484&484 .
+\end{array}
+\]
+We have $L_2\subseteq L_4$ and $L_3\subseteq L_5$.
+Since $L_6=L_7=\Omega^2$, every longer chain is full by induction.
+In particular, before Theorem~\ref{glue} is applied one may cut any
+edge-disjoint such chains of length at least six with disjoint
+interiors consisting of degree-two vertices of $D$. Delete their
+interiors from the direct calculation and give the exposed positions
+full offers, which may be restricted to $P$ or $N$. Reimpose the
+leaf and block hypotheses on the remainder. Each remaining component
+has a cut or split incidence, and a block with just one port would
+still determine a bridge in $K$. Recover the chains first and the
+replacements last.
+
+\section{Blocks with a bounded number of branch vertices}
+
+Let $b$ count the vertices of degree three within a nonsingleton
+bridgeless block. Keep the prescribed exit $r$, suppress all other
+ports and write $s$ for the number of resulting edges of length
+at least two, counting parallel edges separately.
+
+\begin{thm}\label{bounded}
+For all choices of $P,N$ on the other ports the exterior offer
+contains $P$ if $b\le10$, if $b=12$ and $s\le4$, or if $b=14$
+and $s\le2$. In particular all such blocks of order at most 17 pass
+the three original trials.
+\end{thm}
+\begin{proof}
+For a cycle, combine the two ends of $L_j$ at $r$, with $j\ge4$.
+The union of the direct images at the third position is $\Omega$.
+Otherwise $b$ is a positive even integer. The rooted multigraph
+left by suppression is bridgeless. A loop isolates $r$ or leaves
+a bridge at a cubic vertex. Three parallel edges would exhaust
+a component missing $r$. There is at least one nondirect position.
+
+Use labels $1,2,3$ on a single edge for the respective relations
+$L_1,L_2,L_3$. The inclusions above cover every length without
+changing which edges are direct. Keep the following options on
+a pair of parallel edges, interchanging the two edges as needed,
+\[
+                     (1,3),\ (1,4),\ (2,2),\ (2,3),\ (3,3).
+\]
+A direct edge forces the parallel length to be at least three.
+For lengths at least six either a suitable shorter nondirect label
+or label 4 suffices. Exclude all-direct triangles.
+
+The verifier \file{cover.cpp} introduces vertices in discovery order,
+starting at the root. Each row chooses its future neighbors in
+nondecreasing order, reusing existing labels or introducing the next
+one. Two unused columns with identical prefixes are interchangeable
+by swapping their unassigned suffixes. This pruning preserves a
+representative of every graph. A depth-first traversal by edge index
+checks bridges. The deduplication key is a complete upper triangle
+of multiplicities, with two bits per entry, minimized over discovery
+orders starting at the root. Identical keys give an explicit
+isomorphism. Duplicates would not affect the argument.
+
+\hd{Covering many length choices with one witness.}
+Run the following recursion separately for each trial. A box
+$\prod_i A_i$ specifies the allowed labels at each single edge
+or parallel pair. If the sum of the minimum numbers of nondirect
+positions exceeds the bound on $s$, discard the box. At equality
+keep only minimum choices in each factor. Select a label without
+a direct edge wherever possible. A direct triangle still present
+is forced, as is the absence of any nondirect edge if that occurs.
+Otherwise greedily prefer more direct edges while preserving these
+two validity tests. This representative may exceed the bound on $s$,
+which is harmless because it is used only to obtain a witness.
+
+Choose words by backtracking, starting at the prescribed row of the
+root and propagating to neighboring word domains. Verify the witness
+at the root and recompute the set $B_i\subseteq A_i$ of all labels
+accepted by its endpoint states at each position. The chosen label
+must belong to $B_i$. The witness covers $\prod_i B_i$, with all
+chain interiors independent. The rest splits disjointly according
+to the first failure, into boxes
+\[
+       \prod_{j<i} B_j\ \times (A_i\setminus B_i)
+                      \ \times\prod_{j>i} A_j .
+\]
+Recurse on every nonempty one. This strictly decreases the box size.
+The table counts the calls and actual witnesses for the three trials
+together, including repeated boxes across trials.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$b$ & Discovery kernels & Representatives & Calls & Witnesses\\
+\midrule
+2 & 1 & 1 & 42 & 39\\
+4 & 3 & 3 & 954 & 888\\
+6 & 16 & 12 & 29,681 & 28,205\\
+8 & 128 & 64 & 1,222,267 & 1,172,180\\
+10 & 1,331 & 437 & 68,456,680 & 65,706,218\\
+12 & 16,626 & 3,712 & 18,111,553 & 9,930,439\\
+14 & 240,771 & 37,902 & 8,058,145 & 2,498,018\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each trial passed. For order at most 17 the last two rows apply
+since $s$ is at most the number of ports other than $r$.
+\end{proof}
+
+An independent bit enumeration in \file{ports/} shows that when
+the order plus the number of ports is at most 18, the offer even
+contains $Y$. It allows bridges with a port on either side.
+Among 55,514,720 input assignments on 1,228,681 generated graphs
+with possible isomorphic repetitions, only 13 offers are smaller
+than $\Omega$, and all 13 equal $Y$. The generation and capacity
+checks are detailed in \file{ports/Proof.md}.
+
+
+\section{A certificate for arbitrary order at cutwidth four}
+
+A bipolar order from $r$ to $t$ starts at $r$, ends at $t$ and
+gives every other vertex an earlier and a later neighbor. Its
+cutwidth is the maximum number of graph edges across a prefix cut.
+Free incidences do not count.
+
+\begin{thm}\label{width}
+Let $r,t$ be distinct ports of a connected simple bridgeless
+triangle-free block. If it has a bipolar order from $r$ to $t$ of
+cutwidth at most four, then $A_r=\Omega$ for every choice of
+$P,N$ at the other ports.
+\end{thm}
+\begin{proof}
+The following finite induction is implemented by \file{width.cpp}.
+A prefix with $m$ crossing edges carries a relation of arity $m$
+on the states at their \emph{future} ends, after applying $M$.
+This relation records joint attainability. For each pair of slots
+also store a flag for their past endpoints, equal to 2 for identical,
+1 for distinct adjacent and 0 otherwise. Permuting slots transports
+the flags.
+
+It suffices to start two computations. In the first allow the free
+state of $r$ in $M[0]\cup M[21]$. In the second use $M[1]$ and
+its complement under bit reversal, giving $\{0,21\}$. A successful
+first test and its bit reversal cover both saturated exterior
+states. A successful second test and its reversal cover every mixed
+exterior state. Start with two slots of flag 2, using all words
+satisfying the indicated restriction and applying $M$ on their
+remaining positions.
+
+The cut size is always at least two by bridgelessness. The following
+steps suffice while the cut size stays at most three.
+\begin{enumerate}
+\item A degree-two vertex consumes a slot. Choose a word with its
+incoming state and an allowed input in $P$ or $N$. Apply $M$ on the
+last position to produce a new slot.
+\item A cubic vertex with one earlier neighbor consumes one slot
+and creates two using a word and two direct images.
+\item A cubic vertex with two earlier neighbors consumes two slots
+of mutual flag 0. Apply $M$ on the third position to produce one slot.
+\end{enumerate}
+A new slot has flag 1 with an unchanged slot exactly when the latter
+shared a past endpoint with a consumed slot. Two slots created at
+one vertex have flag 2. A pair of flag 0 at size two can finish at
+$t$ if it fits a word with third position in the given $P$ or $N$.
+
+\hd{Eliminating the cuts of size four.}
+An excursion from three slots to four and back consists of a split
+at $x$, some degree-two steps and a merge at $y$. Move steps on the
+two old surviving slots before $x$. Move steps on an unconsumed
+new slot after $y$. The exchanged operations concern disjoint slots.
+If the merge uses neither slot created at $x$, perform it before the
+split, going through size two. These moves retain earlier and later
+neighbors, and the graph itself is unchanged. Two cases remain.
+
+If $y$ uses one new slot and one old slot, join $x$ to $y$ by one
+chain. Consume the old inputs of $x,y$, keep the third old slot,
+and produce one slot at each of $x,y$. Use $L_1,L_2,L_3$.
+For $L_1$ the consumed pair cannot have flag 2, since that would
+complete a triangle. The two new slots have mutual flag 1 exactly
+for $L_1$. Each gets flag 1 with the survivor precisely when its own
+input previously shared a past endpoint with that survivor.
+
+If $y$ uses both new slots, there are two parallel chains between
+$x,y$. Use the five pairs in the proof of Theorem~\ref{bounded}.
+This replaces one input by one output at $y$ unrelated to both old
+survivors. In both cases the relations are obtained by existentially
+choosing words at $x,y$, testing the chain relations and taking the
+remaining direct images. The chosen lower bounds preserve direct
+adjacency and can only shrink the attainable relation.
+
+\hd{Finite induction.}
+A record covers a second one in the same slot order if its relation
+is a subset of the second relation and its flags are componentwise
+no greater. Any operation legal for the second is legal for the
+first. The flag updates are monotone, and all relation updates use
+only positive existential conditions. Thus coverage propagates,
+and a successful end test for the first also succeeds for the second.
+
+The program first finds a family by keeping minimal records up to
+slot permutations. It then freezes that family and verifies coverage
+of both starts and every successor of every retained record in all
+slot orders. At every admissible finish it tests both possible
+inputs at $t$. Only this last pass is needed for the induction.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Width & Arity 2 & Arity 3 & Starts and successors & Finish tests\\
+\midrule
+3 & 35 & 216 & 3,334 & 54\\
+4 & 76 & 2,310 & 140,616 & 134\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each stored record has a nonempty relation. All tests succeed.
+This proves the assertion for orders of arbitrary length.
+\end{proof}
+
+\begin{cor}
+No $G_m$ has such an order from $r$ to $u$. Conversely, subdivide the first
+and last rungs of a ladder with at least three rungs and use the
+two new vertices as the ends of the order, leaving the four original
+corners as additional ports. Visiting the rails in pairs of vertices
+at successive rungs gives a bipolar order of cutwidth at most three.
+\end{cor}
+
+\begin{proof}
+The first claim follows from the failure of trial 7. In the ladder
+there are two rail edges between successive pairs and at most one
+additional crossing rung edge within a pair. The end steps each
+have two crossing edges.
+\end{proof}
+
+\section{Recursive blocks}
+
+The next certificate includes all the obstructions of
+Theorem~\ref{negative}. It handles the change of offer directly.
+We give the construction because it specifies which graph sizes
+are bounded.
+
+An $a$-port frame is connected, simple and triangle-free, has $a$
+ordered ports and all other vertices cubic. For $a=2,3,4$ use order
+bounds $18,15,12$, respectively. Temporarily add the edge $01$, the
+triangle $012$, or the edges $01,23$, respectively, allowing
+duplicated edges for this test. Require every original edge to have a
+bypass after this addition. Then discard the temporary edges.
+
+Start a two-terminal expression with a two-port frame, or with a
+three-port frame in which port 0 is marked and the other two are
+terminals. A single vertex with one mark and two terminal positions
+is also allowed. The following operations have no depth bound.
+\begin{enumerate}
+\item Reverse an expression, or join two in series by one edge.
+\item Put two expressions between a pair of new vertices in parallel,
+joining each terminal to its new vertex by an edge. Leave one terminal
+at each new vertex. One branch may be a direct edge.
+\item Join the two terminals of an expression to ports 2 and 3 of a
+four-port frame. Use ports 0 and 1 as the new terminals.
+\end{enumerate}
+Use fresh disjoint parts throughout. Join two expressions by matching
+their terminals with two edges to close the construction. Require
+a simple triangle-free graph with at least two marks. The marks
+are the ports of the resulting block.
+
+\begin{thm}\label{frames}
+Choose any mark as the exit. With arbitrary $P,N$ inputs at all
+other marks, the offer contains $N$. If all inputs are $N$, it
+contains $Y$.
+\end{thm}
+\begin{proof}
+Expose the mark by moving the cut between the two expressions.
+In a series step absorb the child without the chosen mark into the other expression in series. At a parallel step combine
+the other branch and the complementary expression in parallel,
+retaining the two junction vertices. At a frame exchange the two
+pairs of ports. This preserves the bypass test. Eventually the
+mark is in a closing singleton or a closing three-port frame.
+The complementary expression has at least one input.
+
+For an exterior relation $A$ put
+\[
+      D(A)=\{(i,j):M[i]\times M[j]\subseteq A\}.
+\]
+When $A=MIM$ we have $I\subseteq D(A)$ and $MD(A)M=A$.
+Indeed the union of the admitted rectangles cannot exceed $A$.
+For $A=MIM$ and $B=MJM$ the exterior relation of their series is
+$A D(B) M=M I M J M$. The rule is monotone in each argument.
+Parallel composition uses $E(L(A,B))$ from Section 2. A frame
+keeps its first two tuple entries when its last pair lies in the
+given exterior relation, then takes the two direct images.
+
+The certificate \file{frames/basis.txt} contains 74 ordinary lower
+relations, 82 with nonempty all-$N$ inputs, and 108 with nonempty
+arbitrary inputs. A marked expression also carries the smaller of
+three and one plus its terminal distance. This tag distinguishes
+coincident, adjacent and more distant terminals. An expression
+is covered when it contains a row of the corresponding class
+with at least its tag. For example a singleton may close only
+against tag 3, so no triangle can be formed. The unmarked class has
+distinct terminals and receives tag 3 by convention. It never
+closes directly at a mark. In series with a marked operand it gives
+distance at least two, and the other operations only ask if its
+terminals coincide.
+
+The program \file{frames/Closure.cpp} checks $M D(A) M=A$ on
+every row, coverage of the atoms and of every allowed operation,
+and both output tests at the closing atoms. Its full run checks
+4,477,080 inclusions and 17,978,230 exits. Frame generation keeps
+the ports ordered and numbers all other vertices in discovery order.
+The path budgets of Section 2 give feasible tuples. The complete
+case distinctions and generation proof are in \file{frames/Proof.md}.
+Monotonicity gives the induction, including the additional ordinary
+atoms whose exterior relations contain one of the 74 ordinary rows.
+\end{proof}
+
+For $G_m$, the first marked singleton is parallel to the even series.
+Combine this with a direct branch, insert the result in $F$, put
+that expression in parallel with $J$, and close with the second
+marked singleton. All frame bounds hold. In addition,
+\file{frames/Tables.py} checks coverage of the 483 two-terminal
+lower relations used in~\cite[Theorem~8]{Joint}. A two-port block
+with such a lower relation can be tested directly by projection
+on $S_P,S_N$. We check both orientations in the archive.
+
+
+\section{Two structural tests with unrestricted size}
+
+\hd{A bipartite subgraph.}
+Retain the cubic vertices and the exit $r$. Optionally retain
+any additional ports. Let $H$ be the graph on retained vertices
+using the actual edges between them. A link is a chain of at
+least two edges between retained vertices through unretained
+ports. The word of a link lists the input sets of its interior
+vertices in order. Links returning to the same vertex are allowed.
+
+\begin{thm}\label{bip}
+If $H$ is bipartite and no link has word $P$ or $PP$, then
+$A_r=\Omega$. In particular, with inputs $N$ only, it suffices
+that the cubic vertices together with $r$ induce a bipartite graph.
+\end{thm}
+\begin{proof}
+We give the argument with the finite route checks specified in
+\file{routes/MixedN.md}. Use a bipartition $A,B$ of $H$. Put isolated
+vertices in $A$ for now. Each vertex of $A$ is saturated with bit
+$x_a$ and each vertex of $B$ is mixed. Free incidences of retained
+ports have their given sets, with $\Omega$ at $r$.
+Write $B_i$ for the vertices of degree $i$ in $H$ on side $B$.
+A direct neighbor in $A$ with bit $x$ gives all mixed states of bit
+$x$, denoted by $C_x=M[21x]$.
+
+At each $B_1$ pair its two remaining positions. Following these
+pairs through links gives routes with ends at $A$, $B_2$ or free
+incidences, and possibly closed circuits. Reduce link words
+to five relations. For $N,NN,PN,NP$ use their exact relations.
+For three-letter words use the $N$ relation on $PPP,PPN,NPP$
+and the full relation otherwise. For four letters use the $NN$
+relation on $PPPP,PPPN,NPPP,NPPN$ and the full relation otherwise.
+All longer words are full. These inclusions are checked directly.
+Call the first type, represented by $N$, type 2.
+
+The route computation gives the following sufficient constraints.
+All lists mentioned here must be nonconstant.
+\begin{enumerate}
+\item At a $B_3$ use the three neighboring bits.
+\item Between saturated ends of bits $a,b$ with two type 2 links
+and a single $B_1$ having direct input bit $x$, use $(x,1-a,1-b)$.
+\item On an all-type-2 route between $B_2$ vertices form groups of
+the direct input bits, two at each end and one at every intervening
+$B_1$. Complement the even-numbered groups, then concatenate.
+\end{enumerate}
+For completeness, at $B_2$ the end mask is $O(C_x,C_y)$, and a
+$B_1$ has transfer $V\mapsto O(V,C_x)$. Start with the eleven
+endpoint masks, two saturated singletons, three $B_2$ masks and the
+six transfers of $P,N,\Omega$. Track their images along a prefix
+of link--$B_1$ pairs. Also track whether the prefix is empty, its
+one bit if it consists of one type 2 pair, and the possible
+alternating bit strings on a prefix using only type 2. These suffice
+to compare every final link and end test with the three rules.
+The 31 reachable records give 18,755 end tests. The ten circuit
+steps close under products at 84 relations, each with a nonempty
+diagonal. The checks include terminal positions without links.
+
+Each list has at least three entries and each variable occurs at
+most three times, counted with multiplicity. Equality between the
+numbers of variables and lists in a nonempty subfamily requires
+triples only, using every position at each participating variable.
+Each triple accounts for all positions at its $B_3$ or $B_1$ as
+well. The participating vertices are closed in the connected
+graph on retained vertices with the links restored as edges.
+This is impossible since $r$ has a free position.
+
+Hence every nonempty subfamily uses strictly more variables than
+lists. In each component of its incidence graph the coefficient
+vectors of pairwise differences within lists span the even-sum
+space of its variables, by a spanning tree of co-occurrences.
+The rank is therefore at least the number of lists. One can select
+one independent difference per list. Indeed, in the rank inequalities
+for selection, first solve a tight proper subfamily and quotient
+by its span, if one exists. Otherwise choose a nonzero vector from
+one list and quotient by it. The spare rank preserves the remaining
+inequalities, giving induction. Require the chosen signed entries
+in each pair to differ. The independent linear equations over
+$\FF$ admit the indicated right sides.
+
+Put $r$ first on side $A$, obtaining a saturated exit. For a mixed
+exit put $r$ on side $B$ if it has a neighbor in $H$. If isolated,
+treat it as a $B_1$ with a new variable $x$ supplying $C_x$ at its
+free slot. This variable occurs at most once, so cannot occur in
+an equality subfamily. Such a subfamily omitting $r$ is again
+impossible by connectivity. Both exits and their complements now
+give every exterior state.
+\end{proof}
+
+In the unrooted case there may be a component of triples using
+all positions. The proof in \file{routes/BipartiteN.md} handles
+these components by changing the bipartition or making one
+additional vertex mixed. In particular if every substitution admits
+$N\times N$, at least one edge is replaced and the cubic vertices
+of the triangle-free direct graph induce a bipartite graph, the
+expansion has $\pk_5$. This result uses no bound on the number
+of direct edges. The exact changes of words are checked by
+\file{routes/BipartiteN.py}.
+
+\hd{A variant with more short links.}
+If $H$ has minimum degree at least two, allow all single-letter
+links. Require that adding an edge for each $PP$ link leaves $H$
+bipartite. Again $A_r=\Omega$. Indeed no $B_1$ occurs, and a link
+has one of just five end masks at each end, the two saturated
+singletons or $E_{x+y}=O(C_x,C_y)$. The 1,550 tests in
+\file{routes/Dense.py} find just two kinds of failure. A $PP$ link
+rejects two identical saturated singletons, excluded by the added
+edge. A single letter rejects $E_0,E_2$ in either order, giving
+the four-entry list $(x,y,1-u,1-v)$ for direct inputs $x,y$ and
+$u,v$. Thus only these lists and the $B_3$ triples remain. The
+strict rank argument applies since an equality component of triples
+would use every position and omit the root. See
+\file{routes/DenseProof.md} for the details.
+
+\hd{Two arbitrary subdivisions.}
+There are nonbipartite instances with two ports where both the
+word restriction and the bounded-order approach can be avoided.
+
+\begin{thm}\label{subdivide}
+Let $K$ be a connected simple bipartite cubic graph of girth at
+least six with no cut of at most three edges having a cycle on
+each side. Subdivide any two distinct edges once each. Either new
+vertex may be the exit. Giving the other just
+$Z=\{0,4,9,14,19,21\}\subset P\cap N$ suffices for $A_r=\Omega$.
+\end{thm}
+\begin{proof}
+Here is a proof specialized from \file{routes/Subdivided.md}.
+Every nonempty forest on $n$ vertices with $c$ components has
+boundary $n+2c$ in a cubic graph, so $K$ is three-edge-connected.
+Write $uv$ for the edge containing the new exit $r$. Orient the
+parts $A,B$ with $u\in A$, $v\in B$. If the two edges meet,
+choose their common end as $u$. Otherwise choose $u$ so that
+its two other neighbors miss the $B$ end of the second selected
+edge. Failure in both orientations would give a four-cycle.
+
+A mixed pair with four outside bits of odd parity has a solution.
+Exactly one of the two pairs of outside bits is repeated. Choose
+the common edge bit opposite to that repeated bit, giving sums
+one and two. If one outside position is a port, choose its bit to
+give odd parity, put three units there, one on the common edge at
+the port end, and four at the opposite end of that edge. Thus a
+pair with a free port leaves no condition on the other three bits.
+
+To make $r$ mixed, saturate $A$. Both new ports form such pairs
+with their neighbors in $B$. The remaining vertices of $B$ give
+nonconstant triples of saturated bits. Every nonempty collection
+uses more variables than triples by connectivity and the two
+subdivisions. The rank argument above applies.
+
+To make $r$ saturated, saturate $A\setminus\{u\}$ and all new
+vertices adjacent to $u$. Leave $u$ and $B$ mixed. Other new
+vertices form free pairs as before. In addition to ordinary triples
+we now need one or two parity equations. For a selection of ordinary
+triples, include isolated variables in the incidence graph.
+For each component $C$ let $p_C,s_C$ count variables and triples,
+and $k_C=p_C-s_C\ge1$. The inequality follows from incidence
+counting and the absence of a closed cubic component.
+Let $d$ be the dimension of the span of the mandatory rows
+intersected with the space of vectors even on each component.
+The same rank argument modulo those rows works provided
+\[
+                          d\le\sum_C(k_C-1).                   \tag{3}
+\]
+Indeed the available rank is $\sum_C(p_C-1)-d$.
+
+If the selected edges meet at $u$, impose odd parity on the four
+outside bits of the remaining mixed pair containing $u$. These
+include both new saturated variables. If $d=1$ the component
+containing $r$ is nonsingleton. If it contains both new variables,
+at least four unused incidences give $3k_C\ge4$. Otherwise $k_C=1$
+would leave, on deleting $r$, a nonempty proper vertex set in $K$
+with $2s_C$ vertices and at least $3s_C-1$ edges, contradicting
+three-edge-connectivity. This proves (3).
+
+For disjoint edges write $p,q$ for the other neighbors of $u$.
+Impose odd parity on the four outside bits $a,b,c,e$ at $p,q$,
+and also on the other two bits at $v$. The six positions have
+distinct variables by the girth assumption. Set $h=a+b+c+e$
+and $s=(1+h)/2$. The bits on $pu,qu$ are $s-a-b,s-c-e$, and
+the bit at $r$ is $2-s$. This gives sums $s,3-s,s$ on $p,u,q$,
+and the two other bits at $v$ allow either bit at $r$.
+Give $u$ two units on each path edge and give $p,q$ four each
+toward $u$.
+
+For (3) the variables now exclude $r$, whose bit was determined
+locally. A nonsingleton component with $k_C=1$ would be a cyclic
+shore of boundary three in $K$. It has $2s_C+1$ vertices and
+$3s_C$ edges. Its complement contains $u,v,p,q$ and the other
+selected $B$ end, so cannot be a forest. Thus each nonsingleton
+has $k_C\ge2$. Failure of (3) can only mean $d=2$ and one
+nonsingleton component with $k_C=2$, since singleton components
+alone give $d=0$. Both mandatory supports must then lie in that
+component. Its entire boundary of six edges goes to $p,q,v$.
+Adding $p,q,v,u$ closes it while omitting the other selected
+$B$ end, a contradiction. Complement the two output assignments
+to finish.
+\end{proof}
+
+The two subdivisions make the graph nonbipartite, since deleting
+the two original edges leaves a connected bipartite graph in which
+their ends are forced to opposite sides. For bases of every even
+order $2n\ge14$ take $a_i$ adjacent to $b_i,b_{i+1},b_{i+3}$
+modulo $n$. The six ordered nonzero differences of $0,1,3$ exclude
+four-cycles. The first two offsets give a Hamiltonian cycle, and
+each remaining edge goes five steps forward from an even position.
+The smaller side of a cut of size at most three must be a cyclic
+interval. If its size is between two and five, every vertex there
+has its matching edge leaving. For size at least six, at least
+two of the first five positions have mates outside. Thus only
+singleton shores can give such a cut. This supplies examples at
+every even order at least 16 after subdivision.
+
+
+\section{Two applications to closed graphs}
+
+\hd{Inserting the obstruction.}
+Use (1) as a lower relation, with either orientation for each copy.
+It allows any partner for a saturated state at either end.
+
+\begin{prop}\label{insert}
+In any simple cubic graph with $\pk_4$, inserting copies of the
+two-terminal graphs $G_m$ on any set of edges in any orientations
+gives $\pk_5$. Starting instead from $\pk_5$, one can choose
+orientations on any given set of edges to obtain $\pk_5$.
+\end{prop}
+\begin{proof}
+Keep every saturated vertex and its bit. For each mixed path
+$v_1,\ldots,v_p$ of the old solution let $a_i$ be the number of
+one-bits on its incidences toward saturated vertices. A singleton
+keeps its original word. For $p\ge2$ use end masks
+$O(C_x,C_y)$ where $x+y$ is the end count. Apply successively
+$M,R$ or the transpose of $R$ according to each path edge.
+At an internal vertex transform the current set $V$ into
+$O(V,C_{a_i})$. Check the last set against the other end mask.
+
+The program \file{routes/Insertions.py} first retains the count
+sequences feasible with all edges direct. At orders $2,3,4,5$ there
+are $4,6,8,10$ such sequences. The respective numbers of tests after
+insertion are $12,54,216,810$. Only four fail. Up to reversal and
+bit complementation the exception is
+\[
+           (1,0,1,0,2),\qquad (R,M,M,M).
+\]
+Reversing the inserted piece restores feasibility. An additional insertion toward
+a saturated vertex also allows one to change the corresponding
+mixed-side bit, and the program checks every such change. Different
+paths make independent decisions. This proves the proposition.
+\end{proof}
+
+When the core is bridgeless and the substitutions hit every triangle,
+a nonempty insertion yields a triangle-free snark. Cycles through
+the original edges provide return paths, and each inserted piece
+contains the non-three-edge-colorable subgraph of Section 2.
+Further, for a single insertion at least $21/22$ of the oriented
+placements on a fixed $\pk_5$ graph work by this proof. Each of
+the $p$ mixed paths of order five risks at most one orientation.
+They have $7p$ incidences to saturated vertices, so a graph of
+order $n$ satisfies $n\ge5p+7p/3$. There are $3n$ oriented choices.
+
+\hd{Simultaneous substitutions without marks.}
+For this application keep track of proper three-edge-colorability,
+including both free incidences of a two-terminal piece. Call the
+resulting Boolean flag the Tait flag. A piece has distinct terminals
+and every bridge separates them. Use the ordinary two-port atoms
+of order at most 18 from Section 6, series, reversal, parallel
+composition with an optional direct branch, and the same four-port
+frames. Now also allow a six-port frame of order at most eight with
+the same bypass condition using virtual edges $01,23,45$. Attach two
+independent pieces to $23$ and $45$ simultaneously, keeping $0,1$.
+There are no marked ports in these operations.
+
+\begin{thm}\label{six}
+Close any sequence of at least two such pieces in a ring by joining
+successive terminals. If the ring has no proper three-edge-coloring,
+then it is a triangle-free snark with $\pk_5$.
+\end{thm}
+\begin{proof}
+Adding a virtual edge across the two terminals of a piece leaves
+no bridge. Each inserted piece has a return path through its frame,
+and the frame edges have bypasses by definition. The same reasoning
+works for series and parallel operations and for the final ring.
+Distinct attachments and the internal paths between distinct
+terminals exclude new triangles.
+
+In a proper three-edge-coloring of a piece the two free colors
+must agree, by counting each color modulo two on its even number
+of vertices. A common color can be permuted arbitrarily. The flag
+in series, in parallel and for a ring is therefore the conjunction
+of the flags. At a frame also take the conjunction with the flag
+of the frame in which the input pairs alone have been joined by
+virtual edges, leaving the output pair free.
+
+Use the ordinary matrix operations from Theorem~\ref{frames}.
+The certificate in \file{ring/} has 175 rows, of which 89 have
+true flag and 86 false. Coverage now requires containment of a
+row of the same flag. At the six-port step the new internal
+relation keeps the output pair of each feasible frame tuple whose
+two input pairs lie in the selected rows. Apply $M$ on both sides.
+The verifier checks $113\cdot175^2=3,460,625$ simultaneous
+choices on 113 frame representatives, as well as all other operations
+and the atom conditions. The enumeration and symmetry arguments
+are in \file{ring/Proof.md}. Any two-terminal piece containing
+a row with its correct flag can also be used as an atom.
+
+Group the ring into two pieces by series, in the orientations
+matching their two ends. Take covering rows $A\subseteq MIM$ and
+$B\subseteq MJM$ for their internal relations $I,J$. At least
+one flag is false. All $175^2-89^2=22,704$ ordered pairs with
+this property satisfy $A\cap D(B)\ne\varnothing$. By symmetry
+of $M$ this implies
+\[
+             I\cap(MD(B)M)=I\cap B\ne\varnothing .
+\]
+As $B\subseteq MJM$, the ring closes. Lemma~\ref{local} completes
+the proof.
+\end{proof}
+
+The larger certificate in \file{alternate/} also allows every piece
+just obtained to serve as an ordinary atom of Theorem~\ref{frames}.
+It uses 311 rows and checks 21,011,156 exit tests. In this way
+unmarked simultaneous substitutions can occur inside a marked
+expression.
+
+One example in \file{ring/Six.cpp} uses two copies of $J$ on a
+six-port frame of order eight. The resulting 40-vertex piece has
+204 exterior pairs and contains none of the earlier 131 rows
+in \file{tables/profiles.txt}. This comparison concerns this
+decomposition only. The corresponding 56-vertex snark is checked
+directly in \file{ring/Witness56.py} and even has $\pk_2$.
+
+\begin{cor}\label{eighteen}
+All blocks in the original question of order at most 18 pass the
+three trials, even with the relaxed $P,N$ choice of inputs.
+\end{cor}
+\begin{proof}
+Only order 18 remains after Theorem~\ref{bounded}. With sixteen
+cubic vertices there are two ports. The block is an ordinary
+two-port frame of order 18. The projection on $S_P,S_N$ of each
+of the 74 ordinary lower relations contains $Y$ in either direction,
+as verified in \file{obstruction/projection.py}. This also applies
+to all 175 ordinary rows of Theorem~\ref{six}.
+
+The remaining possibilities outside Theorem~\ref{bounded} are
+$(b,s)=(12,5),(14,3)$. In both, every nondirect kernel edge has
+length two since each suppressed vertex is on a different edge.
+The program \file{order18.cpp} tries each such set of positions.
+It varies the order of the word search, reverting to exhaustive
+backtracking if needed. Each witness is checked at the prescribed
+exit and on every edge. There are
+5,289,515 and 4,028,754 choices respectively after triangle and
+parallel-edge exclusions. The separate count in \file{audit.cpp}
+forces both members of every parallel pair to be subdivided.
+On the remaining single edges it counts subsets of the required
+size by inclusion-exclusion over triangles missed by the subset.
+The counts agree and every trial succeeds.
+\end{proof}
+
+\clearpage
+\section{Scope and verification}
+
+Theorem~\ref{negative} disproves the assertion that all three trials
+always succeed. It leaves the universal status of trials 0 and 3
+individually undecided. The block does accept two simultaneous $P$
+inputs, and its closed graph has the stronger property $\pk_4$.
+
+\begin{center}
+\begin{tabular}{@{}p{111mm}l@{}}
+\toprule
+Test at the chosen port & Guaranteed offer\\
+\midrule
+$G_m$ from $u$ toward $r$ with input $P$ & Exactly $N$\\
+Theorem~\ref{bounded}, any of its three kernel conditions & Contains $P$\\
+Bipolar order of width at most four from the exit to a port & $\Omega$\\
+Marked recursive construction, arbitrary $P,N$ inputs & Contains $N$\\
+Same construction with all inputs $N$ & Contains $Y$\\
+Bipartite subgraph and admissible links of Theorem~\ref{bip} & $\Omega$\\
+Two subdivisions under the hypotheses of Theorem~\ref{subdivide} & $\Omega$\\
+Ordinary two-terminal rows of Sections 6 and 8 & Contains $Y$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The positive tests may be used independently at different blocks
+in Theorem~\ref{glue}. All three previous alternatives
+in~\cite[Theorem~8]{Joint} are retained. The first two follow from
+Theorem~\ref{bounded}, and the old tables are checked in both
+directions. The projection program also verifies that every
+ordinary row in the original 74-row class contains an ordinary
+row of the enlarged certificate.
+
+Conversely, the ordered graph $G_m$ as a single two-terminal piece
+cannot contain any ordinary row from these two tables, or any of the
+483 earlier rows. Otherwise its projection on $S_P$ would contain
+$Y$, contradicting (1). Its marked construction in Section 6 uses
+the extra information about where the two ports occur.
+
+\hd{Remaining question.}
+For every connected simple bridgeless triangle-free block with
+at least two ports and any $P,N$ inputs, does its exterior offer
+contain $N$? It would suffice for Theorem~\ref{glue} to prove (2),
+allowing the choice of set to depend on the inputs. A counterexample
+to (2) would have at least 19 vertices and at least twelve cubic
+vertices. With exactly two ports its order must be even, hence at
+least 20. Even a positive answer would still leave snarks lacking
+a nonempty admissible substitution. No minimality claim is made
+for the 60-vertex graph.
+
+\hd{Reproduction.}
+The command \file{python -B verify.py} runs the standard-library
+Python checks. Add \file{-{}-cert} for the independent refutation and
+the cutwidth induction, or \file{-{}-full} for all enumerations.
+The latter two modes use a GNU-compatible C++20 compiler.
+See the README for the archive contents and run records.
+This AI-assisted working manuscript has not undergone external
+peer review.
+
+\begin{thebibliography}{2}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{Joint} Joint extension at adjacent cubic vertices.
+Earlier project note, Theorem~8 and the question on page 14.
+The original note and verification supplements are included in
+\file{Joint.zip}.
+\end{thebibliography}
+\end{document}

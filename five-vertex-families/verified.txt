@@ -1,0 +1,37 @@
+4 leaves 0 valid 0 hard 0 kept 0 seconds 0.0002163
+6 leaves 1 valid 1 hard 0 kept 1 seconds 0.0004519
+8 leaves 5 valid 5 hard 0 kept 4 seconds 0.000219
+10 leaves 38 valid 38 hard 1 kept 23 seconds 0.0015688
+12 leaves 383 valid 382 hard 2 kept 49 seconds 0.0219406
+14 leaves 4700 valid 4685 hard 17 kept 67 seconds 0.334718
+16 leaves 65802 valid 65637 hard 163 kept 84 seconds 7.61136
+18 leaves 1034896 valid 1032945 hard 1729 kept 109 seconds 227.722
+Matched 109 lines of seed5.txt
+seed 40
+round 1 new 37 total 61
+round 2 new 25 total 64
+round 3 new 24 total 71
+round 4 new 16 total 74
+round 5 new 3 total 77
+round 6 new 0 total 77
+All seed, serial, parallel, square, direct-parallel, reverse and two-pole ring checks passed.
+Matched 77 lines of profiles.txt
+tetrahedron 778 templates 323 gates 19130 clauses verified
+bipartite 9995 templates 694 gates 37726 clauses verified
+prism 12344 templates 728 gates 40111 clauses verified
+Verified the 77 profiles and the direct edge.
+Verified both templates, four automorphisms and 27 signature triples.
+01 04 05 10 triples, 14 templates
+01 04 16 60 triples, 11 templates
+01 04 23 120 triples, 11 templates
+01 04 26 60 triples, 15 templates
+01 04 35 60 triples, 13 templates
+01 23 48 60 triples, 9 templates
+01 23 89 5 triples, 6 templates
+01 24 35 60 triples, 18 templates
+01 24 37 20 triples, 17 templates
+Verified 9 orbits and 114 templates covering all 455 triples and all 474552 assignments per triple.
+UNSAT checked: 791 variables, 19130 clauses, 24115 RUP additions through empty clause
+UNSAT checked: 1396 variables, 37726 clauses, 113226 RUP additions through empty clause
+UNSAT checked: 1430 variables, 40111 clauses, 173434 RUP additions through empty clause
+Passed including seed enumeration

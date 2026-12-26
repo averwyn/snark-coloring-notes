@@ -1,0 +1,8 @@
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+Modified cycle steps 20 products at closure 44
+Modified prefix states 37 endpoint pairs checked 59940
+Switching tests passed.

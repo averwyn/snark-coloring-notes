@@ -1,0 +1,12 @@
+Connected, bridgeless, triangle-free and non-Tait: LC`QPW_C?C?F?M
+Internal edges [(0, 3), (0, 4), (1, 5), (1, 6), (2, 7), (2, 8), (3, 5), (3, 9), (4, 6), (4, 7), (5, 7), (6, 10), (8, 11), (8, 12), (9, 11), (9, 12), (10, 11), (10, 12)]
+Exactly 56 of 64 type and bit combinations pass.
+All port bits zero. Port types 0,1,2 followed by bound and internal bits.
+MSS 2 010000001110111111
+SMS 2 000100011101010101
+MMS 3 101100100010110000
+SSM 2 000011101110110000
+MSM 5 010001111000111100
+SMM 5 000110010101001111
+MMM 2 011010000110111111
+Largest bound over the six nonconstant type words 5

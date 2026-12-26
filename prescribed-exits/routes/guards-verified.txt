@@ -1,0 +1,4 @@
+Order 60, 89 edges, ports 0 and 59, bridgeless, triangle-free, non-Tait.
+Checked 10 assignments and their complements.
+Exterior pairs certified 376
+The rectangle N x N is contained with N = 4122429

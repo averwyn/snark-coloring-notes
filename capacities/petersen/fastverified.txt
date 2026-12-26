@@ -1,0 +1,2 @@
+Listed profiles covering the weak direct relation [1, 6, 10, 19, 20, 22, 24, 25, 26, 27, 28, 31, 44, 45, 47, 48, 57, 58, 69, 70, 72, 78, 79, 80, 81, 86, 87, 92, 93, 102, 103, 104, 105, 125, 131]
+Verified 37 orbits, 3003 edge sets, 14602 templates, 519880 distinct prefix masks.

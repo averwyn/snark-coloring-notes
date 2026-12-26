@@ -1,0 +1,20 @@
+4 leaves 0 valid 0 exceptional 0
+6 leaves 1 valid 1 exceptional 0
+8 leaves 5 valid 5 exceptional 0
+10 leaves 38 valid 38 exceptional 0
+KSP@P?TC_W?J 4192317
+12 leaves 383 valid 382 exceptional 1
+MSP@@?QCOS@C@Q@D? 2156289
+MSP@@?QCOS@A@Q@H? 2156289
+MSP@@?QCOQ@C@a@D? 2156289
+MSP@@?QCOQ@A@a@H? 2156289
+MSP@PGOC?P?b?g?S_ 3733377
+MSP@P?TC?O_`?c?P_ 3733377
+MSP@P?SC?O_h?c?W_ 2160513
+MSP@P?SC_O?h?W?E_ 3733377
+MSP@@?WD?S?h?g?S_ 3733377
+14 leaves 4700 valid 4685 exceptional 9
+16 leaves 65802 valid 65637 exceptional 0
+18 leaves 1034896 valid 1032945 exceptional 0
+SSXPGoA?O@?C?E?C?@??I?@G?A??AW?@g 1849
+20 leaves 18075179 valid 18049933 exceptional 1

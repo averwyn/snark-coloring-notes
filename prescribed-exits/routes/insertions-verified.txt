@@ -1,0 +1,6 @@
+Order 2 profiles 4 tests 12 exceptions 0
+Order 3 profiles 6 tests 54 exceptions 0
+Order 4 profiles 8 tests 216 exceptions 0
+Order 5 profiles 10 tests 810 exceptions 4
+One exceptional pattern up to reversal and complementation.
+Every extra insertion meeting the path removes the exception.

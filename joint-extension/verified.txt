@@ -1,0 +1,168 @@
+== pairs/release/verify.py
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+Leaf arrivals PP, PQ and QQ: [4194303, 3729201, 4126653]
+Forced set at each center of the four-PQ-leaf obstruction: [0, 21]
+Verified 40 paired templates and the two special repairs.
+All local checks passed.
+== pairs/supplement/Extra.py
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+Preliminary saturation and charged leaf checks passed.
+== pairs/supplement/Rings.py
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+All odd-ring obstruction checks passed.
+== pairs/supplement/Prescribed.py
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+All prescribed-saturation checks passed.
+== pairs/supplement/Virtual.py
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+Every mixed continuation and absorbing boundary verified.
+Z has 40 entries, including exactly two mixed pairs.
+Checked 18 compression identities and 6 one-vertex closures.
+All virtual-path checks passed.
+== pairs/supplement/Recursive.py
+Chain sizes T2 through T6: [232, 312, 464, 434, 484] and T7 = T6.
+Every mixed continuation and absorbing boundary verified.
+Z has 40 entries, including exactly two mixed pairs.
+Checked 18 compression identities and 6 one-vertex closures.
+B has 28 entries. Verified all 16 ordered contractions and four loops.
+K has 380 entries. Verified its 7 binary and 5 unary loop exits.
+Checked the extra charge H and unrestricted exterior bit choices.
+Verified both alternating-ring transitions and the repair choices.
+All recursive local checks passed.
+== ranks/PathRanks.py
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+== ranks/SwitchLeaves.py
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+Modified cycle steps 20 products at closure 44
+Modified prefix states 37 endpoint pairs checked 59940
+Switching tests passed.
+== ranks/RoutesExample.py
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+Mixed length-two and flexible link rules and the four-bit calculation passed.
+Core order 20, direct branch tree order 11, both orientations see a forbidden route.
+Core sums [2, 1, 1, 0, 0, 0, 3, 2, 1, 2, 1, 3, 1, 2, 1, 1, 0, 0, 0, 0]
+Non-Tait piece order 14 verified state pairs 256
+Verified cubic bridgeless triangle-free snark 118 edges 177 largest mixed path 4
+Bits on lexicographically sorted edges 101000100000011111010001010100000000001000000000011000011000001110111010000000101001100111100000001010011000111101011010100110001111010110101001100011110101100011001000110001111
+== ranks/QualifyingLeaves.py
+Endpoint masks [1, 2097152, 63488, 2031678, 1984, 202766, 458950, 1013790, 984030, 2095166, 2033662]
+Cycle steps 10 products at closure 22
+Prefix states 19 endpoint pairs checked 11495
+Two adjacent branch vertices fail under four weak leaf offers.
+All finite tests passed.
+Three masks [984000, 983070, 30750]
+Reachable prefix masks from an extra endpoint 7
+All marked-port tests passed.
+== cycles.py
+Single-vertex endpoint tests passed for all five link types and three terminal masks.
+Verified 24 pair templates including the exceptional equality on a three-edge link.
+Alternating runs and oriented defect pairs verified.
+== blocks/bridge.py
+Checked both cubic graphs, bridge edges, and the non-Tait piece.
+k 5 H offer 3991353 V offer 3179553 A inner 0 piece pairs 480
+k 6 H offer 65511033 V offer 67108863 A inner 67108863 piece pairs 672
+Both graphs satisfy P6 and fail P5. The piece contains P x P.
+== blocks/tables.py
+profiles.txt P propagation [4126653, 4194303]
+    3995577 3995577 rows 2 both positions passed.
+    3995577 2097150 rows 10 both positions passed.
+    2097150 3995577 rows 10 both positions passed.
+    2097150 2097150 rows 22 both positions passed.
+seed218.txt P propagation [4194303]
+    3995577 3995577 rows 70 both positions passed.
+    3995577 2097150 rows 65 both positions passed.
+    2097150 3995577 rows 65 both positions passed.
+    2097150 2097150 rows 100 both positions passed.
+a14.txt P propagation [4194303]
+    3995577 3995577 rows 32 both positions passed.
+    3995577 2097150 rows 24 both positions passed.
+    2097150 3995577 rows 24 both positions passed.
+    2097150 2097150 rows 42 both positions passed.
+All table checks passed.
+== rings/ringrows.py
+profiles.txt permutations and P propagation 131 three supported 124 free permutation 53 three free 31
+seed218.txt permutations and P propagation 218 three supported 214 free permutation 188 three free 154
+a14.txt permutations and P propagation 134 three supported 130 free permutation 108 three free 78
+== examples.py
+Direct word search for k = 5 offers H,V = 3991353 3179553 exact A states = 0
+Direct word search for k = 6 offers H,V = 65511033 67108863 exact A states = 26
+92 vertices, 138 edges, 13 bridges, longest mixed path 6
+106 vertices, 159 edges, 14 bridges, longest mixed path 6
+118 vertices, 177 edges, 0 bridges, longest mixed path 4
+== plain/check.py
+Connected, bridgeless, triangle-free and non-Tait: LC`QPW_C?C?F?M
+Internal edges [(0, 3), (0, 4), (1, 5), (1, 6), (2, 7), (2, 8), (3, 5), (3, 9), (4, 6), (4, 7), (5, 7), (6, 10), (8, 11), (8, 12), (9, 11), (9, 12), (10, 11), (10, 12)]
+Exactly 56 of 64 type and bit combinations pass.
+All port bits zero. Port types 0,1,2 followed by bound and internal bits.
+MSS 2 010000001110111111
+SMS 2 000100011101010101
+MMS 3 101100100010110000
+SSM 2 000011101110110000
+MSM 5 010001111000111100
+SMM 5 000110010101001111
+MMM 2 011010000110111111
+Largest bound over the six nonconstant type words 5
+== ports.py
+Three-edge-connected closure checked on 8191 cuts.
+Conditional mixed contacts passed 88 tests and 32 exact boundary records.
+== instances.py
+G18 edges 27 all two-edge deletions connected, longest mixed path 3
+G56 edges 84 all two-edge deletions connected, longest mixed path 2
+All Python checks passed.
+== rings/rings.cpp
+K signature 0, normalized sets 1
+K signature 14, normalized sets 13
+K signature 15, normalized sets 2211
+K total 131072, normalized 2225, solver calls 28920
+C signature 9, normalized sets 1
+C signature 11, normalized sets 4
+C signature 13, normalized sets 4
+C signature 15, normalized sets 8041
+C total 1048576, normalized 8050, solver calls 104642
+All checks passed.
+== banks/cactus.py --catalogue
+profiles.txt 131 rows send U to a superset of T
+seed218.txt 218 rows send U to a superset of T
+a14.txt 134 rows send U to a superset of T
+Ordered representatives 6110 P,P output counts {4126653: 1, 4194303: 6109}
+Ordinary pairs 97760 pairs with Q 12220
+All bank checks passed.
+One input 3729201 (supported,free) {(3, 1): 1, (3, 2): 19, (3, 3): 762, (4, 1): 1, (4, 2): 38, (4, 3): 837, (4, 4): 4452}
+One input 3733425 (supported,free) {(3, 1): 1, (3, 2): 19, (3, 3): 756, (4, 1): 1, (4, 2): 36, (4, 3): 823, (4, 4): 4474}
+One input 3991353 (supported,free) {(3, 2): 8, (3, 3): 696, (4, 1): 1, (4, 2): 29, (4, 3): 692, (4, 4): 4684}
+One input 4097085 (supported,free) {(3, 2): 9, (3, 3): 685, (4, 2): 33, (4, 3): 647, (4, 4): 4736}
+One input 2097150 (supported,free) {(2, 1): 3, (2, 2): 3, (3, 1): 1, (3, 2): 40, (3, 3): 781, (4, 1): 2, (4, 2): 66, (4, 3): 1203, (4, 4): 4011}
+All unicyclic checks passed.
+Cactus signatures {(11, 11): 1, (13, 13): 1, (14, 6): 8, (14, 14): 694, (15, 7): 5, (15, 8): 1, (15, 9): 29, (15, 11): 54, (15, 13): 54, (15, 14): 579, (15, 15): 4684}
+Conditional support counts {(0, 2): 6, (0, 3): 822, (0, 4): 5282, (3, 2): 11, (3, 3): 1129, (3, 4): 4970, (8, 2): 7, (8, 3): 926, (8, 4): 5177}
+All cactus checks passed.
+Ordered records 6110 distinct 4271 minimal 530 up to port order 117
+equal bits records / distinct / minimal / minimal up to order 3974 2547 162 32
+flexible records / distinct / minimal / minimal up to order 4664 3022 162 32
+combined records / distinct / minimal / minimal up to order 5099 3418 264 51
+Non-Tait records in the combined class 73
+An obstruction to the opposite-type method LkGO_WI@?C_H?L 0x4ff0f000
+All catalogue checks passed.
+== blocks/blocks.cpp
+Cross-check b=2 rooted isomorphism classes 1, labelled with root neighbours fixed 1
+cubic vertices 2, rooted kernels 1, length assignments 43, tests 129
+Cross-check b=4 rooted isomorphism classes 3, labelled with root neighbours fixed 5
+cubic vertices 4, rooted kernels 3, length assignments 3879, tests 11637
+Cross-check b=6 rooted isomorphism classes 12, labelled with root neighbours fixed 270
+cubic vertices 6, rooted kernels 16, length assignments 512720, tests 1538160
+Cross-check b=8 rooted isomorphism classes 64, labelled with root neighbours fixed 51300
+cubic vertices 8, rooted kernels 128, length assignments 105221425, tests 315664275
+All 105738067 assignments passed.
+All C++ checks passed.

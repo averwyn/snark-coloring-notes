@@ -1,0 +1,12 @@
+4 leaves 0 valid 0 A_missing 0 extra_missing 0
+6 leaves 1 valid 1 A_missing 0 extra_missing 0
+8 leaves 5 valid 5 A_missing 0 extra_missing 0
+10 leaves 38 valid 38 A_missing 0 extra_missing 0
+KSP@P?TC_W?J missing (0,9)
+12 leaves 383 valid 382 A_missing 1 extra_missing 0
+14 leaves 4700 valid 4685 A_missing 0 extra_missing 0
+16 leaves 65802 valid 65637 A_missing 0 extra_missing 0
+18 leaves 1034896 valid 1032945 A_missing 0 extra_missing 0
+SSXPGoA?O@?C?E?C?@??I?@G?A??AW?@g missing (0,15)
+20 leaves 18075179 valid 18049933 A_missing 0 extra_missing 1
+All ordered eligible seed rows through order twenty satisfy the four-pair test.

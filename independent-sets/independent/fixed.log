@@ -1,0 +1,14 @@
+Rank oracle and 1200 seeded linear instances agree.
+K4 independent sets 5 feasible 0
+K3,3 independent sets 15 feasible 2
+prism 3 independent sets 13 feasible 0
+prism 4 independent sets 35 feasible 18
+prism 5 independent sets 81 feasible 0
+prism 6 independent sets 199 feasible 78
+Petersen independent sets 76 feasible 5
+G(6,2) independent sets 171 feasible 0
+Mobius 12 independent sets 197 feasible 60
+Fixed-set outcomes {'shape': 419, 'core no': 128, 'core yes': 78, 'full yes': 85, 'mandatory': 82}
+Order 26, successful set [5, 7, 8, 12, 13, 15, 16, 18, 19, 24] {'trees': 5, 'deficit': 5, 'core': 5, 'attempts': 239}
+Lexicographic bits 011001110011010010111110001011111111000
+All checks passed.

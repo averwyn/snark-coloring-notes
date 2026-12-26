@@ -1,0 +1,4 @@
+order 74 girth 5, edge connectivity 3, matching size 9
+two-forest edges [[0, 2], [0, 4], [0, 4], [0, 6], [2, 8]]
+other bridges with shore values [((2, 19), (0, 18), [5, 7]), ((2, 19), (2, 18), [4, 8])]
+both other bridges survive in L

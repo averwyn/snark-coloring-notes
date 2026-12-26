@@ -1,0 +1,6 @@
+Length 2 words by number of failing endpoint pairs [(2, 2)]
+Length 3 words by number of failing endpoint pairs [(0, 3), (2, 1)]
+Length 4 words by number of failing endpoint pairs [(0, 8)]
+Length 5 words by number of failing endpoint pairs [(0, 16)]
+Length 6 words by number of failing endpoint pairs [(0, 32)]
+Verified 1550 endpoint tests and closure for both masks.

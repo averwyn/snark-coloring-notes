@@ -1,0 +1,9 @@
+4 leaves 0 valid 0 hard 0 kept 0 seconds 0.0012076
+6 leaves 1 valid 1 hard 0 kept 1 seconds 0.0007182
+8 leaves 5 valid 5 hard 0 kept 4 seconds 0.0003409
+10 leaves 38 valid 38 hard 1 kept 23 seconds 0.0029677
+12 leaves 383 valid 382 hard 2 kept 49 seconds 0.02945
+14 leaves 4700 valid 4685 hard 17 kept 67 seconds 0.446073
+16 leaves 65802 valid 65637 hard 163 kept 84 seconds 9.53925
+18 leaves 1034896 valid 1032945 hard 1729 kept 109 seconds 262.863
+Matched all 109 seed rows through order 18

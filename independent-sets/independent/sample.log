@@ -1,0 +1,9 @@
+s10.g6 mode 5 graphs 1 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 5
+s18.g6 mode 5 graphs 2 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 10
+s20.g6 mode 5 graphs 6 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 14
+s22.g6 mode 5 graphs 31 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 82
+s24.g6 mode 5 graphs 155 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 126
+s26.g6 mode 5 graphs 1297 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 220
+s28.g6 mode 5 graphs 12517 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 463
+s30.g6 mode 5 graphs 139854 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 1053
+s32.g6 mode 5 graphs 1764950 bad 0 still maximal 0 unrestricted 0 impossible 0 nodes 1970

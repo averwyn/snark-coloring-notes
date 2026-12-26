@@ -1,0 +1,16 @@
+C order 14 girth 5 normalized assignments 20 profiles 6
+000/000(2) 000/130(2) 012/014(4) 012/124(4) 014/012(4) 014/122(4)
+U order 28 girth 4 normalized assignments 416 profiles 7
+000/000(32) 000/130(64) 011/011(64) 011/121(64) 013-013(32) 013-113(80) 023-123(80)
+A order 16 girth 5 normalized assignments 52 profiles 23
+000/014(2) 000/124(2) 011/012(2) 011/022(2) 011/112(2) 011/122(2) 012/011(2) 012/012(4) 012/014(2) 012/022(2) 012/121(2) 012/124(4) 014/000(2) 014/012(2) 014/022(2) 014/112(2) 014/122(4) 014/130(2) 022/011(2) 022/012(2) 022/014(2) 022/121(2) 022/124(2)
+B order 16 girth 5 normalized assignments 16 profiles 5
+000/013(4) 012-022(2) 012-122(4) 013/000(4) 022-012(2)
+P order 10 girth 5 normalized assignments 24 profiles 8
+000/012(6) 000/022(2) 011/021(2) 011/111(2) 012/000(6) 021/011(2) 021/121(2) 022/000(2)
+F order 38 girth 4 normalized assignments 640 profiles 5
+011/011(128) 011/121(128) 013-013(128) 013-113(128) 023-123(128)
+graph 56 simple, connected, cubic, bridgeless, girth 4
+graph 80 simple, connected, cubic, bridgeless, girth 4
+graph 202 simple, connected, cubic, bridgeless, girth 5
+graph 414 simple, connected, cubic, bridgeless, girth 5

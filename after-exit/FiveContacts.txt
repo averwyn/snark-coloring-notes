@@ -1,0 +1,3 @@
+Reserved pairs and fixed inputs: 224
+Complementary sets with all single flips: 117
+Sets and choices of the exterior contact: 351

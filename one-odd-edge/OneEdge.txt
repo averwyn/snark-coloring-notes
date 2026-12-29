@@ -1,0 +1,7 @@
+All 74 words and local edge and three-vertex path cases passed.
+Forward contact product -1 cross order 32 same-end order 36 ordinary assignments 10
+Exterior case with the exit in A, order 38
+Forward contact product 1 cross order 60 same-end order 64 ordinary assignments 50
+Exterior case with the exit in A, order 66
+Marked pair, bipartite exit deletion, order 31
+Full-graph witness checks passed: 56

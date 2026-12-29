@@ -1,0 +1,4 @@
+Exposed bit adjustable with one saturated branch: 16
+Two adjustable endpoint positions around a defect: 24
+One-row defect condition with fixed signs: 8
+Split pair after adjustment of one restored saturated neighbor: 8

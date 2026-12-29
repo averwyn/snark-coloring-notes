@@ -1,0 +1,11 @@
+Signed moment coefficients including the odd orders: 3224
+Legal-edge moment equalities: 8
+000 -> 011
+001 -> 100
+010 -> 001
+011 -> 011
+100 -> 100
+101 -> 000
+110 -> 011
+111 -> 100
+Four marked cases passed.

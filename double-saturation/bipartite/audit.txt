@@ -1,0 +1,6 @@
+path patterns 18
+physical columns with both global signs 76 strict exclusions 16
+order per side 2 balanced shapes 1
+order per side 3 balanced shapes 6
+order per side 4 balanced shapes 21
+raw boundary moment equalities 896

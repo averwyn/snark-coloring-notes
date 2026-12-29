@@ -1,0 +1,511 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Parity changes away from uncut edges in triangle-free snarks},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Parity changes away from uncut edges in triangle-free snarks}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\irr}{\chi'_{\mathrm{irr}}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Parity changes away from uncut edges\\[4pt]
+in triangle-free snarks\par}
+\smallskip
+{\small Research note \quad$\cdot$\quad Constructions and verification software}
+\end{center}
+
+\begin{abstract}
+For a maximum cut of a cubic graph, delete both ends of each uncut
+edge. Can a locally irregular two-edge-coloring realize the cut
+parities on the remaining vertices? We construct triangle-free
+snarks for which every maximum cut requires arbitrarily many
+exceptions there, even if the deleted vertices have no parity
+restrictions. For each positive integer $m$ the exact minimum is
+$m$ on a graph of order $144m+50$. Its uncut edges form an induced
+matching, its remainder has minimum degree two, and the binary
+matrix of contact counts has rank $4m$ on $14m$ rows. We give
+explicit colorings attaining the bound.
+\end{abstract}
+
+\section{The question}
+In a finite simple cubic graph $G$, assign each edge a bit $w(e)$.
+Write $s(v)$ for the integer sum of the three incident bits and
+$\pi(v)=s(v)\bmod 2$. Call $w$ valid if adjacent sums differ.
+The two color degrees are $s(v)$ and $3-s(v)$, so validity is
+equivalent to local irregularity in each color. Botler and
+Lomenha~\cite[Conjecture~2]{BL} ask whether all triangle-free
+snarks admit such a coloring. A snark here is a connected
+bridgeless cubic graph with no proper three-edge-coloring.
+Our examples have four-cycles and a two-edge cut.
+
+Let $p:V(G)\to\bits$ specify a maximum cut, minimizing the number
+$b(G)$ of uncut edges. This minimum is the bipartite index, since
+we can delete the uncut edges or take a bipartition after deletion.
+Let $M$ be the set of uncut edges, $D$ their endpoints, and
+$H=G-D$. A vertex with two uncut edges would improve the cut by
+switching sides, so $M$ is a matching. Put
+\[
+ d_H(G,p)=\min_{w\ \mathrm{valid}}|\{v\in V(H):\pi(v)\ne p(v)\}|,
+\]
+using infinity for an empty minimum. The parities on $D$ are free.
+For an induced matching $M$, each edge from an end of $e\in M$
+into $H$ supplies a contact. Let $P_{C,e}$ count the contacts
+of $e$ in component $C$ modulo two.
+
+\begin{thm}\label{main}
+For every $m\ge1$ there is a triangle-free snark $G_m$ with
+$144m+50$ vertices and $b(G_m)=18m+3$. For every maximum cut,
+$M$ is induced, $\delta(H)=2$, and
+\[
+  \#\mathrm{components}(H)=14m,\qquad
+  \operatorname{rank}_{\FF} P=4m,\qquad d_H(G_m,p)=m .
+\]
+\end{thm}
+
+\clearpage
+\section{A two-terminal piece}
+Start with $00$ on the attachments at one end of each uncut
+edge and $11$ at the other. Swapping these roles at one edge
+changes the incoming parity vector by its column of $P$.
+All columns have even sum. Rank below the row count minus one
+can leave a need for other local changes. We will obstruct
+even arbitrary changes on $D$ by controlling which sums a single
+contact can attain.
+
+\hd{Sums at an uncut edge.}
+Suppose its ends are on side zero and all four contacts have
+odd sum. An end cannot have sum one, since a zero attachment
+would meet an odd sum of at most two. Sums zero and three cannot
+share an edge. Thus a valid pair of sums is either $0,2$
+(\emph{ordinary}) or $2,3$ (\emph{corrected}), in either order.
+In the first case the attachment pairs are $00,11$. In the second
+they contain three ones. The end of sum three is \emph{saturated}.
+At both of its contacts the other two bits must be zero. On
+side one complement all bits and sums, sending $s$ to $3-s$.
+In particular, contacts of saturated ends of opposite sides
+cannot be adjacent in $H$.
+
+\hd{Four squares.}
+Build $F$ with the side-zero edges $L=L_0L_1$ and $R=R_0R_1$,
+and the side-one edges $S_0,S_1$. For each $i,j\in\bits$ add a
+square $C_{ij}=K_{2,2}$ whose side-one vertices $Y_L,Y_R$ meet
+$L_i,R_j$, respectively. Its side-zero vertices $X,X'$ meet the
+two distinct ends of $S_{i\oplus j}$, where $\oplus$ denotes
+addition modulo two. Squares with the same $i\oplus j$ form a
+diagonal. Call these sides the displayed cut. Delete the edge
+$AB=Y_LX$ in $C_{10}$ to form $F^-$. Finally replace $L_1A$
+by a cube minus an edge, joining its two exposed vertices to
+$L_1,A$, respectively. Orient the cube to make all its edges
+and links cross. The result is $W$ with ports $A,B$ of sides
+one and zero.
+
+\begin{lemma}\label{cost}
+Every cut of $W$ leaves at least four internal edges uncut,
+and at least five if $A,B$ have equal sides. Equality at four
+forces the displayed cut up to complementation.
+\end{lemma}
+\begin{proof}
+Start in the closed graph $F$. Relative to its displayed cut let
+$a_i,b_j$ be the flip indicators of $L_i,R_j$. Put
+$t=[a_0\ne a_1]+[b_0\ne b_1]$ and let $u$ count the $S$ edges
+with different indicators at their ends. The gain on the four
+matching edges is $t+u$.
+
+If $r$ of a square's four terminal neighbors flip, the loss on
+the square and its attachments is at least $\min(r,4-r)$.
+Indeed a nonconstant flip within a square costs at least two
+internal edges. For an unsplit $S$ with common indicator $c$
+the bound is $[a_i\ne c]+[b_j\ne c]$, totaling at least $t$
+over its diagonal. For a split $S$ it is $1+[a_i\ne b_j]$.
+
+\clearpage
+If $u=0$ the loss is at least $2t$. Equality with the gain
+requires $t=0$ and no loss. The squares and attachments form a
+connected spanning graph, so all indicators agree. If $u=1$
+the loss is at least $t+2$. If $u=2$ the excess over the gain
+is at least $2-t+\sum_{ij}[a_i\ne b_j]\ge2$. Indeed when
+$t>0$ a nonconstant pair gives two mismatches. This proves
+uniqueness at cost four in $F$.
+
+Suppose now the cost in $F$ is at most five. We show no square
+has an uncut internal edge. If $u=0$ then $t\le1$. For $t=1$
+each diagonal costs exactly one, and for $t=0$ the total loss
+is at most one. If $u=1$ the bound $t+2$ must be tight. On the
+split diagonal we have $a_i=b_j$ in both squares. Either the
+two sequences are equal constants, or both are nonconstant.
+In the former case the unsplit diagonal costs zero. In the
+latter its two squares each have $a_i\ne b_j$, so each of their
+bounds is one. In all cases each square costs at most one.
+
+Restoring $AB$ now proves the two bounds in $F^-$. Equal port
+sides force cost at least six before deleting $AB$. Opposite
+sides at cost four force the displayed cut. The replacement of
+$L_1A$ contains an odd path between its old ends, so it costs
+at least as much as the original edge. In the displayed cut
+the cube and links must all cross to attain four, determining
+the extension uniquely.
+\end{proof}
+
+\begin{lemma}\label{port}
+Include an exterior bit at each port of $W$. Assume validity on
+its internal edges and the displayed parities on every vertex
+except the eight ends of $L,R,S_0,S_1$. If the exterior bit at
+$A$ is one, then $s(A)=3$.
+\end{lemma}
+\begin{proof}
+First impose these parity requirements on the squares of $F$.
+Each square must receive even total input by summing its vertex
+parities. An ordinary $S$ sends odd input to both its squares,
+a corrected $S$ sends odd input to just one since it sends
+a single one altogether. If $L$ or $R$
+is corrected, its saturated end has a contact on each diagonal.
+Both $S$ edges must be ordinary since opposite saturated contacts
+would be adjacent. Hence each square receives different bits
+from $L,R$, giving four ones altogether, whereas a correction
+gives at least five. If $L,R$ are both ordinary, their bits
+differ on exactly one diagonal. The other diagonal requires
+an $S$ sending even input to both squares, also impossible.
+
+In $F^-$ suppose the bit at $A$ is one and $s(A)=1$. Then
+the other two bits at $A$ vanish. The exterior bit at $B$ is
+zero, since otherwise we could restore $AB$ with bit one and
+obtain the impossible weighting of $F$. Its endpoints have
+different parities. Both $X$ and $X'$ in the opened square
+have a zero apart from their $S$ attachments, one at the port
+and one toward $A$. Hence the $S$ of this diagonal is ordinary.
+
+\clearpage
+If $L$ or $R$ is corrected, the other diagonal's $S$ is also
+ordinary by the same conflict in an intact square. Then the three
+intact squares receive three ones in total from $L,R$, and the
+opened square at most one since the bit from $L_1$ is zero.
+This again contradicts the lower bound of five. If $L,R$ are
+ordinary, their bits differ at the intact square of the opened
+diagonal. They must agree throughout the other diagonal, an
+impossibility as before.
+
+Finally, in $W$ the two boundary bits of the cube agree since
+it has four odd targets. If $A$ with exterior bit one had sum
+one, both boundary bits would be zero. Terminal $L_1$ cannot
+have sum one by the odd sums at its contacts, and its zero bit
+excludes sum three. Replacing the cube by a single zero edge
+therefore preserves the comparison with $A$ and gives the
+forbidden assignment of $F^-$. This proves the lemma.
+\end{proof}
+
+\hd{Two fillings for the upper bound.}
+Here is a complete specification allowing the positive direction
+to be checked by addition. Number the terminals $L_0,L_1,R_0,R_1$
+by $0,1,2,3$, the ends of $S_1$ by $4,5$ and those of $S_0$ by
+$6,7$. Give each square four consecutive numbers in the order
+$Y_L,Y_R,X,X'$. In $F$ the attachments are as follows.
+\[
+\begin{array}{c|c|cccc}
+ &\text{numbers}&Y_L&Y_R&X&X'\\\hline
+ C_{10}&8\text{--}11&1&2&5&4\\
+ C_{00}&12\text{--}15&0&2&6&7\\
+ C_{11}&16\text{--}19&1&3&6&7\\
+ C_{01}&20\text{--}23&0&3&4&5
+\end{array}
+\]
+Remove edges $\{8,10\},\{1,8\}$. Add the binary cube numbered
+$24+j$ for $0\le j<8$, omitting $\{24,25\}$. Add $\{1,24\}$
+and $\{8,25\}$. Vertex 24 has side one. Order the 47 internal
+edges lexicographically, the smaller endpoint first. For the
+exterior bits and sums $(a,b,s(A),s(B))$, use the rows
+\begin{center}
+\begin{tabular}{c@{\quad}l}
+$(0,1,1,2)$ & \wrd{00011011000100010011011101000001010111101011001}\\
+$(1,0,3,0)$ & \wrd{00011111011110010011110001000001011111101011001}
+\end{tabular}
+\end{center}
+Direct summation gives unequal sums on every internal edge
+and the displayed parities at vertices 8 through 31. Reversing
+sides and complementing bits gives the two reversed fillings.
+We use only these rows and their complements.
+
+\clearpage
+\section{Construction and maximum cuts}
+\hd{A cyclic graph.}
+Use indices modulo $2m$. Make blocks $B_i$ with side-zero
+vertices $x_0,x_1,x_2$ and side-one vertices $y_0,y_1,y_2$,
+each a $K_{3,3}$ minus $x_1y_2,x_2y_1$. Add edges
+$e_i=u_iv_i$ with both ends on side $i\bmod 2$.
+Attach their ends to $B_i$ and $B_{i+1}$ according to the
+following rule in each of these two blocks.
+\[
+\begin{array}{c|cc|c}
+ &u_i\text{ meets}&v_i\text{ meets}&\text{internal path}\\\hline
+ i\text{ even}&y_1&y_2&y_1,x_0,y_2\\
+ i\text{ odd}&x_1&x_2&x_1,y_0,x_2
+\end{array}
+\]
+This gives a connected triangle-free cubic graph $R$. The
+blocks are two squares sharing one edge. Every other edge lies
+on a five-cycle using an indicated path, so $R$ is bridgeless.
+Let $h=x_0y_0$ in $B_1$. In $R-h$ the $4m$ indicated five-cycles
+remain. Only the $e_i$ lie in two such cycles, all other edges
+in at most one. Hence the minimum cost is $2m$, attained only
+when precisely the $e_i$ are uncut. Connectivity gives uniqueness
+up to complementation. This includes $m=1$.
+
+\hd{Insertions.}
+Replace every attachment entering an odd-indexed block by a
+fresh $W$ with $A$ joined to the old terminal and $B$ to the
+block. Use the displayed sides of $W$ for even $i$ at $e_i$ and
+their reversals for odd $i$. Both new links cross.
+Call the enlarged graph $T$. Each replacement, including the
+links, costs at least four plus the cost of the old edge by
+Lemma~\ref{cost}. Indeed when the old ends agree, at least one
+link is uncut or the ports agree. Projecting any cut onto
+$R-h$ gives a lower bound of $2m+4(4m)=18m$ for $T-h$.
+The displayed cut attains it. Equality forces the optimal
+projection, so all old attachments cross. Each copy must then
+cost four with both links crossing, fixing its orientation.
+
+The closed graph $W+AB$ is simple, cubic, triangle-free and
+bridgeless. To see this first in $F$, the row and column
+attachments link the four squares cyclically via the $L_i,R_j$.
+Each $S$ endpoint adds a path between two squares, and all
+four matching edges have alternative paths. Every internal
+square edge is on a cycle. Inserting the cube amounts to deleting
+one edge in each of two disjoint bridgeless graphs and joining
+their ends in pairs. This preserves bridgelessness, since a
+cycle through either deleted edge can be rerouted through the
+other graph. No triangle crosses the two new edges with distinct
+ends. The same argument applies to the insertions forming $T$.
+
+\clearpage
+\hd{A Petersen graph with expanded vertices.}
+Let $J$ be the graph on two-subsets of $\{0,1,2,3,4\}$, joining
+disjoint sets. It is triangle-free and two distinct vertices
+have at most one common neighbor. The four pairs containing
+a fixed element are independent and their complement induces
+three edges. Applying all permutations to the five-cycle
+$01,23,04,12,34$ covers every edge equally often. This proves
+bridgelessness and the lower bound $15/5=3$ on the cut cost.
+In any optimal cut, if $a,b$ count uncut edges on the two
+sides, then $a+b=3$ and twice their difference is divisible by
+three by degree counting. Thus one side is an independent
+four-set. Four pairwise intersecting distinct two-sets share
+an element, since a family with no common element is contained
+in the three pairs of a triple. There are exactly five such cuts
+up to reversal.
+
+For clarity, $J$ has no proper three-edge-coloring (Tait
+coloring). The indicated cycle and the remaining five vertices
+form two five-cycles joined by spokes. Indexing along the first
+and matching indices across spokes gives step two on the second
+by the absence of four-cycles. A perfect matching uses one,
+three or five spokes. Three would require the same two indices
+adjacent on both cycles. Five leave odd cycles. With a single
+spoke, at index zero by symmetry, the remaining matching edges
+are forced. The complement then has a five-cycle on first-cycle
+indices $0,1$, second-cycle indices $1,4$, and first-cycle
+index $4$, in that order. No color class of a Tait coloring
+can have this property.
+
+Replace each of the ten vertices by $K_{2,3}$, using its three
+degree-two vertices as ports for the old incident edges in any
+bijection. Call the resulting graph $Q$ and choose an internal
+edge $f$ of any copy. Cycles lift through the connected copies,
+and all internal edges are on cycles. Thus $Q$ is bridgeless,
+simple, cubic and triangle-free. In a Tait coloring each color
+would cross the boundary of each odd copy an odd number of
+times. This would induce a Tait coloring of $J$.
+
+Both $Q$ and $Q-f$ have minimum cost three. Indeed, contract
+copies one by one. A copy of zero internal cost has all ports on
+the same side even if $f$ is absent, and we retain this side.
+For any other copy place the contracted vertex opposite the
+majority of its neighbors. At most one external edge is lost,
+paid for by the internal cost. This proves the lower bound
+by contraction to $J$. Every optimal cut of $J$ lifts to give
+equality. In $Q$ any positive internal cost would be at least
+two, since a nonconstant flip from the bipartition of $K_{2,3}$
+cuts at least two edges in that copy. Contracting it first
+would strictly improve the bound. Thus all optima of $Q$ arise
+by lifting.
+
+\clearpage
+\hd{Joining the graphs.}
+Delete $h$ from $T$ and $f$ from $Q$ and join their endpoints
+in pairs by two new edges. Either pairing works. The resulting
+$G_m$ is connected, simple, cubic, bridgeless and triangle-free
+by the preceding splicing argument. It has
+\[
+                 6(2m)+2(2m)+32(4m)+50=144m+50
+\]
+vertices. In a Tait coloring the two new edges would have the same
+color, by counting each perfect matching across the even shore
+$V(Q)$. Restoring $f$ would give a Tait coloring of $Q$, a
+contradiction.
+
+The internal minima give cost at least $18m+3$. Orienting the
+lifted cut of $Q$ so that both joins cross attains the bound.
+In any optimum both joins must cross. The ends of $h$ are on
+opposite sides by the unique optimum on $T-h$, so those of
+$f$ are opposite as well. Hence restoring $f$ gives an optimum
+of $Q$. There are exactly ten oriented maximum cuts of $G_m$,
+from the five choices on $J$ and overall reversal.
+
+\hd{The remainder.}
+The uncut edges are the $e_i$, four matching edges in every
+$W$, and three edges between copies of $K_{2,3}$. They form
+an induced matching. Every other vertex has at most one
+neighbor in $D$. In particular $A$ meets a core terminal but
+the cube separates it from $L_1$. Each $K_{2,3}$ has at most
+one port in $D$, and a port on a crossing external Petersen
+edge has its opposite port outside $D$. The joins use the
+central vertices $x_0,y_0$ of $B_1$. Thus $\delta(H)=2$.
+
+Every even-indexed block is a component of $H$. Each odd-indexed
+block retains the opened squares and cubes of its four incident
+copies of $W$. In $Q$ the residual pieces are $K_{2,3}$ or
+$K_{2,2}$, possibly missing $f$, hence connected. They are
+linked by the crossing subgraph of $J$, which is connected
+since switching a component would otherwise improve the cut.
+At least one join survives, so these pieces belong to the
+component of $B_1$. Each of the three intact squares per $W$
+forms its own component. The count is $2m+12m=14m$.
+
+Every $e_i$ has two contacts in each of its two associated
+components. Each uncut Petersen edge has all four contacts in
+the component of $B_1$, even if one goes through a join.
+Those columns vanish. For each $W$, both $S$ columns vanish
+and the two identical $L,R$ columns have ones on its three
+intact squares and the component of its host block. The
+private square coordinates give rank exactly $4m$.
+
+\clearpage
+\section{Exact cost of changing the remainder parities}
+\hd{Lower bound.}
+Group each even-indexed block with the four copies of $W$
+reached through its two incident matching edges $e_i$. These
+$m$ groups are disjoint. Suppose all vertices of $H$ within
+one group have their prescribed parities. Normalize the sides
+as in the construction by complementing if necessary.
+
+At its even label, each terminal meets two odd sums, so cannot
+have sum one. Sum three would send bit one to $A$, forcing the
+same sum there by Lemma~\ref{port}. Thus the label is ordinary.
+The odd label is ordinary by complementation. At each label
+exactly one of the two attachments into the even-indexed block
+has bit one. This gives even total input to the block, which
+has three odd targets. Summing the six parities contradicts
+this input. Each group must therefore contribute at least one
+exception in $H$, regardless of the sums chosen in $D$.
+
+\hd{Parity completion.}
+In a connected graph with prescribed sum parities and fixed
+boundary bits, an internal assignment exists if the sum of the
+targets agrees modulo two with the sum of boundary bits.
+Indeed set the non-tree bits arbitrarily and solve on a spanning
+tree from the leaves. The last equation follows by summation.
+When each internal edge joins opposite target parities, all its
+comparisons follow.
+
+\hd{Filling the cyclic part.}
+Fix any maximum cut and orient it as on $T$. For each $e_i$,
+give the two ends the bits below. Pairs refer to $u_i,v_i$ in
+that order. The direct links enter the even-indexed block, and
+the other links enter the corresponding ports $A$.
+\[
+\begin{array}{c|c|c|c|c}
+i & w(e_i)&\text{direct}&\text{links to }A&(s(u_i),s(v_i))\\\hline
+\text{even}&0&(0,1)&(1,1)&(1,2)\\
+\text{odd}&1&(1,0)&(1,0)&(3,1)
+\end{array}
+\]
+Use the two fillings of Section 2 and their reversals. Thus
+the bit leaving $B$ is one minus the bit entering $A$. For
+an even label the two $A$ sums are $3,3$, and for an odd label
+they are $2,0$. All comparisons at those links hold.
+
+In every even-indexed block give all internal edges bit one
+except $x_0y_1,x_1y_1$, which receive zero. The sum vectors are
+\[
+             (s(x_j))_{j=0}^2=(2,2,2),\qquad
+             (s(y_j))_{j=0}^2=(3,0,3).
+\]
+The exterior neighbors at $x_1,x_2,y_1,y_2$ have sums $3,1,1,2$.
+All comparisons hold, and just $y_1$ has the wrong parity.
+
+\clearpage
+For now retain $h$. Each odd-indexed block receives bits
+$0,1,0,0$ at $x_1,x_2,y_1,y_2$. These give the required odd
+total. The bit of its chord $x_0y_0$ can be chosen freely,
+since removing the chord leaves a connected six-cycle. Complete
+by parity. All links to ports $B$ compare opposite parities.
+
+\hd{Filling the Petersen part.}
+Retain $f$ temporarily. In the optimal cut of $J$ let $I$ be
+the independent four-set and $c$ the side of the other six
+vertices. Choose $r\in I$. Give the three uncut edges bit $c$.
+For each vertex $z\notin I$, give both its edges to $I$ bit
+$1-c$ if it meets $r$, and bit $c$ otherwise.
+
+The six pairs of neighbors in $I$ are distinct by absence
+of four-cycles, hence exhaust the six possibilities. Matched
+vertices have disjoint pairs by absence of triangles. Thus
+the ends of each uncut edge have sums $c,c+2$ in some order.
+Vertex $r$ has sum $3(1-c)$ and each other vertex of $I$ has
+sum $1+c$. All parities are prescribed and all comparisons hold.
+
+Keep every old edge bit when expanding a vertex into $K_{2,3}$.
+The three port parities are its old side and the two other
+parities are opposite, so parity completion applies. If the old
+vertex has an uncut edge, first keep its exact sum at the port
+of that edge by assigning the other two original bits to the
+two internal edges at that port. Removing this port leaves
+$K_{2,2}$ connected and the parity equation compatible.
+Consequently the old uncut comparisons survive, and every
+other comparison follows by parity.
+
+\hd{Joining the assignments.}
+Use the bit of $f$ as the free bit of $h$. Delete both edges
+and assign that bit to both joins. This preserves all sums.
+The endpoints of either join have opposite prescribed parities.
+Thus the only exceptions counted in $H$ are the $m$ indicated
+vertices $y_1$. Overall reversal complements the weighting and
+preserves the exception set. This proves Theorem~\ref{main}.\qed
+
+\hd{Scope and checks.}
+The theorem rules out any general strategy preserving all but
+a bounded number of remainder parities at a maximum cut.
+The constructed graphs themselves admit valid weightings.
+The general conjecture remains unresolved here.
+The proof is independent of computation. \wrd{Remainder.py}
+checks the construction and \wrd{Audit194.py} independently
+optimizes the first example from its edge list. OpenAI Codex
+assisted with the mathematics, software and text. This draft
+awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \ax{2612.37965}.
+\end{thebibliography}
+\end{document}

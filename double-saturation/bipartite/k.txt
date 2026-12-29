@@ -1,0 +1,2 @@
+columns per orientation 50 forward bad columns 8
+maximum weighted column 0 maximum bad weighted column -48

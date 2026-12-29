@@ -1,0 +1,1 @@
+Two shared parts: 4 diagrams, 32 signed boundary cases passed.

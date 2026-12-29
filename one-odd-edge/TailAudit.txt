@@ -1,0 +1,4 @@
+74 words. Signed singleton profiles, marked end capacities and odd-prefix rules passed.
+32 one-mark and two-mark edge tests passed.
+16 two-mark path tests and all explicit constructions passed.
+1504 orientation and tail-profile inclusion checks passed.

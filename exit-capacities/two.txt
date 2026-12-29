@@ -1,0 +1,9 @@
+n 4 leaves 0 eligible 0 weighted 0 without saturation 0 cumulative isomorphism classes 0
+n 6 leaves 1 eligible 1 weighted 2 without saturation 0 cumulative isomorphism classes 0
+n 8 leaves 8 eligible 8 weighted 16 without saturation 0 cumulative isomorphism classes 0
+n 10 leaves 68 eligible 68 weighted 136 without saturation 0 cumulative isomorphism classes 0
+n 12 leaves 711 eligible 709 weighted 1418 without saturation 0 cumulative isomorphism classes 0
+n 14 leaves 8717 eligible 8679 weighted 17358 without saturation 0 cumulative isomorphism classes 0
+n 16 leaves 123095 eligible 122616 weighted 245232 without saturation 0 cumulative isomorphism classes 0
+n 18 leaves 1944415 eligible 1938546 weighted 3877092 without saturation 0 cumulative isomorphism classes 0
+n 20 leaves 34055224 eligible 33977585 weighted 67955170 without saturation 0 cumulative isomorphism classes 0

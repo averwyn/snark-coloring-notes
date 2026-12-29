@@ -1,0 +1,1139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Selecting parity exceptions in subcubic bipartite graphs},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Selecting parity exceptions in subcubic bipartite graphs}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\irr}{\chi'_{\mathrm{irr}}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Selecting parity exceptions in\\[4pt]
+subcubic bipartite graphs\par}
+\smallskip
+{\small Research note \quad$\cdot$\quad Application to locally irregular colorings of cubic graphs}
+\end{center}
+
+\begin{abstract}
+Let $C$ be connected and bipartite, with $q$ vertices of degree
+two and all other vertices of degree three. Each vertex of degree
+two receives a prescribed exterior bit. We seek internal edge bits
+distinguishing adjacent sums while realizing the bipartition
+parities with at most one exception, at a vertex of degree three.
+For $q=2$ this is always possible. For $q\ge3$ a failure implies
+$|V(C)|\le9q-6$ if $C$ is bridgeless and $|V(C)|\le15(q-2)$
+in general. A tree obtained by splitting adjacent separating pairs
+also gives a logarithmic bound on the distance to the boundary in
+a bridgeless obstruction. We apply the result to disconnected
+remainders of cuts of cubic graphs without a rank hypothesis.
+We also construct a weighting for arbitrary assemblies of a
+five-contact graph for which the original terminal rule can fail.
+Finally we exhibit snarks requiring arbitrarily many changes
+both at contacts and at terminals on the same cut.
+\end{abstract}
+
+\section{The local question}
+All graphs are finite and simple. Let $C$ be as above, with
+bipartition bits $p(v)$, and call its degree-two vertices
+\emph{contacts}. Each contact $v$ has an extra incidence with
+prescribed bit $b(v)$. Write $s(v)$ for the integer sum of its
+incident bits, including any exterior bit. A filling is \emph{valid}
+if $s(u)\ne s(v)$ on every internal edge. A vertex is an exception
+when $s(v)\bmod 2\ne p(v)$. Write
+\[
+ \Delta(U)=\sum_{v\in U}p(v)+\sum_{v\in U\ {\rm contact}}b(v)
+       \pmod 2,\qquad U\subseteq V(C).
+\]
+When using this notation on subsets we count only the original
+exterior bits. Write $\Delta(C)$ for the value on the entire graph.
+
+\begin{thm}\label{main}
+For any prescribed exterior bits, suppose there is no valid
+filling preserving all contact parities with at most one exception.
+Then $q\ge3$ and
+\[
+  |V(C)|\le 15(q-2).
+\]
+If $C$ is bridgeless then $|V(C)|\le 9q-6$.
+In this case, if any vertex has distance $d\ge3$ to the nearest
+contact, then $q\ge4F_{d-1}$, where $F_1=F_2=1$ and
+$F_{i+2}=F_{i+1}+F_i$.
+\end{thm}
+
+Here and below we include the cubic case $q=0$. The bounds give
+sufficient conditions for fillings and do not assert that any
+particular bound is sharp. The main theorem and the assembly theorem in Section 8 have
+proofs independent of computation.
+
+\clearpage
+\section{Testing a proposed exception}
+
+\hd{Parity completion.}
+On any connected graph the sum of prescribed parities must match
+the sum of incoming bits modulo two. This suffices. Set all
+nontree bits to zero and solve the tree edges successively from
+the leaves. The last equation follows by summation. Thus if
+$\Delta(C)=0$, imposing $p$ gives a valid filling. We henceforth
+assume $\Delta(C)=1$. Any filling has an odd number of exceptions.
+
+\begin{lemma}\label{test}
+For a vertex $v$ of degree three put $c=p(v)$. A valid filling
+with $v$ as its only exception exists if and only if
+\begin{enumerate}
+\item every contact adjacent to $v$ has exterior bit $c$, and
+\item each component $K$ of $C-N[v]$ satisfies
+\[
+     \Delta(K)=c\,|E(K,N[v])|\pmod 2 .                       \tag{1}
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The new parity at $v$ is that of all its neighbors. If it is
+odd and $s(v)=1$, all three neighbors must have sum three,
+forcing three ones at $v$. The even case with $s(v)=2$ is
+complementary. Thus all three incident bits must be $1-c$.
+Every neighbor needs sum $1+c$ and all its other bits must be
+$c$. This proves necessity, including (1) by summation.
+
+Conversely these prescriptions are consistent since the
+neighbors are independent. They give distinct sums on the
+three edges at $v$. The remaining equations are precisely (1)
+on each component, and all other comparisons follow by parity.
+The sum of (1) over the surviving components is automatic since
+the unique changed target corrects the total congruence.
+\end{proof}
+
+\hd{Simultaneous exceptions.}
+There is also a test for a set $Z$ of degree-three vertices
+at pairwise distance at least four. Use the first condition
+of Lemma~\ref{test} at each $v\in Z$. Delete the union of the
+closed neighborhoods. For each remaining component $K$ require
+\[
+ \Delta(K)=\sum_{v\in Z}p(v)|E(K,N[v])|\pmod 2 .
+\]
+This is necessary and sufficient for exactly $Z$ to be the
+exception set, by the same proof. The neighborhoods are
+disjoint with no edges between them. This criterion allows any
+number of well-separated exceptions. Closer exceptions can
+interact and are not covered by this argument.
+
+\clearpage
+\section{A local obstruction in the bridgeless case}
+Call a vertex \emph{deep} if there is no contact within distance
+two. Suppose $C$ is bridgeless. Then $C$ has no cut vertex, since
+each component after deletion of a cut vertex would need at least
+two edges back and the maximum degree is three.
+
+\begin{lemma}\label{pair}
+If $\Delta(C)=1$ and no single degree-three exception works, each deep $x$ has a
+neighbor $z$ such that $C-\{x,z\}$ consists of two connected
+shores $U,V$. Each shore has one edge to $x$ and one to $z$, and
+\[
+                       \Delta(U)=\Delta(V)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Let $y_1,y_2,y_3$ be the neighbors of $x$. All vertices within
+distance two are cubic. Each $y_i$ has two edges into
+$C-N[x]$, called its arms. The remainder must be disconnected
+or Lemma~\ref{test} would apply at $x$.
+
+Form a multigraph with one vertex for each remaining component
+and one edge per $y_i$ joining the components of its two arms,
+allowing loops. It is connected because $C-x$ is connected,
+and has minimum degree at least two by bridgelessness.
+The only degree lists are $(2,2,2),(2,4),(3,3)$.
+
+A component receiving two arms has distinct attachment vertices.
+Otherwise their common endpoint is cubic and its remaining
+edge is a bridge. Deleting either attachment vertex leaves the
+component connected. In general, after deleting an attachment
+vertex, every surviving piece must still have an attachment,
+since $C$ has no cut vertex.
+
+\hd{Three vertices of degree two.}
+The multigraph is a triangle. Deleting $N[y_1]$ removes
+$x,y_1$ and one attachment vertex in each of two components.
+Both remain connected and attached to the third through
+$y_2,y_3$. Thus $y_1$ would work.
+
+\hd{Two and four arms.}
+Call the components $A,B$ in this order. There are two joining
+edges $y_1,y_2$ with attachments $a_i\in A,b_i\in B$, and a
+loop $y_3$ at $B$. Write $B^+$ for $B$ with $y_3$ and its arms
+added. If $b_1\ne b_2$, deleting $N[y_i]$ leaves $A-a_i$
+connected and linked by the other $y_j$ to $b_j$.
+A disconnection requires $b_i$ to separate $b_j$ from $y_3$ in
+$B^+$, since those are its only remaining outlets. This cannot
+hold for both $i$ by a shortest path from $y_3$ to the nearer
+of $b_1,b_2$. Thus at least one neighbor would work.
+
+\clearpage
+Suppose $b_1=b_2=b$. Failure at $x$ forces $\Delta(A)=1$,
+since $A$ has two arms and the two congruences sum correctly.
+Now delete $N[y_1]$. The two remaining pieces are $B^+-b$,
+connected since $b$ has degree one there before deletion, and
+$(A-a_1)\cup\{y_2\}$. The latter is connected and has four
+edges to the deleted neighborhood. Its defect is
+$\Delta(A)+p(a_1)+p(y_2)=0$. Thus (1) holds on both pieces,
+a contradiction.
+
+\hd{Three arms on each side, all three edges joining.}
+Write $a_i,b_i$ for the respective attachments in $A,B$. If
+all $a_i$ coincide, $A$ is a single cubic vertex. The three
+bits entering it from $N[x]$ all equal $p(x)$, its prescribed
+parity, so $x$ works. If exactly two coincide, say
+$a_1=a_2\ne a_3$, delete $N[y_3]$. The graph $A-a_3$ is
+connected since every remaining piece contains $a_1$.
+Both $y_1,y_2$ attach there, and every surviving piece of
+$B-b_3$ attaches through at least one of them. This gives a
+connected remainder. The same argument deals with a repetition
+in $B$.
+
+With all three distinct on either side, at most one of the
+three vertices on a given side can disconnect that side by its
+deletion. It would have to separate the other two. Of three
+distinct vertices at most one can do so, as seen in a tree
+joining them. Choose $i$ avoiding the two possible exclusions.
+Then $A-a_i$ and $B-b_i$ remain connected and linked by both
+other neighbors. Again $y_i$ works.
+
+\hd{Three arms on each side, one joining edge.}
+In the remaining case let $z$ give the joining edge and let
+$y_A,y_B$ give the two loops. Then $U=A\cup\{y_A\}$ and
+$V=B\cup\{y_B\}$ are the claimed shores. Applying (1) at $x$
+on $A$ would require
+\[
+            \Delta(U)+p(y_A)=3p(x)=p(x)\pmod 2 ,
+\]
+or $\Delta(U)=1$. The other shore has the same defect because
+$\Delta(C)=1$ and $p(x)+p(z)=1$. Thus failure implies both
+defects vanish.
+\end{proof}
+
+This last case cannot be dismissed by moving to $z$. For $a$
+the neighbor of $z$ in $U$, the test at $z$ on $U-a$ requires
+$\Delta(U)+p(a)=3p(z)$ modulo two. The three edges include
+$xy_A$. This gives exactly the same requirement $\Delta(U)=1$.
+
+\clearpage
+\section{A tree of separating pairs}
+Assume $C$ is bridgeless and has no desired filling. For each
+deep vertex take its edge $xz$ from Lemma~\ref{pair}, keeping
+only one copy of each chosen edge. Call its two ends a pair.
+
+\begin{lemma}\label{tree}
+The chosen pairs are disjoint. Splitting them gives a tree
+with one edge per pair. Each vertex of the tree either contains
+at least two contacts or has odd degree at least three and
+contains no original unpaired vertex.
+\end{lemma}
+\begin{proof}
+The edge $xz$ and paths through the two shores give three
+edge-disjoint paths between $x$ and $z$. Each other edge incident
+with $x$ or $z$ belongs to a two-edge cut, so cannot have this
+property. This proves disjointness and uniqueness.
+
+Replace each pair by two new degree-two vertices, one for each
+shore. Each new vertex retains the two edges that entered its
+shore, one from each end of the pair. Omit $xz$. Call the connected
+components of the resulting graph parts. Form $T$ with one vertex
+per part and one edge joining the two parts of each split pair.
+This graph is connected by the original connectivity. Each edge
+of $T$ is a bridge, since the original two shores had no other
+connection and splitting other pairs cannot create one. Thus $T$
+is a tree, possibly with a single vertex.
+
+For a part $P$ write $\Delta(P)$ for the defect of its unpaired
+original vertices, omitting the new degree-two vertices. Let
+$h$ be its degree in $T$. Then
+\[
+                       \Delta(P)=h-1\pmod 2 .                 \tag{2}
+\]
+For $h>0$ view the part from any incident pair. The shore on
+this side has defect zero. It consists of the unpaired vertices
+in $P$, together with the $h-1$ other incident pairs, each
+contributing one, and their far shores, each contributing zero.
+This gives (2). For $h=0$ it follows from the total defect.
+
+A part consisting entirely of new vertices is a connected
+two-regular multigraph. Its order is $h$, odd by (2). A loop
+would require a second edge between the two original ends of
+one pair or an original loop. Both are excluded. Thus $h\ge3$.
+
+\clearpage
+Every unpaired vertex lies within distance two of a contact.
+Each paired vertex has distance at least two from every contact,
+as one member of the pair is deep. Thus a shortest path of length
+at most two from an unpaired vertex to a contact contains no
+paired vertex. The contact lies in the same part.
+
+Finally take the unpaired vertices of such a part together.
+Their outgoing incidences other than the original boundary
+positions have equal counts in the two bipartition classes.
+Indeed every new vertex represents one original endpoint of
+each side, grouped by shore. Before discounting edges between
+new vertices we thus have equal counts at paired ends. Each
+edge directly joining two pairs uses one of each side, leaving
+equal counts toward the unpaired vertices. The counts there
+are again equal since each edge crosses. By subtracting the
+two degree sums on the unpaired vertices, the two original
+contact counts in this part differ by a multiple of three.
+A single contact is impossible. This proves the lemma.
+\end{proof}
+
+\hd{Order bound.}
+Let there be $t\ge1$ pairs, $r$ parts containing contacts,
+and $\ell$ leaves of $T$. Every leaf contains contacts, so
+$\ell\le r\le q/2$. A tree with $\ell$ leaves has at most
+$\ell-2$ vertices of degree at least three, by summing degrees.
+Consequently
+\[
+        t+1\le r+\ell-2\le q-2,\qquad t\le q-3 .
+\]
+In particular $q\ge4$. Each contact has at most two neighbors
+and at most four vertices at distance two, so there are at most
+$7q$ unpaired vertices. This gives
+\[
+                       |V(C)|\le 7q+2t\le9q-6 .
+\]
+If there are no pairs, $|V(C)|\le7q$, sufficient for $q\ge3$.
+The argument also excludes failure when $q=0$ since every
+vertex would be deep. A single contact is impossible by degree
+balance.
+
+\hd{A stronger estimate for three contacts.}
+Here no deep vertex can exist in a failure. The three contacts
+are in one class. Every vertex of the other class must be adjacent
+to a contact, since its distance to each contact is odd. Thus
+that class has at most six vertices. The other class is larger
+by one. In particular an obstruction with three contacts has
+order at most 13.
+
+\clearpage
+\hd{Distance bound.}
+For a deep vertex $x$ at distance at least $d\ge3$ from all
+contacts, let $xz$ be its chosen edge. We prove inductively
+that each shore of this pair contains at least $2F_{d-1}$
+contacts. In $T$ each side of an edge includes a leaf, proving
+the claim for $d=3$.
+
+For $d=4$ on either shore the neighbor of $x$ there is itself
+deep. It gives a second pair incident with the part of $T$
+on this side, because its edge back to $x$ connects the two
+new vertices in that part. The far side of this second pair
+contains a leaf. If the part itself contains contacts there
+are already at least four on the original shore. Otherwise
+it has degree at least three, and a further branch gives
+another leaf. This gives $2F_3=4$.
+
+For $d\ge5$, the neighbors on this shore of $x$ and $z$
+are at distance at least $d-1$ and $d-2$, respectively.
+They are distinct by bipartiteness. Both are deep, and they
+give two different pairs. Otherwise the original pair and
+this common pair would give a part consisting of just two
+new vertices joined by parallel edges, excluded by
+Lemma~\ref{tree}. The two new pairs are incident with the
+same part in $T$ on this side of the original pair. Their
+far shores are disjoint. Applying induction to these gives at
+least
+\[
+             2F_{d-2}+2F_{d-3}=2F_{d-1}
+\]
+contacts. Doubling proves the asserted distance bound.
+
+\hd{A useful interpretation of the count.}
+All conditions for finding the pairs except the defect values
+can be tested from $C$ alone. For any deep vertex, test its
+incident edges for the two-shore configuration of
+Lemma~\ref{pair}. If none works, a single exception in its
+closed neighborhood suffices for any incongruent input.
+Otherwise the edge is unique by the three paths argument.
+If every deep vertex has such an edge, the resulting tree is
+independent of the boundary bits. For failure, the affine
+equations (2) must then hold simultaneously. Violating even one
+of them guarantees a filling. It does not require specifying
+the exact position of the exception in advance. Lemma~\ref{test}
+finds it by testing the degree-three vertices.
+
+In particular a failure with any positive depth at least three
+needs $q\ge4$. The order estimate and the distance estimate
+control different regimes. The latter excludes obstructions
+whose contact counts grow too slowly for their depth.
+
+\clearpage
+\section{Two contacts and bridges}
+
+\begin{lemma}\label{two}
+Two contacts always suffice for a valid filling preserving
+their parities with at most one exception, for any exterior bits.
+\end{lemma}
+\begin{proof}
+The contacts are $a\in X$ of parity zero and $b\in Y$ of parity
+one, and both classes have size $n\ge3$ by degree counting and
+simplicity. Let the exterior bits be $u,v$ respectively. Assume
+$\Delta(C)=1$.
+
+Among permitted candidates $j$ in $X-\{a\}$ choose one maximizing
+the order of the component $D$ of $a$ in $C-N[j]$. A shortest
+path to $a$ gives a neighbor of $j$ meeting $D$. Each such
+neighbor must see every other candidate outside $D$, since
+otherwise deleting the closed neighborhood of that candidate
+would preserve $D$ and add this neighbor. The degree bound thus
+allows at most one further candidate $j'$ outside $D$.
+
+If $v=0$ permit all vertices in $X-\{a\}$. Every surviving
+vertex in $Y$ keeps at least two neighbors, all surviving.
+Hence at most an isolated $j'$ can remain outside $D$.
+Its three incoming zeros satisfy its target. Lemma~\ref{test}
+completes the proof in this case and, by complementation, for
+$u=1$.
+
+Now $u=0,v=1$, so $n$ is even. Permit all of
+$X-(\{a\}\cup N(b))$, nonempty since $n\ge4$. If $b$ belongs
+to $D$, both its neighbors do too and the previous argument
+applies. Otherwise both neighbors $c_1,c_2$ lie outside $D$.
+The only other possible surviving vertex of $X$ outside $D$
+is $j'$. Every other surviving $Y$ vertex outside $D$ besides
+$b$ must meet $c_1,c_2,j'$. Let $k\le2$ count these common
+neighbors, zero if $j'$ is absent. The component containing
+$b$ has $1+k$ odd targets and one entering one. Any further
+component outside $D$ is an isolated $j'$. Thus even $k$ works.
+
+If $k=1$ let $z$ be the common neighbor. The other neighbors
+$t_1,t_2$ of $j'$ are in $N(j)$. The third neighbor $t_3$
+of $j$ misses $j'$, hence cannot meet $D$ by maximality.
+Its remaining neighbors are therefore $c_1,c_2$. Both now have
+their full list $b,z,t_3$. The third neighbors of $t_1,t_2$
+belong to $D$.
+
+Use $t_3$ instead as the exception of sum zero, with bit one
+on all other incidences at $j,c_1,c_2$. Now $b$ is isolated
+with three ones, meeting its target. The rest is connected
+since $t_1,t_2$ meet $D$ and connect it to $j'$ and $z$.
+The total congruence settles it.
+\end{proof}
+
+\clearpage
+\hd{Passing across bridges.}
+Delete all bridges and call the resulting components blocks,
+including singleton blocks. Contracting the blocks gives a
+tree. Count every bridge end as one additional boundary position
+at its block. A nontrivial block is bridgeless and has minimum
+degree two. No vertex in it receives more than one position.
+A singleton has three positions. Write $q_B$ for the number of
+positions of block $B$.
+
+Suppose a nontrivial block can handle every choice of boundary bits
+with at most one exception away from its positions. Choose it as
+root. From the leaves toward the root choose each parent bridge bit
+to make the parity congruence hold in its child block. A singleton
+is covered by this rule as well. Each nonroot block now fills on
+its prescribed parities. Fill the root last. Both ends of every
+bridge have their prescribed opposite parities, and the only
+possible exception is a degree-three vertex of the original $C$.
+
+Thus in a failure no nontrivial block can have two positions by
+Lemma~\ref{two}. One position is impossible by bipartite degree
+balance and zero positions would mean $C$ is itself cubic and
+bridgeless, already covered. Each block has at least three
+positions. At three positions its order is at most 13 by the
+preceding section. At $q_B\ge4$ its order is at most
+$9q_B-6\le15(q_B-2)$. This last linear bound covers the
+three-position case and singletons as well. Summation gives
+\[
+   |V(C)|\le 15\sum_B(q_B-2)=15(q-2),
+\]
+since a tree with $l$ vertices has $l-1$ edges.
+This proves Theorem~\ref{main}.\qed
+
+\hd{A direct search algorithm.}
+If the total congruence fails, try each degree-three vertex.
+Reject it if it fails the boundary-bit test. Traverse the
+remaining graph once for the component tests (1) and, upon
+success, solve the tree equations. Thus for a fixed boundary the
+question of at most one noncontact exception admits a direct
+quadratic-time algorithm in a subcubic graph. It also gives
+a witness. The structural bounds specify cases where success
+is guaranteed before running the algorithm.
+
+The next section explains why the distinction between a fixed
+boundary and a choice of the terminal assignments matters for
+cubic graphs.
+
+\clearpage
+\section{Simultaneous choices in a cubic graph}
+For a cut of a connected cubic graph $G$ let $p$ be its side
+bits, $M$ the uncut edges, $D$ their endpoints and $H=G-D$.
+Assume $M$ and the crossing edges in $G[D]$ are both matchings.
+These two conditions hold for a maximum cut of a triangle-free
+cubic graph. Switching a vertex with two uncut edges would
+improve the cut. A two-edge path of crossings in $G[D]$ would
+have three distinct matching edges leaving it by triangle
+exclusion. Switching the three vertices gains three and loses
+only two crossings.
+
+Give each uncut edge its common side bit. Give both other
+incidences at $v\in D$ the same bit $a(v)$. Require $a$ to be
+equal on the ends of crossings in $G[D]$ and opposite on the
+ends of $M$. These \emph{ordinary roles} are consistent. The
+components of $G[D]$ are alternating paths or cycles. Each cycle
+has an even number of crossings by the side bits, hence also
+an even number of uncut edges. Consequently there is one free
+choice per component. At $v\in D$ the sum is $p(v)+2a(v)$, so
+all comparisons inside $D$ hold.
+
+\begin{cor}\label{global}
+Suppose $H$ is nonempty with minimum degree at least two. If
+each component $C$ of $H$ meets one of the following conditions,
+every choice of ordinary roles extends to a valid weighting.
+Here $q$ counts its contacts with $D$.
+\begin{enumerate}
+\item $q\le2$, or $|V(C)|>15(q-2)$.
+\item $C$ is bridgeless and $|V(C)|>9q-6$.
+\item $C$ is bridgeless and has a vertex of distance $d\ge3$
+from the nearest contact with $q<4F_{d-1}$.
+\end{enumerate}
+In each component the weighting changes one noncontact parity
+if its defect is one and none otherwise.
+\end{cor}
+\begin{proof}
+Theorem~\ref{main} applies independently to the components.
+The comparisons on the attachments hold by opposite parities.
+The asserted count is forced from below by the total congruence
+in each component.
+\end{proof}
+
+In a cubic graph the two color degrees are $s$ and $3-s$. A
+valid weighting is precisely a locally irregular two-edge-coloring.
+Botler and Lomenha~\cite[Conjecture~2]{BL} ask whether every
+triangle-free snark has such a coloring. Here a snark is a
+connected bridgeless cubic graph without a proper three-edge-coloring.
+The extra conditions on $H$ are material.
+
+\clearpage
+\hd{No prescribed rank.}
+More generally, fix a reference set of ordinary roles and attach
+a variable $z_L$ to each component $L$ of $G[D]$. Changing $z_L$
+reverses its roles. For $U$ in a component of $H$ the new defect
+has the form
+\[
+      \Delta_z(U)=\Delta_0(U)+r_U z,\qquad
+      (r_U)_L=|E(U,L)|\bmod 2.
+\]
+The usual matrix uses only whole-component rows. The parts
+in (2) give additional rows even when the whole-component
+matrix is zero.
+
+\begin{prop}
+List all components except those already fillable with at most
+one noncontact exception for every choice of ordinary roles.
+For each, list any affine equations necessary for failure. One
+can always use $\Delta_z(C)=1$. In a bridgeless component with
+the structural splitting of Section 4, one may also use (2)
+on each part. If every subcollection of $s$ lists has joint
+coefficient rank at least $s$, some ordinary roles give valid
+fillings with at most one interior exception per component.
+\end{prop}
+\begin{proof}
+Under this rank hypothesis one can choose an independent row
+from each list. For completeness induct on the number of lists.
+If a proper nonempty subcollection has rank equal to its size,
+solve it first and quotient by its span. Adding the tight
+subcollection verifies the rank condition in the quotient for
+all remaining lists. Otherwise take any nonzero row of the first
+list and quotient by it. Each remaining nonempty subcollection
+had a spare dimension. The one-list case is immediate.
+
+Set each chosen equation to its opposite value. The coefficient
+rows are independent so the resulting system is consistent.
+Each listed component now violates a necessary condition for
+failure and can be filled by the preceding tests.
+\end{proof}
+
+For example, when $M$ is induced, four nonzero part rows per
+listed component suffice. Indeed any $s$ such components provide
+at least $4s$ nonzero rows. Every column has at most four
+nonzero entries, since the parts are disjoint on the original
+contacts. A column basis must cover all nonzero rows, so its
+size is at least $s$. This allows an unbounded number of
+simultaneous changes with no lower bound on the rank of the
+whole-component rows.
+
+\clearpage
+\section{Arbitrary adjacent exceptions}
+
+Return to a simple cubic graph $G$, with any reference cut $p$.
+Allow changes on either side of the boundary of $H$. A proposed
+set $Z\subseteq V(G)$ specifies $r=p+1_Z$ over $\FF$.
+The following test also works when some vertices are required
+to retain their parities, by keeping them out of $Z$.
+
+\begin{prop}\label{exact}
+For prescribed $r$ the valid weightings are the solutions of a
+binary affine system. In particular their number is zero or a
+power of two. Testing a proposed exception set and constructing
+a weighting take polynomial time, with no distance condition.
+\end{prop}
+\begin{proof}
+Use one variable per edge and the parity equation at every
+vertex. For each edge $uv$ with $r(u)=r(v)=c$, choose any other
+edge $e_u$ incident with $u$ and any other edge $e_v$ incident
+with $v$. Add
+\[
+                 w(uv)=c,\qquad w(e_u)+w(e_v)=1
+                 \quad\text{over }\FF .
+\]
+The only possible distinct integer sums of that parity are
+$c$ and $c+2$. When $c=0$ one end must have all zeros, and
+when $c=1$ one end must have all ones. Hence the shared bit is
+$c$. At either end parity then forces the other two bits to
+agree. The last equation says that the two pairs differ. This
+also proves sufficiency. Edges with unlike target parities need
+no extra equations. If the system has rank $a$ and is consistent,
+there are $2^{|E(G)|-a}$ solutions.
+\end{proof}
+
+\hd{A structural version.}
+Let $F$ consist of the edges with equal targets and let $B$ be
+their endpoints. In $B$ mark an endpoint $S$ if all three of
+its bits equal its target, and mark it $L$ otherwise. Each edge
+of $F$ has one end of each type. An $L$ vertex has exactly one
+edge of $F$, with its other two bits opposite to its target.
+On a crossing edge in $G[B]$ these prescriptions agree exactly
+when its ends have different marks. Thus $G[B]$ must be
+bipartite, with all vertices of $F$-degree at least two forced
+to be $S$. In particular $F$ is a forest of stars.
+
+Conversely any such marking prescribes all bits incident to $B$.
+For each component $K$ of $G-B$ the remaining test is
+\[
+                    |E(K)|\equiv |E(K,S)|\pmod 2.
+\]
+Indeed the bit entering $v\in K$ equals $r(v)$ from $L$ and
+$1-r(v)$ from $S$. Sum the parity equations, using degree three
+and the fact that each internal edge has opposite targets.
+Tree completion then proves sufficiency. This formulation also
+uses only affine equations, with a bit per unforced component
+of $G[B]$. Both versions test a specified $Z$. Searching over
+all $Z$ by enumeration can still take exponential time.
+
+\clearpage
+\section{A family requiring a change of terminal rule}
+
+Let $J$ be the following eleven-vertex graph. Use the two triples
+of edges from $d$ to $x,u_1,u_2$ and from $e$ to $x,v_1,v_2$.
+For $1\le i,j\le2$ join $u_i$ to $v_j$ through a distinct
+subdivision vertex $y_{ij}$. Its five contacts are $x$ and
+the four $y_{ij}$. These are precisely the positions of the
+exceptional graph in the companion five-contact theorem.
+
+\begin{thm}\label{assemble}
+Let $G$ be a simple cubic graph with a cut whose uncut edges
+form an induced matching. Suppose every component of the
+remainder $H$ is a copy of $J$. Then $G$ admits a locally
+irregular two-edge-coloring. The cut need not be maximum.
+The copies can have either orientation in the cut.
+\end{thm}
+
+A state records a bit on an attachment and the sum at the
+terminal on its far end. The contact must avoid that sum. We
+use the following numbering.
+\[
+\begin{array}{c|rrrrrr}
+ \text{state} &0&1&2&3&4&5\\\hline
+ \text{bit}&0&0&0&1&1&1\\
+ \text{terminal sum}&0&1&2&1&2&3
+\end{array}
+\]
+Complementing all bits replaces a state $i$ by $5-i$.
+
+\begin{lemma}\label{table}
+Every list with $x$ in state $1,2,4$ or $5$, and each $y_{ij}$
+in state $1,3$ or $4$, extends provided at most one $y_{ij}$
+is in state $1$. No parity prescription is imposed inside $J$.
+\end{lemma}
+\begin{proof}
+Give both internal edges at each $y_{ij}$ its incoming bit,
+and all other internal edges zero. A contact $y_{ij}$ now has
+sum zero in state 1 and three otherwise. If $x$ is in state
+4 or 5 this works. The sums at $x,d,e$ are $1,0,0$, and those
+at $u_i,v_j$ are one or two.
+
+Suppose $x$ is in state 1 or 2. Mark the unique $y_{ij}$ of
+state 1 if present. Failing that, mark any $y_{ij}$ of state 4
+if available. In either case give both internal edges of the
+marked contact zero and give $du_i,ev_j$ bit one. The marked
+sum is zero or one, all $u_i,v_j$ have sum two and $x,d,e$
+have sums $0,1,1$. All comparisons hold.
+
+\clearpage
+It remains that all four $y_{ij}$ have state 3. For state 1 at
+$x$, change $xd,xe$ to one in the initial assignment. The sums
+at $x,d,e$ become $2,1,1$ and all $u_i,v_j$ have sum two.
+For state 2 at $x$, give bit one precisely to
+\[
+ xe,\ ev_1,\ v_1y_{11},\ v_1y_{21},\ u_1y_{12},\
+ u_2y_{22},\ v_2y_{22}.
+\]
+The sums at $x,d,e$ are $1,0,2$, at $u_1,u_2,v_1,v_2$ they are
+$1,1,3,1$, and the four subdivision sums are two except for
+three at $y_{22}$. Again all comparisons hold.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{assemble}]
+Call each uncut edge a label. Group the four contacts $y_{ij}$
+of a copy together and make its $x$ a separate singleton group.
+Each label has four distinct contacts, since it is induced
+among labels and each contact has only one outside incidence.
+Any $s$ labels touch at least $s$ groups, by counting their $4s$
+contacts in groups of size at most four. By Hall's theorem
+assign each label a different incident group. For each label
+choose one contact in its assigned group.
+
+First describe the bits at a label in the convention in which
+the label is on side zero. Give the label zero and give the
+attachment at the chosen contact zero. Give its other three
+attachments one. The terminal sums are one and two. The chosen
+contact sees state 1, the other contact on that terminal sees
+state 3 and the two on the opposite terminal see state 4.
+For a label on side one complement all these bits.
+
+Read the data at each copy in the convention in which $x$ is
+on side zero, complementing the local input if necessary.
+Every $y_{ij}$ sees the label convention unchanged because
+its neighboring terminal has the side of $x$. At most one
+of the four sees state 1. At $x$ the convention is reversed,
+so its state lies in $\{4,2,1\}$. Lemma~\ref{table} applies.
+Return each copy to its original convention by complementing
+its internal bits when necessary. Its attachment bits are
+exactly the ones already assigned, and all internal, attachment
+and label comparisons hold.
+\end{proof}
+
+The proof uses the collection of $3(2^4+4\cdot2^3)=144$ boundary lists.
+The extra state 5 at $x$ gives a total of 192 lists. The next
+application uses this additional freedom.
+
+\clearpage
+\hd{Mixing different components.}
+Keep the induced matching hypothesis, with minimum degree at
+least two in $H$. Designate any number of copies of $J$. Suppose
+every remaining component fills for \emph{all} ordinary inputs,
+including the attachment comparisons. Examples include the
+components of Corollary~\ref{global}. In each designated copy
+retain the two groups defined above. Call a label active if
+both its terminals touch designated $y$-contacts.
+
+For an active label allow a group as a choice if it contains a
+contact on a terminal with \emph{both} contacts in designated
+copies. If the active labels can be matched to distinct allowed
+groups, a valid weighting exists. Indeed, use the construction
+of Theorem~\ref{assemble} on active labels with the chosen contact
+on the indicated terminal. Only this terminal changes sum parity.
+The other terminal still gives an ordinary attachment bit and
+sum to any outside contact. On any inactive label choose ordinary
+roles giving state 4 in its side-zero convention at the terminal
+touching designated $y$-contacts, if any. All designated $y$-contacts
+then meet Lemma~\ref{table}. A designated $x$ at an ordinary
+label receives state 1 or 5 in its local convention. This covers
+all comparisons and proves the claim.
+
+In particular the matching condition holds when every active
+label has all four contacts in designated copies. In general
+the condition can be checked on the given cut.
+
+\hd{Limits of this rule.}
+The companion examples establish the following distinctions.
+\begin{enumerate}
+\item On a graph of order 108 with eight copies of $J$, ordinary
+roles fail at a maximum cut even if all remainder parities are
+free. Theorem~\ref{assemble} gives a weighting. A related
+166-vertex snark has the same obstruction on each maximum cut
+with induced uncut matching. The latter graph also has other
+types of components.
+\item The local table need not extend to a larger five-contact
+graph. A thirteen-vertex example with one rejected list is
+given in the verification notes. The arbitrary ordinary-input
+theorem for that graph concerns different terminal sums.
+\item For the infinite family of order $240m+50$ in
+the companion contact note, every maximum cut forces at least $m$
+contact changes. Merely allowing more noncontact changes cannot
+solve that selection problem.
+\end{enumerate}
+
+\clearpage
+\section{The exact tradeoff on two snark families}
+
+Call a maximum cut \emph{induced} here if its uncut edges form
+an induced matching. Let $a,h,z$ count parity changes at
+terminals, in $H$, and at contacts, respectively. Thus $z\le h$.
+A pair $(a,h)$ is minimal if no other attainable pair is at
+most as large in each coordinate and strictly smaller in one.
+
+\begin{thm}\label{joint}
+For integers $m\ge0,\ k\ge1$ there is a triangle-free snark
+with bipartite index $34m+10k+3$ and order
+\[
+ n=\begin{cases}58+108k&m=0,\\
+                 240m+50+108k&m>0 .
+    \end{cases}
+\]
+It has five induced maximum cuts up to reversal, each with
+$\delta(H)\ge2$. On each such cut the minimal pairs are
+exactly
+\[
+  (13m+r,\ m+3k+\epsilon-r),\qquad
+      k\le r\le 3k+\epsilon,\quad \epsilon=k\bmod2 .
+\]
+Each is attainable with $z=m$, the minimum possible number
+of contact changes. At every maximum cut, induced or otherwise,
+$a\ge13m$ and $z\ge m$. For $m=0$ the graphs have girth six.
+\end{thm}
+
+For example, with $m=k=1$ the order is 398 and the minimal
+pairs are $(14,4)$, $(15,3)$, $(16,2)$ and $(17,1)$. At the first pair one
+may change just one contact and three noncontacts in $H$.
+At the last pair the single remainder change is a contact.
+The graphs have two-edge cuts. We use the companion notes on
+contact deviations, sharp counts and ordinary labels for the
+two base graphs, including their finite certificates.
+
+\hd{The core.}
+Use eight copies of $J$, called rows. Number a row locally by
+$x=0$, $u_1,u_2,v_1,v_2=1,2,3,4$, the four $y_{ij}$ in row-major
+order $5,6,7,8$, and $d,e=9,10$. In this display a letter and
+its barred version give the two terminals of a label. Every
+letter occurs twice with each sign. The middle column pair
+specifies contacts 5 and 8, the last pair 6 and 7.
+\[
+\begin{array}{c|c|cc|cc}
+ &0&5&8&6&7\\\hline
+1&X&Y&Y&a_1&\bar a_1\\
+2&X&\bar Y&\bar Y&a_2&\bar a_2\\
+3&\bar X&Z&Z&a_3&\bar a_3\\
+4&\bar X&\bar Z&\bar Z&a_4&\bar a_4\\
+5&T&a_1&\bar a_1&b&\bar b\\
+6&\bar T&a_2&\bar a_2&b&\bar b\\
+7&T&a_3&\bar a_3&d'&\bar d'\\
+8&\bar T&a_4&\bar a_4&d'&\bar d'
+\end{array}
+\]
+Use the cut with all copies having $x$ on side zero and every
+attachment crossing. Delete the edge $1$--$9$ of row 5.
+The resulting piece has 108 vertices.
+
+\clearpage
+\hd{Ordinary roles fail already on the first four rows.}
+A favorable attachment is one whose bit equals its terminal
+side. For an ordinary label there is exactly one favorable
+terminal. Suppose a row has $x$ unfavorable and just one
+favorable subdivision vertex, say $y_{11}$. The state at $x$
+is 1, at $y_{11}$ it is 0, and at the other three it is 4.
+The sum at $x$ is even. Each of the latter three contacts has
+odd sum and two equal internal bits. The sums at $u_2,v_2$
+are even. Indeed a sum of one meets an adjacent one, and a sum
+of three meets a three. Both $d,e$ are odd. If $x$ has sum two,
+its two incident internal ones exclude zero there and the
+comparison excludes two. If $x$ has sum zero, the comparison
+excludes zero, and sum two at $d$ would give sum two at $u_2$.
+Likewise for $e$.
+
+The sum at $y_{11}$ cannot be two. It would put a one at
+$u_1$, which cannot have sum two, nor one or three since either
+would equal the sum at $y_{12}$. Thus $y_{11}$ has sum one.
+Now $u_1,v_1$ must be even, since one meets this one and three
+meets a three. We have imposed the original parities on the
+entire row, impossible with six odd targets and three incoming
+ones.
+
+Interpreting a letter as true if its unbarred terminal is
+favorable, each auxiliary pair $a_i,\bar a_i$ contributes
+exactly one favorable position. The first two rows require
+$X\lor Y$ and $X\lor\neg Y$, forcing $X$. The next two force
+$\neg X$. This obstruction uses no restrictions on the sums
+inside the rows.
+
+\hd{The cut cost.}
+Relative to the displayed cut, switch vertices. With terminal
+switches fixed, a constant switch on a row loses at most two
+of its five attachments if the better constant is chosen.
+An intact row is a subdivision of $K_{3,3}$ with each edge
+subdivided at most once. A nonconstant switch loses at least
+two internal edges, with equality only when it separates one
+contact from all other vertices. Such a switch can be improved
+by restoring that contact. The opened row is a subdivision of
+$K_4$, with branch vertices $2,3,4,10$ and paths
+\[
+  (2,7,3),\ (2,8,4),\ (3,5,1,6,4),\ (2,9,0,10),\ (3,10),\ (4,10)
+\]
+where successive numbers denote successive vertices. Thus a
+nonconstant switch there also loses at least two internal
+edges. It suffices for the minimum to use constant rows.
+
+\clearpage
+If the numbers of switched contacts at a label's terminals are
+$i,j$, minimizing over its two terminal switches gives cost one
+plus $g(i,j)$, where $g(1,1)=1$, $g(2,0)=g(0,2)=-1$ and $g=0$
+otherwise. This follows by taking the minimum of
+$i+(2-2i)a+j+(2-2j)b+[a=b]$ over two bits $a,b$.
+Write $s,u$ for the first and last four row switches.
+The change on $X,Y,Z$ is zero for constant $s$ and $-1$
+otherwise. A single switch costs $-1$ at one of $Y,Z$.
+Two switches in the same pair cost $-1$ at $X$ and two in
+different pairs give $1-1-1$. Complementation covers the rest.
+The change on $b,d',T$ vanishes for constant $u$ and is at
+least one otherwise. A single switch contributes one, two in
+one pair contribute one at $T$, and two in different pairs
+give at least $1+1-1$. The four $a_i$ contribute the Hamming
+distance between $s$ and $u$. Thus the minimum cost is ten.
+
+Equality with a nonconstant opened row would require no lost
+attachments at that row, exactly two internal losses and exactly
+two contacts differing from the majority. A two-edge cut of
+this subdivision isolates a segment of one subdivided edge,
+since the branch vertices have three edge-disjoint paths
+between any two. Only $3,5,1,6,4$ contains two contacts.
+Thus vertices $5,1,6$ differ from the majority. Rounding to the
+majority must tie. The terminals of $a_1$ have different
+switches, and so do those of $b$, since their two contacts in
+row 5 previously had different switches. With constant rows
+a split of this kind at $a_1$ requires $s_1\ne u_1$, since
+otherwise both terminals would see the same constant switch
+and a split would cost extra. Similarly $b$ requires $u_1\ne u_2$.
+Hence $a_1$ contributes one and $u$ is nonconstant. The total change
+is at least $-1+1+1>0$, a contradiction.
+
+The two exposed ends are therefore opposite in every optimum.
+Moreover, a contribution $+1$ at any label requires opposite
+terminal switches, and each terminal has an uncut attachment.
+Their adjacency precludes an induced uncut matching. For an
+induced optimum all contributions must vanish. Hence $s,u$
+are the same constant, and all terminal switches agree with it.
+Thus the induced optimum is unique up to reversal.
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{joint}]
+\hd{Base graphs.}
+For $m>0$ take the order-$240m+50$ snark of the contact note.
+Its index is $34m+3$. Mark the join from the side-one central
+vertex of the first odd ring block to the side-zero nonport
+vertex of the opened Petersen expansion. It is the edge from
+vertex 9 to $112m+3$ in the companion construction.
+
+For $m=0$ take the order-58 Petersen expansion of the note
+on ordinary labels. Mark its edge $8$--$13$ inside the first
+Heawood expansion. Here the bipartite index is three. The
+companion note shows that the five unoriented optimal Petersen
+cuts lift to precisely the five unoriented optima, including
+after deletion of the marked edge. Each admits a weighting with
+all parities preserved. In this base graph the uncut edges
+form an induced matching. The six old vertices form three
+disjoint edges and each vertex of each expansion has at most
+one old neighbor.
+
+In both cases all five unoriented maximum cuts are induced,
+the marked edge always crosses, and its ends are nonterminals.
+Orient each cut so that the first end is on side one. In the
+base weighting the ends retain their parities. We use the
+side-zero convention for row vertices $x$ in all inserted cores.
+
+\hd{Inserting the cores.}
+Replace the marked edge by $k$ opened cores in series, entering
+each at $1$ of row 5 and leaving at $9$ of that row. This
+two-edge splice preserves simplicity, triangle exclusion and
+bridgelessness. Reroute a cycle through a removed edge via
+the other graph. The core before opening is connected, bridgeless and of girth
+six by the finite check in the ordinary-label note.
+A Tait coloring would give equal colors at each two-edge
+boundary, restoring a Tait coloring of the original snark.
+For $m=0$ both closed graphs have girth six. A cycle crossing
+the splice uses an alternative path for a removed edge on
+either side, and six-cycles in intact rows survive.
+
+Project a cut by restoring the marked edge. Each core costs at
+least ten. If the old ends have equal sides, at least one
+extra loss is necessary inside a core or on a new join, by the
+opposite-end property. Thus the cost is at least the projected
+cost plus $10k$. Equality at the optimum is attained with all
+joins crossing. Every optimum projects to an optimum. Since the
+old edge crosses there, all joins cross and all cores are
+optimal. Restoring the old edges introduces no uncut edges.
+In the induced case the two exposed vertices of each core are
+nonterminals in its unique induced optimum. This gives the
+assertions on the cuts and minimum degree of $H$.
+
+\clearpage
+\hd{Independent lower bounds.}
+For $m>0$ the $m$ disjoint groups in the contact note still
+force $z\ge m$ on the old vertices, since the marked join is
+outside their proofs. The note on sharp counts likewise forces
+at least $13m$ changes on old terminals at every optimum. We
+recall the key reason. Adjacent contacts on ordinary labels
+automatically retain their parities. If a side-zero contact
+changed, its exterior bit $b$ forbids $1+2b$. An odd sum is
+possible only for $b=1$ and sum one. Its edge to the side-one
+contact is zero, forcing sum one there as well, since the
+latter's exterior bit $c$ forbids $2c$. Complementation handles
+the other case.
+
+In particular the intact six-vertex block in each of the $8m$
+twisted pieces and the $m$ even ring blocks force a terminal
+change apiece. Otherwise their paired contacts retain their
+parities, as do the central vertices by the transmission
+lemma of the contact note. Two incoming ones contradict three
+odd targets. In each of the $4m$ four-square parts, ordinary
+labels would likewise force the contact parities in all three
+intact squares. Each square then requires different bits from
+its row and column labels. This happens on just two of the four
+cells, a contradiction. These terminal sets are disjoint. The
+base weighting attains $(a,h,z)=(13m,m,m)$, as checked by the
+local sum table in the note on sharp counts. For $m=0$ the same
+formula follows from parity preservation.
+
+Now fix an induced optimum. Each inserted core requires at least
+one terminal change by the first four rows. Moreover it requires
+at least three changes in total. To see this, compare its four
+attachment bits per label with an ordinary pattern. The numbers
+of ones on the two terminal pairs must differ. If they are zero
+and two, the pattern is already ordinary on attachments.
+Otherwise changing one bit makes it so, and the two terminal
+sums have different parities, giving one terminal change.
+Hence the comparison costs at most one bit per changed terminal.
+
+With ordinary patterns exactly two of the first four rows
+receive odd input. Indeed their input parities are the bit of
+$X$ at the row plus one, since $Y,Z$ contribute twice and each
+$a_i$ contributes one. Exactly two of the last four rows also
+receive odd input, since the two split pairs contribute two
+ones and $T$ determines the parity. At least three of these
+four rows are intact. Each such row needs a distinct altered
+attachment or a row vertex of changed parity, since its six
+odd targets have even total. This proves the claim.
+
+\clearpage
+\hd{Combining the bounds.}
+The total number of changes is even. In the base graph it has
+the parity of $14m$ by the base weighting. Each inserted core
+adds an even number of side-one vertices, and the sum of all
+actual vertex sums is even. Consequently
+\[
+   a\ge13m+k,\qquad h\ge z\ge m,\qquad
+   a+h\ge14m+3k+\epsilon.
+\]
+
+\hd{Attainment.}
+An opened core has an entering bit $b$ and an exiting bit $c$
+at its exposed ends. There are assignments with all contact
+parities and both exposed parities preserved, and with the
+following counts of changes.
+\[
+\begin{array}{ccc}
+ \text{condition}&\text{terminal changes }j&
+                       \text{row changes}\\\hline
+ b\ne c&1,2,3&3-j\\
+ b=c&1,2,3,4&4-j
+\end{array}
+\]
+The next page gives the fourteen finite witnesses. The row
+changes all occur away from contacts. Take the bit of the
+removed base edge for the first input. Use opposite input and
+output on the first $k-\epsilon$ cores and equal bits on any
+remaining core. The final bit equals the first. On each join
+the two endpoint sums have opposite parities, so the comparison
+holds. All old sums persist.
+
+Summing independent integer intervals, the total added
+terminal count can be any $r$ between $k$ and $3k+\epsilon$.
+The added remainder count is then $3k+\epsilon-r$.
+This proves attainment. Every pair strictly above the segment
+is dominated by one on the segment by the three bounds, proving
+minimality and completeness.
+\end{proof}
+
+\hd{Scope.}
+The bounds refer to the specified cuts and vertex classes.
+All constructed snarks admit locally irregular two-edge-colorings.
+The unrestricted conjecture remains open here. OpenAI Codex
+assisted with the proofs, software and text. This draft awaits
+external review. The companion proofs used above are included
+as separate files (Contacts, Sharp and HardFive).
+
+\clearpage
+\section*{Finite certificates for Theorem~\ref{joint}}
+Each entry on the left gives the ten label words in order
+$X,Y,Z,a_1,a_2,a_3,a_4,b,d',T$. A label word gives the label
+bit followed by the two unbarred and two barred attachments,
+each pair in increasing row and then vertex order. On the right
+are the eight internal row words, in row order. Use lexicographic
+edge order on the local vertex numbers, smaller end first,
+skipping $(1,9)$ only in row 5. Initial zeros count.
+\[
+\begin{array}{ccc|cc}
+ j& b& c& \text{labels}&\text{rows}\\\hline
+1&0&0&CBAEAAAAAC&AEKJFPCP\\
+1&0&1&CBAEAAAAAF&AEKJICPC\\
+1&1&0&CBAEAAAAAF&AEKJOCPC\\
+1&1&1&CBAEAAAAAC&AEKJGPCP\\
+2&0&0&CGAEAAAAAC&HBKJFPCP\\
+2&0&1&CGAEAAAAAF&HBKJICPC\\
+2&1&0&CGAEAAAAAF&HBKJOCPC\\
+2&1&1&CGAEAAAAAC&HBKJGPCP\\
+3&0&0&CDADEAAAAF&CHKJMDPC\\
+3&0&1&CGAEADAAAF&HBKJICLC\\
+3&1&0&CGAEADAAAF&HBKJOCLC\\
+3&1&1&CDADEAAAAF&CHKJNDPC\\
+4&0&0&CDADEDAAAF&CHKJMDLC\\
+4&1&1&CDADEDAAAF&CHKJNDLC\\
+\end{array}
+\]
+The two alphabets have different dictionaries.
+\[
+\begin{array}{c|ccccccc}
+\text{labels}& A&B&C&D&E&F&G\\\hline
+ &00011&01100&10011&10111&11011&11100&11110
+\end{array}
+\qquad\!
+\]
+\[
+\begin{array}{c|c@{\quad}c|c@{\quad}c|c@{\quad}c|c}
+\multicolumn{8}{c}{\text{Rows}}\\\hline
+A&00000011000011&E&00000101110111&I&0100000101101&M&0100101011101\\
+B&00000011000101&F&0000101110101&J&01000011000110&N&0101000000000\\
+C&00000011101110&G&0001000101000&K&01000011101101&O&0101101110000\\
+D&00000101110101&H&00011000000101&L&01000101011101&P&01110110011011\\
+\end{array}
+\]
+Verification consists of adding the incident bits at each
+vertex, including $b,c$ at the two exposed ends, comparing the
+sums on each of the 161 internal edges, and counting the parity
+changes. The verification package also gives the expanded words.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \ax{2612.37965}.
+\end{thebibliography}
+\end{document}

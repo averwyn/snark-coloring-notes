@@ -1,0 +1,4 @@
+One-row choices: 64
+Free-pair word choices: 48
+Bridge example of order 48 blocks both rows for XOR 0 and admits saturated terminals.
+Bridge example of order 62 blocks both rows for XOR 1 and admits saturated terminals.

@@ -1,4 +1,4 @@
-"""Check the byte-level manifests for the seven archived supplements."""
+"""Check the byte-level manifests for the archived supplements."""
 from hashlib import sha256
 from pathlib import Path, PurePosixPath
 
@@ -6,6 +6,9 @@ ROOT = Path(__file__).resolve().parent
 FOLDERS = (
     "independent-sets", "short-paths", "five-vertex-families",
     "capacities", "mixed-edges", "joint-extension", "prescribed-exits",
+    "exit-states", "exit-capacities", "double-saturation", "one-odd-edge",
+    "repeated-contacts", "fixed-contacts", "after-exit", "index-bounds",
+    "beyond-endpoints", "interior-exceptions", "unified-selection",
 )
 
 def check_folder(folder):

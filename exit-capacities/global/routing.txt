@@ -1,0 +1,4 @@
+Petersen closure verified, both bits, internal mixed matching and non-Tait.
+n=7, order 340, defects 11 and 14, rank 146, both isolated types and closure passed.
+n=9, order 564, defects 19 and 22, rank 242, both isolated types and closure passed.
+n=11, order 844, defects 29 and 32, rank 362, both isolated types and closure passed.

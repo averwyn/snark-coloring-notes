@@ -1,0 +1,11 @@
+b=0, discovery kernels 1, representatives 1
+Certification calls 5, individual trials 18, refinements 0
+b=2, discovery kernels 2, representatives 2
+Certification calls 141, individual trials 425, refinements 0
+b=4, discovery kernels 10, representatives 10
+Certification calls 6392, individual trials 16901, refinements 4
+b=6, discovery kernels 83, representatives 64
+Certification calls 375161, individual trials 957652, refinements 12
+b=8, discovery kernels 930, representatives 519
+Certification calls 29620338, individual trials 74447321, refinements 8
+All cases passed in 30002037 certification calls.

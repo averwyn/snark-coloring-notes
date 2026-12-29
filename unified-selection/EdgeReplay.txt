@@ -1,0 +1,5 @@
+Example 8 accepts 34/36, missing [(1, 4), (4, 1)]
+Example 10 accepts 32/36, missing [(0, 1), (1, 0), (4, 5), (5, 4)]
+roots 1939 fails 0 calls 194469 plans 117918 settled 92789 depth 10 maxn 17 cache_hits 68143 peels 775
+roots 2 fails 0 calls 1042 plans 816 settled 715 depth 9 maxn 14 cache_hits 209 peels 6
+exception matches 7

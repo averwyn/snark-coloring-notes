@@ -1,0 +1,16 @@
+## The even tail with one mark and the terminal inside a tight piece
+
+Use the notation of EvenTail.md. Suppose \(p\ne u\), both lie in \(A\), and the unique mark is in \(A\). Assume that \(p\) has neighbors \(v,w\) in \(B\). Use variables \(A\setminus\{p\}\) and ordinary triples in \(B\setminus\{v,w\}\). Let two disjoint tight pieces \(T_1,T_2\) each cover two of the four contacts of \(v,w\) other than \(p\). In this case suppose \(u\in T_1\).
+
+Each tight piece has just three unused positions. The free position at \(u\) accounts for the third position of \(T_1\). A remaining edge from \(T_1,T_2,v,w,p\) to any exterior would be a bridge separating neither terminal from the other, so these vertices exhaust the tail. The last position of \(T_2\) is the mark. Each piece has one contact at \(v\) and one at \(w\). Otherwise the piece containing the mark, together with the neighbor of \(p\) that it meets twice, would attach by a bridge separating neither terminal from the other.
+
+In the original orientation the ordinary assignments in the two pieces are independent. If their designated pairs have different products we get an odd list for \(v,p,w\). If both products are positive we can make the list constant by complementation. The free bit at \(p\) completes the mixed path in either case. Thus we may assume that in every assignment on each piece its two designated spins are opposite.
+
+Denote the vertices at \(v,w\) in \(T_1\) by \(d,d'\) and those in \(T_2\) by \(\alpha,\alpha'\), respectively. The vertices within each pair are distinct. Exchange \(v,w\) if necessary so \(d\ne u\). In an ordinary assignment on \(T_1\) let \(d,d'\) have spins \(D,-D\). The two neighbors of \(d\) inside \(T_1\) are ordinary triple vertices. At least one of their other pairs must be constant, since otherwise changing just the spin of \(d\) would preserve both triples and violate the forced relation to \(d'\). Every constant pair has spin \(-D\). Now make \(d\) mixed and \(v\) saturated. The three-vertex path centered at \(d\) works with spin \(V=-D\) at \(v\) if both pairs are constant, and with \(V=D\) if just one is constant. This leaves \(u\) saturated.
+
+Reverse \(T_2\) and make \(\alpha\) isolated mixed with incoming spin \(V\) from \(v\). The other mixed path will be \(p,w,\alpha'\), with center contact \(-D\) from \(d'\).
+
+* If \(-D=V\), the three-contact identity gives constant off-pairs at \(\alpha,\alpha'\) with the same spin, since their original product is negative. Choose this spin to be \(-V\). The input \(V\) at \(\alpha\) works, and using \(-V\) at the free position of \(p\) gives an odd list with majority \(-V\).
+* If \(-D=-V\), use the three-contact identity to impose the two incoming spins \(V,-V\) at \(\alpha,\alpha'\), leaving the mark free. Discard the second incoming spin. The remaining pair at \(\alpha'\) either is constant at \(V\) or is nonconstant. Use the free bit \(-V\) at \(p\) in the first case and \(V\) in the second. This gives an odd list of majority \(V\).
+
+Both paths are therefore feasible. The mark of \(T_2\) lies on an isolated mixed vertex or at the end \(\alpha'\) of the second path. Its charge is at most two, within the available slack. This proves that \(p\) can be mixed with \(u\) saturated.

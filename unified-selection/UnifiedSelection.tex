@@ -1,0 +1,619 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=249mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Terminal, contact and interior exceptions in cubic graphs},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Terminal, contact and interior exceptions in cubic graphs}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.015}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\irr}{\chi'_{\mathrm{irr}}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Terminal, contact and interior exceptions\\[4pt]
+in cubic graphs}\\[8pt]
+{\large Working paper with supplementary proofs}
+\end{center}
+\begin{abstract}
+A binary edge weighting of a cubic graph is distinguishing if adjacent
+vertices have different incident sums. Relative to a cut, call a vertex
+exceptional if its sum parity differs from its prescribed side.
+We give a lower bound in terms of the distance of a defect vector
+from a column space, and a sufficient selection theorem using all three
+types of vertices. A joint change at a terminal and a contact lets a
+single matching edge control two parities independently.
+For a maximum cut with an induced matching of uncut edges and $h\ge2$
+bridgeless remainder components of minimum degree two, rank $h-1$
+guarantees at most one exception. We also give results at rank $h-2$
+and with bridges in a connected remainder.
+For every $m\ge1$ we construct a triangle-free snark of order $42m+34$
+for which every maximum cut requires exactly $2m$ exceptions at optimum.
+The optimal numbers of terminals, contacts and interior vertices are
+precisely the nonnegative triples $(t,a,i)$ with
+$t+a+i=2m$ and $a\le t$. These results leave the unrestricted conjecture open.
+\end{abstract}
+
+\section{Three kinds of exceptions}
+
+All graphs are finite and simple unless stated otherwise.
+For a cubic graph $G$ write $w:E(G)\to\bits$ and
+$s(v)=\sum_{e\ni v}w(e)$, the latter sum in the integers. We require
+\begin{equation}\label{valid}
+                       s(u)\ne s(v)\qquad (uv\in E(G)).
+\end{equation}
+The two color degrees at $v$ are $s(v),3-s(v)$, so this is exactly
+the condition for a locally irregular edge coloring with two available
+colors. A snark here is connected, cubic, bridgeless and admits no
+proper three-edge-coloring. Botler and Lomenha~\cite[Conjecture 2]{BL}
+ask whether every triangle-free snark admits such a weighting.
+
+Fix side bits $p$ on the vertices. Write $M$ for the uncut edges,
+$D$ for their endpoints (the \emph{terminals}) and $H=G-D$.
+A \emph{contact} is a vertex of $H$ adjacent to $D$, and the other
+vertices of $H$ are \emph{interior}. An exception is a vertex of
+\[
+                 Z=\{v:s(v)\not\equiv p(v)\pmod 2\}.
+\]
+We always have $|Z|\equiv\sum_v p(v)\pmod2$. Complementing the edge
+bits and the sides preserves $Z$. A single admissible choice of $Z$
+for any cut proves existence of a weighting for the graph.
+
+\hd{Exact check of a proposed set.}
+Work over $\FF$ with target $r=p+1_Z$. Impose the incidence equations
+$\sum_{e\ni v}w(e)=r(v)$. On an edge $uv$ with $r(u)=r(v)=c$ also
+impose $w(uv)=c$ and require that one chosen other edge at $u$ and
+one at $v$ have opposite bits. Indeed the two integer sums must be
+$c,c+2$. This forces the common bit $c$, and at each endpoint its
+other two bits then agree by parity. The additional equation is
+exactly the inequality of sums. Other edges compare opposite
+parities. This exact test from the preceding work is implemented in
+\texttt{Affine.py}. The problem is to select the set before testing it.
+
+\hd{Working hypotheses.}
+In Sections 2--4 we take $G$ connected, $M$ an induced matching,
+and $H$ nonempty with minimum degree at least two.
+Every terminal has two contacts, each contact has one terminal
+neighbor, and each edge $e=UV$ of $M$, called a label, has four
+distinct contacts, all of color $1-c_e$ where $c_e=p(U)=p(V)$.
+We write $H_1,\ldots,H_h$ for the components of $H$, and
+$\eta(x)$ for the coordinate unit of the component containing $x$.
+Every internal edge of $H$ crosses the cut.
+
+\section{An unconditional lower bound under these hypotheses}
+
+For a terminal $U$ with contacts $x,y$ put $a_U=\eta(x)+\eta(y)$.
+Choose an order $U,V$ at each label and put
+\[
+ m_e=a_U+a_V,\qquad P=(m_e)_{e\in M},\qquad
+ b_j=\sum_{v\in H_j}p(v),\qquad d=b+\sum_{e=UV}a_V
+ \quad\text{over }\FF.
+\]
+The \emph{ordinary rule} gives $e$ bit $c_e$ and the attachments of
+$U,V$ bits $t_e,1-t_e$ respectively, constant within each pair.
+Their sums are $c_e,c_e+2$ in some order. The discrepancy between
+the incoming bits and the prescribed sum parities on $H$ is $d+Pt$.
+Changing the ordering of a label changes $d$ by a column of $P$.
+
+On a connected graph with fixed incoming bits, prescribed parities
+can be filled precisely when their sum equals the incoming sum
+modulo two. Necessity follows by summation. Set nontree bits to
+zero, then solve along a spanning tree from its leaves.
+Thus $0\in d+\operatorname{im}P$ suffices for $Z=\varnothing$.
+
+\begin{thm}\label{lower}
+Every distinguishing weighting, including one with arbitrary adjacent
+exceptions, satisfies
+\[
+       |Z|\ \ge\ \min_{x\in d+\operatorname{im}P}|\operatorname{supp}x|.
+\]
+\end{thm}
+\begin{proof}
+Compare the four actual attachments of a label to $0011$ and $1100$,
+in terminal order. If neither terminal is exceptional, the actual
+word is one of the two by \eqref{valid}. With just one exception
+the word has odd weight, since the common edge counts twice.
+Each odd word differs in just one place from one of the two reference
+words. With two exceptions some reference word is within distance
+two, since the two are complements. Choose the nearer word independently
+on each label. The discrepancies in the component input sums then have
+weight at most $|Z\cap D|$. The actual incoming sums differ from $b$
+in at most $|Z\cap H|$ coordinates by summing vertex parities.
+The triangle inequality proves the result.
+\end{proof}
+
+\section{A joint selection theorem}
+
+On some labels keep the ordinary choice free, with column set
+$\mathcal F$. On others fix either ordinary choice. On the remaining
+labels designate one terminal $U$ as active and its mate $V$ as
+potentially exceptional. At such a label the initial ordinary bits
+are $c=c_e$ at the attachments of $U$ and $1-c$ at those of $V$.
+Call the contacts of $U$ in order $a,b'$ and those of $V$ $x,y$.
+We use $b'$ to distinguish a contact from the vector $b$.
+Let $d_0$ be the defect at these initial choices, setting the free
+parameters to zero.
+
+\begin{thm}\label{joint}
+At each designated label reserve the three sets
+\[
+                 \{x\},\quad \{y\},\quad N_H[a].
+\]
+One may additionally choose interior vertices $z$ and reserve $N_H[z]$.
+Assume that the neighbors in $H$ of every chosen $a$ or $z$ are interior,
+that all reserved sets are pairwise disjoint with no edges between
+different sets, and that deleting their union leaves a nonempty connected
+remainder in each $H_j$. Then a distinguishing weighting exists if
+\begin{equation}\label{span}
+ d_0\in\operatorname{span}\bigl(
+ \mathcal F\ \cup\ \{\eta(a),\eta(b'):\text{designated labels}\}
+ \ \cup\ \{\eta(z):\text{chosen interior vertices}\}\bigr).
+\end{equation}
+For any expression in \eqref{span} the number of exceptions equals
+the number of unit terms used, counting by their assigned positions
+and excluding ordinary columns.
+\end{thm}
+\begin{proof}
+The two coefficients $\alpha,\beta$ of a designated label determine
+its behavior. The following table is for $c=0$. For $c=1$ complement
+all local edge bits, including those fixed below. The order of the
+attachments is $a,b',x,y$.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$\alpha\beta$ & $UV$ & attachments & exceptions & defect change\\
+\midrule
+00&0&0011&none&$0$\\
+10&1&1011&$V$&$\eta(a)$\\
+01&1&0111&$V$&$\eta(b')$\\
+11&1&0111&$V,a$&$\eta(a)+\eta(b')$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each nonzero choice $V$ has sum three and $U$ has sum two.
+Give both internal edges at each of $x,y$ bit zero, so they have
+sum one. In the last row only, assign both internal edges of $a$
+zero and both other incidences at each of its two neighbors one.
+The sum at $a$ is zero and those at its neighbors are two.
+Thus $a$ differs from its terminal as well. The change of target at
+$a$ supplies the second unit in that row. All unmentioned vertices
+keep their target parity.
+
+At an interior vertex $z$ with coefficient one put $1-p(z)$ on all
+three incident edges and $p(z)$ on the other incidences at its
+neighbors. The sums at the center and its neighbors are $3(1-p(z))$
+and $1+p(z)$ respectively. Exactly $z$ changes parity.
+
+Apply the selected ordinary changes. The displayed equation settles
+all component congruences. The used sets have consistent assignments,
+and all vertices in them already have the new required parities.
+Removing them preserves the corrected congruences. Each unused set
+is connected and attaches to the connected part outside all reserved
+sets, since the sets are mutually nonadjacent. Thus each remaining
+component can be filled by the tree procedure. All comparisons involving
+equal parities were checked locally. The table and the interior rule
+give the asserted count.
+\end{proof}
+
+A single label can therefore supply both units even when its original
+column vanishes. In particular if the free columns span $\operatorname{im}P$
+and the available units include every component, the bound of
+Theorem~\ref{lower} is attained. Take a minimum weight vector of the
+coset, select one unit for each of its positions, and use the free
+columns to settle the difference. This statement makes no efficiency
+claim about finding a minimum weight vector.
+
+\hd{Allowing disconnection.}
+The connectivity requirement in Theorem~\ref{joint} can be
+replaced by a rank condition. After deleting \emph{all} reserved
+sets let the surviving graph have $h'$ components, with at least one
+in each $H_j$. Let $P_0$ be the matrix of free ordinary columns and
+let $P'_0$ use the same labels with the new components as rows.
+All their contacts survive by the neighbor hypothesis. It suffices that
+\begin{equation*}
+              \operatorname{rank}P'_0-\operatorname{rank}P_0=h'-h.
+\end{equation*}
+Indeed let $\pi$ add coordinates within each old component. Then
+$\pi P'_0=P_0$. By the rank condition
+$P'_0(\ker P_0)=\ker\pi$, since the image on the left is contained
+in the right and has the same dimension. Deleting only the sets
+actually used gives a coarsening of the refined components. Every
+unused set is connected and touches the surviving graph by separation,
+so it cannot introduce a component without a surviving vertex.
+First use \eqref{span}. The residual defect on this coarsening sums
+to zero within each old component. Lift it to $\ker\pi$ by placing
+each bit on any one constituent. Reversing free labels according
+to a preimage in $\ker P_0$ now cancels every residual defect
+without changing a single selected exception or a fixed local bit.
+This proves the extension. The order-28 example in
+\texttt{Select.py} has one old component, two surviving components
+and rank gain one. Even the two used singleton reservations alone
+disconnect its remainder.
+
+\section{One exception at maximum possible rank}
+
+Assume in this section that $G$ is bridgeless, the cut is maximum,
+$h\ge2$, and every $H_j$ is bridgeless. Keep the working hypotheses
+of Section 1. The columns of $P$ are even, so its rank is at most
+$h-1$. Call a terminal split if its contacts lie in different components.
+
+\begin{lemma}\label{switch}
+Across any partition of the components into two nonempty groups,
+at least two terminals have one contact in each group.
+\end{lemma}
+\begin{proof}
+Place each terminal having both contacts in one group with that group.
+If all terminals are placed, connectedness gives a label joining the
+groups. Reversing the cut bits of one group gains all such labels at
+no cost. If just one terminal remains, place it opposite its mate.
+Reversal gains at least its own label and loses just one contact edge.
+By maximality there can be no other joining label. Move the terminal
+to its mate's group in this auxiliary partition. Now the only edge
+between groups is a contact edge, contrary to bridgelessness.
+\end{proof}
+
+\begin{thm}\label{full}
+If $\operatorname{rank}P=h-1$, a distinguishing weighting exists
+with no exception for even $\sum p$ and just one terminal exception
+for odd $\sum p$.
+\end{thm}
+\begin{proof}
+For even total parity, $d$ lies in the even space
+$\operatorname{im}P$. Suppose the total is odd. If $U$ is split,
+give all edges at $U$ bit $1-c_e$, and the two other attachments at
+$V$ opposite bits in either order. Give both internal edges at each
+contact of $U$ bit $c_e$. The sums at $U,V$ and each of the two
+contacts are $3(1-c_e),2-c_e,1+c_e$, respectively. Only $U$ changes
+parity. Delete these two fixed contacts. They are in different
+components, and a bridgeless graph of maximum degree three has no cut
+vertex, since some component after such a deletion would have just
+one edge back. No component splits.
+
+The variable for the order at $V$ has column $a_V$.
+All other ordinary columns remain. The residual defect has even total,
+since the terminal change corrects the total and the deleted contacts
+already meet their targets. Thus it suffices to find a split $U$
+for which replacing $m_e$ by $a_V$ preserves rank.
+
+Suppose none exists. A label with a split terminal has an indispensable
+column, since otherwise the other columns alone suffice. It cannot have
+two split terminals. Indeed modulo the other columns at least one of
+$a_U,a_V$ would be nonzero, and the other terminal could be changed.
+Therefore each nonzero column is the pair of units of a single split
+terminal. They are independent, as each is indispensable. Their edges
+on the component indices form a forest, since a cycle would sum to zero.
+There are $h-1$ edges, hence a tree. Removing any edge partitions the
+tree with just one terminal across the partition, contradicting
+Lemma~\ref{switch}.
+\end{proof}
+The proof only needs each contact of a split terminal to be a
+non-cut vertex of its component. Thus bridges elsewhere in $H$
+are permitted for this theorem.
+
+\hd{One rank lower.}
+Suppose $\operatorname{rank}P=h-2$ and $\sum p$ is odd.
+The left kernel contains the all-ones row and determines one
+nontrivial partition up to exchange. Call the part on which $d$
+has odd sum $B$ and the other $J$. These are independent of the
+reference ordering. There is a weighting with just one terminal
+or interior exception whenever $|B|=1$ or $|J|\le2$, in particular
+for $h\le4$. We give the proof in the supplements
+\texttt{OneDefect.md}, \texttt{FourComponents.md} and
+\texttt{EvenShoreTwo.md}. Its first step is a useful direct test.
+Write $S_{-e}$ for the span of the other columns. If $U$ is split,
+the change at $U$ works exactly when for some contact $v$ of $V$
+\[
+                 d+(1-c_e)m_e+\eta(v)\in S_{-e}.
+\]
+Indeed it changes exactly one attachment from the ordinary choice
+$t_e=1-c_e$. When this test fails, the proof studies which labels
+can separate components of $B$ and uses an interior change in the
+remaining two-path configuration. The even-total case at this rank
+is not covered by the statement.
+
+\hd{A connected remainder.}
+For $h=1$ there is an independent argument allowing bridges in $H$.
+Under the working hypotheses, no maximality is needed. At most one
+terminal or interior exception suffices, and all contacts keep their
+parities. The full bridge-tree proof is in \texttt{Connected.md}.
+A further argument in \texttt{Crossing.md} treats one crossing
+edge among terminals when $M$ is a matching in a triangle-free graph.
+The latter argument is separate from Theorem~\ref{full}.
+The pentagonal prism in that supplement has two such edges and no
+distinguishing weighting. It has a proper three-edge-coloring.
+
+\section{An exact distribution of all three kinds of exceptions}
+
+\begin{thm}\label{family}
+For every integer $m\ge1$ there is a triangle-free snark $G_m$
+of order $42m+34$ with minimum number of uncut edges $3m+3$.
+For every maximum cut the minimum size of $Z$ is $2m$.
+The triples of counts of exceptional terminals, contacts and interior
+vertices at this minimum are exactly
+\begin{equation}\label{triple}
+      (t,a,i)\in\mathbb Z_{\ge0}^3,\qquad t+a+i=2m,\qquad a\le t.
+\end{equation}
+\end{thm}
+
+\subsection{The construction}
+Each of $2m$ copies of a bipartite graph $R$ has vertices $X_j$
+for $j\in\mathbb Z_{10}\setminus\{0,3\}$ and $Y_j$ for
+$j\in\mathbb Z_{10}$. Join $Y_j$ to the available vertices among
+$X_j,X_{j+1},X_{j+2}$, with indices taken modulo ten. Use numbers
+$j$ for $X_j$ and $10+j$ for $Y_j$ when listing vertices.
+The following table pairs the six degree-two vertices and gives
+three vertex-disjoint paths in $R-\{5\,14\}$ (deletion of the edge).
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+type & ordered pair & path\\
+\midrule
+0 & $(12,18)$ & $12,4,14,6,16,8,18$\\
+1 & $(11,10)$ & $11,1,10$\\
+2 & $(13,19)$ & $13,5,15,7,17,9,19$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Name the copies $A_j,B_j$ for $j\in\mathbb Z_m$. A link of type
+$k$ between two copies adds new vertices $U,V$ and edge $UV$,
+joins $U$ to the first port of the ordered pair of type $k$ in
+both copies, and joins $V$ to the second port in both. Use links
+of types 0 and 1 between $A_j,B_j$, and type 2 between $B_j,A_{j+1}$.
+These are distinct links even for $m=1$. We call their $3m$ edges
+$UV$ the ring labels.
+
+The remaining 34 vertices form a seed. Start with a Petersen graph
+on $0,\ldots,9$. Its first four vertices are independent, and vertices
+4 through 9 have respective neighbor pairs
+\[
+                01,\quad23,\quad02,\quad13,\quad03,\quad12
+\]
+in this set. Add edges $45,67,89$.
+Replace each of vertices $k=0,\ldots,3$ by a copy of the cube with
+one vertex removed. In local numbering the parts are
+$\{0,1,2,3\}$ and $\{4,5,6\}$. Vertex $3+j$, $1\le j\le3$,
+meets all vertices of the first part except $j$. Reattach the edge
+to vertex $4+l$ of the Petersen graph at port $1+\lfloor l/2\rfloor$.
+The three ports are distinct at each copy. Delete the edge $0\,4$
+in local numbering of the first cube and edge $5\,14$ in $A_0$.
+Join $5$ to local $0$, and $14$ to local $4$.
+
+\subsection{Graph properties and maximum cuts}
+The graph has $36m+6m+34$ vertices. The construction is simple and
+cubic. No triangle can use a link, and the three attachments of
+each punctured cube are at distinct vertices. The final two joining
+edges also have distinct endpoints on each side, so the graph is
+triangle-free. The original $R$ is bridgeless, as is the Petersen
+graph, and each punctured cube stays bridgeless after the indicated
+edge deletion. These small checks follow from the displayed edge lists
+and are repeated by \texttt{Optimal.py}. Each edge of a link lies on
+a cycle using a path in at least one incident copy. Replacing a vertex
+by a connected bridgeless piece preserves the cycles through its
+external edges. Joining two bridgeless graphs by deleting one edge of
+each and matching their ends preserves bridgelessness, since a deleted
+edge on a cycle can be replaced by a path through the other graph.
+
+In a proper three-edge-coloring every color crosses a cut with parity
+equal to the order of either shore, by counting its incidences.
+The two final joining edges would have the same color. Restoring the
+deleted seed edge gives a proper three-edge-coloring of the seed.
+Each seven-vertex piece would have three different colors across
+its boundary. Contracting them gives a proper three-edge-coloring of
+the Petersen graph, impossible. The verifier includes a direct
+three-color search on its fifteen edges.
+
+Each ring label lies on two odd cycles using the two listed paths
+in its incident copies, one path per cycle. These cycles share just
+the label edge. Cycles of different labels are edge-disjoint. At least
+$3m$ uncut edges are needed here. Equality requires every ring label
+to be uncut, since otherwise both its cycles need another uncut edge.
+
+Count separately on the seed, omitting the two joining edges.
+All the internal edges of a punctured cube can be cut simultaneously.
+Any other choice of sides than its two bipartitions loses at least two
+internal edges, by bridgelessness. Choosing a bipartition to minimize
+the number of uncut attachments loses at most one edge among the three.
+Thus a minimum on the seed uses a bipartition on each such piece.
+The minimum is exactly three, by contraction to the Petersen graph.
+The finite enumeration of the ten-vertex graph in the next table
+also checks this assertion.
+
+Give all ring terminals and all $X$ vertices side zero, and all $Y$
+vertices side one. After global complementation if needed the first
+vertex of the contracted seed has side one. Every maximum cut of the
+Petersen graph in this orientation lifts and cuts the two joining edges.
+This realizes $3m+3$ uncut edges. Conversely, equality forces all
+nonlabel ring edges and both joining edges to be cut. The connected
+ring with its prescribed pattern of cut and uncut edges fixes the
+sides up to complementation. All maximum cuts therefore arise as stated.
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Petersen sides in order & seed vertices on side one & exact seed weightings\\
+\midrule
+\texttt{1111000000}&16&16384\\
+\texttt{1110010110}&18&4096\\
+\texttt{1101011001}&18&4096\\
+\texttt{1011100101}&18&4096\\
+\texttt{1000010101}&16&4096\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here an exact seed weighting uses the closed seed, including the
+removed edge, and realizes the lifted parities everywhere.
+The enumeration tries the $2^{10}$ side words and identifies
+complements. For each listed word, the linear check in Section 1
+gives the count and a witness. A second check counts by orientations
+of the equal-parity edges in \texttt{Affine.py}. The actual witnesses
+are in \texttt{Reproduction.txt}. Only their existence is used below.
+
+\subsection{The lower bound for every maximum cut}
+Group each copy of $R$ into one region, including the entire seed
+in the region of $A_0$. Thus only the ring terminals lie outside the
+$2m$ regions. Each region has even prescribed sum parity. It meets
+three labels in two attachments each, one from each end of a label.
+
+At each incident label call an input discrepant in a region if
+its two attachment bits there are equal. Otherwise their sum is odd.
+Every region has at least one exception in it or at least one
+discrepant input, since three odd inputs cannot give even total.
+A label with no exceptional terminal has no discrepant input by
+the ordinary rule. With one exceptional terminal the total of the
+four attachments is odd, so exactly one region receives a discrepant
+input. With two exceptional terminals there are at most two such
+inputs. Summation gives $|Z|\ge2m$.
+
+At equality every region accounts for exactly one event, either an
+exception inside it or a discrepant input. Also each ring label has
+as many discrepancies as exceptional ends. We show that $a\le t$.
+A vertex with two or more neighbors of its own actual sum parity
+must be saturated, meaning that all its edge bits agree. Indeed a
+sum of one would require two neighbors of sum three and hence two
+incident ones. The case of sum two is complementary. Adjacent
+saturated vertices are impossible since their common edge makes
+their sums equal.
+
+If a contact in the seed were exceptional, all other vertices of
+its region would be unchanged. The contact would have three
+same-parity neighbors, and its terminal neighbor would have at
+least two, counting the latter's uncut edge. This is impossible.
+Here the two joining edges have no endpoint that is a seed terminal
+or a ring terminal. At an exceptional port of a ring copy the same
+argument applies unless at least one end of its ring label changes.
+Such a label already accounts for at least one discrepancy among its
+two regions. At most one of the two regions can then have an exceptional
+port. This assigns each exceptional contact to a different label with
+at least one exceptional terminal, proving $a\le t$.
+
+\subsection{Constructions at equality}
+Take an exact seed weighting for the chosen maximum cut. Transfer
+the bit of the removed edge to both joining edges. This preserves
+all seed sums and gives even total input through these edges at $A_0$.
+The two vertices $5,14$ of the opening will keep their prescribed parities,
+so both joins compare opposite parities.
+
+Initially use the ordinary rule at every ring label, with label
+bit zero, both $U$ attachments zero and both $V$ attachments one.
+Every copy has defect one. The following choices suffice on each pair
+$A_j,B_j$. Keep the links of type 2 ordinary.
+\begin{enumerate}
+\item Change a label for one specified copy by putting one on $UV$
+and on its $U$ attachment to that copy. Keep the other attachment
+bits. Set the two internal edges at both $V$ ports to zero. This
+changes the parity of $V$ alone and corrects the specified copy.
+\item For an interior change put zero on all edges at 16, and one
+on the other edges of $6,7,8$. The center and neighbor sums are
+zero and two.
+\item For a contact change at 12, use the change of type 0 for the
+\emph{other} copy in the pair. Put both internal bits at 12 equal
+to zero, and the remaining bits at 2 and 4 equal to one. This
+is the last row of the table in Section 3. The terminal and the
+contact together correct both copies.
+\end{enumerate}
+The local instructions combine as follows. A designation $k:A$ or
+$k:B$ means the label of type $k$ changed for that copy.
+\begin{center}
+\begin{tabular}{clll}
+\toprule
+$(t,a,i)$ & label changes & extra center in $A_j$ & extra center in $B_j$\\
+\midrule
+$(0,0,2)$ & none & 16 & 16\\
+$(1,0,1)$ & $1:A$ & none & 16\\
+$(2,0,0)$ & $0:B,\ 1:A$ & none & none\\
+$(1,1,0)$ & $0:B$ & 12 & none\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a type 0 change the fixed $V$ port is 18 and for type 1 it is 10.
+Within a copy the vertices already filled are precisely one of
+\[
+ \varnothing,\quad \{18\},\quad\{10\},\quad\{18,10\},\quad
+ \{16,6,7,8\},\quad \{16,6,7,8,10\},\quad\{18,12,2,4\}.
+\]
+There are no conflicting edge prescriptions. In particular 10
+misses $6,7,8$ and 18 misses $2,4$. Each deletion leaves a connected
+graph even with the opening edge removed, as checked from the
+adjacency list. Tree completion works on each remainder because
+the defect has been corrected exactly once. This verifies the local
+construction without any assumptions on different pairs.
+
+For any triple in \eqref{triple} use $a$ pairs of the last kind,
+$\lfloor(t-a)/2\rfloor$ of the third kind and $(t-a)\bmod 2$ of
+the second. The remaining pairs use the first kind. The inequality
+$t+a\le2m$ ensures enough pairs. Together with the lower bound this
+proves Theorem~\ref{family}.
+
+\hd{Rank and scope.}
+For the first seed cut the uncut edges are an induced matching.
+The three other punctured cubes are separate remainder components,
+and the first punctured cube joins $A_0$. Thus $h=2m+3$.
+Every ring column vanishes, and the three seed columns are the
+same nonzero column, so the rank is one. All $2m$ components containing ring copies have defect one at the initial ordinary ring
+choices and an exact ordinary seed choice. In particular the distance
+bound in Theorem~\ref{lower} is sharp. The other four seed cuts were
+included in the proof by counting on whole regions. The family shows
+how the types can be exchanged at optimum. It does not require all
+three types to occur in every solution.
+
+\section{What remains}
+The full rank argument needs an appropriate maximum cut. The joint
+selection theorem needs compatible local assignments and adequate
+rank on the surviving components. There is no proof that an arbitrary triangle-free
+snark has either property, even allowing the reference cut to vary.
+In particular adjacent required changes and separations after fixing
+several stars can create additional equations. The checks below cover
+specified finite statements. They do not establish the unrestricted
+existence assertion.
+
+\hd{Reproduction.}
+Run \texttt{python -B verify.py} in the extracted directory.
+See \texttt{Proof-map.md} for the dependencies,
+the separate additional results and the optional C++ check.
+The main checks use only the Python standard library. In particular
+\texttt{Optimal.py} constructs the prescribed local edge bits directly,
+completes the remaining parities along trees, and compares the
+resulting exception sets with an independent linear system.
+
+\hd{A numerical example.} With $m=3$ there are 160 vertices. For
+each maximum cut the smallest possible number of exceptions is six.
+The possible counts at that minimum are as follows. The interior
+count is always $6-t-a$.
+\begin{center}
+\begin{tabular}{crrrrrrr}
+\toprule
+Terminal count $t$ &0&1&2&3&4&5&6\\
+Largest contact count $a$ &0&1&2&3&2&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every integer between zero and the indicated maximum occurs.
+The file \texttt{Ring160.txt} records a weighting with two exceptions
+of each type.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \ax{2612.37965}.
+\end{thebibliography}
+\end{document}

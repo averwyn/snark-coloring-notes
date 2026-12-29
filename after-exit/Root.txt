@@ -1,0 +1,1 @@
+Exit maxima 3, singleton offers 5, root triples 27, exterior state 3. OK

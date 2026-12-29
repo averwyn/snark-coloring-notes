@@ -1,0 +1,876 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},
+pdftitle={Simultaneous saturation after deleting an exit}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Simultaneous saturation after deleting an exit}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.01}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathrm{GF}(2)}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\PN}{\mathsf{PN}}
+\newcommand{\Om}{\Omega}
+\newcommand{\capA}{h_{\rm maj}}
+\newcommand{\capB}{h_{\rm min}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Simultaneous saturation after deleting an exit\par}
+\medskip
+{\large A bipartite deletion theorem and a transfer test\\
+for locally irregular two-edge-colorings\par}
+\medskip
+{\small Working paper with exact certificates}
+\end{center}
+\begin{abstract}
+At a degree-two exit with a free incidence, a mixed assignment of
+capacity four requires both neighbors to be saturated at once.
+We prove that this is possible whenever the exit cannot itself be
+saturated and deleting it leaves a bipartite graph. There is no bound
+on the order, the number of prescribed inputs or the sizes of edge cuts.
+The proof compares the two orientations of a bipartite incidence
+system. An exact linear combination of 32 identities on six boundary
+positions resolves the residual case. Independently, we give a
+sufficient test that propagates through arbitrarily many bridges, even
+with nonbipartite pieces. Every piece with at most eight internal cubic
+vertices passes it. A six-vertex example separates the conditional
+statement from unconditional simultaneous saturation. The unrestricted assertion and the motivating
+snark conjecture remain unresolved.
+\end{abstract}
+
+\section{The terminal alternative}
+Write the two colors as bits. If $d(v)$ sums the three bits at $v$, the
+two color degrees are $d(v)$ and $3-d(v)$. A locally irregular coloring
+therefore requires $d(u)\ne d(v)$ on every edge $uv$.
+We call $v$ saturated at sums zero and three, and mixed at sums one
+and two. The stronger property $\pk_k$ asks the mixed vertices to
+induce paths of order at most $k$, including singletons.
+
+The motivating conjecture of Botler and Lomenha~\cite[Conjecture 2]{BL}
+asks for a locally irregular two-edge-coloring of every triangle-free
+snark. We use the convention that a snark is a connected simple bridgeless
+cubic graph with no proper three-edge-coloring. The two-set assertion
+of~\cite{PN} would remove a block-size restriction in the method of
+\cite[Theorem 8]{Joint}. Other hypotheses of that method would remain.
+
+We use the prescribed-exit framework of~\cite{Exit,PN}. A block is a finite connected simple bridgeless triangle-free graph with
+degrees two and three and at least two vertices of degree two.
+Give each such vertex, called a port, one free incidence. Choose a port
+$r$ as exit. At each other port independently impose $P$ or $N$, defined
+below. For a mixed vertex the bit occurring twice is the majority bit
+and the remaining bit is the minority bit.
+
+\hd{States.}
+An incidence carries a bit $b$, its vertex sum $d$ and an integer
+capacity $h$. We have $b\le d\le b+2$, with $h=0$ at saturated sums
+and $0\le h\le4$ at mixed sums. The indices in each mixed entry
+increase with capacity.
+\[
+\begin{array}{c|ccc}
+ b &\text{saturated}&\text{majority}&\text{minority}\\ \hline
+ 0&0&1,\ldots,5&6,\ldots,10\\
+ 1&21&16,\ldots,20&11,\ldots,15
+\end{array}
+\]
+Write $\Om$ for the 22 states, $T=\{0,21\}$ and $Q=\Om\setminus T$.
+A word at a vertex has three states whose common sum equals the sum
+of the bits. At a mixed vertex the three capacities sum to four and
+have minimum zero. There are 74 ordered words, forming $W$.
+The edge relation $M$ requires equal bits, unequal sums and, on an edge
+between mixed vertices, capacities summing to at least five.
+
+Let $X_{ab}$ contain $T$, the majority states of capacity at least $a$
+and the minority states of capacity at least $b$. Write
+\[
+ P=X_{21},\qquad N=X_{12},\qquad Y=X_{11}=P\cup N.
+\]
+Inputs constrain the free states on the block itself. Write $D$ for the
+set of attainable free states at $r$. Its exterior offer $M[D]$ consists
+of states compatible across a new edge with some state in $D$.
+Assertion $\PN$ asks that $P\subseteq M[D]$ or $N\subseteq M[D]$.
+The choices witnessing different states may be different.
+
+
+\hd{Path budgets.}
+A mixed mark uses at least one or two units according to its type.
+In a component of $m$ mixed vertices, each mixed edge uses at least
+five units and has positive capacity at both ends. Mixed degree is
+at most two by the zero minimum, and a cycle is impossible since
+$5m>4m$. On a path of order $m$, including an isolated vertex, the
+available slack at the ends is $5-m$. In order along a path assign
+$j-1+s,5-j-s,0$ to the preceding, following and spare positions
+at vertex $j$, for any integer $0\le s\le5-m$. A missing neighbor
+position can hold a mark. This realizes every split of the slack,
+so a mixed mark must be an endpoint and it suffices that path
+order plus total input charges be at most five.
+Delete $r$, retaining the two newly exposed incidences at its neighbors
+$x,y$. Keep the original inputs, including any at $x,y$. Write
+$H=G-r$. The two terminals are distinct and nonadjacent. The graph
+$H$ is connected since otherwise an edge at $r$ is a bridge.
+
+\begin{thm}\label{main}
+If $H$ is bipartite, it admits an assignment in which either
+\begin{enumerate}
+\item both terminals are mixed and their exposed bits agree, or
+\item both terminals are saturated.
+\end{enumerate}
+The first alternative is equivalent to saturating $r$ in $G$. The
+second is equivalent to giving a mixed $r$ capacity four at its free
+incidence. In particular if $r$ cannot be saturated, the second
+alternative always holds under this hypothesis.
+\end{thm}
+
+The equivalences follow directly from $M$. A saturated $r$ forces
+mixed neighbors of its bit and accepts any such neighbors. Four units
+on a mixed free incidence leave zero on the other positions, which
+requires both neighbors saturated. Conversely with both neighbors
+saturated, choose a free bit making $r$ mixed. Equal terminal bits
+give a minority free bit, and different bits give a majority free bit.
+The theorem guarantees at least one of the two types in the
+unsaturable case. It does not assert that the other reaches three.
+
+\hd{Proof outline.}
+The preliminary reductions treat bridges and nearby marks.
+In the remaining bipartite graph the two orientations lead to pieces
+with a tightly constrained pair of contacts. Comparing their overlaps
+leaves a case with three contacts in each part. An elementary spin
+expansion relates the two orientations there. A short integer
+certificate and a final exchange of saturated vertices give the
+required assignment. Section~\ref{chain} is independent of this proof.
+
+\subsection{Why the hypothesis on the exit matters}
+\begin{prop}\label{six}
+The two terminals need not admit simultaneous saturation when the
+exit itself is saturable, even if $G-r$ is bipartite.
+\end{prop}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(228,106)(-26,-54)
+\linethickness{0.65pt}
+\qbezier(0,0)(30,15)(60,30)\qbezier(60,30)(90,15)(120,0)\qbezier(0,0)(60,0)(120,0)\qbezier(0,0)(20,-20)(40,-40)\qbezier(40,-40)(60,-40)(80,-40)\qbezier(80,-40)(100,-20)(120,0)\put(0,0){\makebox(0,0){\large\(\bullet\)}}\put(120,0){\makebox(0,0){\large\(\bullet\)}}
+\put(60,30){\makebox(0,0){\large\(\bullet\)}}\put(60,0){\makebox(0,0){\large\(\bullet\)}}
+\put(80,-40){\makebox(0,0){\large\(\bullet\)}}
+{\color{ink}\put(40,-40){\makebox(0,0){\Large\(\bullet\)}}
+\put(35,-40){\makebox(0,0)[r]{$0=r$}}}
+\put(-6,0){\makebox(0,0)[r]{$2=y$}}
+\put(126,0){\makebox(0,0)[l]{$3$}}
+\put(60,38){\makebox(0,0)[b]{$4$}}
+\put(60,6){\makebox(0,0)[b]{$5$}}
+\put(87,-40){\makebox(0,0)[l]{$1=x$}}
+\put(147,0){\makebox(0,0)[l]{\small $P$ at $1,4,5$}}
+\end{picture}
+\end{center}
+\begin{proof}
+The three paths from 2 to 3 have lengths two, two and three. This
+is a simple bridgeless triangle-free block, and deleting 0 leaves a
+four-cycle with a pendant edge. For a saturated exit use bit zero on
+$01,02,13$ and bit one on the four other edges. Use free bit zero at
+0 and one at $1,4,5$. The sums at $0,\ldots,5$ are $0,1,2,2,3,3$.
+The mixed pair $1,3$ has a single input of charge one, and 2 is
+isolated mixed.
+
+Suppose 1 and 2 are saturated simultaneously after deletion. Then
+$3,4,5$ must be mixed. Their path $4,3,5$ has only two units of
+slack, so both $P$ inputs must be minority bits. Thus the two edges
+from 3 to the ends of the path both have the saturated bit of 2.
+Complement to make it zero. Now both ends have sum one, and the
+mixed center has at most one bit equal to one. It must have sum one
+as well, a contradiction. The direct word check in \file{Six.py}
+also gives maximum internal capacities $(3,3)$ at the exit.
+\end{proof}
+
+\section{Local assignments and linear constraints}
+\subsection{Two local rules}\label{two-local-rules}
+
+All bits on an edge agree. Saturated vertices impose their bits on every incident position. If a mixed vertex is isolated among mixed vertices, it suffices that its incident bits be nonconstant. At a marked isolated vertex there is always a choice of its free bit once its two edge bits are known. Its free position can take all four units, regardless of input type.
+
+Consider a mixed path on two vertices. Suppose one endpoint is marked with one further prescribed edge bit \(e\). If the other endpoint has two prescribed bits, the input bit on the first can be chosen to give distinct mixed sums. Indeed the four positions off the path edge should have odd parity. At the end with a repeated pair use the opposite bit on the path edge. The input charge is at most two and the available slack is three. If both endpoints are marked and their remaining edge bits are \(e,f\), the assignment exists for every \(e,f\) unless both marks have type \(P\). For \(P,P\) it exists exactly when \(e\ne f\). To see this, correct the two off-path bits at the second end by complementation. Among the four corrected positions exactly one must be exceptional. Its position is a minority bit at its vertex. When \(e=f\), the ordinary corrected bits differ, and the two free positions must both be majority. When \(e\ne f\), the ordinary corrected bits agree and we can put the exception on either mark. If there is a \(P\), choose that mark when possible. With two \(N\)'s an exceptional input costs two and the other costs one. The only excess over slack is two majority \(P\) inputs.
+
+Next let \(p,x,q\) be a mixed path with cubic center \(x\), whose third edge goes to a saturated vertex of bit \(t\). The four other positions at \(p,q\) have a bit list \(z\), possibly including one free input. If \(z\) is constant at \(a\), take \(t=a\). If \(z\) has odd weight and majority \(a\), take \(t=1-a\). These choices always work. In the constant case put \(1-a\) on both path edges. In the odd case put \(1-a\) at the end with a repeated pair and \(a\) at the other end. Both endpoints have sum \(1+a\) and the center has sum \(2-a\). With one free input its charge is at most two, precisely the available slack. A single free bit in \(z\) can always give odd weight. The file Bipartite.py checks these local rules directly from the words.
+
+\subsection{An incidence lemma}\label{an-incidence-lemma}
+
+We will saturate an independent part of a bipartite graph, sometimes with a few vertices removed from that part. Each chosen saturated vertex gives one bit variable. A remaining ordinary cubic vertex all of whose neighbors are variables gives a nonconstant triple constraint. In the applications the variables and the triple vertices are on opposite sides of the bipartition, and every triple has three distinct neighbors. In addition we may require one or two binary linear equations, each having even row weight. Work over \(\mathrm{GF}(2)\).
+
+For a subset \(I\) of triple vertices use the incidence graph of all variables and \(I\), including isolated variables. In a component \(C\) let \(k_C\) be its number of variables minus its number of triples. There are exactly \(3k_C\) unused incidence positions at its variables, counting free port positions too. In particular \(k_C\ge1\), since equality of the two counts would give a closed cubic component of \(G\) missing the exit. Let \(d_I\) be the dimension of the coefficient vectors on the additional rows giving even total on every component. The sufficient condition for all right sides is \[
+          d_I\ \le\ \sum_C (k_C-1)\qquad\text{for every }I. \tag{I}
+\] Indeed the pair differences of the triples in \(I\) span the even-sum space on each component, by a spanning tree. Condition (I) on the empty set makes the additional rows independent. Modulo them the rank of this family of differences is \(\sum_C(|V_{\rm var}(C)|-1)-d_I\ge |I|\). We can select an independent pair difference from each triple modulo the additional rows. For completeness, first solve any proper nonempty tight subfamily and quotient by its span. Every remaining subfamily then has the required rank by applying the bound to its union with the tight family. If none is tight, choose a nonzero representative from one family and quotient by it. The other nonempty proper subfamilies had a unit of slack. This proves the selection assertion by induction, with the single-family case immediate. Set each selected difference to one and solve the independent equations.
+\section{Bridges and nearby marks}\label{bridges-and-nearby-marks}
+
+\subsection{A bridge of the deletion graph}\label{a-bridge-of-the-deletion-graph}
+
+\textbf{Theorem.} Let \(G\) be a finite simple connected bridgeless triangle-free block with an exit \(r\) and at least one further port, called a mark and assigned \(P\) or \(N\). Let \(x,y\) be the neighbors of \(r\). Suppose \(H=G-r\) is bipartite and has a bridge. Then \(r\) can be saturated or its two mixed types both attain four.
+
+\textbf{Proof.} The graph \(H\) is connected and each of its bridges separates \(x,y\), since the only bypass from deleting \(r\) goes between them. If \(x,y\) are on the same side of the bipartition then \(G\) is bipartite. Saturate the part of \(G\) containing \(r\), and realize the other part as isolated mixed vertices by the incidence lemma with no extra equation. We assume from now on that \(x,y\) are on opposite sides in \(H\).
+
+Choose a bridge with at most one marked endpoint if possible. To see when this choice is available, start at a bridge with two marked endpoints. Each such endpoint other than \(x,y\) has degree two in \(H\), and its other edge must also be a bridge. Following in either direction reaches a cubic endpoint or one of \(x,y\). Thus if no suitable bridge exists, \(H\) is just a path of marks and \(G\) is a cycle. In that case make \(r\) saturated. If the cycle is even, the bipartite argument applies. If it is odd, it has order \(5+2j\) with \(j\geq 0\). In cyclic order use \(r,M,M,S,M,(S,M)^j\) with \(S\) saturated and \(M\) mixed. The two saturated neighbors of the mixed pair are distinct, so choose their bits to differ. All marks on the pair are then feasible by the two-vertex rule. This treats cycles.
+
+Remove the chosen bridge \(hz\), with shores \(L\) containing \(x,h\) and \(R\) containing \(y,z\). In \(L\) make the bipartition class of \(h\) mixed, and in \(R\) make the class of \(z\) mixed. The other class of each shore consists of saturated variables. All ordinary vertices in the mixed classes are isolated mixed except for the edge \(hz\). The terminals \(x,y\) have the same status because \(x,y\) are on opposite sides in \(H\), as are \(h,z\).
+
+On each shore impose nonconstant triple constraints on the cubic mixed vertices other than the bridge endpoint and the terminal. All their neighbors are variables. Each ordinary isolated mixed mark can set its input after the variables are chosen. The two triple systems are independent and solvable by the incidence lemma without extra rows. The endpoint \(h\) or \(z\) can coincide with the terminal of its shore, but both coincidences at once are impossible by triangle exclusion.
+
+If \(h\) or \(z\) is marked, the mixed edge is feasible for any values of its other three contact bits. If an endpoint coincides with its terminal and neither endpoint is marked, one of the four external bits of the pair is the bit at \(r\). It may always be chosen to give odd parity. The following observations detail how to accommodate the terminal requirements in these and all subsequent cases.
+
+\begin{itemize}
+\tightlist
+\item
+  For saturated \(x,y\), complementing all variable bits of either shore independently preserves its triple constraints. Also, each unmarked endpoint of the mixed edge sees two variable contacts, so their parity is preserved. A singly marked edge accepts all contact bits. Thus both relative bit choices at \(x,y\) are available. Complete \(r\) as an isolated mixed vertex of either type.
+\item
+  For mixed \(x,y\), set \(r\) saturated. Each isolated terminal can use at least one bit toward \(r\), and complementing its whole shore exchanges the choices. If a terminal is on the mixed edge, choose the bit toward \(r\) first to meet the pair requirement. Complementing the other shore, if needed to match this bit, preserves the parity of its two contacts on an unmarked mixed edge. The singly marked case has no parity restriction. If neither terminal is on the mixed edge, make their choices agree by the same complementation. An isolated mixed terminal carrying a mark can take either bit toward \(r\) by selecting its input bit afterward.
+\end{itemize}
+
+It remains to satisfy the odd-parity condition when both bridge endpoints are unmarked and distinct from their terminals. Choose the notation so that \(L\) contains at least one mark. Solve the ordinary triples of \(R\) first. The necessary bit parity on the two variable neighbors \(a,b\) of \(h\) in \(L\) is now prescribed. Try the extra row \(a+b\) with this right side in the incidence lemma for \(L\).
+
+If condition (I) of that lemma fails, there is an incidence component \(C\) with one more variable than triple that contains both \(a,b\). Indeed all components in the violating subfamily have that difference and the row has even total on each. The variables of \(C\) have precisely three unused incidence slots. Two are their edges to \(h\).
+
+The last slot must lead to another vertex \(h'\) on the \(L\) shore, outside \(C\cup\{h\}\). If the slot is a free ordinary input, \(C\cup\{h\}\) has no edge in \(H\) to the rest of \(L\). It cannot contain \(x\), since the edge \(xr\) would need another spare slot if \(x\) were a variable, and the terminal is never among the chosen triples. This contradicts connectedness of \(L\). If the slot goes to \(r\) it is at \(x\), and then \(L=C\cup\{h\}\) has no mark, also impossible. These exhaust the non-edge possibilities.
+
+Let \(z'\) be the variable of \(C\) incident with this last slot. The edge \(h'z'\) is a bridge of \(H\), since the new shore \(R'=R\cup C\cup\{h\}\) has no other edge to the rest. Its endpoint \(z'\) is unmarked. The terminal \(x\) stays on the smaller shore \(L'=L\setminus(C\cup\{h\})\), which still contains all the marks of \(L\). The vertices \(h'\) and \(h\) are in the same bipartition class of \(H\) because each is adjacent to a variable in \(C\). Thus when we restart with this new bridge the terminal statuses do not change. The new mixed edge again has at most one mark. Solve the ordinary triples anew. Every unsuccessful attempt strictly decreases \(|L|\) while retaining a mark, so an attempt succeeds. The terminal completions above finish the proof.
+
+\subsection{A mark at distance at most two}\label{a-mark-at-distance-at-most-two}
+
+\textbf{Theorem.} Suppose \(G\) is a finite simple connected bridgeless triangle-free block with the standard \(P,N\) inputs, \(H=G-r\) is bipartite and at least one mark is at graph distance at most two from \(r\). Then there is an assignment saturating \(r\) or an assignment simultaneously saturating \(x,y\), its two neighbors. Thus if \(r\) is unsaturable, one mixed type attains four. There is no bound on cuts, on the order, or on the number or types of inputs.
+
+If \(x,y\) have the same bipartition color, \(G\) itself is bipartite and the incidence lemma gives a saturated exit as above. Otherwise let \(A,B\) be the parts of \(H\). We call an \(A\) or \(B\) vertex a variable when it is to be saturated, with a bit to be chosen. In every use below, on the specified side we give all ordinary cubic vertices off the stated exceptions nonconstant triples of variable neighbors. The incidence lemma with no additional equations always provides these choices. All other isolated mixed vertices, including any remaining marks, can then be completed. A marked vertex designated saturated always accepts its saturated state.
+
+\subsection{A terminal is marked}\label{a-terminal-is-marked}
+
+Let \(x\in A\) be marked and let \(p\) be its neighbor in \(H\).
+
+\begin{itemize}
+\tightlist
+\item
+  If \(p\) is cubic, use variables \(A\setminus\{x\}\) with ordinary triples in \(B\) except at \(p,y\). Make \(y\) mixed by choosing a suitable bit \(t\) for \(r\). Make \(x,p\) a mixed path of order two. Its single mark allows the other three contact bits to be prescribed arbitrarily. This saturates \(r\).
+\item
+  If \(p\) is marked, use variables \(B\setminus\{p\}\), including \(y\), and saturate \(x\) independently. Let \(u\) be the other neighbor of \(p\). Use the ordinary triples in \(A\) except at \(x,u\). Make \(p,u\) a mixed path of order two. The bit at \(x\) can meet its only possible extra requirement, when both marks on this path are \(P\). Both terminals are now saturated and \(r\) can be isolated mixed with capacity four.
+\end{itemize}
+
+\subsection{A cubic terminal has two marked neighbors}\label{a-cubic-terminal-has-two-marked-neighbors}
+
+We may assume both terminals are cubic. Suppose \(x\in A\) has marked neighbors \(p,q\) in \(H\). Write \(u,v\) for the respective other neighbors of \(p,q\).
+
+First suppose \(u\ne v\). If neither of the two adjacent pairs \(p,u\) and \(q,v\) consists of two marked \(P\)'s, take \(B\setminus\{p,q\}\) as variables, including \(y\). Saturate \(x\) independently, using the ordinary triples in \(A\) except \(x,u,v\). The two mixed paths \(p,u\) and \(q,v\) accept these choices by the two-vertex rule. In fact both isolated types at \(r\) work since \(x\) can take either bit.
+
+Otherwise suppose \(p,u\) are both marked \(P\), and let \(b\) be the other neighbor of \(u\). Take \(A\setminus\{x,u\}\) as variables. In \(B\) use ordinary triples except at \(y,b,p,q\). Saturate \(p\) independently with bit \(e\). Make \(x,q\) a mixed edge. This edge's lone mark permits arbitrary contact bits \(t,e,v\) at \(r,p,v\). If \(b=y\), make \(u,y\) another mixed edge with its lone mark, allowing both \(e,t\). Otherwise choose \(t\) so \(y\) is mixed and make \(u,b\) a mixed edge. Its only possible restriction is on \(e\), which is free. This saturates \(r\).
+
+Now suppose \(u=v\). The vertex \(u\) is cubic by connectivity, since \(y\) is outside the four-cycle \(x,p,u,q\). Let \(b\in B\) be its remaining neighbor. In fact \(b\ne y\). If \(b=y\), the third edge at \(y\), besides \(yr,yu\), is a bridge because all other incidences of \(x,p,u,q,r\) are occupied. Use as variables \(A\setminus\{x,u\}\). Use ordinary triples in \(B\) except at \(y,b,p,q\). Choose \(t\) making \(y\) isolated mixed and saturate \(r\) with this bit. At \(b\) we can obtain one of the following states directed toward \(u\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  If its two other bits differ, the free choice \(t\) on \(bu\) gives a majority bit. If \(b\) is marked, we may choose its input bit to agree with its ordinary contact instead.
+\item
+  For two agreeing bits, put their opposite on \(bu\). This gives a minority bit.
+\end{enumerate}
+
+In the unmarked case the incidence toward \(u\) can take capacity four before the link is attached. In the marked case give that incidence two and the input two. For each of the four \(P,N\) choices on \(p,q\), a direct word test shows that the four-cycle, with \(r\) saturated at \(t\), accepts either a majority bit \(t\) or a minority bit of either value on \(bu\) at \(b\), provided the capacity there is at least one. The test is given in NearMarks.py. It considers the two disjoint paths through \(p,q\) simultaneously against the two words at \(x,u\). This completes the repeated-neighbor case.
+
+\subsection{A cubic terminal has exactly one marked neighbor}\label{a-cubic-terminal-has-exactly-one-marked-neighbor}
+
+Assume \(x\in A\) has one marked neighbor \(p\) in \(H\) and one cubic neighbor \(q\). The terminal \(y\in B\) is cubic. Use the variables \(A\setminus\{x\}\), with all ordinary cubic triples of \(B\) except \(q,y\). Write \(a\) for the remaining neighbor of \(p\), \(b,c\) for the two remaining neighbors of \(q\), and \(v,w\) for the two remaining neighbors of \(y\). All five names denote variable occurrences, allowing coincidences except \(b\ne c\) and \(v\ne w\).
+
+We first try to make \(p,x,q\) a mixed path and \(y\) isolated mixed with \(r\) saturated at bit \(t\). Either of the following single rows suffices on its own, in addition to the ordinary triples. \[
+                 v+w=1,\qquad a+b+c+v=1.
+\] For the first row choose the input bit at \(p\) to give odd weight on the four off-path positions at \(p,q\). Their value determines \(t\) by the three-vertex rule. For the second row take \(t=1-v\). The three bits \(a,b,c\) have either one or three entries unlike \(v\). With one such entry choose \(v\) at the input of \(p\), giving majority \(v\) and odd weight. With three such entries choose \(1-v\) at the input, giving the constant word. In both cases the three-vertex rule gives \(t\) as required. This row can be used even when \(v\) occurs again among \(a,b,c\).
+
+Suppose the sufficient criterion (I) fails for each row separately. A component with one more variable than triples will be called tight, and we include isolated variables. Failure for a single row means that some incidence subfamily has only tight components and even multiplicity of the row on each of them.
+
+Two tight subgraphs sharing a variable have tight union. To see this, count variables minus triples on the intersection and union of their respective variable and triple sets. Both differences are positive, since the intersection contains a variable and equality of counts in any nonempty incidence subgraph would close a cubic component of \(G\) missing \(r\). Their sum is two. In particular the union is connected and tight. Consequently maximal tight subgraphs partition the variables.
+
+Failure for \(v+w\) puts both \(v,w\) in one maximal tight subgraph \(C\). Failure for \(a+b+c+v\) puts at least one occurrence among \(a,b,c\) in that same \(C\), since the multiplicity on \(C\) must be even. The three unused incidence slots at the variables of \(C\) are now exhausted by the two contacts to \(y\) and exactly one contact to \(p\) or \(q\). This counts repeated variables correctly. In particular every variable in \(C\) is cubic in \(G\).
+
+Reverse the choice of saturated part within \(C\). More precisely, saturate all triple vertices in \(C\) and saturate \(y\). Treat these as a new variable set. The original variables of \(C\) are now mixed, with ordinary triples on their new variable neighbors except for the vertex \(z\) at the single outgoing contact to \(p\) or \(q\). Retain the original variables outside \(C\), add \(x\) as a saturated vertex, and retain all ordinary triples outside \(C\). Both ordinary triple systems can be solved separately with no extra equations. The bit at \(x\) is free since \(x\) is adjacent only to \(p,q,r\).
+
+If the outgoing contact is toward \(p\), make \(p,z\) a mixed edge with one mark. Choose the bit at \(x\) making \(q\) mixed, which is always possible since its other two neighbors are saturated. If the contact is toward \(q\), make \(q,z\) a mixed edge with no marks. Its four other contact bits must have odd parity, achieved by the free bit at \(x\). Now \(p\) is an isolated mixed input. In both cases the resulting adjacent vertex sums are distinct, the path budgets hold, and \(x,y\) are saturated simultaneously. Thus \(r\) can take capacity four. This proves the theorem.
+
+The last argument also works if the contact to \(p\) or \(q\) is at \(v\) or \(w\). That vertex becomes the mixed endpoint \(z\), whose edge to \(y\) is simply one of its two saturated contacts. The theorem does not assume a solution on smaller blocks.
+
+\section{Reductions on pairs of contacts}\label{reductions-on-pairs-of-contacts}
+
+Use the local rules and the incidence lemma. Assume \(H=G-r\) is bipartite, connected and bridgeless, with \(x,y\) in opposite parts \(A,B\). Assume all vertices at distance one or two from \(r\) are cubic in \(G\). Write \(p,q\in B\) for the two neighbors of \(x\) in \(H\), and \(v,w\in A\) for those of \(y\).
+
+Start with variables \(A\setminus\{x\}\) and triples at all cubic vertices of \(B\setminus\{p,q,y\}\). A connected incidence subgraph consisting of a subset of variables and a subset of triples with all three neighbors in that variable set is tight if it has one more variable than triple. It has three unused variable positions, which may include free inputs. Consider the three pairs of variable contacts at \(p,q,y\), respectively.
+
+\textbf{Lemma.} No tight subgraph contains both contacts at \(y\). If a tight subgraph contains both contacts at \(p\) or both at \(q\), then \(r\) can be saturated.
+
+\textbf{Proof.} If a tight subgraph \(C\) contains \(v,w\), then \(C\cup\{y\}\) has at most one edge to its complement in \(H\). That complement contains \(x\), a contradiction to connectedness and absence of bridges.
+
+By symmetry suppose both variable contacts at \(p\) belong to one tight subgraph. Choose an inclusion-maximal such \(C\). Besides the two edges at \(p\), its remaining variable contact must be an edge \(zh\) with \(z\) a variable in \(C\) and \(h\in B\) outside \(C\cup\{p\}\). Otherwise \(C\cup\{p\}\) has only the edge \(px\) to its complement in \(H\). Thus all vertices in \(C\) are unmarked.
+
+Reverse the roles in \(C\). Make \(p\) and the triple vertices of \(C\) saturated, with all former variables of \(C\) mixed. At each of these mixed vertices except \(z\) impose a nonconstant triple on its saturated neighbors. The incidence lemma with no additional rows satisfies this system. Complementing this whole system exchanges the bit at \(p\) and preserves the parity on the two contacts of \(z\) other than \(zh\).
+
+Outside \(C\), retain the variables of \(A\setminus\{x\}\) not in \(C\) and impose nonconstant triples at all exterior cubic vertices of \(B\) except \(p,q,y,h\). Every such triple has all its neighbors among these exterior variables. Make the remaining exterior marks isolated mixed unless they occur at \(h\). Make \(r\) saturated with a bit \(t\), and make \(x,q,y,h,z\) mixed, allowing \(h\) to coincide with \(q\) or \(y\).
+
+First suppose \(h\) is neither \(q\) nor \(y\). We need a mixed edge \(zh\). If \(h\) is marked there is no extra constraint. If it is cubic, prescribe the sum modulo two on its two exterior variables to give odd parity on the four off-edge contacts of \(zh\). If the sufficient one-row criterion of the incidence lemma fails, an exterior tight subgraph \(D\) contains both these variables. Then \(C\) and \(D\) together with the original ordinary triple at \(h\) give a strictly larger connected tight subgraph containing both contacts at \(p\). This contradicts maximality. The exterior assignment therefore exists in either case. Choose \(t\) to keep \(y\) isolated mixed. The second mixed edge \(xq\) now has three fixed off-edge bits and the bit at \(p\). Complement the reversed system when necessary to achieve odd parity. This preserves feasibility of \(zh\).
+
+If \(h=y\), solve the exterior triples without extra rows. Give the mixed edge \(zy\) odd off-edge parity by choosing \(t\). Complement the reversed system if necessary to finish \(xq\) just as above.
+
+Finally suppose \(h=q\). Require \(v+w=1\) over \(\mathrm{GF}(2)\) on the exterior variables. A failure of the one-row criterion would give an exterior tight subgraph containing \(v,w\), excluded by the first paragraph. Consequently \(y\) is isolated mixed for either \(t\). The mixed path \(x,q,z\) has center \(q\), with its third contact at a fixed exterior variable. Three of the four off-path contacts at \(x,z\) are in the reversed system, namely \(p\) and the two remaining neighbors of \(z\). Complementing the reversed system flips their majority. Choose this majority opposite the fixed contact at \(q\), and choose \(t\) to make the four off-path contacts have odd weight. Their majority is still that of the three. The three-vertex rule gives the desired mixed path. This finishes the proof.
+
+The argument also works with the two terminals interchanged. In particular subsequent analyses in this regime may assume that none of the three local pairs in either orientation lies in one tight subgraph. Restoring the original bipartition choice across every other edge was not needed.
+
+\subsection{Absorbing all four contacts}\label{absorbing-all-four-contacts}
+
+\textbf{Theorem.} Take variables \(A\setminus\{x\}\) and ordinary triples at the cubic vertices of \(B\setminus\{p,q,y\}\). Suppose some incidence subgraph \(K\), not necessarily connected, has two more variables than triples and contains all four variable contacts at \(p,q\), counted with multiplicity. Then \(r\) can be saturated. In particular this holds for two disjoint tight subgraphs each containing one contact at \(p\) and one at \(q\).
+
+\textbf{Proof.} Take \(K\) maximal by inclusion with the stated properties. It has six unused positions, four going to \(p,q\). In \(H\), the set \[
+                  U=V(K)\cup\{p,q,x\}
+\] does not contain \(y\). Thus it has at least two edges out by bridgelessness and connectedness. Both remaining positions must be actual edges, say \(zh,z'h'\), with \(z,z'\) variables of \(K\), and \(h,h'\in B\setminus U\). No vertex of \(U\) carries a mark. We have \(z\ne z'\), since otherwise \(U\setminus\{z\}\) has at most one edge out. Likewise \(h\ne h'\). Indeed \(U\cup\{h\}\) would have at most one edge out if \(h=h'\), so it would equal \(H\). In that case \(h=y\), a cubic vertex of \(G\), and there is no mark anywhere.
+
+Reverse the roles in \(K\). Use \(p,q\) and all triples of \(K\) as saturated variables. At each old variable in \(K\) other than \(z,z'\), now mixed, impose a nonconstant triple on the new variables. Also impose the row \(p+q=1\) modulo two. Failure of the sufficient one-row incidence criterion would put \(p,q\) in one tight subgraph \(F\) of this reversed system. Two of its three spare positions go to \(x\), so \(F\cup\{x\}\) has at most one edge to its nonempty complement in \(H\), impossible. This supplies the inner assignment. It makes \(x\) isolated mixed with either saturated bit \(t\) on \(r\).
+
+Outside \(U\), retain the old variables and impose ordinary triples at all cubic vertices of \(B\) outside \(U\) except \(y,h,h'\). Their neighbors are all exterior variables. The two crossing edges \(zh,z'h'\) will be the only mixed edges of \(H\). For each of \(h,h'\) that is unmarked and different from \(y\), prescribe the parity on its two exterior variable neighbors to give odd parity on the four off-edge positions of the corresponding mixed edge. Each row has weight two by simplicity.
+
+We prove that these zero, one or two prescribed rows satisfy the incidence lemma's sufficient criterion. For a single row to fail, some exterior tight subgraph \(D\) must contain the two variable contacts of the corresponding vertex, say \(h\). Then \(K\cup D\), together with the original ordinary triple \(h\), still has difference of counts two, contrary to maximality of \(K\).
+
+Suppose both rows occur and they fail jointly. Consider a violating exterior incidence subfamily with all exterior variables retained. No tight component can contain both contacts of a single row by the preceding maximality argument. The dimension \(d_I\) in the incidence lemma is at most two.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(\sum_C(k_C-1)=0\), all components are tight. Some nonzero combination of the two rows has even multiplicity on every component. Only their sum can do this. The two distinct components met by the first row must then also be met by the second. Together they have difference of counts two and contain all four exterior contacts.
+\item
+  If \(\sum_C(k_C-1)=1\), one component has difference two, all others are tight, and \(d_I=2\). Each row individually has both contacts in one component. Both must use the component of difference two.
+\end{itemize}
+
+No larger sum permits failure. In either case let \(D\) be the exterior subgraph of difference two just found. Adjoin \(D\) and the two original ordinary triples \(h,h'\) to \(K\). The new difference is \(2+2-2=2\), again contradicting maximality. This reasoning allows repeated contacts even when the two rows coincide.
+
+Solve the resulting exterior system. If \(y\notin\{h,h'\}\), choose \(t\) to make \(y\) isolated mixed. Otherwise choose \(t\) to meet the remaining odd parity of its mixed edge. A marked exterior endpoint at either crossing imposes no equation by the one-mark rule. Thus both mixed edges can be completed, all remaining mixed vertices are isolated, and \(r\) is saturated. The proof is symmetric under exchanging the terminals.
+\section{The two terminal neighborhoods}
+Assume neither alternative of Theorem~\ref{main} holds. By the preceding
+reductions $H=G-r$ is connected and bridgeless, $x\in A,y\in B$
+are in opposite parts, and all vertices at distance one or two from
+$r$ are cubic in $G$. Write $N_H(x)=\{p,q\}$ and $N_H(y)=\{v,w\}$.
+These six vertices are distinct. Positions count incidences, even when
+several positions involve the same variable.
+
+\subsection{Tight classes and signed constraints}
+Use bit variables $A\setminus\{x\}$ and the ordinary triples at the
+cubic vertices of $B\setminus\{p,q,y\}$. An incidence subgraph is a
+set of variables together with some triples supported on it. Its
+difference $k$ is the number of variables minus the number of triples.
+There are $3k$ unused positions at the variables. Every nonempty such
+subgraph has $k\ge1$. A tight subgraph, one with $k=1$, is connected.
+Take intersections and unions on both vertex sets. Differences
+satisfy inclusion--exclusion, so tight subgraphs sharing a variable
+have tight union. The maximal tight subgraphs partition the variables.
+
+Solve the triples within each maximal tight subgraph independently
+by the incidence lemma. Freeze these solutions up to complementation
+within each class. Each original variable is now a new variable, one
+per class, plus a fixed offset in $\FF$. Each remaining triple uses
+three distinct classes. If it met just two, adjoining it to the two tight
+subgraphs would merge them. One class is excluded by the positive
+difference bound. The remaining requirements are nonconstant triples
+with fixed offsets. The same rank proof applies, since requiring a pair
+to differ only changes the right side of its equation. Expanding any
+subgraph of the contracted incidence system preserves $k$. Its only
+tight subgraphs are singleton variables.
+
+Thus one nonzero even row on the new variables is always available.
+Two independent even rows are available unless a subgraph of difference
+two contains both supports. Indeed a violation of dimension two must
+have just one component of difference two, all others singletons.
+For two different classes $D,E$ the union of all subgraphs of difference
+two containing them still has difference two. Their intersections have
+difference at least two, and two singleton classes already give an
+eligible subgraph. We expand such unions back to the original incidence
+graph. For any class outside this union its value relative to $D$
+can still be prescribed after requiring contacts in $D,E$ to agree.
+
+\subsection{A forced pair in each orientation}\label{forced}
+Consider the four positions off $x$ at $p,q$ and the two positions
+$v,w$ at $y$. No subgraph of difference two contains all six. Its six
+spare positions would be exhausted, and adding $p,q,x,y,r$ would give
+a closed component without any mark. By the preceding reductions no
+tight class holds both contacts at $p$, at $q$ or at $y$, and no
+subgraph of difference two holds all four positions at $p,q$.
+These exclusions apply in both orientations.
+
+If the four positions belong to distinct classes, impose odd weight
+on the four and $v+w=1$. The rows have weights four and two. A rank
+obstruction would contain all six positions. The three-vertex rule
+now gives a mixed path $p,x,q$ with $r$ saturated, while $y$ is isolated
+mixed, a contradiction. If there are two repeated pairs their two
+classes already have difference two together, also impossible.
+Consequently a single class $C$ contains one position at each of $p,q$.
+Name these contacts $a,a'$ respectively and let $b,c$ be the remaining
+contacts at $p,q$. Thus $C$, the class of $b$ and the class of $c$
+are distinct.
+
+Suppose some internal solution of $C$ has $a=a'$ as bits. Use it to
+fix the offsets. Impose $b+c=1$. We also want one of $v,w$ to agree
+with $a$, since $a$ is the majority on the four positions and $r$
+will have bit $1-a$. For either contact outside $C$ the extra equality
+is independent of $b+c=1$. Failure of the rank test would put $C,b,c$
+in a subgraph of difference two, already excluded. At least one of
+$v,w$ is outside $C$. This contradiction proves that \emph{every}
+internal solution of $C$ has $a\ne a'$. In particular these two vertices
+are distinct.
+
+With $a\ne a'$ we may always impose $b=c$ by a single row. Then $r$
+can be saturated unless both $v,w$ are opposite to $b$. Neither $v$
+nor $w$ can lie in $C$, since for such a contact we can additionally
+require agreement with $b$ by the same two-row argument. Nor can either
+be the actual vertex $b$ or $c$. In particular $a,a',b,c,v,w$ are
+six distinct vertices.
+
+Interchange the ends and the parts. We obtain a maximal tight class
+$R$ of $B$-variables containing one contact at each of $v,w$,
+always of opposite bits. Write $d,e$ for the remaining contacts at
+$v,w$. They are in different classes, neither in $R$.
+In the reverse system, whose variables are $B\setminus\{y\}$ and
+whose triples exclude $v,w,x$, we have proved
+\begin{equation}
+          d=e\quad\Longrightarrow\quad p=q=1-d .             \tag{R}\label{rev}
+\end{equation}
+The third position of $C$ is either a mark or an edge to some vertex
+$h$ of $B$ outside $C$. This vertex is not $p,q,y$. Also $d,e$ are
+outside $C$, since each triple vertex of $C$ has all its neighbors in
+$C$ and $v,w$ are outside.
+\section{The three boundary contacts}\label{the-three-boundary-contacts}
+
+The following counting identity applies to ordinary binary nonconstant triples (NAE). No mixed path budgets are involved in the counting argument.
+
+\textbf{Lemma.} Let \(C\) be a bipartite incidence graph with variables in \(A\) and triples in \(B\), with exactly three spare positions on its variables. All vertices have three positions counting those spare positions, called boundary contacts and numbered \(1,2,3\). In the forward system all \(A\) triples are constant and all \(B\) triples are nonconstant. Suppose there is a forward assignment and in every such assignment the first two boundary bits differ.
+
+Write \(a,a'\) for the vertices at those contacts. Reverse the roles of the two sides. There are bits on the vertices of \(B\) and a bit on the third boundary contact such that all \(A\) vertices except \(a,a'\) have nonconstant triples, and the two remaining positions at each of \(a,a'\) are all the same bit across both vertices. This common bit may be chosen by complementing the assignment. The conclusion includes a third boundary contact at \(a\) or \(a'\).
+
+\textbf{Proof.} Use spins \(\sigma_i=(-1)^{b_i}\) for edge and boundary bits. At each vertex use the following two factors, each of mean one under independent uniform spins on its three positions: \[
+  F_\lambda(\sigma_1,\sigma_2,\sigma_3)
+     =1+\lambda(\sigma_1\sigma_2+\sigma_2\sigma_3+\sigma_3\sigma_1).
+\] Here \(F_1\) is four times the constant-triple indicator, and \(F_{-1/3}\) is \(4/3\) times the nonconstant-triple indicator. Use the parameter \(1\) on the constant side and \(-1/3\) on the other. Take the product of factors and average over all independent uniform edge and boundary spins. Denote this average by \(Z\), and denote the same average with the additional factor \(\sigma_1\sigma_2\) at the first two boundary contacts by \(Z_{12}\).
+
+Expand the product by selecting at each vertex either the constant term or a pair of its positions. A term survives averaging only when every internal edge is selected at both ends or at neither end. In \(Z\) no boundary contacts are selected. In \(Z_{12}\) exactly contacts \(1,2\) are selected. Let \(i,j\) count the vertices at which a pair is selected in \(A,B\), respectively. Counting selected positions gives \(2i-2j=0\) in \(Z\) and \(2i-2j=2\) in \(Z_{12}\), because all boundary contacts lie in \(A\).
+
+Reversing the two sides changes the surviving term's coefficient from \((-1/3)^j\) to \((-1/3)^i\). Thus \[
+          Z^{\rm rev}=Z^{\rm fwd}>0,\qquad
+          Z_{12}^{\rm rev}=-\tfrac13 Z_{12}^{\rm fwd}.
+\] The ratio \(Z_{12}/Z\) is the mean product of the two boundary spins under uniform feasible assignments, since every feasible assignment has the same positive weight in a given system. The forward ratio is \(-1\). The reversed ratio is therefore \(1/3\).
+
+The vertices \(a,a'\) are distinct, since the forward bits differ. In the reversed system fix all the bits except the first two boundary bits, considering only partial choices that can be completed. The two remaining choices are independent and each is uniform on its allowed set. At a vertex with unequal other bits the boundary bit is free. At one with equal other bits it is forced to their opposite. Thus the conditional mean product is zero if either position is free, and is \(1\) or \(-1\) if both are forced. Since the unconditional mean is positive, some partial choice forces both bits to the same value. All four other positions then have the same opposite value. Dropping the two boundary bits proves the assertion.
+
+Only simultaneous complementation is asserted. The bit on contact \(3\) may change upon complementation.
+\subsection{The orientation of the third bit}
+For the tight class $C$, let the bits in the forward system be
+$a,a',s$ on its three contacts. In the reversed system let the
+respective boundary bits be $i,j,k$. We use the following consequence
+of the counting lemma above. Put $\rho=\mathbb E[\sigma_a\sigma_s]$
+in the forward system. Since $a\ne a'$, the probability of the
+reversed triple is
+\begin{equation}
+ \frac18\left(1+\frac{\sigma_i\sigma_j
+ -\rho\sigma_i\sigma_k+\rho\sigma_j\sigma_k}{3}\right).
+                                                               \tag{D}\label{density}
+\end{equation}
+Indeed expand the three single-bit indicators, using complementation
+for odd moments. Equal $i,j$ always work for either $k$. For $i\ne j$
+failure occurs precisely if $s=a+\kappa$ in every forward solution
+for a fixed $\kappa\in\FF$ and $k=i+\kappa$.
+
+Call a value of $k$ favorable if there is a reversed assignment in
+which the two off-contact bits at each of $a,a'$ are all zero.
+Let $L$ be the set of favorable values. It is nonempty by the
+counting lemma. If the third position is a mark, its bit can always be
+chosen here. On a three-vertex path it would be the only input,
+of charge at most two.
+
+
+\section{The two subgraphs of difference two}
+From now on denote $R$ by $C'$. Its two contacts at $v,w$ are
+$d',e'$ and its third position is at $s'$. Similarly use $s$ for
+the third position of $C$, allowing it to coincide with $a$ or
+$a'$. We use the spin convention $+1,-1$ throughout the rest of
+this proof. Negation complements a bit. Uppercase $P,Q$ used as
+spins below are local variables, distinct from the input masks.
+
+In the original $A$-variable system omit $C$ and the possible
+ordinary triple at $h$, and do the same in the other orientation
+with $C'$. Any solution of either reduced system extends to its
+original one. At the single possible omitted triple, choose the
+phase of the deleted tight piece to make the triple nonconstant.
+The other two neighbors of that triple remain variables.
+Thus failure of the terminal alternative implies
+\[
+ b=c\ \Longrightarrow\ v=w=-b,\qquad
+ d=e\ \Longrightarrow\ p=q=-d.                              \tag{1}
+\]
+Here the first implication concerns the forward reduced system
+and the second concerns the reverse one.
+
+Choose an inclusion-minimal incidence subgraph $K$ of difference
+two in the forward reduced system containing $b,c,v,w$, and $K'$
+analogously in the reverse reduced system containing $d,e,p,q$.
+To justify existence, $b,c$ lie in distinct tight classes even in
+the reduced system. Otherwise the union with $C$ would cover the
+four contacts with difference two. The equations $b=c=v$ are
+impossible. If $v$ lies in one of the two classes, their union
+has difference two and contains $b,c,v$. Otherwise the two-row
+test after contraction gives such a subgraph. Likewise we can
+include $w$ in place of $v$. The intersection contains $b,c$ and
+has difference at least two, so the union has difference two.
+The reverse argument is identical. An internal solution of a
+minimal subgraph is used below only with an explicit extension.
+\subsection{Crossing counts}\label{crossing-counts}
+
+Every vertex in the intersection of a forward and a reverse incidence subgraph is a triple vertex in one of them and hence cubic. Write $m_A,m_B$ for the numbers of edges leaving such an intersection $W$ at the respective parts. Counting internal edges from the two sides gives
+\[
+ m_A-m_B=3\bigl(|W\cap A|-|W\cap B|\bigr).
+\]
+In particular the two counts are congruent modulo three. In \(C\cap K'\) let \(i_0\) count the contacts \(a,a'\) inside \(K'\), and \(j_0\) indicate whether \(s\in K'\). The number of edges leaving on the \(A\) side is \(i_0+j_0\), and the number leaving on the \(B\) side is at most \(i_0\), since \(2-i_0\) of the two spare positions of \(K'\) are already used toward \(C\) outside \(K'\). In this count the prescribed contacts of \(K'\) cannot give a crossing because \(x,v,w\notin C\). There are two possibilities.
+
+\begin{itemize}
+\tightlist
+\item
+  Both counts equal \(i_0\), \(j_0=0\), and both spare positions of \(K'\) are used toward \(C\).
+\item
+  The counts are three and zero. In this case \(C\subseteq K'\) by connectedness, and the third position of \(C\) goes to a variable \(h\in K'\setminus C\).
+\end{itemize}
+
+The same alternatives hold with the two orientations exchanged. The notation \textbf{inclusion} below means the second alternative.
+
+Exactly one inclusion is impossible. Suppose for example \(C\subseteq K'\) and \(C'\not\subseteq K\). In the union of all four pieces and \(x,y\), all \(A\) positions are accounted for, and the only possible unused \(B\) positions are the third position of \(C'\) and the two extra positions of \(K'\). Count marks as well as outgoing edges. As \(x,y\) have opposite sides the counts agree modulo three. The mark hypothesis and connectedness force all three to be unused. Consequently \(b,c\) occur inside \(K'\), and \(d,e\) inside \(K\). The intersection \(Z=K\cap K'\) has only four crossing edges, two toward \(p,q\) and two toward \(v,w\). Thus \(Z\cup\{p,q\}\) is a smaller reversed incidence subgraph of difference two containing \(p,q,d,e\), a contradiction to minimality.
+\subsection{The case when neither inclusion holds}\label{the-case-when-neither-inclusion-holds}
+
+Both extra positions of \(K\) are consumed toward \(C'\) and both extra positions of \(K'\) toward \(C\). In particular \(d,e\in K\), \(b,c\in K'\), and \(Z=K\cap K'\) has precisely the four contacts toward \(p,q,v,w\). Indeed at an \(A\) vertex of the intersection a crossing uses one of the positions of \(K\). It cannot use the extra contacts to \(C'\) because the \(A\) vertex is a triple of \(K'\), which is disjoint from \(C'\). Neither \(v\) nor \(w\) belongs to \(K'\). The only possibilities are therefore \(bp,cq\), and the dual argument gives \(dv,ew\). The intersection is balanced. Minimality gives \(K=Z\cup\{v,w\}\), \(K'=Z\cup\{p,q\}\), as the displayed smaller systems are closed on their own triples, disjoint from the corresponding removed tight pieces, and have the required differences.
+
+The tight pieces \(C,C'\) are disjoint. Otherwise the intersection has at most one edge out on each side because the two other positions of \(C\) go to \(p,q\notin C'\), and those of \(C'\) to \(v,w\notin C\). Congruence and connectedness force both counts to equal one. In that event \(C\cup C'\) uses both its remaining positions internally. Together with \(Z\) and \(x,y,p,q,v,w,r\) this would be a closed unmarked graph, impossible.
+
+Saturate \(B\) in \(Z\), adding degree-one saturated variables at \(p,q\). Prescribe \(d=e=D\), where the common sign may be chosen by global complement. Failure of the one-row rank condition would put \(d,e\) in one tight piece, which cannot contain either artificial leaf by the count of four or more spare positions. Together with \(C'\) this would contradict the four-contact reduction. Every such solution on \(Z\) extends to the full ordinary \(B\)-variable system. The reversed \(C\) can take the two prescribed inputs from \(p,q\), using the free choice of its third contact. Keep \(C'\) in its ordinary \(B\)-saturated orientation. If the two remaining positions are marks, they can be set independently. Otherwise use the intervening exterior with \(B\) saturated and \(A\) mixed. Treat the position toward \(C'\) as an extra saturated leaf, solve the ordinary triples, and complement to meet the chosen incoming bit of \(C\). The free orientation of \(C'\) then fits its leaf. A single edge to a nonempty exterior cannot occur by bridgelessness. A direct edge between the pieces would leave no mark anywhere.
+
+Thus \(p=q=-D\) by the reversed implication. Moreover the two other positions of \(b\) and those of \(c\) are all \(D\), since a nonconstant pair would allow changing its corresponding leaf before extending. By the three-contact lemma, reverse \(C\) with its triples at \(a,a'\) omitted, giving those two pairs the same common sign \(D\). Repeat the exterior completion with whatever third bit this requires. Set \(x=D,y=-D\). The mixed paths \(a,p,b\) and \(a',q,c\) have constant off-path lists, and \(v,w\) are isolated mixed. Consequently \(x,y\) are saturated simultaneously. This argument works even when \(Z\) is disconnected.
+\subsection{Double inclusion}\label{double-inclusion}
+
+Now \(C\subseteq K'\), \(C'\subseteq K\). In the union of \(K,K'\) and \(x,y\), at most two positions on each side are unused. The two counts are equal and positive as before. If both are two, the same minimality argument with \(Z\cup\{p,q\}\) applies. Hence each is one. One extra slot per side has been consumed inside the union. An edge between \(K\setminus K'\) and \(K'\setminus K\) consuming both extra slots also gives the same minimality contradiction. In the remaining case put \[
+ i=|\{d,e\}\setminus K|,\qquad j=|\{b,c\}\setminus K'|.
+\] Both are zero or one. The \(A\)-out count of \(Z\) is \(2-j\) toward \(p,q\), plus \(1-i\) extra. The \(B\)-out count is \(2-i\) toward \(v,w\), plus \(1-j\) extra. Thus both equal \(3-i-j\).
+
+Let \(F=K\setminus(Z\cup C'\cup\{v,w\})\), and let \(F'=K'\setminus(Z\cup C\cup\{p,q\})\). Then \(F\) is \(A\)-tight. All its \(B\) vertices have their neighbors inside, by the crossing counts and the definitions of \(d,e,d',e'\). Its difference is \(2-0+1-2=1\). Its three spare positions go to \(C'\) at \(s'\), to the exterior or a free mark, and either to \(Z\) if \(j=0\) or to the one of \(p,q\) whose residual contact lies outside \(Z\) if \(j=1\). The symmetric description holds for \(F'\), replacing \(j\) by \(i\).
+
+\textbf{Exterior completion.} The unused positions of \(F,F'\) are either both marks or both edges to the remaining graph, by bridgelessness. In the latter case the remaining graph contains a mark. For either ordinary saturation orientation it permits any desired relation of the two attachment bits. If the mixed exterior endpoint is marked its free bit absorbs the requirement, so the outgoing contact is unconstrained by that edge and the two bits are arbitrary. Otherwise represent the incoming position by a degree-one saturated leaf. Failure of a single prescribed parity would put this leaf (two spare positions) and the outgoing contact (one spare position) in a tight piece. All positions would then be used, making the exterior component closed and unmarked after accounting for the two attachments. The exterior is connected, as otherwise one attachment would be a bridge. Hence this is impossible. Complementing fixes the absolute bit as well.
+
+For a tight three-contact piece used in its reversed orientation, model its three contacts as distinct degree-one variables. Any two of them can be prescribed, since no tight subset contains two such leaves. In particular \(F\) or \(F'\) used in reverse can accommodate two prescribed incoming bits by choosing the exterior position appropriately. This justifies extending all subsequent partial ordinary assignments.
+
+\textbf{Prescribing three spins.} A triple \(\sigma=(\sigma_1,\sigma_2,\sigma_3)\) fails in the reversed piece exactly when every forward boundary triple lies in \(\{\sigma,-\sigma\}\). For the proof add one vertex on the triple side, joining the three positions with edge signs \(\sigma_i\), so the spins at the two ends of edge \(i\) differ by the factor \(\sigma_i\). Parallel incidences cause no problem in this counting calculation. In the forward orientation the new vertex is nonconstant and accepts precisely the triples outside \(\{\sigma,-\sigma\}\). In reverse it is constant, imposing one of \(\sigma,-\sigma\), which are equivalent by global complementation. The counting expansion of the three-contact lemma with no boundary positions has identical value in both orientations. Each selected signed edge contributes the same sign on both sides, and the number of selected pairs is equal on the two sides. Positivity is equivalent to existence. This proves the assertion. In particular a reversed \(C\) accepts equal incoming values on the first two contacts for any third spin because its forward first two contacts are opposite.
+
+\subsection{\texorpdfstring{The case \(i=j=1\)}{The case i=j=1}}\label{the-case-ij1}
+
+Permute labels so that \(Z\) has one contact \(b\) toward \(p\) and one \(d\) toward \(v\). The other contacts \(c,e\) are at \(F,F'\), respectively. In the forward ordinary system, \(Z\) with a leaf \(v\) attached to the \(d\)-end forces \(v=-b\). Indeed choose \(c=b\) in \(F\) and \(w=v\). The reversed \(C'\) accepts equal inputs at \(v,w\), and the exterior completes as described above. Implication (1) fixes \(v=-b\). Dually \(Z\) with a leaf \(p\) in the reverse ordinary system forces \(p=-d\). In particular all off-contacts of \(b\) within \(Z\) must then be \(d\), since a nonconstant pair would let the leaf change freely.
+
+In \(C'\) the third bit must be \(s'=\theta d'\) in all its ordinary \(B\)-saturated assignments, for some fixed \(\theta\in\{1,-1\}\). Otherwise the reversed \(C'\) accepts every triple, and we can set \(c=b\), \(v=-b,\ w=b\), violating (1). Moreover, in the ordinary \(A\)-saturated \(F\), the contact to \(C'\) must always have spin \(-\theta c\), since this is exactly the third incoming bit which forbids \(v=-c,\ w=c\) at the reversed \(C'\). Again use \(b=c\) and complete the exterior. The contact toward \(C'\) and the contact at \(c\) in \(F\) are allowed to be at the same vertex.
+
+In the reverse orientation of \(F\), the expectation of the product of those two boundary spins is therefore \(\theta/3\) by the three-contact lemma. Conditioning only on the boundary slot at \(c\) after all other bits are fixed, it is free if the other pair at \(c\) is nonconstant, and forced otherwise. Hence some assignment forces this boundary spin with product \(\theta\) with the bit toward \(C'\). Complement to make the other pair at \(c\) both \(L\), and the bit to \(C'\) equal to \(-\theta L\), for either desired \(L\).
+
+Use the three-contact lemma on \(C\) to obtain both off-pairs at \(a,a'\) constant \(L\). Choose the \(B\)-saturated \(F'\) to give its prescribed spin toward \(C\), and set \(d=L\) in the reversed \(Z\), so the pair at \(b\) is also constant \(L\). The reversed \(F\) just obtained makes \(d'=-L,e'=L\) in \(C'\). The exterior completes independently. Set \(x=L,\ y=-L\). Then \(v,w\) are isolated mixed, and the two paths \(a,p,b\) and \(a',q,c\) have constant off-path lists \(L\). This gives simultaneous saturation.
+
+\subsection{\texorpdfstring{The case \(i=1,j=0\) and its reverse}{The case i=1,j=0 and its reverse}}\label{the-case-i1j0-and-its-reverse}
+
+Both \(b,c\) lie in \(Z\), with the single contact \(d\) toward \(v\), and one more contact from \(Z\) to \(F\). Use \(Z\) with \(B\) saturated and leaves \(p,q\), and choose \(e=d\) in \(F'\). The contact to \(C\) from \(F'\) can be fixed at a constant sign times \(d\) by taking one assignment and its complement. Every such assignment on \(Z\) extends except possibly at \(C\), since the reversed \(F\) can accommodate its two incoming bits. If \(p=q\) they must equal \(-d\) by (1). If \(p\ne q\), one of the two possible opposite orientations must be forbidden at \(C\), with the fixed contact sign. At most one opposite orientation can be forbidden. Consequently one of the leaves \(p,q\) always equals \(-d\), say \(p\).
+
+The one-row rank lemma puts \(p,d\) in a tight subgraph. Their positions account for all three spare slots, two at the leaf \(p\) and one at \(d\). Thus removing the leaf gives a balanced isolated part of \(Z\) between \(b\) and \(d\). Absorb the rest of \(Z\) into \(F\). The rest is balanced, with contacts toward \(q\) and \(F\), so the enlarged \(F\) is tight with the same interface as for \(i=j=1\). Apply that case. Exchanging orientations proves the case \(i=0,j=1\).
+
+\section{\texorpdfstring{The six positions when \(i=j=0\)}{The six positions when i=j=0}}\label{the-six-positions-when-ij0}
+
+Use the names \(P,Q,L\) for the three boundary spins on the \(A\) side of \(Z\). The first two are the actual spins on \(bp,cq\) and the third is a signed spin on the edge to \(F'\), at a vertex \(u\) of \(Z\). Similarly \(D,E,J\) are on the \(B\) side, the first two on \(dv,ew\), the third a signed spin on the edge to \(F\), at a vertex \(z\) in \(Z\). Thus \(P,Q\) are the spins at \(b,c\) when \(A\) is saturated and are external leaf spins when \(B\) is saturated. The analogous statement holds for \(D,E\). The spin \(J\) is named z in K.py. The incidences, and not necessarily their vertices, are distinct. In particular we allow \(u=b\) or \(u=c\), and \(z=d\) or \(z=e\).
+
+Choose an ordinary \(B\)-saturated assignment on \(F'\), with its complement. It determines the bit toward \(C\) as a fixed sign times the actual bit on the edge to \(u\). Choose the sign defining \(L\) such that when \(C\) is reversed and the triples at \(a,a'\) omitted, both remaining pairs there can be made constant \(L\). This is possible by the three-contact lemma followed by complementation. The two contact spins \(P,Q\) extending through \(C\) in its ordinary reversed orientation may be equal with either value. Among opposite orientations at most one is forbidden for fixed \(L\). Interchange the labels of \(p,q\) and their associated contacts as needed so this possible forbidden orientation is \(P=L,Q=-L\). Apply the same convention on the other side, choosing \(J\) to be the common off-contact spin obtainable in \(C'\) and labeling \(v,w\) so the possible forbidden orientation there is \(D=J,E=-J\).
+
+These conventions give necessary conditions on the ordinary boundary signatures by (1). In the forward orientation, \(A\) saturated in \(Z\), we have \[
+  P=Q\quad\Longrightarrow\quad
+  (D=E=-P)\ \text{or}\ (D=-E,\ J=D).                       \tag{2}
+\] The ordinary reverse orientation has the same condition with the two triples exchanged. For example, to justify (2), choose the specified \(F\) orientation or its complement to give the physical spin corresponding to \(J\), and extend through \(C'\) if possible. The third spin from \(Z\) toward \(F'\) is arbitrarily prescribed, but in this orientation \(F'\) is reversed. It may take that input and any required input from \(C\) together by the two-leaf argument. The exterior then completes. The only exceptional event in (2) is therefore precisely the forbidden triple at \(C'\).
+
+There are further exclusions if simultaneous saturation has not already been obtained. Fix the internal forward spins and the physical third position corresponding to \(J\). Leave only the free bits \(D,E\) to vary, independently. This works also when \(z=d\) or \(z=e\), since the third position has already been fixed. The two remaining triples occur at distinct vertices \(d,e\). Record each free bit as zero if unconstrained, otherwise by the sign it is forced to have. These two values cannot both be zero. Nor can they both equal \(-J\).
+
+Indeed use the ordinary \(A\)-saturation of \(Z\) except that \(d,e\) are now endpoints of mixed paths. At both contacts of \(C'\) the other two positions are constant \(J\) by our normalization. When both recorded entries are zero, the pairs at \(d,e\) are both nonconstant. Choosing \(y=-J\) makes both three-vertex paths feasible by odd weight. When both entries equal \(-J\), the two pairs are both constant \(J\), so use \(y=J\). In both cases the paths are formed by \(d,v,d'\) and \(e,w,e'\). The two other vertices \(p,q\) are made isolated mixed. If \(P=Q\), use \(x=-P\), and if \(P\ne Q\) choose the phase of \(C\) with \(a=-P,a'=-Q\). The freedom to orient \(C\) follows from the two-leaf extension at \(F'\) together with the exterior completion. Thus no condition that \(P=Q\) is required for this construction. Interchanging orientations gives the other exclusions. No exclusion of two constant opposite off-pairs is made.
+
+\subsection{A finite identity}\label{a-finite-identity}
+
+Let \(\mathcal S\) consist of the possible six-tuples \((a,b)\) under these elementary restrictions, where \(a=(P,Q,L)\) has entries in \(\{\pm1\}\) and \(b=(D,E,J)\) has the recorded leaf values. By complementation use \(P=1\). For every substitution of signs for zeros, require (2) and both of the exclusions just proved. The direct enumeration in K.py also permits a zero in the third position provided both signs separately pass the tests. This enlargement does not require any assumption that a free third position is independent of the first two.
+
+For each even mask \(m\in\{0,1\}^6\) let \(M_m(a,b)\) be the product of the selected coordinates with zero allowed. If \(\mu,\nu\) are the probability distributions on \(\mathcal S\) of the ordinary and reversed systems, respectively, with the saturated side always recorded first, then \[
+ \sum_{a,b}\mu(a,b)(-1/3)^{(|m_{1:3}|-|m_{4:6}|)/2} M_m(a,b)
+ -\sum_{a,b}\nu(a,b) M_m(b,a)=0.                          \tag{3}
+\] Use the expansion from the three-contact lemma. For a surviving term the number of selected pairs at the \(A\) vertices minus the number at \(B\) is half the difference in the selected boundary counts. The signed third coordinates introduce the same factors on both sides. The zero mask shows the two normalizations agree. Given the internal spins and the third external position, the first two external bits are uniform and independent on their respective allowed sets, so using zero in the recorded moments gives precisely the averages required. All masks are even, permitting simultaneous complementation.
+
+In lexicographic order of the 32 even masks, multiply (3) by the following integers and sum.
+
+\begin{verbatim}
+  0   0   11  -11   -4    8    5   -1
+ -4   8    5   -1    0    0   11  -11
+ -4   8    5   -1   30  -10    1   19
+-30  10  -23    3   12  -24  -15    3
+\end{verbatim}
+
+All coefficients of the resulting combination are nonpositive. For \(P=Q\), the only forward columns which can have coefficient zero satisfy \[
+      (L,D,E,J)=(-P,-P,-P,-P)\quad\text{or}\quad(-P,0,-P,P).
+\] All eight other such columns have coefficients at most \(-48\). K.py verifies these bounds with exact rational arithmetic on 50 columns per orientation. The sum is zero, hence \[
+ \text{forward }P=Q\ \Longrightarrow\ L=E=-P,\qquad
+ \text{reverse }D=E\ \Longrightarrow\ J=Q=-D.             \tag{4}
+\] For the second statement exchange the two orientations and repeat the same identity. The restrictions used in defining \(\mathcal S\) are the same after exchanging them.
+
+\subsection{Consequence of the identity}\label{consequence-of-the-identity}
+
+Take \(Z\) with forward orientation and its three additional degree-one variables at the \(B\) ends, carrying \(D,E,J\) with the prescribed sign convention. In this incidence system neither \(b,c\) nor any tight subgraph containing both can have been newly created by the leaves. In fact their two reserved positions together with the two spare positions of any leaf would exceed three. Thus a tight subgraph containing both would be one of the original system, excluded by the four-contact reduction.
+
+By (4), the two equations \(P=Q,\ L=P\) cannot hold together, and neither can \(P=Q,\ E=P\). The two-row argument used for obtaining \(K\) gives a subgraph \(U_1\) of difference two containing \(b,c,u\) and the leaf at \(E\). If \(u=b\) or \(u=c\), only the row pair at \(E\) is needed. Otherwise one takes the union of the two resulting subgraphs, whose intersection contains \(b,c\) and has difference at least two. The three positions at \(b,c,u\) and the two unused positions of the \(E\)-leaf require five slots. Neither other leaf can occur. The \(E\)-leaf cannot be an isolated component since that would force a tight component containing \(b,c\). Thus \(U_1\) includes the triple at \(e\).
+
+Remove from \(Z\) the vertices of \(U_1\) other than the artificial leaf. The remainder \(Y\) is \(B\)-tight, with contacts at \(d,z\) and one edge toward the removed part. Indeed its \(A\)-vertices have all neighbors inside, the only \(B\)-side positions lost by \(U_1\) were the artificial ones, and its difference in the \(B\) orientation is \(2-1=1\). Concretely the remaining \(B\) contacts are the two positions toward \(v,F\) and one crossing because the sixth slot of \(U_1\) goes to an omitted triple. The dual argument yields an \(A\)-tight piece \(X\) of \(Z\), with contacts at \(b,u\) and one edge to its complement. All these statements permit two named positions to occur at one vertex.
+
+Only the existence of \(X\) will be needed. Its contacts are at \(b,u\) and toward \(Z\setminus X\), and it avoids \(c,d,e,z\). The assertion about \(c\) follows because the opposite artificial leaf adjoining \(c\) belongs to the subgraph deleted in the reversed argument. In particular \(u\ne c\).
+
+\subsection{Closing the six-position case}\label{closing-the-six-position-case}
+
+Choose the six-position decomposition extremally \textbf{before} the calculation above. Keep \(C,C'\), their contacts and \(x,y,p,q,v,w\) fixed. Among decompositions into \(Z,F,F'\) and exterior with precisely the stated six-position interfaces, \(F,F'\) tight, all marks on the two unused positions or in the exterior and the same ordinary incidences, minimize \(|F'|\), and then maximize \(|F|\) with \(Z,F'\) fixed. The crossing counts were needed only for obtaining an initial decomposition. The argument from (2) onward uses only these interfaces, the original exclusion of doubles, the three-contact conclusions for \(C,C'\), the mark hypothesis and (1) in the original reduced systems. In particular it still applies after this extremal choice. The interchanges of names used to normalize signs do not affect it.
+
+Let \(\ell\) be the \(B\)-vertex in \(F'\) incident with \(u\). Let \(t\in F\) and \(t'\in F'\) have the remaining exterior positions. We first record two consequences of the choice.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Reverse \(F'\) so its \(A\) vertices are saturated. Represent the incoming positions from \(C\) and the exterior by degree-one variables, including a free input bit if the last position is a mark. Impose ordinary triples at its \(B\) vertices except \(\ell\). Any parity on the two other contacts at \(\ell\), excluding \(u\), can be prescribed. Indeed rank failure would give an \(A\)-tight piece \(W\) containing both contacts. It cannot contain an artificial leaf since that would require at least four spare positions. Its third contact therefore stays in \(F'\), at a \(B\) vertex different from \(\ell\). Move \(W\) and \(\ell\) from \(F'\) to \(Z\). This adds equally many vertices from each side to \(Z\), and the third contact of \(W\) gives the new edge between \(Z\) and the remaining \(F'\). That remainder is still \(B\)-tight, since all its \(A\) triples remain intact and its other two positions still go to \(C\) and the exterior. This contradicts minimality.
+\item
+  If there is a nonempty exterior denote the two crossing edges by \(tn,t'm\), \(n\in B,m\in A\). Use \(A\) saturated in the exterior, with ordinary triples at all cubic \(B\) vertices except \(n\). If \(n\) is cubic, any parity at its two remaining contacts is possible. Otherwise there would be an exterior tight \(A\)-piece containing them. It cannot contain \(m\), for its third slot would then meet \(t'\) and the piece with \(n\) would exhaust the unmarked exterior, impossible. Nor can its last slot be free, since only a single edge to \(t\) would then connect the piece with \(n\) to the rest of \(H\). Absorbing the piece and \(n\) enlarges \(F\) at unchanged difference one, contradicting maximality. If \(n\) is marked its mixed edge can instead be completed by the one-mark rule. In either case the spin at \(m\) may be chosen freely by complementation.
+\end{enumerate}
+
+Now use \(B\) saturated in \(Z\). The equality \(D=E\) is attainable by the one-row test. A tight piece containing \(d,e\) could include no artificial leaf, so would give a forbidden double with \(C'\). Fix such a solution, writing its common spin as \(D\). Keeping the part outside \(X\) unchanged, choose the \(P\)-leaf value \(D\) by the two-leaf argument in \(X\), fixing its third contact toward \(Z\setminus X\). In this application \(X\) is reversed relative to its \(A\)-tight definition. This changes neither \(D\) nor \(E\). The stronger zero-coefficient statement applied in the reversed orientation says \[
+  (J,P,Q,L)=(-D,-D,-D,-D)\quad\text{or}\quad(-D,0,-D,D)
+\] where zero denotes a freely assignable leaf. Hence the second alternative holds. The pair of off-contacts at \(b\) is nonconstant, and the pair at \(c\) is \(D,D\).
+
+We will use \(x=a\), \(y=-D\), keeping \(C\) in its original \(A\)-saturated orientation with \(a'=-a\). Keep \(C'\) in its \(B\)-saturated orientation with free phase. Use \(B\) saturated in \(F\), imposing ordinary triples at its \(A\) vertices except \(t\). The incoming bits from \(C'\) and \(Z\) are modeled by two degree-one leaves. The ordinary system is solvable, and complementing matches the fixed spin from \(Z\), after which \(C'\) is oriented to match its leaf. If one of those positions is at \(t\), assign its bit separately. The vertex \(t\) is either an isolated mixed mark or on the mixed edge \(tn\), which can be completed by item 2 using its two now fixed off-edge bits. This leaves the exterior bit at \(m\) arbitrary. In the mark case the third position of \(F'\) is simply a freely selectable input. The vertices \(v,w\) are isolated mixed.
+
+\textbf{If \(u\ne b\)}, retain the chosen assignment inside \(Z\) but drop the external bits at \(b,c,u\). The first two off-pairs are unchanged because \(u\ne b,c\). Reverse \(F'\) as in item 1. Use the available parity at \(\ell\) to make the mixed edge \(u\ell\) have odd off-edge parity. The bit toward \(C\) determines the phase of \(C\), and the other incoming position can be met using item 2 or the free mark. The edge \(pb\) has off-pairs \(a,a\) and a nonconstant pair. The edge \(qc\) has off-pairs \(a,-a\) and \(D,D\). Both are therefore feasible mixed edges. The only possible other mixed edge is \(tn\). A mark at \(\ell\) causes no difficulty since a pair has three units of slack.
+
+\textbf{If \(u=b\)}, denote by \(\beta\) the internal neighbor of \(b\) other than the two external incidences at \(p,\ell\). Its spin is \(D\). Indeed keep the outside of \(X\) fixed and instead prescribe the \(L\)-leaf to have normalized value \(-D\) in \(X\). The strong column statement then forces both other positions at \(b\) to be \(D\), so normalized \(L=-D\) has physical value \(D\). In the first assignment \(L=D\) therefore had physical value \(-D\), while the pair at \(b\) was nonconstant. This proves the assertion about \(\beta\) in the first assignment as well.
+
+Keep the internal assignment in \(Z\), dropping its external bits at \(b,c\). Set \(a=-D\), choosing the corresponding spin at \(s\) in \(C\). Reverse \(F'\) as in item 1. Prescribe \textbf{odd} parity on the pair at \(\ell\). In this case it is also necessary to meet the absolute bit at the artificial leaf from \(C\). Complementing the entire reversed system of \(F'\) does this while preserving the parity. Its other incoming bit is free by item 2. This works even when the incoming contact from \(C\) is at \(\ell\) itself, when \(t'=\ell\), or when all three positions are incident with one vertex. The mixed path \(p,b,\ell\) now has center contact \(\beta=D\), with a repeated pair \(-D,-D\) at \(p\) and a nonconstant pair at \(\ell\). Thus the three-vertex rule applies. Its possible marked endpoint has two units of slack. The mixed edge \(qc\) works as before.
+
+Every construction in this section saturates \(x,y\) together. Thus the exit can be restored as an isolated mixed vertex with capacity four. This finishes the six-position case under the stated hypotheses.
+
+\medskip\noindent This exhausts the intersection cases and proves
+Theorem~\ref{main}.\hfill\qedsymbol
+\section{A transfer test without bipartiteness}\label{chain}
+Every bridge of $H=G-r$ separates $x$ and $y$. Removing the bridges
+therefore leaves an ordered chain. Its pieces have two terminal
+incidences, facing a bridge or $r$. A singleton has a mark. In a
+nonsingleton piece the terminals are distinct unmarked vertices of
+degree two, since a nontrivial bridgeless piece has minimum degree two.
+Every remaining degree-two vertex has a mark.
+
+For a directed piece with attainable internal terminal pairs $I$ let
+\[
+ \phi(X)=\bigcup\{M[j]:(i,j)\in I,\ i\in X\}.
+\]
+The last factor $M$ is taken even at the last piece. Transfers compose
+in order. Apply them coordinatewise starting at $z=(T,Q_0)$ where
+$Q_0$ consists of mixed states of bit zero. Accept an output $(U,V)$ if
+$1\in U$ or $0\in V$. State 1 is compatible only with 0, and 0 is
+compatible precisely with $Q_0$. By complementation the first test
+detects simultaneous saturation and the second detects two mixed
+terminals of the same bit. Each coordinate uses its own witnesses.
+
+\begin{prop}
+If the terminal alternative fails, it fails on a graph with at most
+$43\,906$ pieces after deleting the bridges of $H$.
+\end{prop}
+\begin{proof}
+Use a counterexample minimizing the number of pieces. For a given bit
+there are 28 unions of rows of $M$, checked over $2^{11}$ subsets in
+\file{Transfer.py}. After a nonempty prefix the first coordinate is
+symmetric under complementation. The second has one choice per bit.
+There are at most $28^3$ profiles. Record also whether a mark has
+occurred. Among prefixes of lengths at least three, including the full
+chain, equal records permit deleting the intervening pieces. Attach
+the remaining suffix by one edge, or if it is empty connect the earlier
+last terminal to $r$. A mark survives, terminal distance is at least
+two, and closure preserves simplicity and triangle exclusion.
+The new interpiece edges lie on a cycle through $r$, and all internal
+edges have bypasses. Transfer gives the same rejection, contrary to
+minimality. This gives $2+2\cdot28^3$.
+\end{proof}
+There is no resulting bound on the order of a single piece.
+
+\subsection{A sufficient test for individual links}
+Write a state set as the decimal mask $\sum_{i\in X}2^i$.
+Let $Q=2097150$, $N=4122429$, $Y=4126653$ and $\Omega=4194303$.
+Define families of ordered mask pairs by
+\begin{align*}
+ {\cal C}&=\{(0,3991041),(0,2047),(Q,57)\},\\
+ {\cal A}&={\cal C}\cup\{(N,0),(2130945,Q),(Q,2156033)\},\\
+ {\cal D}&={\cal C}\cup\{(\Omega,0),(Q,3728897)\},\\
+ {\cal J}&=\{(2130945,2156542),(Y,2095104)\},\qquad
+ s=(Q,3720961).
+\end{align*}
+For each source pair require that its image contain some target pair
+coordinatewise. Use the following table, with distance measured inside
+the directed link under test.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+Source & No mark & At least one mark\\
+\midrule
+$z=(2097153,2046)$ & $\mathcal A$ & $\mathcal D$ with exceptions below\\
+$\mathcal A$ & $\mathcal A$ & $\mathcal D$\\
+$\mathcal D\cup\mathcal J$ & $\mathcal D$ & $\mathcal D$\\
+$s$ & $\mathcal D$ & $\mathcal D$, also $\mathcal J$ at distance zero\\
+\bottomrule
+\end{tabular}
+\end{center}
+The marked target for $z$ also admits $\mathcal J$ at distance one,
+or $s$ at distance zero.
+
+\begin{thm}\label{propagation}
+If every directed piece passes this test, the terminal alternative
+holds. One may also group consecutive pieces into a single tested link.
+In particular the alternative holds if each nonsingleton bridge piece
+has at most eight cubic vertices \emph{within the piece}. Neither the
+number of pieces nor the number of marks is bounded.
+\end{thm}
+\begin{proof}
+Monotonicity allows successive lower bounds. Until a mark appears the
+bound lies in $\mathcal A$. After a mark it is in $\mathcal D$, except
+that a first short link may give an exception, and two initial singletons
+may still give $\mathcal J$. Every exception requires total terminal
+distance below two at that point. Such a prefix cannot be final. All
+pairs in $\mathcal D$ pass acceptance. The finite part establishing
+the last assertion is detailed below.
+\end{proof}
+
+Realizing $(0,0)$ together with either $(0,5)$ or $(0,10)$ as internal
+pairs suffices. At index 5 the free majority bit can change, giving
+index 20, since all other capacities are zero and its neighbors are
+saturated. Change the common vertex sum accordingly. The check also
+uses global complementation.
+
+For an exterior relation $E=MIM$ define
+$\partial X=\{i:M[i]\subseteq X\}$. Every source mask above satisfies
+$M[\partial X]=X$, so $E[\partial X]=\phi(X)$. A lower bound on $E$
+therefore suffices. The 91 unmarked rows and 142 marked rows of tags
+13 and 31--33 in the supplied table pass this test. For marked
+links use a row with matching terminal distance, capped at
+two and encoded by the last tag digit minus one. Tag 13 requires
+distinct terminals. This gives a sufficient containment test.
+\subsection{Verification of the eight-vertex threshold}
+The two singleton maps are checked separately. In a nonsingleton
+piece retain the two labeled terminal vertices, and suppress every
+other marked vertex into the path along its two incident edges. The
+result is a connected bridgeless multigraph with two degree-two
+vertices and an even number $b$ of cubic vertices. A loop at a cubic
+vertex would force a bridge. A loop at a terminal or a triple edge
+would give a separate component. At $b=0$ we have two parallel edges.
+
+For length $j$ take the intersection of the exterior relations for all
+$2^{j-1}$ words of marks on a path of $j$ edges. The length-one
+matrix is $M$. Appending a marked vertex imposes its word and one
+more edge. The common relations at lengths four and five contain
+those at two and three respectively. From length six on they are full,
+as checked at six and under a further marked step. A single edge
+group thus needs lengths $1,2,3$ only. A parallel group needs
+\[
+       (1,3),\ (1,4),\ (2,2),\ (2,3),\ (3,3).
+\]
+This respects simplicity and excludes a direct edge parallel to
+a two-edge path. A triangle on three distinct retained vertices is
+excluded exactly when all three of its edges are direct.
+
+The program \file{Relay.cpp} starts with both terminal labels fixed.
+In each row it lists a nondecreasing multiset of later neighbors
+among discovered labels and the next fresh label. Every connected
+graph has such a discovery order. Equal unfinished cubic columns
+can be interchanged. Duplicate suppression uses actual relabelings
+fixing both terminals. A depth-first search with parent edge indices
+detects bridges even in parallel pairs.
+
+The all-direct case is checked separately. For a box of remaining
+label choices, first avoid direct edges wherever possible. If even
+this forces a direct triangle, or if no mark is available, the box
+contains no eligible marked case. Otherwise select a valid representative.
+Branch over the 74 vertex words, intersecting domains at the remaining
+vertices. For an uncovered target state search for an assignment
+supporting it from the required source mask. Each successful search
+records the terminal pair, its complement and the edge labels preserving
+the witness. Intersecting these label sets over all witnesses gives a
+certified subbox, restricted to keep an actual direct terminal edge
+whenever the distance-one exception was allowed. Split the rest at
+the first coordinate leaving the certified subbox.
+
+If common path relations lose too much information, the program instead
+covers just the chosen length vector and recursively resolves its paths
+into individual ordered words of marks. Reverse traversal uses the
+transpose. A successful check at any stage covers all remaining
+refinements. Different mark orders can require different assignments.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & Representatives & Calls & Individual trials & Refinements\\
+\midrule
+0 & 1 & 5 & 18 & 0\\
+2 & 2 & 141 & 425 & 0\\
+4 & 10 & 6\,392 & 16\,901 & 4\\
+6 & 64 & 375\,161 & 957\,652 & 12\\
+8 & 519 & 29\,620\,338 & 74\,447\,321 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are search counts. Different calls can represent overlapping
+choices of lengths.
+
+\section{Further families and the remaining question}
+The supplementary note \file{corridor/Corridor.md} proves a stronger
+conclusion for a construction with three open incidences. The chosen
+pair of positions can change at every step. The companion
+\file{Universal.md} permits a closing piece of unrestricted size if it
+realizes two specified triples, for example $(10,5,5)$ and $(5,10,10)$.
+The finite comparisons are separate from both main proofs. Further
+sufficient conditions from a partition with errors on both sides and
+a family obtained by inserting Petersen graphs with one edge removed
+are developed in \file{side/Rank.md} and \file{side/Petersen.md}.
+
+For an arbitrary failure of the terminal alternative $H$ must retain an
+odd cycle. In its bridge decomposition some piece must fail the stated
+transfer test, and that piece must have at least ten internal cubic
+vertices. Failure of this sufficient test alone does not certify an
+obstruction. Even the unrestricted terminal alternative would still
+leave a second capacity requirement at an unsaturable exit. The general
+snark conjecture remains open in this work.
+
+The archive contains the source for each finite test. Use
+\file{python -B verify.py} for the direct checks, including the exact
+six-position certificate, and append \file{-{}-full} to repeat the
+GNU C++20 enumerations. The mathematical reductions are given as
+proofs for human review. This AI-assisted working paper has not
+undergone external peer review.
+\begin{thebibliography}{4}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{Joint} Joint extension at adjacent cubic vertices.
+Project working paper, Theorem 8.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/joint-extension/Joint.pdf}{Version 0.1.0}.
+\bibitem{Exit} A prescribed exit can fail in a bridgeless block.
+Project working paper, section on bounded blocks.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf}{Version 0.1.0}.
+\bibitem{PN} What must a block transmit in a locally irregular coloring?
+Project working paper and computational supplements, in particular
+the two-set criterion and the recursive relation table.
+\end{thebibliography}
+\end{document}

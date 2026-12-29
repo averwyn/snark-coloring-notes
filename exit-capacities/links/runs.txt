@@ -1,0 +1,6 @@
+Paths between terminals, 14 strings and 4032 raw pairs.
+Two marked neighbors, both terminal orientations: 12288 triples.
+One-sided removals: 16896 triples.
+Two P inputs and separated endpoints: 4640 triples.
+Coincident and adjacent endpoints, relation sizes: 484 7944
+All checks passed.

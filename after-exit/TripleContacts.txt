@@ -1,0 +1,2 @@
+{'partitions': 310, 'models': 3344, 'free phase': 3300, 'case 4': 4, 'case 5': 4, 'case 1': 4, 'case 6': 2, 'case 2': 2, 'case 3': 2, 'case A': 4, 'case 8': 4, 'case 7': 4, 'case 9': 4, 'case 10': 8, 'case B': 2}
+Certificates 12 Ending checks 30

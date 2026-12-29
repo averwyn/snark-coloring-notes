@@ -1,0 +1,2 @@
+2662 feasible support partitions tested. 26 rank failures classified.
+50 local signed paths passed.

@@ -1,0 +1,47 @@
+
+== Rank.py ==
+h 2 labels 4 abstract multisets 15 full rank 10 passing switch condition 9
+h 3 labels 4 abstract multisets 715 full rank 407 passing switch condition 338
+h 4 labels 4 abstract multisets 31465 full rank 12663 passing switch condition 8231
+h 5 labels 4 abstract multisets 864501 full rank 150725 passing switch condition 55110
+
+== Select.py ==
+Order 28: two surviving components, rank gain 1, terminal 23 alone.
+order 76 rank 1, defect distance 2 joint choices 2
+order 118 rank 1, defect distance 4 joint choices 3
+order 160 rank 1, defect distance 6 joint choices 4
+order 244 rank 1, defect distance 10 joint choices 6
+order 538 rank 1, defect distance 24 joint choices 13
+
+== Optimal.py ==
+Cell paths and 7 deletion tests passed
+seed 0 Petersen sides 1111000000 weightings 16384 one witness 001001010001001001111100001010100100001010001001000
+seed 1 Petersen sides 1110010110 weightings 4096 one witness 001001010001001001111100001111100111000000110011001
+seed 2 Petersen sides 1101011001 weightings 4096 one witness 001001111100001001010001000000110011001111100111001
+seed 3 Petersen sides 1011100101 weightings 4096 one witness 001001010001000011000110001111100111001100111111100
+seed 4 Petersen sides 1000010101 weightings 4096 one witness 001001010001000000011110000101110000000101110000101
+order 76 all cuts up to complement 5 optimal triples per cut 4 checks 20
+order 118 all cuts up to complement 5 optimal triples per cut 9 checks 45
+order 160 all cuts up to complement 5 optimal triples per cut 16 checks 80
+order 202 all cuts up to complement 5 optimal triples per cut 25 checks 125
+order 286 all cuts up to complement 5 optimal triples per cut 49 checks 245
+Ring160.txt agrees with the generated (2,2,2) witness.
+
+== Prism.py ==
+Cuts checked: 1024. Minimum uncut edges: 2. Terminal crossings: 2.
+Triangle-free and bridgeless. Connected bridgeless remainder, minimum degree 2.
+Proper 3-edge-coloring verified. Valid binary weightings: 0 of 32768.
+
+== PairPoles.py ==
+A 0112 0121 1012 1021 1201 1210 2101 2110
+B 0101 0110 0202 0220 1001 1010 1111 1212 1221 2002 2020 2112 2121
+C 0102 0110 0120 0201 1001 1021 2001 2110
+2 blocks: 148 certificates among 216 labelled assemblies
+3 blocks: 29776 certificates among 46656 labelled assemblies
+Checked doubled cycle on 3 blocks
+Checked doubled cycle on 4 blocks
+Checked doubled cycle on 5 blocks
+Checked doubled cycle on 10 blocks
+Checked doubled cycle on 101 blocks
+Checked doubled cycle on 1000 blocks
+All finite checks passed.

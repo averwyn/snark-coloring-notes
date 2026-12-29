@@ -1,0 +1,825 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},
+pdftitle={What must a block transmit in a locally irregular coloring?}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Boundary sets in locally irregular colorings}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\PN}{\mathsf{PN}}
+\newcommand{\La}{\Lambda}
+\newcommand{\Om}{\Omega}
+\newcommand{\st}{\mathcal S}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries What must a block transmit in a\\[3pt] locally irregular coloring?\par}
+\medskip
+{\bfseries Three tests on a pentagon and a two-set extension problem\par}
+\medskip
+{\small Research note with computational supplements}
+\end{center}
+
+\begin{abstract}
+A suggested approach to locally irregular two-edge-colorings of triangle-free
+snarks asks every rooted block to offer one of two boundary sets, $P$ and $N$.
+We prove that this condition is necessary and sufficient for the universal
+independent use of $P$ at the ends of a deleted matching. Necessity already
+follows from three tests on five identical copies of the block, with two
+fixed auxiliary graphs of orders 16 and 22. We characterize the required
+witnesses by paths of orders one and two at the exit.
+We prove extension for a recursive class with two independently marked
+children and for classes defined by a matching or by three-terminal
+substitutions. An infinite family of order $74+28j$ has exact offer
+$P\cup N$ even on input $N$. The unrestricted two-set assertion and the
+snark conjecture remain open.
+\end{abstract}
+
+\section{The rooted problem}
+
+A snark here is a connected simple bridgeless cubic graph with no proper
+three-edge-coloring. Botler and Lomenha~\cite[Conjecture~2]{BL} ask whether
+every triangle-free snark admits a locally irregular two-edge-coloring.
+Write the colors as bits, and let $d(v)$ denote their sum at $v$.
+The two color degrees are $d(v)$ and $3-d(v)$, so the condition is
+$d(u)\ne d(v)$ on each edge $uv$. A vertex is saturated if its sum is
+0 or 3, and mixed otherwise. We write $\pk_k$ for the stronger requirement
+that the labeling have this property and that the mixed vertices induce
+paths of order at most $k$, including isolated vertices.
+
+Our blocks are finite, connected, simple, triangle-free and bridgeless,
+with degrees two and three and at least two degree-two vertices.
+At each degree-two vertex, called a port, add a free incidence.
+Designate one port $r$ as the exit. Put a state $(b,d,h)$ on each
+incidence. The bit is $b\in\{0,1\}$, the sum satisfies $b\le d\le b+2$,
+and the integer capacity $h$ is zero for saturated sums and lies in
+$[0,4]$ otherwise. A word consists of three states of common sum $d$
+whose bits sum to $d$. At a mixed vertex the capacities sum to four
+and their minimum is zero. The direct relation $M$ requires equal
+bits, different sums and, when both ends are mixed, capacity sum at
+least five. We use the indices below in increasing order of capacity.
+\[
+\begin{array}{c|c|c|c}
+ b & \text{saturated}&\text{mixed majority bit}&\text{mixed minority bit}\\ \hline
+ 0&0&1,\ldots,5&6,\ldots,10\\
+ 1&21&16,\ldots,20&11,\ldots,15
+\end{array}
+\]
+Write $\Om$ for all 22 states, $T=\{0,21\}$ and $Q=\Om\setminus T$.
+A mask for a set $X$ is $\sum_{i\in X}2^i$. Write $X_{ab}$ for $T$
+together with majority states of capacity at least $a$ and minority states
+of capacity at least $b$. A threshold of five excludes that type.
+Our principal masks are
+\[
+\begin{array}{c|rrrr}
+ &P=X_{21}&N=X_{12}&Y=X_{11}=P\cup N&\La=X_{31}\\ \hline
+ \text{mask}&3995577&4122429&4126653&3733425 .
+\end{array}
+\]
+Here the two subscripts are separate digits. An input restricts the state
+\emph{on the block} at its free incidence. The attainable states at the free
+incidence of $r$ form $D$. The offer $A=M[D]$ is the union of their
+rows of $M$, measured \emph{outside} the block, across a new edge.
+
+\hd{Assertion $\PN$.}
+For every block, every exit, and every assignment of $P$ or $N$ independently
+to all other ports, $A$ contains $P$ or $A$ contains $N$.
+
+The chosen set may depend on all these data. Different offered states may
+use different assignments. The earlier note~\cite{Exit} showed that
+requiring $P$ alone fails and that $\PN$ would suffice for the
+unrestricted block step in Theorem 8 of~\cite{Joint}. Our first result
+below identifies what a proof confined to this step must establish.
+
+\section{A criterion using only bits and paths}
+
+At every input that is mixed, charge one unit for a minority bit under $P$
+or a majority bit under $N$. Charge two units in the other two cases.
+Consider a labeling of all edges and all free incidences by bits. Call it
+admissible if the sums differ across all edges, the mixed components are
+paths, mixed inputs are endpoints of their paths, and every such path $L$
+satisfies
+\begin{equation}
+ |V(L)|+\sum_{\text{inputs on }L}\text{charge}\ \le 5 .
+ \label{cost}
+\end{equation}
+An isolated mixed vertex counts as an endpoint. The exit is uncharged.
+
+\begin{lemma}\label{budget}
+Admissibility is equivalent to extension to words with the given inputs
+and unrestricted exit. At a mixed exit internal to a path the free capacity
+must be zero. At a mixed exit at an endpoint it can attain the slack
+in~\eqref{cost}.
+\end{lemma}
+\begin{proof}
+A mixed edge needs positive capacity at each end. The zero minimum limits
+the mixed degree to two. In a mixed component with $p$ vertices and $e$
+edges, $5e\le4p$, ruling out a cycle. A path leaves at most
+$4p-5(p-1)=5-p$ for other positions. A mixed input has positive charge,
+so it cannot lie in the interior. Conversely number a path from 1 to $p$.
+Use capacities $j-1+s,5-j-s,0$ at vertex $j$ toward the preceding,
+following and spare positions, with $0\le s\le5-p$. Use a free incidence
+at a missing neighbor if present. The two ends share $5-p$ units in any
+integral split. For an isolated vertex there is at most one free position
+and it can take all four. This gives the required choices on disjoint paths.
+\end{proof}
+
+An \emph{isolated witness} of a type means an admissible labeling in which
+$r$ is isolated among the mixed vertices and its free bit has that type.
+A \emph{short witness} permits either that case or a two-vertex mixed
+component at $r$ whose other vertex is cubic in the block.
+
+\begin{thm}\label{normal}
+For fixed inputs, the offer contains $P$ or $N$ if and only if
+at least one of the following conditions holds.
+\begin{enumerate}
+\item There are admissible labelings with $r$ saturated and with $r$ mixed.
+\item There is an isolated witness of one type and a short witness of the
+other type.
+\end{enumerate}
+The second case guarantees $N$ when the isolated witness is minority, and
+$P$ when it is majority. Both isolated types suffice for $Y$.
+In all passing cases the exact offer belongs to $\{P,N,Y,\Om\}$.
+\end{thm}
+\begin{proof}
+Complementing all bits preserves the inputs. Saturation at $r$ supplies
+all of $Q$, while any mixed state there supplies $T$ after complementation.
+If saturation is impossible, a mixed exterior state of capacity $h$ needs
+a mixed state of the opposite type at $r$ of capacity at least $5-h$.
+An exterior capacity one therefore requires four, and capacity two
+requires at least three. By Lemma~\ref{budget} four is possible precisely
+for an isolated witness, and at least three precisely for a short witness.
+Indeed a second vertex that is a port costs at least one unit. This gives
+both directions. Each type is upward closed in the offer, and any mixed
+exterior state of capacity zero forces saturation at $r$. The four listed
+sets are the only possible successful offers.
+\end{proof}
+
+The equivalent tests by exterior indices are $0,3,7$ for $P$ and $0,2,8$
+for $N$. Theorem~\ref{normal} states the underlying structural requirement.
+In particular the two assignments need not have the same saturated set.
+
+\section{Three tests on five copies}
+
+Let $A$ be the offer of a fixed rooted instance. Join five copies to the
+five vertices of a pentagon by new edges from their exits. At each vertex
+the incidence toward the copy must lie in $A$. Two variants insert the
+same auxiliary two-port graph on each of the five new edges, with input
+$t$ toward the copy and exit $s$ toward the pentagon. Denote the resulting
+offer by $F_{16}(A)$ or $F_{22}(A)$.
+
+The two auxiliary graphs are given by edge lists \file{G16.txt} and
+\file{G22.txt} in \file{local/}. In both, add adjacent vertices $t,s$ to a
+two-terminal graph $J$, joining $t$ to terminal 0 and $s$ to terminal 1.
+For order 16 take $J=C$ from the table below. For order 22 take the
+four-port graph $F$ and join its ports 2 and 3 to ports 0 and 1 of $J_0$.
+In every graph6 string the ports come first in label order.
+\[
+\begin{array}{ccl}
+\toprule
+\text{piece}&\text{order}&\text{graph6}\\
+\midrule
+ C&14&\text{\ttfamily MSP@@?QCOS@C@Q@D?}\\
+ F&8&\text{\ttfamily G?iRIo}\\
+ J_0&12&\text{\ttfamily KSX@?gQA?H\_Y}\\
+\bottomrule
+\end{array}
+\]
+
+\begin{lemma}\label{aux}
+Both auxiliary graphs are blocks, and
+\[
+       F_{16}(X_{31})=X_{53},\qquad F_{22}(X_{13})=X_{33}.
+\]
+\end{lemma}
+\begin{proof}
+Here are the finite calculations, reproduced in \file{local/Frontier.py}.
+For each ingredient enumerate all bit triples at its vertices, checking
+agreement and distinct sums whenever the other endpoint is already
+assigned. On each surviving mixed path use the maximal endpoint splits
+of Lemma~\ref{budget}. This is exact for the tests since all edge and
+input requirements are monotone in capacity at fixed bit and sum.
+The numbers of distinct tuples retained on $C,F,J_0$ are $12,72,38$.
+Apply $M$ on each terminal to get the exterior relation of a two-terminal
+graph. To fill $F$, keep its first two entries whenever its last pair lies
+in the exterior relation of $J_0$. The resulting exterior relations $R$
+on the two possible graphs $J$ have 428 and 426 pairs, respectively.
+Writing $W$ for the 74 words, compute
+\[
+ M\bigl[\{k:(i,j,x),(u,v,k)\in W,\ x\in X,\
+                 (i,u)\in R,\ (j,v)\in M\}\bigr].
+\]
+For the two inputs the masks obtained are $2147841$ and $3720753$,
+as claimed. The program checks degrees, simplicity, triangle exclusion
+and connectivity after each single edge deletion.
+\end{proof}
+
+\begin{thm}\label{five}
+A rooted instance passes the two-set test if and only if all three
+pentagon constructions admit words. The constructions use the direct
+attachment and the two choices of Lemma~\ref{aux}.
+\end{thm}
+\begin{proof}
+A pentagon with a common input $Q$ would consist entirely of mixed
+vertices, which is impossible. With common input $X_{22}$ each mixed
+vertex leaves at most two units for either cycle edge. No two mixed
+vertices can be adjacent, and neither can two saturated ones. The required
+alternation is impossible on an odd cycle.
+
+If $A$ omits the saturated pair, then $A\subseteq Q$. If it contains a
+mixed state of capacity zero as well as the saturated pair, it is full.
+In all remaining cases with the saturated pair it has the form $X_{ab}$
+with $1\le a,b\le5$. If it contains neither $P$ nor $N$, then
+\[
+           A\subseteq X_{22},\quad A\subseteq X_{31},
+                  \quad\text{or}\quad A\subseteq X_{13}.
+\]
+The first case fails directly and the last two fail after the corresponding
+insertion, by monotonicity and Lemma~\ref{aux}.
+
+Conversely $P,N$ each pass all three tests. This last finite assertion can
+be checked by putting $B(X)=\{(i,j):(i,j,k)\in W,\ k\in X\}$.
+The pentagon succeeds exactly when $(B(X)M)^5$ has nonempty diagonal,
+with Boolean multiplication. The verifier checks all 28 possible
+complement-symmetric direct images, including the empty one.
+\end{proof}
+
+
+\section{An equivalence for the independent use of \texorpdfstring{$P$}{P}}
+
+For a simple connected bridgeless triangle-free cubic graph $K$ and
+a nonempty matching $L$, delete $L$ and place $P$ at every freed
+incidence of $D=K-L$. Let $\mathsf{Split}$ assert that this system
+always admits words. The deleted edges impose no further conditions.
+
+\begin{thm}\label{equiv}
+The following universal assertions are equivalent.
+\begin{enumerate}
+\item $\PN$ holds.
+\item $\mathsf{Split}$ holds.
+\item $\mathsf{Split}$ holds when $D$ has two components, one a cycle
+and the other with a bridge tree of radius at most three.
+\end{enumerate}
+Deleting the bridges produces the vertices of the bridge tree.
+The size of its vertices as subgraphs is unrestricted.
+\end{thm}
+
+\begin{proof}
+Each component of $D$ contains a split incidence. Each nontrivial block
+after bridge deletion has at least two ports. Zero would make it the
+whole graph without a deletion. One would give a bridge in $K$, since
+an internal deleted edge contributes two ports.
+
+In each tree choose a root block with a split incidence. A nonroot
+nonsingleton sends $P$ or $N$ to its parent by the first assertion.
+At a nonroot singleton two arriving sets $X,Z\in\{P,N\}$ give
+$M[O(X,Z)]=\Om$, where $O$ denotes all third entries of words with the
+first two entries in the given sets. At a nonsingleton root choose a split
+position as the exit. Exterior state 3 is in either guaranteed offer
+and $M[3]=\{0,9,10\}\subseteq P$. A root singleton accepts any triple
+from $P,N$. Reading choices back down each tree gives a simultaneous
+assignment. This proves the second assertion, which implies the third.
+
+Conversely suppose $\PN$ fails at a block $B$. Theorem~\ref{five}
+gives an infeasible pentagon construction. Each input $N$ on a copy of
+$B$ can be supplied \emph{exactly} by adding a fresh copy of the 60-vertex
+block of~\cite{Exit}. Put $P$ at its vertex 0 and join its vertex 59
+to the input by a bridge. Its offer is $N$, as directly verified in
+\file{local/Sixty.py}. All remaining inputs are now $P$.
+
+The resulting connected graph $D_0$ has degrees two and three and is
+simple and triangle-free. If $B$ had $t$ inputs there are $5t\ge5$ free
+positions, all on distinct vertices. Each bridge of $D_0$ has at least
+one free position on each side. From the central pentagon there are at
+most three bridge steps, through an optional auxiliary block, a copy of
+$B$, and an optional 60-vertex leaf.
+
+Add a disjoint cycle on $5t$ vertices. Match the free positions of $D_0$
+bijectively to these vertices to form $K$. The matching adds no triangle.
+Every old bridge has a bypass through the cycle, and every matching edge
+has a bypass through another matching edge. Thus $K$ is bridgeless.
+Deleting the matching gives the required two components and an impossible
+system on $D_0$. This contradicts the third assertion.
+\end{proof}
+
+\hd{Smaller tests for the two asymmetric cases.}
+For $A\subseteq X_{31}$ or $A\subseteq X_{13}$, two copies with their
+respective auxiliary graphs already suffice for an inconsistent open
+system. Join the two auxiliary exits directly. By Lemma~\ref{aux} both offers are contained
+in $X_{33}$. Every attainable state at either exit must be mixed with
+capacity at most two. A saturated state would offer all mixed states,
+and capacity at least three would offer a mixed state of capacity two.
+Thus the new edge cannot have capacity sum five.
+
+\hd{Relation to actual replacements.}
+Replace every edge of $L$ by the same two-terminal graph with graph6
+string \verb|O[Sg_GA?_A?G?I?H?BG?k|. The terminals are 0 and 1.
+It has all 484 exterior pairs and no proper three-edge-coloring with
+its two attachments, by \file{local/Frontier.py}. That program tries
+each remaining color of an edge chosen to minimize the number of options.
+Every internal bridge, if present, separates its terminals.
+Consequently these expansions are triangle-free snarks. A successful
+split assignment extends across every inserted piece. Conversely,
+a word assignment on the expansion respecting $P$ on the old matching
+incidences restricts to a split assignment. Thus Theorem~\ref{equiv}
+can even be stated for this single replacement, provided the restriction
+at the old ends is retained. A failure of $\mathsf{Split}$ need not
+exclude other choices on the expansion.
+
+Under the wider hypotheses of~\cite[Theorem 8]{Joint} some vertices may
+have more than one split position. Let the direct graph be triangle-free
+and the core simple, connected, cubic and bridgeless. Each replaced edge
+must admit a product of two specified sets in $\{P,N,Q\}$, with $P$
+or $N$ at direct degree two and equal factors at a direct leaf.
+The same tree proof applies. At a singleton with two $Q$ arrivals the
+offer is $Y$, and a root singleton accepts every triple from $P,N,Q$.
+Hence $\PN$ would remove all block tests in this version as well.
+
+\section{A sharp family for the all-\texorpdfstring{$N$}{N} question}
+
+We use the graph $C$ of Section 3 and the additional ingredients
+\[
+\begin{array}{ccl}
+ O&16&\text{\ttfamily OqG\_\_\_GA?H?a?g?a?IOAI}\\
+ D_*&13&\text{\ttfamily LqGO\_WI@?C\_H?L}
+\end{array}
+\]
+with two and three ports, respectively. In $D_*$ mark 0 as input
+and use 1 and 2 as terminals. A plus sign joins the right terminal
+to the next left terminal by one edge. Build
+\[
+                C^{2j+1}+O+D_*+O+C,\qquad j\ge0,
+\]
+with the power denoting series repetition. Join both remaining terminals
+to a new exit $r$. Each ingredient is itself bridgeless and the links
+run around a cycle. The resulting graph is a block of order $74+28j$.
+For $j=0$ the input is 30 and the exit is 73 in \file{local/G74.txt}.
+
+\begin{thm}\label{sharp}
+For any input $X$, saturation at $r$ is possible exactly when
+$X\cap\{1,16\}\ne\varnothing$. For $X$ containing both saturated states
+the offer is $\Om$ if this intersection is nonempty, and exactly $Y$
+otherwise. In particular $P$ and $N$ both give exactly $Y$.
+\end{thm}
+\begin{proof}
+Let $Z(X)$ denote the exterior relation of the open chain, measured
+on the two incidences at $r$. The path enumeration from
+Lemma~\ref{aux} gives $12,32,104$ tuples on $C,O,D_*$.
+With $U=\Om\setminus\{1,16\}$, the calculations in
+\file{recursion/Sharp.py} give
+\[
+\begin{aligned}
+ Z(T)=Z(P)=Z(N)=Z(U)&=\Om^2\setminus(T\times T),\\
+ Z(\{1,\ldots,5\})=Z(\{16,\ldots,20\})&=\Om^2.
+\end{aligned}
+\]
+For the first member, concatenate internal relations $I,J$ by $IMJ$,
+restricting the marked entry in $D_*$ to $X$. Apply $M$ on both open
+ends. All six tested sets are upward closed in capacity, so the maximal
+splits suffice. The exterior relations of one and three copies of $C$
+are identical, with 428 pairs, whereas two copies give 284 pairs.
+Replacing one copy by three preserves every exterior test.
+
+Saturation requires a diagonal pair of saturated states. None is
+possible for an input contained in $U$. In the first five-element
+test every such pair must therefore use input 1, and in the second
+test it must use 16. This proves the assertion even for inputs without
+monotonicity. All mixed words at $r$ are available when $T\subseteq X$.
+The claims follow by direct image.
+\end{proof}
+
+\begin{cor}\label{insert}
+As an unmarked piece, in input-to-exit order, this family has exterior
+relation
+\[
+             (T\times\Om)\ \cup\ (\Om\times Y).
+\]
+One may insert arbitrarily many such pieces, in either orientation, on
+edges of a block without losing any previously attainable states at old
+ports, or on edges of a closed graph without losing $\pk_5$.
+\end{cor}
+\begin{proof}
+For an exterior state $i$ on the left, use input $M[i]$ internally.
+The calculation for $j=0$ in \file{local/Frontier.py} gives the stated
+404 pairs. The equality for $C$ and $C^3$ propagates it. This relation
+contains $M$. Indeed a mixed--mixed edge needs positive capacities and
+a saturated second end belongs to $Y$. Transposition preserves the
+inclusion, so one can keep the words at all old vertices.
+\end{proof}
+
+\hd{Independent check.}
+The file \file{local/Normal.py} builds a necessary Boolean formula
+directly from the edge list. It forces a saturated exit and forbids
+input states 1 and 16. In particular a mixed majority input must be
+an endpoint of a path of order at most four. It uses 482 variables
+and 4,753 clauses. Reverse unit propagation verifies 5,867 additions
+through the empty clause. Two further refutations on the 60-vertex
+block exclude a saturated exit and an isolated majority witness under
+$P$. Direct bit strings verify the positive cases, including the
+isolated minority and the two-vertex majority witnesses on that block.
+Details are in \file{local/Proof.md}.
+
+
+\section{Recursive blocks with two marked children}
+
+A frame with $a$ ordered ports is connected, simple and triangle-free,
+with degree three at all other vertices. Use the following orders and
+temporary edges. Every original edge must have a bypass after adding
+the temporary edges, which may duplicate an edge. Remove the temporary
+edges before use.
+\[
+\begin{array}{c|rrrr}
+ a&2&3&4&6\\ \hline
+ \text{maximum order}&18&15&12&8\\
+ \text{temporary edges}&01&01,12,20&01,23&01,23,45
+\end{array}
+\]
+Form expressions with two open terminal positions and any number of
+marked free positions. Begin with a two-port frame, a three-port frame
+marked at 0 with terminals 1 and 2, or a single vertex with one mark
+and two terminal positions. Allow reversal and series composition.
+In parallel composition add two vertices, each with a new terminal,
+and attach two expressions between them by edges. One branch can
+instead be a direct edge. In a four-port frame fill 23 with an
+expression. In a six-port frame fill 23 and 45 independently with two
+expressions, possibly both marked. Use 01 as the output terminals.
+Use fresh disjoint pieces. Close two expressions by matching their
+terminals with two edges. Require a block with at least two marks.
+
+\begin{thm}\label{recursive}
+At any mark used as exit, the offer contains $N$ for arbitrary $P,N$
+inputs and contains $Y$ for all-$N$ inputs. There is no depth bound.
+Any ordinary two-terminal piece whose exterior relation contains an
+ordinary row of the certificate may also serve as an unmarked atom.
+This includes the 60-vertex obstruction in either orientation.
+\end{thm}
+\begin{proof}
+Move the cut toward the chosen mark. At a series node absorb the
+other child into the complementary expression. At a parallel node
+place the complement in parallel with the other branch, keeping both
+junctions. In a frame exchange 01 with the pair leading to the chosen
+child. This preserves the bypass condition and leaves the remaining
+child in place. The cut reaches a marked singleton or a marked
+three-port frame. The expression opposite it contains an input.
+
+For a two-terminal exterior relation $R$ let
+\[
+ D(R)=\{(i,j):M[i]\times M[j]\subseteq R\}.
+\]
+If $R=MIM$ then $I\subseteq D(R)$ and $MD(R)M=R$ by taking unions
+of rectangles. Series composition of exterior relations $R,S$ gives
+$RD(S)M$. Parallel composition selects words on the new vertices,
+testing their first two pairs against the two branch relations, and
+applies $M$ to both remaining positions. A frame filters its tuples
+by the inserted relations. All rules are monotone.
+
+The certificate in \file{recursion/basis.txt} has 91 ordinary rows,
+113 rows for nonempty all-$N$ inputs, and 142 rows for arbitrary
+nonempty inputs. Each row is a lower bound on an exterior relation.
+For a marked expression retain one plus the terminal distance capped
+at three. A covering row must have at least this tag so that it fits
+every permitted use of the expression. The tag prevents a singleton
+closing a triangle. Ordinary atoms have distinct terminals and use tag
+three by convention. They never close at the marked atom directly,
+and in series with a marked piece have terminal distance at least two.
+
+The verifier \file{recursion/Marked.cpp} checks the rectangle identity,
+the initial rows, all operations including the two children in a six-port
+frame, and both final tests. The full run makes 18,964,841 containment
+checks and 24,138,863 exit checks. The finite enumeration and symmetry
+arguments are in \file{recursion/Proof.md}. Having coverage at each
+operation proves the claim by induction.
+\end{proof}
+
+An 83-vertex example in \file{recursion/Example.py} illustrates the need
+to enlarge the earlier table. Two marked expressions of orders 41 and
+35 in a six-cycle produce a relation of size 400 with no suitable row
+of the earlier 311-row table. Row 310 of the new table is contained in
+it. Closing with a marked singleton gives every exterior state at that
+singleton under two $P$ inputs. This compares the two certificates
+for the specified decomposition only.
+
+\section{A structural test through an independent set}
+
+Let $G$ be a block with a partition $A,B$ such that $A$ is independent,
+$G[B]$ is a matching with isolated vertices, and the exit is isolated
+in $G[B]$. Suppose no matched pair has two ports. Write $m$ for the
+number of pairs with no port. Let $X$ denote the isolated cubic vertices
+in $G[B]$. Give every vertex of $A$ a bit and saturate it.
+At each member of $X$ require that its three neighboring bits be
+nonconstant. For each of the $m$ portless pairs impose odd parity
+on its four contacts to $A$. Add a row on the two neighbors of $r$
+with a prescribed parity. Call these $m+1$ rows mandatory.
+
+For $I\subseteq X$ let $C$ range over the components of $G[A\cup I]$,
+including isolated variables. Put $k_C=|C\cap A|-|C\cap I|$.
+Let $d_I$ be the dimension over $\FF$ of the space of coefficient
+vectors on the mandatory rows whose linear combination has even
+coordinate sum on every $C$. This counts dependencies before taking
+the image of the combination map.
+
+\begin{thm}\label{rank}
+If for every $I\subseteq X$
+\[
+                         d_I\le\sum_C(k_C-1),
+\]
+then for any input choices the exit offers $Y$. It also suffices that
+the girth and every cut separating two cycles exceed $3(m+2)/2$.
+With at least eight cubic vertices the cut bound alone suffices.
+\end{thm}
+\begin{proof}
+The empty subfamily guarantees independence of the mandatory rows.
+Within each triple choose a pair of distinct entries and require their
+bits to differ. The candidate difference rows over a subfamily $I$
+span exactly the vectors of even sum on each $C$, by a spanning tree.
+Their rank modulo the mandatory rows is
+$\sum_C(|C\cap A|-1)-d_I\ge |I|$. Thus independent representatives
+can be chosen. Indeed first solve a tight proper subfamily and quotient
+by its span if there is one. Otherwise choose any nonzero representative
+of one list and quotient by it. Every remaining nonempty subfamily had
+a unit of slack. This proves the assertion by induction, and the independent
+equations admit all right sides.
+
+On a portless pair exactly one endpoint sees two equal external bits.
+Put their opposite bit on the pair edge. Both vertices are mixed, with
+distinct sums. Give each end capacity four on this edge. In a pair with
+one port, first choose the free bit to obtain the same odd parity.
+Give the port three units externally and one on the pair edge.
+An isolated mixed input can use four externally. Equal neighboring bits
+at $r$ give an isolated minority witness and unequal bits give an isolated
+majority witness. Theorem~\ref{normal} applies.
+
+For the separate cut criterion the full counting proof is supplied
+in \file{rank/LocalDensity.md}. We give the reduction here to specify the
+obstructions counted there. A violation gives a space of dimension $d$
+with $\sum_C(k_C-1)\le d-1$. Discard every mandatory coordinate
+vanishing on the space. Join the $j$ remaining row vertices to the
+components at their contacts. A component vertex has at least two
+contacts and at most $3k_C$. If two active components are cyclic their
+$k_C$ values sum to at most $m+2$, giving a forbidden cut.
+With just one such component, removing it leaves a cycle in the
+incidence multigraph, by the forest count in the supplement.
+A shortest such cycle uses at most $j-d+1$ row vertices by its binary
+rank. Lifting through the remaining trees gives a cycle disjoint from
+the removed component, of length at most $3m+6-3k_C$ where $C$ is that
+component. The smaller of this bound and $3k_C$ is at most $3(m+2)/2$.
+
+When all active components are trees, impose zero on $d-1$ active
+coordinates, including the root if active and $d\ge2$. At least one
+nonzero vector remains. Even contact counts can be completed inside
+each tree by leaf elimination. Adding the omitted matching edges
+gives a subgraph on at most $2(m+k+1)$ vertices, with $2k$ cubic,
+where $k$ counts the selected matching edges. The chord and
+nonbacktracking walk estimates in the supplement force girth at
+most $3(m+2)/2$. These estimates and the suppression argument for
+the last assertion are part of the proof.
+\end{proof}
+
+The same supplement gives logarithmic girth bounds under fixed cyclic
+cut conditions, an extension to some matched ports, and a version for
+closed cubic graphs. Its 62-vertex nonbipartite example has $m=2$ and
+girth seven. The graph of the triples is disconnected. The direct
+checker verifies all twenty mixed exit states for either exit and
+either input, along with the cut calculation.
+
+\section{Three-terminal substitutions and a smaller offer}
+
+For a three-terminal piece let $F(x,y)$ be the set of possible states
+on the exterior end of position 0 when exterior positions 1 and 2
+are saturated with bits $x,y$. Call the piece a guard if it admits at
+least three of the four complementary classes of saturated exterior
+triples. Call it full if it admits all four. A single vertex is a guard.
+A nonfull guard forbids one complementary pair of bit triples, equivalent
+to requiring three entries to be nonconstant after fixed individual
+bit flips.
+
+\begin{thm}\label{guard}
+Let $K=(A,B)$ be simple, connected, bipartite and bridgeless, with
+degrees two and three. Assume all its ports lie on $B$ and there
+are at least two. Replace each cubic vertex of $B$ independently by
+any guard. For a port on $B$ attach a three-terminal piece by positions
+1 and 2, keeping 0 free. Require the expanded graph to be a block.
+For each such port piece assume, for $I_0=P\cap N\cap\La$,
+\begin{align}
+ &\text{for every }x,y,\quad
+       \text{some }i\in F(x,y)\text{ has }M[i]\subseteq I_0,
+       \label{accept}\\
+ &\La\subseteq\bigcup_{x,y} F(x,y).\label{send}
+\end{align}
+Then every exit offers $\La$ under arbitrary $P,N,\La$ inputs.
+If the exit piece is a singleton the offer contains $Y$. More generally
+the entire union in~\eqref{send} is offered.
+\end{thm}
+\begin{proof}
+Saturate $A$. At each other port, condition~\eqref{accept} supplies
+an internal state in the requested set for any pair of neighboring bits.
+At the chosen exit prescribe either parity of its two neighboring bits.
+For a connected subfamily of $s$ signed triples or pairs on $p$ variables
+there are at least $3s-1$ positions, so $p\ge s$. Equality with triples
+alone would give a closed cubic component. With the one pair it would
+give at most one outgoing edge. Bridgelessness and connectivity would
+make this all of $K$, contrary to another port on $B$. Thus $p>s$.
+The difference-row argument of Theorem~\ref{rank}, with no mandatory
+rows and with signed right sides, solves all lists. Complementation
+allows both actual bit pairs of the chosen parity. This gives the union.
+For a singleton the union is $Y$.
+\end{proof}
+
+In particular the order and width of $K$ are unrestricted. In the
+case of singleton port pieces this is an affirmative $\PN$ result for
+the entire class. In the general case the common lower bound $\La$
+can be used directly in the proof of Theorem~\ref{equiv} on trees of
+these blocks. In fact $M[O(X,Z)]=\Om$ for $X,Z\in\{P,N,\La\}$ and
+$M[4]\subseteq I_0$ with $4\in I_0$. This removes the block order
+condition for this class even at exceptional exits. In a tree combining
+different theorems, each parent must accept the sets actually transmitted
+by its children. Theorem~\ref{recursive} does not assume $\La$ inputs.
+Indeed Lemma~\ref{aux} shows why one cannot use $\La$ as an unrestricted
+substitute for $P$.
+
+\hd{Finite seeds.}
+Use a singleton or a simple connected triangle-free three-terminal
+piece on at most 15 vertices whose completion by one new vertex on its
+terminals is cyclically four-edge-connected and has a four-cycle.
+The checker \file{triples/GuardTriples.cpp} generates 52,619 eligible
+ordered leaves with multiplicities. Including the singleton gives
+179 distinct profiles. Each is a guard and satisfies~\eqref{accept}.
+The distribution of the unions in~\eqref{send} is
+\[
+\begin{array}{c|rrrr}
+\text{union}&\Om&Y&P&\La\\ \hline
+\text{occurrences}&52\,597&20&2&1 .
+\end{array}
+\]
+Thus $\La$ is the largest common guarantee for this saturated-neighbor
+calculation. The last entry is not a counterexample to $\PN$, since
+a different assignment may make some neighbors mixed.
+
+\begin{cor}\label{tips}
+Allow ports on either side of $K$. Leave all ports unchanged, take
+the exit $r$ in $B$, and make any number of finite seed substitutions
+at cubic vertices of $B$. For arbitrary $P,N,\La$ inputs the exit
+offers $P$ or $N$. It offers $Y$ unless the only other port lies in $A$.
+\end{cor}
+\begin{proof}
+Saturate the vertices of $A$, including its input vertices. Repeat
+the list argument of Theorem~\ref{guard}. If $p=s$ in the count with
+the pair, the subfamily exhausts $K$. Every vertex of $B$ other than
+$r$ must carry a triple, and the $3s-1$ incidences force exactly one
+vertex of $A$ to have degree two. Otherwise both parities are available.
+
+For the exceptional two ports we give the full local corrections in
+\file{triples/GuardRepair.md} and \file{triples/GuardTips.md}, which
+form part of this proof. We summarize the division of cases.
+The triple system without the pair admits an assignment. If it forces
+one parity at $r$, impose the other parity and omit one nonfull triple.
+The same count gives a solution since the omitted vertex lies outside
+any tight subfamily. A full seed already allows this omission.
+For at least three nonsingleton seeds, a weight count selects a position
+where a mixed word repairs the omitted constraint, or gives the required
+exterior trial directly. With at most two nonsingletons, the remaining
+cases reduce to correcting a single position, reversing the saturated
+side, or treating the two neighbors of $r$ together. In the joint case
+the side positions may share a piece. The simultaneous tests use its
+binary relation, with 80 shared and 450 independent cases checked by
+\file{triples/GuardTips.cpp}. Neither the weight bound nor the two
+neighbor tests assume a bound on the order of $K$.
+\end{proof}
+
+\hd{Arbitrary layers.}
+At a cubic vertex of $B$ guards can have unbounded order by the following
+closure rule. Delete a vertex $u$ in one part $U$ of any connected cubic
+bipartite graph $(U,V)$ and replace the vertices in $V$ by guards.
+The result is a guard, full if any child is full. Moreover, for simple
+graphs, if the distinguished edge $uv_0$ belongs to no two-edge cut,
+the new profile contains the profile at $v_0$ up to a fixed signed
+permutation of its two arguments. This preserves both
+\eqref{accept} and \eqref{send} at port pieces through arbitrary depth.
+
+The proof is given in \file{triples/GuardTriples.md}. The main step
+is simultaneous selection of pairs from signed triples. Two different
+pairs of columns must give nonsingular minors on deletion. Each
+selection exists separately by the rank rule. For list $j$ replace
+its row by $s_jd_j+t_je_j$, where $d_j,e_j$ are differences sharing
+a position. The product of the two nonzero determinants is nonzero
+and homogeneous of degree two in each parameter pair. Over $\FF$
+its values at $(1,0),(0,1),(1,1)$ recover all three coefficients in
+one pair, and induction gives a nonvanishing joint evaluation.
+The common selection forms a two-tree forest separating both prescribed
+pairs. Its assigned differences give the signed permutation.
+
+\hd{Closed graphs.}
+On a connected simple cubic bipartite graph, replace a nonempty subset
+of one part by the eleven-vertex piece in \file{triples/Eleven.py}.
+The piece accepts every saturated exterior triple with mixed paths
+of order at most two. The program checks eight explicit bit strings
+and excludes a proper three-edge-coloring with three attachments.
+A full piece allows its triple to be omitted. Every remaining nonempty
+connected family of triples has more variables than triples by connectivity,
+so the rank rule applies. Each unchanged vertex on the replaced side
+is isolated among mixed vertices. Every internal edge of the piece has
+a bypass and every skeleton edge lies on a cycle which lifts through the
+pieces. Hence the result is a triangle-free snark with $\pk_2$.
+This application needs no matching of replaced edges.
+
+\section{When no saturated exterior triple works}
+
+There is a complementary construction with a different local hypothesis.
+It applies even to pieces admitting no saturated exterior triple.
+
+\begin{thm}\label{reverse}
+Let $K=(A,B)$ be simple, connected, bipartite and bridgeless, with
+degrees two and three and at least two ports anywhere. Replace the
+cubic vertices of $B$ by three-terminal pieces, forming a block.
+Leave all other vertices unchanged. For each piece assume that
+\begin{enumerate}
+\item some assignment saturates all three internal terminals, and
+\item every exterior triple with just one saturated state and two
+mixed states is feasible.
+\end{enumerate}
+With arbitrary $P,N$ inputs the offer contains $Y$ at exits in $A$
+and equals $\Om$ at exits in $B$.
+\end{thm}
+\begin{proof}
+Choose the assignment in the first condition or its complement at
+each piece and saturate the unchanged vertices of $B$. Each cubic
+vertex of $A$ gives a signed triple. As in Theorem~\ref{guard}, all
+can be made nonconstant. The ports in $A$ can be isolated mixed.
+At an exit in $A$ both parities follow by adding a two-entry list,
+except possibly for two ports on opposite sides.
+
+For the local change, saturate just one vertex $u$ of $A$.
+The second condition frees the other two bit choices at each piece
+touching $u$. Each neighboring port of $u$ in $B$ becomes mixed.
+Omit the triples at $u$ and the other ends of those two-edge paths.
+Solve the remaining lists first. A single path from $u$ to a cubic
+vertex can always be completed. For the exceptional opposite ports
+choose $u$ to be the exit in $A$, giving saturation as well as the
+previous mixed assignment.
+
+For an exit in $B$, the initial assignment already saturates it.
+To make it mixed, one option is to make the pairs of remaining bits
+at its two neighbors have opposite parities. The three vertices then
+form a mixed path, affordable if at most one neighbor is a port.
+The other option is to take one neighbor as the unique saturated
+vertex in $A$. A repeated endpoint away from the exit may make two
+charges too expensive. In that case the two intervening ports can
+instead set either parity in the first construction. The full case
+analysis, including port endpoints, is given in
+\file{triples/Reverse.md} as part of this proof.
+\end{proof}
+
+The piece of order 15 in \file{triples/Reverse.py} has 8,582 exterior
+triples. All 2,400 triples with one saturated state occur, and none
+with three. It admits both constant saturated internal triples.
+The checker establishes these claims by the path enumeration of
+Lemma~\ref{aux} and checks the local changes using words.
+Corollary~\ref{insert} allows further insertions inside any such piece.
+
+\section{What remains}
+
+Theorem~\ref{equiv} makes the two-set problem exact for the specified
+independent split method. It does not show that every block admits the
+witnesses of Theorem~\ref{normal}. The recursive constructions still
+use certified atoms, the rank theorem needs a partition, and the
+three-terminal method needs an incidence representation. Even a full
+proof of $\PN$ would leave snarks without the required decomposition,
+including graphs without two-edge cuts. The general conjecture is open
+in this work.
+
+The supplement contains precise enumeration procedures, additional
+structural extensions and reproducible tests. Run
+\file{python -B verify.py} for the direct examples and refutations,
+or add \file{-{}-full} for the long enumeration checks.
+This AI-assisted research note and its proofs have not undergone external
+peer review.
+
+\begin{thebibliography}{3}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{Joint} Joint extension at adjacent cubic vertices.
+Project working paper, Theorem 8.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/joint-extension/Joint.pdf}{Version 0.1.0}.
+\bibitem{Exit} A prescribed exit can fail in a bridgeless block.
+Project working paper, Sections 2, 3 and 6.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf}{Version 0.1.0}.
+\end{thebibliography}
+\end{document}

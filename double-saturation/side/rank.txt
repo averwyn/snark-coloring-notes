@@ -1,0 +1,2 @@
+checked excess patterns 8292
+checked 60 block and closed graph assignments, m=1 through 30

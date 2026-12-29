@@ -1,0 +1,144 @@
+
+== Centers.py ==
+local cross-check [('boundary_tests', 978), ('matrices', 27), ('separated_tests', 2568), ('words', 459008)]
+
+== Exact.py ==
+Cube36 deviations (terminal, contact, interior) (1, 0, 1) solutions for witness parity 2048
+Five54 deviations (terminal, contact, interior) (2, 0, 0) solutions for witness parity 32768
+Five108 deviations (terminal, contact, interior) (4, 0, 0) solutions for witness parity 536870912
+Ring162 deviations (terminal, contact, interior) (15, 15, 12) solutions for witness parity 1024
+Five166 deviations (terminal, contact, interior) (4, 0, 0) solutions for witness parity 18014398509481984
+Witness194 deviations (terminal, contact, interior) (5, 1, 0) solutions for witness parity 1125899906842624
+Twisted290 deviations (terminal, contact, interior) (13, 1, 0) solutions for witness parity 1125899906842624
+order 4 labelled graphs with fixed first neighborhood 1 target tests 16 weightings 64
+order 6 labelled graphs with fixed first neighborhood 7 target tests 448 weightings 3584
+order 8 labelled graphs with fixed first neighborhood 552 target tests 141312 weightings 2260992
+
+== Assembly.py ==
+J lists 192 minimum deviations on 144 basic lists [(0, 31), (1, 80), (6, 32), (10, 1)]
+matching assembly checked on 54, 108, 162 vertices and 160 seeded mixed orientations
+order 13, independent contacts, tested 131072 fillings, extensions of (1, 1, 3, 3, 4) 0
+
+== ShallowTwo.py ==
+side matrices shallow bridgeless_shallow boundary_tests failures
+3 1 1 1 2 0
+4 2 2 2 4 0
+5 7 5 5 10 0
+6 32 7 7 14 0
+7 193 12 12 24 0
+
+== CheckFive.py ==
+n matrices connected incompatible_tests failures
+4 0 0 0 {}
+failure 5 ((4, 5), (0, 1, 4), (0, 2, 5), (1, 3, 5), (2, 3, 4)) (0, 0, 1, 1, 1)
+failure 5 ((4, 5), (0, 1, 4), (0, 2, 5), (1, 3, 5), (2, 3, 4)) (0, 1, 0, 1, 1)
+failure 5 ((4, 5), (0, 1, 4), (0, 2, 5), (1, 3, 5), (2, 3, 4)) (0, 1, 1, 0, 1)
+failure 5 ((4, 5), (0, 1, 4), (0, 2, 5), (1, 3, 5), (2, 3, 4)) (0, 1, 1, 1, 0)
+5 1 1 16 {(0, 1): 4}
+6 5 5 80 {}
+7 58 58 928 {}
+8 564 564 9024 {}
+9 5838 5838 93408 {}
+10 66514 66514 1064224 {}
+
+== CheckDeep.py ==
+depth 0 vertices 20 failures {'parity conflict': 4, 'bit conflict': 16} minimum [3, 'impossible', 'impossible']
+cubic completion 90 maximum cut certified by 10 disjoint odd cycles, sole exceptions (ordinary, corrected) 0 44
+depth 1 vertices 46 failures {'parity conflict': 14, 'bit conflict': 32} minimum [3, 'impossible', 'impossible']
+cubic completion 186 maximum cut certified by 20 disjoint odd cycles, sole exceptions (ordinary, corrected) 27 126
+depth 2 vertices 98 failures {'parity conflict': 34, 'bit conflict': 64} minimum [3, 'impossible', 'impossible']
+cubic completion 378 maximum cut certified by 40 disjoint odd cycles, sole exceptions (ordinary, corrected) 79 248
+depth 3 vertices 202 failures {'parity conflict': 74, 'bit conflict': 128} minimum [3, 'impossible', 'impossible']
+cubic completion 762 maximum cut certified by 80 disjoint odd cycles, sole exceptions (ordinary, corrected) 183 492
+
+== HardFive.py ==
+local lists 32 impossible 4
+intact and opened block cut tests passed
+ordinary assignments rejected by first four rows 32
+order 54 uncut/girth (5, 6) minimum and cuts (4, 2, 0)
+Tait word 012021012210102102212012010202112020011200122102100211200012201012012120122010211
+deviations [46, 50]
+Five54.txt
+ordinary assignments rejected by first four rows 1024
+order 108 uncut/girth (10, 6) minimum and cuts (10, 27, 1)
+Tait word 012021012210102102212012010202112020011201200120211202010012201012120102021221002112012001221000120122011022102012012012021210012122012001221021020110021011120211
+deviations [91, 94, 96, 98]
+Five108.txt
+all induced maximum cuts, up to complement 5
+snark order 166 uncut/girth (13, 6) deviations [91, 94, 96, 98]
+Five166.txt
+
+== RingSnarks.py ==
+vertices 162 edges 243 uncut 15 girth 6 C11 components 12 unequal sums 243
+verified Ring162.txt
+
+== Cube36.py ==
+All internal noncontact parities fixed [(0, 0, 1, 0, ()), (0, 0, 1, 2, ()), (0, 1, 0, 2, (0,)), (0, 1, 1, 3, (1,)), (1, 1, 1, 2, ()), (1, 1, 3, 2, ())]
+Root patterns extendible with noncontact parities fixed 0
+Root patterns extendible with contact parities fixed 20
+Only noncontact errors [26]
+Witness 000110000110111011110100010011001111101101000101111101
+
+== ObstructionCheck.py ==
+12 vertices | maximum cuts 3 | valid weightings 72 | preserving H [0, 16, 16]
+24 vertices | maximum cuts 1 | preserving H 0 | open signatures [(0, 1, 1, 2), (1, 0, 3, 0), (1, 0, 3, 2)]
+F- | opposite and equal port deficits [4, 5]
+Q- | opposite and equal port deficits [3, 4]
+120 vertices | blocked root sum pairs [(2, 0), (3, 1)] | switched cut changes [5, 29, 89]
+
+== R32.py ==
+Opposite and equal port deficits [4, 5]
+Unrestricted states 34
+0 0 [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1)]
+0 1 [(0, 1), (0, 2), (0, 3), (1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3)]
+1 0 [(1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1), (3, 2)]
+1 1 [(1, 2), (1, 3), (2, 1), (2, 2), (2, 3), (3, 1), (3, 2), (3, 3)]
+Missing [(0, 0, 2, 2), (1, 1, 1, 1)]
+Prescribed states 4
+(0, 1, 1, 2) 00011011000100010011011101000001010111101011001
+(1, 0, 3, 0) 00011111011110010011110001000001011111101011001
+(1, 0, 3, 2) 00011011000001010011111101000001101011101011001
+(1, 1, 3, 2) 10111011000000110011111101000001111000101111101
+
+== Remainder.py ==
+m order edges index components rank H_deviations oriented_cuts
+1 194 291 21 14 4 1 10
+2 338 507 39 28 8 2 10
+3 482 723 57 42 12 3 10
+4 626 939 75 56 16 4 10
+6 914 1371 111 84 24 6 10
+8 1202 1803 147 112 32 8 10
+12 1778 2667 219 168 48 12 10
+16 2354 3531 291 224 64 16 10
+32 4658 6987 579 448 128 32 10
+Every construction check passed.
+
+== Twisted.py ==
+Twisted piece | opposite and equal port costs 2 4
+Contact-preserving states (x bit, y bit, x sum, y sum) [(0, 1, 0, 1), (0, 1, 0, 3), (0, 1, 2, 3), (1, 0, 2, 1)]
+m order index components rank contact_errors oriented_cuts
+1 290 37 22 4 1 10
+2 530 71 44 8 2 10
+3 770 105 66 12 3 10
+6 1490 207 132 24 6 10
+16 3890 547 352 64 16 10
+
+== Joint.py ==
+opened core minima for opposite and equal sides [10, 11]
+parameters 1 1 order, index, observed terminal and contact changes 398 47 17 1 oriented cuts 10
+parameters 1 3 order, index, observed terminal and contact changes 614 67 25 1 oriented cuts 10
+parameters 2 1 order, index, observed terminal and contact changes 638 81 30 2 oriented cuts 10
+parameters 2 2 order, index, observed terminal and contact changes 746 91 34 2 oriented cuts 10
+parameters 6 5 order, index, observed terminal and contact changes 2030 257 98 6 oriented cuts 10
+
+== Frontier.py ==
+14 local words, 1024 ordinary orientations, 20 terminal patterns on both sides checked
+m,k 0 1 order 166 10 oriented cuts, pairs (terminal,remainder) [(1, 3), (2, 2), (3, 1), (4, 0)]
+m,k 0 2 order 274 10 oriented cuts, pairs (terminal,remainder) [(2, 4), (3, 3), (4, 2), (5, 1), (6, 0)]
+m,k 0 5 order 598 10 oriented cuts, pairs (terminal,remainder) [(5, 11), (6, 10), (7, 9), (8, 8), (9, 7), (10, 6), (11, 5), (12, 4), (13, 3), (14, 2), (15, 1), (16, 0)]
+m,k 1 1 order 398 10 oriented cuts, pairs (terminal,remainder) [(14, 4), (15, 3), (16, 2), (17, 1)]
+m,k 1 2 order 506 10 oriented cuts, pairs (terminal,remainder) [(15, 5), (16, 4), (17, 3), (18, 2), (19, 1)]
+m,k 1 3 order 614 10 oriented cuts, pairs (terminal,remainder) [(16, 8), (17, 7), (18, 6), (19, 5), (20, 4), (21, 3), (22, 2), (23, 1)]
+m,k 2 4 order 962 10 oriented cuts, pairs (terminal,remainder) [(30, 10), (31, 9), (32, 8), (33, 7), (34, 6), (35, 5), (36, 4), (37, 3), (38, 2)]
+m,k 3 5 order 1310 10 oriented cuts, pairs (terminal,remainder) [(44, 14), (45, 13), (46, 12), (47, 11), (48, 10), (49, 9), (50, 8), (51, 7), (52, 6), (53, 5), (54, 4), (55, 3)]
+All finite checks passed.

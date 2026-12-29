@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite the verification software together with the manuscript title, theorem number and package checksum."
+title: "A terminal alternative with one exceptional edge — verification software"
+type: software
+authors:
+  - name: "averwyn"
+    website: "https://github.com/averwyn"
+license: MIT
+keywords:
+  - graph theory
+  - snarks
+  - locally irregular edge colorings
+  - incidence systems
+

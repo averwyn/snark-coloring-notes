@@ -1,0 +1,5 @@
+Heawood rows: 5
+Compatible word and exterior-state tests: 2540
+Same-side exterior pairs per mark type: 484
+Legal exterior-preserving colorings out of 64: 4
+Of these, mixed linear forests: 0

@@ -1,0 +1,6 @@
+16 parallel branch signs passed.
+8 crossed branch signs and return to the original orientation passed.
+8 equal-input three-contact weights passed.
+64 same-end defect reversals passed.
+76 opposite-end defect switches passed.
+8 additional path assignments passed.

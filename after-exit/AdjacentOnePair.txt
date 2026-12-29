@@ -1,0 +1,3 @@
+One pair, two reserved phases and four prescribed signs: 720
+Three positions on the maximal subgraph: 20
+Reversed branch and switches at i: 56

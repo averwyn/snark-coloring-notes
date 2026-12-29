@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Recompute the long enumerations in Exit
+        description: Run the full Exit and index enumerations and additional audits
         required: false
         default: false
         type: boolean
@@ -26,11 +26,27 @@ jobs:
         run: |
           python3 --version
           g++ --version
-      - name: Verify all seven file manifests
+      - name: Verify all top-level file manifests
         run: python3 -B check_files.py
+      - name: Check the joint selection theorem examples, including the two-terminal reduction
+        run: python3 -B unified-selection/verify.py --with-poles
+      - name: Test the index-three slice of the new cover
+        if: ${{ !inputs.full }}
+        run: python3 -B index-bounds/ThroughFive/verify.py --jobs 2 --index 3
       - name: Check the obstruction, RUP certificate and width induction
         if: ${{ !inputs.full }}
         run: python3 -B prescribed-exits/verify.py --cert
       - name: Include all finite checks in Exit
         if: ${{ inputs.full }}
         run: python3 -B prescribed-exits/verify.py --full --jobs 2
+      - name: Check all three indices and the flow and parity supplements
+        if: ${{ inputs.full }}
+        run: python3 -B index-bounds/reproduce.py --jobs 2
+      - name: Run the remaining v0.2.0 packages and independent plan audit
+        if: ${{ inputs.full }}
+        run: |
+          for folder in exit-states exit-capacities double-saturation one-odd-edge repeated-contacts fixed-contacts after-exit beyond-endpoints interior-exceptions
+          do
+            (cd "$folder" && python3 -B verify.py)
+          done
+          python3 -B unified-selection/ReviewEdge.py

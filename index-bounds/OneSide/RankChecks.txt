@@ -1,0 +1,11 @@
+Single side {'ordinary': 386, 'exchange': 20, 'outside': 384} rank-deficient layouts skipped 118
+Changes on connected samples {0: 446, 1: 512, 'inconclusive': 2, 2: 64} disconnected graphs omitted 0
+Both sides with crossings {'outside': 204, 'inconclusive': 8, 'ordinary': 134} rank-deficient layouts skipped 127
+Changes on connected samples {1: 360, 2: 68, 0: 172} disconnected graphs omitted 0
+Changes with leaves or isolated vertices {1: 160, 0: 80}
+All constructed edge assignments passed the independent sum test.
+Bipartite index 2 uncut edges of the displayed cut 3
+Choices on each matched pair 20 tuples after terminal comparisons 8000
+Unrestricted 1312 original 0 reversed 0 component-wise 96
+Component masks {1: 8, 2: 8, 4: 8, 5: 16, 7: 8, 8: 8, 10: 16, 11: 8, 13: 8, 14: 8}
+Verified all 39 edges of Witness26.txt

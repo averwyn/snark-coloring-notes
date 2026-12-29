@@ -1,0 +1,23 @@
+# Three local pairs in the incidence graph
+
+Use the definitions and local rules of Bipartite.md, including the incidence lemma without its cyclic cut hypothesis. Assume \(H=G-r\) is bipartite, connected and bridgeless, with \(x,y\) in opposite parts \(A,B\). Assume all vertices at distance one or two from \(r\) are cubic in \(G\). Write \(p,q\in B\) for the two neighbors of \(x\) in \(H\), and \(v,w\in A\) for those of \(y\).
+
+Start with variables \(A\setminus\{x\}\) and triples at all cubic vertices of \(B\setminus\{p,q,y\}\). A connected incidence subgraph consisting of a subset of variables and a subset of triples with all three neighbors in that variable set is tight if it has one more variable than triple. It has three unused variable positions, which may include free inputs. Consider the three pairs of variable contacts at \(p,q,y\), respectively.
+
+**Lemma.** No tight subgraph contains both contacts at \(y\). If a tight subgraph contains both contacts at \(p\) or both at \(q\), then \(r\) can be saturated.
+
+**Proof.** If a tight subgraph \(C\) contains \(v,w\), then \(C\cup\{y\}\) has at most one edge to its complement in \(H\). That complement contains \(x\), a contradiction to connectedness and absence of bridges.
+
+By symmetry suppose both variable contacts at \(p\) belong to one tight subgraph. Choose an inclusion-maximal such \(C\). Besides the two edges at \(p\), its remaining variable contact must be an edge \(zh\) with \(z\) a variable in \(C\) and \(h\in B\) outside \(C\cup\{p\}\). Otherwise \(C\cup\{p\}\) has only the edge \(px\) to its complement in \(H\). Thus all vertices in \(C\) are unmarked.
+
+Reverse the roles in \(C\). Make \(p\) and the triple vertices of \(C\) saturated, with all former variables of \(C\) mixed. At each of these mixed vertices except \(z\) impose a nonconstant triple on its saturated neighbors. The incidence lemma with no additional rows satisfies this system. Complementing this whole system exchanges the bit at \(p\) and preserves the parity on the two contacts of \(z\) other than \(zh\).
+
+Outside \(C\), retain the variables of \(A\setminus\{x\}\) not in \(C\) and impose nonconstant triples at all exterior cubic vertices of \(B\) except \(p,q,y,h\). Every such triple has all its neighbors among these exterior variables. Make the remaining exterior marks isolated mixed unless they occur at \(h\). Make \(r\) saturated with a bit \(t\), and make \(x,q,y,h,z\) mixed, allowing \(h\) to coincide with \(q\) or \(y\).
+
+First suppose \(h\) is neither \(q\) nor \(y\). We need a mixed edge \(zh\). If \(h\) is marked there is no extra constraint. If it is cubic, prescribe the sum modulo two on its two exterior variables to give odd parity on the four off-edge contacts of \(zh\). If the sufficient one-row criterion of the incidence lemma fails, an exterior tight subgraph \(D\) contains both these variables. Then \(C\) and \(D\) together with the original ordinary triple at \(h\) give a strictly larger connected tight subgraph containing both contacts at \(p\). This contradicts maximality. The exterior assignment therefore exists in either case. Choose \(t\) to keep \(y\) isolated mixed. The second mixed edge \(xq\) now has three fixed off-edge bits and the bit at \(p\). Complement the reversed system when necessary to achieve odd parity. This preserves feasibility of \(zh\).
+
+If \(h=y\), solve the exterior triples without extra rows. Give the mixed edge \(zy\) odd off-edge parity by choosing \(t\). Complement the reversed system if necessary to finish \(xq\) just as above.
+
+Finally suppose \(h=q\). Require \(v+w=1\) over \(\mathbb F_2\) on the exterior variables. A failure of the one-row criterion would give an exterior tight subgraph containing \(v,w\), excluded by the first paragraph. Consequently \(y\) is isolated mixed for either \(t\). The mixed path \(x,q,z\) has center \(q\), with its third contact at a fixed exterior variable. Three of the four off-path contacts at \(x,z\) are in the reversed system, namely \(p\) and the two remaining neighbors of \(z\). Complementing the reversed system flips their majority. Choose this majority opposite the fixed contact at \(q\), and choose \(t\) to make the four off-path contacts have odd weight. Their majority is still that of the three. The three-vertex rule gives the desired mixed path. This finishes the proof.
+
+The argument also works with the two terminals interchanged. In particular subsequent analyses in this regime may assume that none of the three local pairs in either orientation lies in one tight subgraph. Restoring the original bipartition choice across every other edge was not needed.

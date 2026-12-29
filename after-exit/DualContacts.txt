@@ -1,0 +1,13 @@
+Legal contact records checked with words: 312
+Phases, layouts, options, retained: 4 11 1375 3
+Phases, layouts, options, retained: 5 17 425 6
+b c iz+ jkN y  |  bciz
+b c iz+ jkn y  |  bciz
+b cj+ i kz+ y  |  bcijy
+b cj+ ik+ y z  |  cjyz
+b ck+ iz+ j y  |  bijz
+bj+ ck+ i y z  |  -
+bj+ ck+ iz+ y  |  -
+bj+ cyN i kz+  |  bijkz
+bj+ cyn i kz+  |  bijkz
+Isolated i-position test passed.

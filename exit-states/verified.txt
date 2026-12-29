@@ -1,0 +1,131 @@
+== local/Normal.py
+Complement-symmetric terminal sets: 2048 passing offers {3995577: 128, 4122429: 128, 4126653: 256, 4194303: 1023}
+Direct edge labels checked: 7
+zero regenerated 4753 clauses
+isolated regenerated 3928 clauses
+saturated regenerated 3929 clauses
+== local/Sixty.py
+G60 checked, 60 vertices, 89 edges, ports 0 and 59, bridgeless and triangle-free.
+MSP@@?QCOS@C@Q@D? maximal state tuples retained 12
+G?iRIo maximal state tuples retained 72
+OqG___GA?H?a?g?a?IOAI maximal state tuples retained 32
+Inner states at 59 for offer P at 0 [1, 2, 3, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+Exterior offer at 59 4122429 [0, 2, 3, 4, 5, 8, 9, 10, 13, 14, 15, 17, 18, 19, 20, 21]
+trial 0 intersection [1, 2, 3, 4, 6, 7, 8, 9, 10]
+trial 3 intersection [9, 10]
+trial 7 intersection []
+Exact exterior rows from 0 to 59 (4194303, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4122429, 4194303, 4122429, 4122429, 4122429, 4122429, 4194303, 4122429, 4122429, 4122429, 4122429, 4122429, 4194303)
+Reverse offer 4194303
+P,P feasible True
+reduced 23 False
+Closing edge 0-59 gives a snark with path orders [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 3, 4, 4, 4, 4]
+== local/Frontier.py
+Adapters: 16 vertices 3733425 -> 2147841, 22 vertices 4113981 -> 3720753.
+Verified both adapter graphs and the 16-vertex non-Tait piece with 484 pairs.
+Checked 28 distinct symmetric direct images. Three tests pass exactly for [3995577, 4122429, 4126653, 4194303]
+Order-74 exterior relation: 404 pairs, contains the direct edge in both orientations.
+== recursion/Example.py
+Marked child sizes 338 426 six-cycle output size 400
+Covering rows at tag 33 in the old and new tables [] [310]
+Closing singleton yields a simple bridgeless triangle-free block of order 83
+== recursion/Sharp.py
+C exterior sizes for 1,2,3 copies 428 284 428
+P D tuples 64 left exterior 464 joint exterior 480 offer 4126653
+N D tuples 72 left exterior 468 joint exterior 480 offer 4126653
+saturated D tuples 36 left exterior 380 joint exterior 480 offer 4126653
+except 1 and 16 D tuples 76 left exterior 468 joint exterior 480 offer 4126653
+majority 0 D tuples 26 left exterior 470 joint exterior 484 offer 4194303
+majority 1 D tuples 26 left exterior 470 joint exterior 484 offer 4194303
+== rank/DensityCheck.py
+Order 62 girth 7 suppressed girth 7
+Stable cuts of size <=6 excluded, search calls 48623
+All mixed output rows and local cases passed.
+80 complete word assignments for 2 exits, 2 input masks and 20 mixed states each.
+== triples/Eleven.py
+11-vertex guard: eight saturated patterns, mixed components of order at most two, non-Tait.
+== triples/Reverse.py
+Order 15, 50 maximal tuples, 8582 exterior triples, no all-saturated exterior.
+Confirmed all 2400 one-saturated and 240 two-saturated exterior triples.
+Word checks (opposite parities, cubic, input, shared, isolated, free): 40 24 16 8 8 4
+All Python checks passed.
+== local/rup.cpp
+zero UNSAT checked: 482 variables, 4753 clauses, 5867 RUP additions through empty clause
+isolated UNSAT checked: 391 variables, 3928 clauses, 269 RUP additions through empty clause
+saturated UNSAT checked: 391 variables, 3929 clauses, 7051 RUP additions through empty clause
+== triples/GuardTriples.cpp
+order 5, tested 1, eligible 1, three classes 0, four classes 1
+order 7, tested 7, eligible 4, three classes 0, four classes 4
+order 9, tested 59, eligible 30, three classes 9, four classes 21
+order 11, tested 576, eligible 293, three classes 20, four classes 273
+order 13, tested 6602, eligible 3494, three classes 13, four classes 3481
+order 15, tested 87873, eligible 48797, three classes 30, four classes 48767
+Distinct profiles including singleton 179
+Common output 3733425, common input 3729201
+Free-position offers with multiplicity, all / Y / one / neither: 52597 20 2 1
+Cubic pairs by test (full, NAE, pair parity, two singletons):
+case 0 profiles 31912, with multiplicities 2768862869
+case 1 profiles 3, with multiplicities 3
+case 2 profiles 125, with multiplicities 1527
+case 3 profiles 1, with multiplicities 1
+Cubic with degree-two input, full 105235, pair parity 5
+All signature checks passed.
+== triples/GuardRepair.cpp
+order 5, eligible 1
+order 7, eligible 4
+order 9, eligible 30
+order 11, eligible 293
+order 13, eligible 3494
+order 15, eligible 48797
+Nonfull ordered leaves 72, positive total weights 4 x 12 8 x 20 10 x 3 12 x 37
+Distinct normalized slots 13
+Ordered cubic tests 2197, positive and repaired 1188
+Positive and repaired at input 3995577: 69
+Positive and repaired at input 4122429: 69
+Positive and repaired at input 3733425: 69
+Exit trial 3, tip repair pairs 47
+Exit trial 8, tip repair pairs 96
+All checks passed.
+== triples/GuardTips.cpp
+order 5, eligible 1
+order 7, eligible 4
+order 9, eligible 30
+order 11, eligible 293
+order 13, eligible 3494
+order 15, eligible 48797
+Strong slot pair checks 91, weak frame permutations with reverse witnesses 18
+Primary tables 5, shared side tables 8, independent masks 6, extra masks 3
+Shared cases 80, independent cases 450, including 240 simultaneous flips
+All checks passed.
+== recursion/Marked.cpp
+Class 13 count 91
+Class 21 count 1
+Class 22 count 13
+Class 23 count 99
+Class 31 count 2
+Class 32 count 18
+Class 33 count 122
+All 311 previous rows covered. Neither orientation of the 376-pair family contains any of the 89 earlier ordinary rows.
+Checked algebra, 240550 coverage tests and 221 exit tests
+6 ports, order 6, 60 leaves, 60 eligible, 8 representatives, cumulative coverage 1192068, exits 221
+6 ports, order 8, 1230 leaves, 1230 eligible, 105 representatives, cumulative coverage 13710429, exits 221
+4 ports, order 4, 3 leaves, 3 eligible, 3 representatives, cumulative coverage 13711461, exits 221
+4 ports, order 6, 12 leaves, 12 eligible, 12 representatives, cumulative coverage 13715604, exits 221
+4 ports, order 8, 93 leaves, 93 eligible, 93 representatives, cumulative coverage 13747734, exits 221
+4 ports, order 10, 898 leaves, 897 eligible, 897 representatives, cumulative coverage 14057697, exits 221
+4 ports, order 12, 10231 leaves, 10182 eligible, 10182 representatives, cumulative coverage 17576814, exits 221
+3 ports, order 5, 1 leaves, 1 eligible, 1 representatives, cumulative coverage 17576817, exits 476
+3 ports, order 7, 7 leaves, 7 eligible, 7 representatives, cumulative coverage 17576838, exits 2258
+3 ports, order 9, 59 leaves, 59 eligible, 59 representatives, cumulative coverage 17577015, exits 17276
+3 ports, order 11, 576 leaves, 573 eligible, 573 representatives, cumulative coverage 17578734, exits 163151
+3 ports, order 13, 6602 leaves, 6572 eligible, 6572 representatives, cumulative coverage 17598450, exits 1836674
+3 ports, order 15, 87873 leaves, 87566 eligible, 87566 representatives, cumulative coverage 17861148, exits 24138863
+2 ports, order 4, 0 leaves, 0 eligible, 0 representatives, cumulative coverage 17861148, exits 24138863
+2 ports, order 6, 1 leaves, 1 eligible, 1 representatives, cumulative coverage 17861149, exits 24138863
+2 ports, order 8, 5 leaves, 5 eligible, 5 representatives, cumulative coverage 17861154, exits 24138863
+2 ports, order 10, 38 leaves, 38 eligible, 38 representatives, cumulative coverage 17861192, exits 24138863
+2 ports, order 12, 383 leaves, 382 eligible, 382 representatives, cumulative coverage 17861574, exits 24138863
+2 ports, order 14, 4700 leaves, 4685 eligible, 4685 representatives, cumulative coverage 17866259, exits 24138863
+2 ports, order 16, 65802 leaves, 65637 eligible, 65637 representatives, cumulative coverage 17931896, exits 24138863
+2 ports, order 18, 1034896 leaves, 1032945 eligible, 1032945 representatives, cumulative coverage 18964841, exits 24138863
+All checks passed.
+All requested checks passed.

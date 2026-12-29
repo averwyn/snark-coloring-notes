@@ -1,0 +1,4 @@
+32 two-root tests. Eight possible outside multiplicity vectors.
+24 ordered ratio and position tests. All 18 supplementary reversals passed.
+32 simultaneous-switch sign patterns passed.
+80 parallel-path checks passed, including the last four-vertex rule.

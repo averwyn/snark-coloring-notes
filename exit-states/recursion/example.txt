@@ -1,0 +1,3 @@
+Marked child sizes 338 426 six-cycle output size 400
+Covering rows at tag 33 in the old and new tables [] [310]
+Closing singleton yields a simple bridgeless triangle-free block of order 83

@@ -1,0 +1,8 @@
+Order 7 internal [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19] exterior 3991353
+Order 11 internal [1, 2, 3, 4, 16, 17, 18, 19] exterior 2156289
+Order 13, inputs 3995577 3995577 exterior 4126653
+Order 13, inputs 3995577 4122429 exterior 4194303
+Order 13, inputs 4122429 3995577 exterior 4194303
+Order 13, inputs 4122429 4122429 exterior 4194303
+Order 47+28j, internal [1, 2, 3, 4, 16, 17, 18, 19] exterior 2156289
+All direct examples passed.

@@ -1,0 +1,8 @@
+Ordinary paths: 41 oriented input cases, 186 corrected words, 1564 ordered transitions.
+Arms: 20 oriented obstructions, 3154 partitions including repetitions, 442 locked.
+Locked counts by lengths: [((2, 1), 24), ((2, 2), 186), ((3, 1), 232)]
+Largest number of groups in a locked partition: [((2, 1), 2), ((2, 2), 3), ((3, 1), 3)]
+Maximum dimensions of bad switch subspaces: [3, 5, 3]
+Order 60 saturated, flexible, mandatory rank, b, deficits, lower bound: 24 3 14 0 1 1 0
+Order 74 saturated, flexible, mandatory rank, b, deficits, lower bound: 29 6 16 1 4 4 1
+All checks passed.

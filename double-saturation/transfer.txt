@@ -1,0 +1,6 @@
+Closing equivalence for 484 pairs passed.
+Possible profiles bounded by 21952
+The two singleton rules passed, including two consecutive singletons.
+Sufficient exterior relations by tag {13: 91, 31: 2, 32: 18, 33: 122}
+Both elementary two-witness certificates passed.
+Long-path stabilization passed.

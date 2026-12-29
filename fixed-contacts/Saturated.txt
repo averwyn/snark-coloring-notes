@@ -1,0 +1,9 @@
+All 74-word checks passed for the switch, the two local
+equality constructions, and both ways to join the pieces.
+3 variables, 12 ordered choices of distinct contacts and sign
+4 variables, 48 ordered choices of distinct contacts and sign
+5 variables, 1200 ordered choices of distinct contacts and sign
+6 variables, 35280 ordered choices of distinct contacts and sign
+Heawood closure with one row deleted, 12 choices passed.
+Small incidence checks allow only ordinary assignments or one direct switch.
+The Wire theorem and general structural reductions are analytic inputs.

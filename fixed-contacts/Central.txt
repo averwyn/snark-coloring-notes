@@ -1,0 +1,5 @@
+28 regional and last-attachment identities
+24 distinct endpoint checks, including marks
+32 four-vertex table entries
+48 choices of the unused branch
+48 marked path checks

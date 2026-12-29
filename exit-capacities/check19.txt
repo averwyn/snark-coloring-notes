@@ -1,0 +1,2 @@
+1 RqKOOGC?_C?G?O?H?CO?g?CO?IO?PO 62 maximal triples, unsaturable, both isolated types
+Order-19 checks passed.

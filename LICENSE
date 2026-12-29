@@ -6,7 +6,7 @@ The original Python and C++ verification source files (.py, .cpp and
 .hpp), including check_files.py, are licensed under the MIT License.
 See LICENSE-MIT in this directory for the full terms and copyright
 notice. This grant also covers identical copies of these source files
-in the v0.1.0 release archives. Include LICENSE-MIT when redistributing
+in the v0.1.0 and v0.2.0 release archives. Include LICENSE-MIT when redistributing
 copies or substantial portions of the software.
 
 Manuscripts, documentation and data

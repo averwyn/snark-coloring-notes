@@ -1,0 +1,12 @@
+Order 5, ordered leaves 1, eligible 1, retained so far 1
+Order 7, ordered leaves 7, eligible 7, retained so far 8
+Order 9, ordered leaves 59, eligible 59, retained so far 67
+Order 11, ordered leaves 576, eligible 573, retained so far 518
+Order 13, ordered leaves 6602, eligible 6572, retained so far 2584
+Order 15, ordered leaves 87873, eligible 87566, retained so far 5998
+Base ternary relations including singleton 5999
+Trial 0, retained 2493, checks 14955506, exceptions 6, second stage 0
+Trial 3, retained 2591, checks 15543408, exceptions 2, second stage 2
+Trial 8, retained 2033, checks 12195966, exceptions 0, second stage 0
+Trial 2 or 7, retained 1187, checks 7120812, exceptions 4, second stage 2
+All descent checks passed.

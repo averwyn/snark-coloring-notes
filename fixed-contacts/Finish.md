@@ -1,0 +1,36 @@
+# Completing the case of one repeated pair
+
+We return to exactly one repeated pair in \(F\). Write \(T\) for that part, \(s\) for its remaining vertex and \(I\) for the other two positions of \(F\). When \(sh\) goes to an ordinary unmarked triple the region satisfies (E) by the preceding constructions. If \(s\) carries a mark or \(h\) is marked, the region accepts every product on \(I\). We first treat these cases, postponing \(h=p,q,y\) to the next section.
+
+An internal assignment of any maximal part keeping its three boundary vertices saturated can replace the ordinary assignment used in forming phases. All its exterior interactions still come through the same three spins, up to complementation. In particular when the third position of a part with a forced negative pair repeats one of those vertices, the balanced-piece theorem gives an assignment of positive product. All earlier positive-product arguments apply with this assignment. We shall say a part admits a positive product also in this situation.
+
+## Reversing a part outside the two-position constraint
+
+We record a general observation for the terminal branch. Suppose \(C\) carries two positions \(a,a'\) of \(W\) with forced opposite spins, and that its third position \(z\) is distinct from both vertices. Let \(b,c\) be the remaining \(W\) positions, possibly in the same part. Work for the moment with a single required product on an exterior pair \(L\) in distinct phases, and assume the phase \(C\) is not in that pair. In applications all other ordinary assignments extending this product are accepted on the defect side.
+
+Write \(K_L\) for the largest subgraph of difference two containing \(L\). It exists by the union argument, starting with the two singleton phases of \(L\). If \(C\) lies outside \(K_L\), we can reverse \(C\) while imposing the pair equation as follows.
+
+Suppose \(z\) goes to an ordinary triple \(g\). Delete \(C,g\), retaining the other two phases at \(g\). These are distinct. Any desired product at those two positions can be prescribed together with the equation on \(L\). Indeed failure of the two-row test would put them in a subgraph of difference two with \(L\), including the case of identical supports. Adding \(C,g\) at unchanged difference contradicts \(C\) being outside \(K_L\). For a mark at \(g\) no such prescription is necessary. If \(z\) goes to \(y\), the product at \(y\) away from \(z\) determines \(t\), the common exposed spin. A mark at \(z\) is itself free. In the absence of a row on \(L\) the single-row test suffices.
+
+In the reversal of \(C\), keep the off-pair at \(z\). At an exterior neighbor \(g\) as above, use the opposite product for the mixed edge \(zg\). When \(z\) carries a mark it stays isolated mixed. Complementing \(C\) preserves the product.
+
+* If both contacts face \(p\), reverse with equal inputs from \(p\) saturated at \(P\). Choose \(t\) at \(y\), then choose \(P=-tbc\) by complementation, giving the edge \(xq\).
+* Otherwise order the contacts so \(a,b\) face \(p\) and \(a',c\) face \(q\). In reverse choose constant off-pairs of the same spin \(E\) at \(a,a'\), possible by the reverse mean \(1/3\). For \(b=-c\) take \(E=t\) and successive spins \(-t,-b,b,-t\) on \(a,p,x,q,a'\). For \(b=c\), first restore the ordinary assignment of \(C\) and take \(t=-b\) on the path \(p,x,q\). The phase of \(C\) completes the omitted triple, including \(y\) if \(z\) leads there. This works unless both other inputs at \(y\), independent of \(C\), are \(-b\). In that event retain the reversal with \(E=-b,\ t=b\). The five-vertex path uses successive spins \(b,-b,-b,b\).
+
+The reversal is used only when the third position is a mark or leads to one of the vertices \(g,y\) just considered. In particular it does not put an unsaturated input on a pair required to be saturated.
+
+## Applying the reversal
+
+Suppose a forced negative \(C\) as above has its third position off the defect. First take \(L=I\) in the **original** phase system including \(T\), with a fixed ordinary product in \(T\). If \(C\) lies outside \(K_I\), the preceding observation applies. The selected pair row makes \(uv\) a mixed edge. If \(g=h\), the third spin of \(T\) is included in the off-pair at \(g\) and \(T\) remains in its original orientation.
+
+Otherwise \(K_I\) cannot include \(T\). Its six slots would then hold \(F\) and two \(W\) positions, giving the region argument of exclusion 3 directly with \(u,v\). In particular it does not contain \(h\) as an ordinary triple. Since \(C\) is outside the pair \(I\) but belongs to \(K_I\), it must be incident with an ordinary triple there. Otherwise deleting the isolated phase would leave difference one containing \(I\). This triple must be at the last slot of \(C\), say \(zg\), with \(g\ne h\). Thus \(K_I\) lies in the exterior.
+
+When the region accepts every product, simply omit the pair row and apply the observation at \(g\). Otherwise use \(L=D\) in the exterior. If \(C\) belonged to \(K_D\), the same argument would force \(g\) into both subgraphs since \(C\) has no position at \(h\). Their intersection would contain three distinct phases, so their union would have difference two with \(I,D\) and the two positions of \(W\) in \(C\), excluded. Therefore the reversal works with the row on \(D\). This time neither the omitted nor the reversed vertex touches the region, so (E) applies with saturated contacts.
+
+## Exhausting the lists
+
+For four distinct parts at \(W\) we already proved the result under (E). When the region is unrestricted the two rows on \(W,Y\) suffice, since a subgraph of difference two capturing \(W,Y\) is impossible. The same simplification applies to the previous positive-pair proofs. Use the two equations at a successful choice of \(j\), without adding any further row.
+
+For two pairs at \(W\), if both admit a positive product the corollary applies. Otherwise we have a forced negative \(C\) with third position distinct. If some other part is positive and \(C\) is attached directly to the defect, take the positive part \(C'\) and impose equality of its common spin with a \(Y\) contact outside it. There is at least one such contact. This gives odd \(W\) with its majority equal to the chosen input at \(y\). Failure for both extensions under (E) would place \(C'\), this contact, and \(I,D\) in a single subgraph of difference two, requiring seven slots. Indeed both pairs must be in the unique maximal tight subgraph containing the added equality. With no pair row the equality alone suffices. If neither part admits a positive product, at least one of them is outside the original \(K_I\). Otherwise adjoining \(T\) if absent gives difference at most three capturing \(W,F\), impossible on adding \(p,q,x,u,v\) with \(y\) outside. Thus the reversal applies.
+
+For one pair at \(W\) it remains only to treat the forced negative \(C\) with its third vertex \(z\) distinct from \(a,a'\) and adjacent to a defect endpoint. If \(h\) is an ordinary unmarked triple, the negative-product lemma gives a subgraph \(J\) of difference two containing \(b,c,Y\). Its second possibility is excluded, since \(I\) contains a position of \(C\) and thus the putative difference-three subgraph would contain all ten positions. The following direct construction completes this case.

@@ -1,0 +1,13 @@
+# Prescribing the terminal XOR in the one-edge theorem
+
+The mixed-terminal conclusion in OneEdge.md allows either prescribed XOR of the exposed bits. The statement is on \(H\). For XOR one, the reinstated exit below is an auxiliary signed device and the resulting assignment on \(H\) is the conclusion.
+
+To impose XOR \(\eta\in\{0,1\}\) replace the ordinary edge \(rx\) by a virtual signed edge, with the spin seen at \(x\) equal to \((-1)^\eta\) times the spin seen at \(r\). Leave \(ry\) ordinary. We require \(r\) either saturated with both terminals mixed, or isolated mixed with both terminals saturated. In the first case deleting \(r\) gives the requested relative spins. In the second case the spins on the deleted edges may be arbitrary.
+
+Here are the changes to OneEdge.md.
+
+* The incidence lemma works for signed contacts because selecting an unequal pair changes only a right side, preserving the row space. The two bits seen by a mixed vertex need not be the same signed coordinates as those at the neighboring saturated vertices. Whenever a local parity is prescribed, use the contact signs seen by the mixed vertex. At an artificial leaf the prescribed value may be adjusted directly.
+* No mixed edge in the proof is incident to \(r\), so every edge between mixed vertices still has the original compatibility rule. The preliminary cases with marks, and the change of mixed edge in the same-end pairing, use only the incidence lemma and local choices at saturated neighbors. Complementation preserves the signs and the parities of the two contacts complemented together.
+* In a crossed three-contact piece, measure the two boundary spins at the ends \(a,b\) outside the piece, including any sign on a boundary edge. If the signed edge is internal to a piece, in the counting expansion a selected internal edge contributes its sign to the term in both orientations. Its contribution cancels from the ratio. Changing a boundary coordinate multiplies the corresponding two-contact observable by the same sign in both orientations. The reverse mean product thus remains \(-\epsilon/3\) in these coordinates. The conditional product table compares the fixed spin at \(a\) with the signed boundary bit at \(b\). In the final reversed construction \(b\) is chosen with neither of its two contacts at \(r\), so these last two edges are ordinary. An occupied contact at \(a\) may involve \(r\), and its bit is fitted using the chosen sign. The third contacts are fitted independently as in the unsigned argument.
+
+The proof of Near.md specifies the XOR directly on the exposed bits, without such an auxiliary signed edge.

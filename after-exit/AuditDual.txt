@@ -1,0 +1,9 @@
+2 84 2100 26
+3 72 9000 20
+('b c iy+ jk- z', ('bciy',)) 4
+('b cj+ i ky+ z', ('bcijz',)) 8
+('b cj+ ik+ y z', ('cjyz',)) 4
+('b cj+ iy+ k z', ('biky',)) 8
+('bj+ ck+ i y z', ()) 2
+('bj+ ck+ iy+ z', ()) 4
+('bj+ cy- i kz+', ('bijkz',)) 16

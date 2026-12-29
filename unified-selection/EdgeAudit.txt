@@ -1,0 +1,2 @@
+edge.trace distinct normalized roots 2 expected 2 {'W': 816, 'leaf': 248, 'split1': 424, 'singleton': 340, 'X': 7, 'split2': 20, 'free': 6, 'P': 6}
+main.trace distinct normalized roots 1921 expected 1921 {'W': 116766, 'leaf': 46343, 'split1': 104306, 'virtual': 65816, 'split2': 11862, 'free': 371, 'P': 371, 'adj': 6}

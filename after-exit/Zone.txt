@@ -1,0 +1,1 @@
+Four-vertex paths 8 + 8, marked trials 28, px 8, may 6. OK

@@ -1,0 +1,9 @@
+C distance 5. Order, ports, simplicity, no triangles, no bridges and distances checked for j=0..4.
+C maximal tuples 12 F maximal tuples 72
+C internal bit strings [8, 32] mixed masks [2, 8] minimum distances (vertices, edges) [7, 5]
+Fixed relations (chain, a, b, f) 16 172 60 22
+Phase 0 j=0 relation sizes 400 60 40 410 bit-zero exit [1, 2, 6, 7, 8, 9, 10]
+Phase 0 j>=1 relation sizes 400 60 40 410 bit-zero exit [1, 2, 6, 7, 8, 9, 10]
+Phase 1 j=0 relation sizes 48 12 84 402 bit-zero exit [1, 2, 3, 4]
+Phase 1 j>=1 relation sizes 64 12 84 402 bit-zero exit [1, 2, 3, 4]
+The two phases together offer exactly N. All checks passed.

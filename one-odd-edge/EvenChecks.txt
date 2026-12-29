@@ -1,0 +1,7 @@
+singleton P 20 9
+singleton N 20 10
+square PP 20 14
+square PN 22 20
+square NP 22 20
+square NN 22 16
+All exception profiles passed.

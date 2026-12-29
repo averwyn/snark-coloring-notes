@@ -1,0 +1,8 @@
+marked_edge 16
+heawood 42
+lift 14
+equation 64
+parallel 48
+crossed_at_m 48
+crossed_at_v 436
+Total local cases and identities 668

@@ -1,0 +1,2 @@
+Isolated exits and 32 two-vertex path tests passed.
+Three-vertex paths passed for all 16 binary lists and 64 marked instances.

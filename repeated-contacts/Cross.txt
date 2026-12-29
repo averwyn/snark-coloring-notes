@@ -1,0 +1,5 @@
+Abstract rectangle supports: 445
+Unordered pairs: 99235 {'path': 99229, 'removal': 1, 'second decomposition': 5}
+Signed path and switch checks: 24
+Explicit crossed regions: 55 orders 12 to 116
+Verified mixed boundary assignments: 220

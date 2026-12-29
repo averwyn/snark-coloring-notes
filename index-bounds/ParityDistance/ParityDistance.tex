@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Distance from maximum cuts in triangle-free snarks},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Distance from maximum cuts in triangle-free snarks}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\irr}{\chi'_{\mathrm{irr}}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Distance from maximum cuts\\[4pt]
+in triangle-free snarks\par}
+\smallskip
+{\small Research note \quad$\cdot$\quad Explicit constructions and verification software}
+\end{center}
+
+\begin{abstract}
+A locally irregular two-edge-coloring of a cubic graph induces a cut
+by the parity of the degree in one color. We construct, for every
+even $k\ge2$, a triangle-free snark of order $8k+14$ and bipartite
+index $k+3$. For every maximum cut, the minimum Hamming distance
+from its side assignments to the parity vectors of valid
+two-colorings is exactly $k$. The lower bound allows changes at
+arbitrary vertices. The matching upper bound changes only endpoints
+of uncut edges. The ratio of this distance to the bipartite index
+tends to one.
+\end{abstract}
+
+\section{Statement}
+Let $G$ be a finite simple cubic graph. A weighting
+$w:E(G)\to\bits$ gives the integer sum $s_w(v)$ at $v$.
+It is \emph{valid} if adjacent sums differ. The two color degrees
+are $s_w(v)$ and $3-s_w(v)$, so validity is precisely local
+irregularity in both colors. Write $\pi_w(v)=s_w(v)\bmod 2$.
+A cut is specified by a bit $p(v)$ at each vertex. An edge is
+uncut if its two bits agree. The minimum number of uncut edges
+equals the bipartite index $b(G)$, the fewest edges whose deletion
+leaves a bipartite graph. Indeed one can delete the uncut edges
+or use a bipartition after deletion. For a prescribed cut let
+\[
+    d(G,p)=\min_{w\ {\rm valid}}
+       |\{v\in V(G):\pi_w(v)\ne p(v)\}|,
+\]
+with value infinity if the set is empty. Complementing all edge
+bits complements $\pi_w$ and preserves validity, so either side
+assignment for the cut gives the same distance.
+
+\begin{thm}\label{main}
+For every even $k\ge2$ there is a connected, simple, bridgeless,
+triangle-free cubic graph $G_k$ without a proper three-edge-coloring
+such that
+\[
+ |V(G_k)|=8k+14,\qquad b(G_k)=k+3,\qquad
+ d(G_k,p)=k\quad\text{for every maximum cut }p .
+\]
+The minimum is attained by changing parity at one end of each
+of $k$ specified uncut edges.
+\end{thm}
+
+We use the term snark in the sense of this theorem. The examples
+have a two-edge cut and contain four-cycles. Botler and Lomenha
+ask whether every triangle-free snark has a locally irregular
+two-edge-coloring~\cite[Conjecture~2]{BL}. Our examples have such
+colorings. They show that starting with any maximum cut and allowing
+a bounded number of vertex parity changes cannot suffice in general.
+The obstruction concerns the number of changed vertices, without
+restricting the way the coloring is found.
+
+\clearpage
+\section{The construction and its maximum cuts}
+
+\hd{The cyclic part $R_k$.}
+Take disjoint blocks $B_i$ indexed modulo $k$. In each block use
+vertices $x_0,x_1,x_2$ of side zero and $y_0,y_1,y_2$ of side one.
+The edges are all of $K_{3,3}$ except $x_1y_2,x_2y_1$.
+Add $k$ disjoint edges $e_i=u_iv_i$, giving both ends side
+$i\bmod2$. Attach them to $B_i$ and $B_{i+1}$ by the following rule,
+once in each of those blocks.
+\[
+\begin{array}{c|cc|c}
+ &u_i\text{ meets}&v_i\text{ meets}&\text{internal path}\\\hline
+ i\text{ even}&y_1&y_2&y_1,x_0,y_2\\
+ i\text{ odd}&x_1&x_2&x_1,y_0,x_2
+\end{array}
+\]
+The alternation is consistent since $k$ is even, including $k=2$.
+The graph is connected, cubic and triangle-free. Each block is
+bridgeless, being two squares sharing an edge. Each added edge
+and attachment belongs to a five-cycle using one of the indicated
+paths. Thus $R_k$ is bridgeless. Let $a=x_0y_0$ in $B_0$.
+
+There are $2k$ indicated five-cycles in $R_k-a$. Only the $e_i$
+occur in two of them. Each other edge occurs in at most one, since
+the two paths in a block are disjoint. Every cut leaves at least
+one uncut edge on each odd cycle. Hence at least $k$ edges are
+uncut, and equality forces exactly all the $e_i$. The displayed
+sides attain equality. The graph $R_k-a$ is connected, so specifying
+which edges are uncut determines these sides up to complementation.
+
+\hd{The Petersen part $Q$.}
+We recall the facts needed about the Petersen graph $P$. Use the
+two-element subsets of a five-element set, joining disjoint pairs.
+There are no triangles, and two distinct vertices have at most one
+common neighbor, excluding four-cycles. The four pairs containing
+a fixed element form an independent set. Their complement induces
+a matching of three edges. This displays a cut with three uncut
+edges. For the reverse bound, the graph is edge-transitive by
+permutations of the elements. There is a five-cycle, for example
+$01,23,04,12,34$ in cyclic order. Apply every permutation to this
+cycle with multiplicities. All $15$ edges occur equally often,
+and each cycle needs an uncut edge. Double counting gives
+$b(P)\ge15/5=3$. The same cycles show bridgelessness.
+
+For completeness, $P$ has no proper three-edge-coloring, also
+called a Tait coloring. The displayed five-cycle and its complement
+on the other five vertices form two cycles joined by spokes. With
+indices matched across spokes their cyclic steps are one and two
+respectively, by absence of four-cycles. A perfect matching uses
+one, three or five spokes. Three would leave the same two indices
+adjacent on both cycles. Five leave two odd cycles. With one spoke,
+at index zero by rotation, the other matching edges are forced.
+Its complement contains the five-cycle with successive vertices
+on the first cycle at $0,1$, the second at $1,4$, and the first
+at $4$. Thus no perfect matching leaves only even cycles, as any
+one color of a Tait coloring would.
+
+\clearpage
+Replace a vertex $z$ of $P$ by a copy of $K_{2,3}$, attaching its
+three vertices of degree two to the former neighbors of $z$ in a
+bijection. Call these three vertices ports. This gives $Q$ of
+order $14$. Fix any internal edge $f$ of the copy. The graph
+$Q$ is simple, cubic, triangle-free and bridgeless. Cycles in
+$P$ lift through the connected copy, and all internal edges lie
+on cycles. A Tait coloring of $Q$ would use the three colors
+once each on the attachments, since a perfect matching crosses
+the odd shore an odd number of times. It would give a Tait
+coloring of $P$.
+
+Every cut in $Q-f$ leaves at least three edges uncut. Indeed,
+if the internal edges of the copy are all crossing, its ports
+have one common side since the copy remains connected. Contract
+it to $z$ with this side. Otherwise the internal cost is at
+least one. Replacing the copy by $z$ opposite the majority of
+the three neighbors costs at most one. In either case we get a
+cut in $P$ at no larger cost. Conversely every maximum cut of
+$P$ lifts using the side of $z$ at all ports, with no internal
+cost. This proves $b(Q-f)=b(Q)=3$. In any maximum cut of the
+intact $Q$ all internal edges cross. In fact any deviation from
+a bipartition of the copy leaves at least two uncut internal
+edges by bridgelessness, and the majority choice would improve it.
+
+\hd{Joining the parts.}
+Remove $a,f$ and connect their endpoints in pairs between the
+parts by two new edges. Either pairing works. The resulting
+$G_k$ is connected, simple and cubic of order $8k+14$.
+A cycle meeting both parts uses both new edges and has length
+at least four. The two parts after deletion are connected, so
+the new edges are on a cycle. Old cycles using a deleted edge
+can be rerouted through the other part. Thus $G_k$ is
+triangle-free and bridgeless. In a Tait coloring both new edges
+would have the same color, since each color meets the boundary
+of the even shore $V(Q)$ evenly. Restoring $f$ with that color
+would Tait-color $Q$, a contradiction.
+
+The two lower bounds on uncut edges add to $k+3$. The two
+displayed cuts attain this bound after reversing one side
+assignment if necessary, as the deleted edges are crossing.
+Thus every maximum cut restricts to optimal cuts on the two
+parts after deletion and both joining edges cross. In particular
+the restriction on the cyclic part is the displayed one up to
+reversal. The ends of $a$ have opposite sides, so those of $f$
+do as well. Restoring $f$ gives a maximum cut of $Q$, which
+descends to a maximum cut of $P$ by the preceding argument.
+
+\section{The lower bound for arbitrary valid weightings}
+Fix any maximum cut $p$ and any valid $w$. Call a vertex with
+$\pi_w(v)\ne p(v)$ a deviation. The total number of deviations
+is even. Indeed $\sum_v s_w(v)$ is even, and the number of
+vertices on side one is even as well. Three times this number
+equals the cut size plus twice the number of uncut edges on
+side one. The cut size is $(12k+21)-(k+3)=11k+18$.
+
+\clearpage
+For each $e_i$ consider its two attachments into each of its
+two blocks. Call an incidence of $e_i$ with a block even when
+these two attachment bits have even sum. If $u_i,v_i$ have
+the same sum parity, their different sums differ by two. On
+subtracting their common edge bit, one end must therefore
+have two zero attachments and the other two ones. Neither
+incidence is even. If their parities differ, the sum of the
+four attachment bits is odd, so exactly one incidence is even.
+In this case exactly one of $u_i,v_i$ is a deviation, as they
+have the same prescribed side.
+
+Consider each of the $k-1$ blocks $B_i$ with $i\ne0$. Either
+it contains a deviation or its six vertices have three odd
+sums. In the latter case its four entering bits have odd sum,
+so one of its two incidences is even. Each edge $e_j$ can
+supply at most one such incidence, at the cost of a deviation
+on that edge. The blocks and the matching endpoints are
+disjoint. There are consequently at least $k-1$ deviations
+in total. Evenness gives at least $k$. This argument permits
+deviations at any vertices of the graph.
+
+\section{Attaining the bound for every maximum cut}
+
+\hd{The Petersen part.}
+First construct a valid weighting of $P$ realizing its prescribed
+maximum-cut parities everywhere. Uncut edges form a matching
+by single-vertex switches. If $m_i,n_i$ count uncut edges and
+vertices of side $i$ then $3(n_0-n_1)=2(m_0-m_1)$, so all
+three uncut edges are on a common side $c$. Their six ends
+exhaust this side. The other four vertices form an independent
+set $I$. Each of the six ends sees a different pair in $I$
+by absence of four-cycles. The two ends of an uncut edge see
+disjoint pairs by triangle-freeness.
+
+Choose $r\in I$. Give each uncut edge bit $c$. At each of the
+six ends give both remaining edges bit $1-c$ if its pair
+contains $r$ and bit $c$ otherwise. The two sums on each
+uncut edge are $c$ and $c+2$ in some order. At $r$ the sum is
+$3(1-c)$ and at the other three vertices it is $1+c$. Thus
+all parities and comparisons hold.
+
+Expand $z$ back to its copy. Give the three ports the target
+parity $p(z)$ and the two other vertices the opposite parity.
+Keep all outside bits. The sum of the five target parities
+agrees modulo two with the sum of the three entering bits.
+If there is an uncut attachment, there is only one. At its
+port prescribe the two internal bits equal to the two other
+bits formerly incident with $z$, preserving its sum there.
+Remove that port temporarily. The remaining $K_{2,2}$ is
+connected and still has the total parity congruence. With
+no uncut attachment use the entire copy.
+
+\clearpage
+In either case, set the edges outside a spanning tree to
+zero, then work from its leaves toward the root, setting
+each parent edge to realize the prescribed parity at its
+child. The total congruence gives the last equation. Opposite
+parities handle all internal edges and crossing attachments.
+The uncut comparison was preserved. We have a valid weighting
+of $Q$ with no deviations. Write $t$ for its bit at $f$.
+
+\hd{The cyclic part.}
+Suppose first that the prescribed sides on $R_k$ are the
+displayed ones. Choose alternating bits $b_i$ around the ring
+with $b_0=t$. On an even $e_i$ put bit one, giving both
+attachments of $v_i$ bit one. On an odd $e_i$ put bit zero,
+giving both attachments of $u_i$ bit zero. At each remaining
+end give the attachment entering $B_j$ bit $b_j$. These two
+bits at an end differ. Thus on an even $e_i$ the sums at
+$u_i,v_i$ are $2,3$ respectively, and on an odd one they
+are $0,1$.
+
+In $B_i$ put the indicated bits on all seven edges.
+\[
+\begin{array}{c|ccc}
+ &y_0&y_1&y_2\\\hline
+ x_0& b_i & b_i &0\\
+ x_1& 1 &1 &-\\
+ x_2& b_i &- &0
+\end{array}
+\qquad
+\begin{array}{c|ccc}
+ j&0&1&2\\\hline
+ s_w(x_j)&2b_i&2&2b_i\\
+ s_w(y_j)&1+2b_i&1+2b_i&1
+\end{array}
+\]
+All internal edges compare opposite parities. The end of
+sum three meets $y_2$ of sum one in both its blocks, and
+the end of sum zero meets $x_1$ of sum two. All remaining
+attachments join opposite parities. The only deviations
+are the ends of sums three and zero on the $e_i$, one per
+edge. If the prescribed sides are reversed, start with
+$b_0=1-t$ and complement the entire weighting of $R_k$.
+In either case the bit at $a$ equals $t$.
+
+Replace $a,f$ by the joining edges, both of bit $t$. The
+vertex sums are unchanged. All four joining endpoints have
+their prescribed parities, so the two new comparisons hold.
+This proves Theorem~\ref{main}.\qed
+
+\hd{Verification and scope.}
+The proof is independent of the supplementary computation.
+The script \texttt{VerifyDistance.py} checks the small part
+and constructs the weightings for every oriented maximum cut
+at selected orders. The construction gives a linear lower
+bound on the distance from maximum cuts. It does not decide
+the existence of a valid weighting for arbitrary snarks.
+OpenAI Codex assisted with the proof, software and text.
+This draft awaits external review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \ax{2612.37965}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,3 @@
+8 four-vertex table entries, 32 fallback tuples, 32 first-choice tuples passed.
+All five six-position patterns and four rank-two outside patterns checked.
+2560 adversarial boundary choices for the 2+2+2 split passed.

@@ -1,0 +1,5 @@
+Path and cycle reductions checked. Root trials 4 + 33
+Cubic vertices 2 leaves 1 bridgeless 1 tree nodes 28 searches 241 positive groups 10
+Cubic vertices 4 leaves 3 bridgeless 3 tree nodes 282 searches 4205 positive groups 138
+Cubic vertices 6 leaves 27 bridgeless 22 tree nodes 14178 searches 225307 positive groups 7007
+Cubic vertices 8 leaves 273 bridgeless 220 tree nodes 920600 searches 15878014 positive groups 458166

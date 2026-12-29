@@ -1,0 +1,1 @@
+8 local extensions passed. Four invalid adjacent saturated choices rejected.

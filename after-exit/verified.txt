@@ -1,0 +1,121 @@
+== Root
+Exit maxima 3, singleton offers 5, root triples 27, exterior state 3. OK
+== MarkedAdjacent
+Ordered words 74
+Local edge and path rule checks 496
+Initial assignments and five-cycle checks 234
+Marked path and four-vertex checks 54
+Changes at a forced spin 30
+== RepeatedW
+Initial five positions and companion edge: 40
+Negative-pair reversals and marked edges: 32
+Four-vertex path and nonconstant incoming triples: 8
+Direct contact at the defect: 16
+Alternatives with two exterior edges: 16
+Parallel branches and a prescribed spin at c: 8
+== NegativeY
+Negative pair with its last contact at y: 48
+== PositiveW
+Majority with one positive pair: 32
+Majority changes with one triple contact changing at most: 288
+Simultaneous switches with opposite inputs at u: 8
+Five-vertex path in both layouts: 16
+== PositiveD
+marked_edge 16
+heawood 42
+lift 14
+equation 64
+parallel 48
+crossed_at_m 48
+crossed_at_v 436
+Total local cases and identities 668
+== ThreeShared
+Three shared parts: 624 literal, 36 switch, 10 center cases passed.
+== TwoShared
+Two shared parts: 4 diagrams, 32 signed boundary cases passed.
+== Distinct
+common end path 16
+common y 1
+distinct branches 104
+physical crossings 49
+same cubic g 4
+same marked g 4
+two repeated vertices 16
+verified 194
+== ExtraCapacity
+Full words, charge tests, and terminal capacities: 160
+Two boundary contacts and the two switched branches: 36
+Three and four common parts: 256
+== EvenDirected
+Directed branch cases 70
+Same-side profile checks 32
+== Zone
+Four-vertex paths 8 + 8, marked trials 28, px 8, may 6. OK
+== MarkedP
+{'s saturated': 8, 's mixed': 4, 'a=s, m=y': 4, 'a=s, m ordinary': 8, 'forward path': 32, 'reversed layouts': 8, 'last attachment': 16}
+80 local checks passed
+== FiveContacts
+Reserved pairs and fixed inputs: 224
+Complementary sets with all single flips: 117
+Sets and choices of the exterior contact: 351
+== AdjacentOnePair
+One pair, two reserved phases and four prescribed signs: 720
+Three positions on the maximal subgraph: 20
+Reversed branch and switches at i: 56
+== TripleContacts
+{'partitions': 310, 'models': 3344, 'free phase': 3300, 'case 4': 4, 'case 5': 4, 'case 1': 4, 'case 6': 2, 'case 2': 2, 'case 3': 2, 'case A': 4, 'case 8': 4, 'case 7': 4, 'case 9': 4, 'case 10': 8, 'case B': 2}
+Certificates 12 Ending checks 30
+== DualContacts
+Legal contact records checked with words: 312
+Phases, layouts, options, retained: 4 11 1375 3
+Phases, layouts, options, retained: 5 17 425 6
+b c iz+ jkN y  |  bciz
+b c iz+ jkn y  |  bciz
+b cj+ i kz+ y  |  bcijy
+b cj+ ik+ y z  |  cjyz
+b ck+ iz+ j y  |  bijz
+bj+ ck+ i y z  |  -
+bj+ ck+ iz+ y  |  -
+bj+ cyN i kz+  |  bijkz
+bj+ cyn i kz+  |  bijkz
+Isolated i-position test passed.
+== PositiveBC
+Forward and exceptional switches: 48
+Opposite orientation, parallel edges and terminal choices: 272
+Crossed triples and marked reversals: 16
+== Transfer
+Heawood rows: 5
+Compatible word and exterior-state tests: 2540
+Same-side exterior pairs per mark type: 484
+Legal exterior-preserving colorings out of 64: 4
+Of these, mixed linear forests: 0
+== AuditCaps
+Adjacent one pair 720 separated (117, 351) distinct regions, shared and reversed 304 double marks 16
+== AuditDual
+2 84 2100 26
+3 72 9000 20
+('b c iy+ jk- z', ('bciy',)) 4
+('b cj+ i ky+ z', ('bcijz',)) 8
+('b cj+ ik+ y z', ('cjyz',)) 4
+('b cj+ iy+ k z', ('biky',)) 8
+('bj+ ck+ i y z', ()) 2
+('bj+ ck+ iy+ z', ()) 4
+('bj+ cy- i kz+', ('bijkz',)) 16
+== CheckR9
+6 {'graphs': 3, 'bridge': 24}
+7 {'graphs': 4, 'adjacent': 12, 'bridge': 16}
+8 {'graphs': 67, 'other': 40, 'adjacent': 82, 'bridge': 876}
+9 {'graphs': 121, 'other': 364, 'adjacent': 288, 'bridge': 1344}
+totals {'graphs': 195, 'bridge': 2260, 'adjacent': 382, 'other': 404}
+== CheckAdjacent10
+7 {'assignments': 68, 'graphs': 7, 'sat+mixed': 68}
+8 {'assignments': 92, 'graphs': 8, 'sat+mixed': 92}
+9 {'assignments': 1264, 'graphs': 68, 'sat+mixed': 1264}
+10 {'assignments': 3116, 'graphs': 134, 'sat+mixed': 3116}
+totals {'assignments': 4540, 'graphs': 217, 'sat+mixed': 4540}
+== ExteriorV8
+4 1 8 0
+5 3 36 0
+6 5 112 0
+7 20 524 0
+8 42 1656 0

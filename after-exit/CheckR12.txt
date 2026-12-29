@@ -1,0 +1,8 @@
+6 {'graphs': 3, 'bridge': 24}
+7 {'graphs': 4, 'adjacent': 12, 'bridge': 16}
+8 {'graphs': 67, 'other': 40, 'adjacent': 82, 'bridge': 876}
+9 {'graphs': 121, 'other': 364, 'adjacent': 288, 'bridge': 1344}
+10 {'graphs': 977, 'other': 2554, 'adjacent': 1596, 'bridge': 22182}
+11 {'graphs': 2230, 'other': 15364, 'adjacent': 5564, 'bridge': 54640}
+12 {'graphs': 13746, 'other': 90882, 'adjacent': 29768, 'bridge': 523198}
+totals {'graphs': 17148, 'bridge': 602280, 'adjacent': 37310, 'other': 109204}

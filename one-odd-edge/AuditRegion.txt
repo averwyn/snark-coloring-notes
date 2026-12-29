@@ -1,0 +1,4 @@
+Local case tuples tested: 124
+All 15 nonempty three-spin orbit supports passed.
+P double coincidence attainable (input XOR, terminal XOR or T): [(0, 'T'), (0, 0), (0, 1), (1, 0)]
+N double coincidence attainable (input XOR, terminal XOR or T): [(0, 'T'), (0, 0), (0, 1), (1, 0)]

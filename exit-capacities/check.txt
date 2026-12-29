@@ -1,0 +1,12 @@
+Boundary cases (no short, majority 3, minority 3, majority 4, minority 4): 268 8 4 2 2
+n 11 ports [1, 2, 6, 8] edge strings tested 262144
+Saturated counts in input-mask order: 0 4 4 8 28 33 32 37 28 32 33 37 56 61 61 66
+All P, exit sum 1 isolated witnesses 20 first 1010101011000110000
+All P, exit sum 2 isolated witnesses 10 first 1111100011110111000
+n 13 ports [3, 4] edge strings tested 1048576
+Saturated counts in input-mask order: 0 2 2 4
+All P, exit sum 1 isolated witnesses 24 first 101100111010110000000
+All P, exit sum 2 isolated witnesses 12 first 111111011010000000000
+Test graph L`A?ogG@GC_LY? retained 152 triples. Pair counts: [((False, -1, -1), 82), ((False, 3, -1), 64), ((False, 3, 3), 24), ((False, 4, 4), 2), ((True, 3, 3), 294), ((True, 4, 4), 18)]
+D1 versus even C series: disjoint. D1 versus a direct edge: (5,7), (20,12).
+All independent checks passed.

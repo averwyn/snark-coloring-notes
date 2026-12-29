@@ -1,0 +1,61 @@
+Class 13 count 91
+Class 21 count 1
+Class 22 count 13
+Class 23 count 99
+Class 31 count 2
+Class 32 count 18
+Class 33 count 122
+Order 5, ordered leaves 1, eligible 1, retained so far 1
+Order 7, ordered leaves 7, eligible 7, retained so far 8
+Order 9, ordered leaves 59, eligible 59, retained so far 67
+Order 11, ordered leaves 576, eligible 573, retained so far 518
+Order 13, ordered leaves 6602, eligible 6572, retained so far 2584
+Order 15, ordered leaves 87873, eligible 87566, retained so far 5998
+Base ternary relations including singleton 5999
+Nonsingleton terminal relations by adjacency 6589
+Trial 0 after legs 2493 4468 5504
+Unmarked closure depth 8 retained 9335
+Marked seeds 7170
+Marked closure depth 7 retained 12619
+Unmarked terminal tests 83144608
+Terminal arity 4 order 4 eligible 3 cumulative choices 6
+Terminal arity 4 order 6 eligible 12 cumulative choices 30
+Terminal arity 4 order 8 eligible 93 cumulative choices 216
+Terminal arity 4 order 10 eligible 895 cumulative choices 2006
+Terminal arity 4 order 12 eligible 10167 cumulative choices 22340
+Terminal arity 4 order 14 eligible 131403 cumulative choices 285146
+Terminal arity 5 order 5 eligible 12 cumulative choices 1740
+Terminal arity 5 order 7 eligible 120 cumulative choices 19200
+Terminal arity 5 order 9 eligible 1242 cumulative choices 200100
+Terminal arity 5 order 11 eligible 14633 cumulative choices 258632
+Trial 2 after legs 2954 5510 4325
+Unmarked closure depth 9 retained 8593
+Marked seeds 13998
+Marked closure depth 9 retained 24590
+Unmarked terminal tests 162020866
+Terminal arity 4 order 4 eligible 3 cumulative choices 6
+Terminal arity 4 order 6 eligible 12 cumulative choices 30
+Terminal arity 4 order 8 eligible 93 cumulative choices 216
+Terminal arity 4 order 10 eligible 895 cumulative choices 2006
+Terminal arity 4 order 12 eligible 10167 cumulative choices 22340
+Terminal arity 4 order 14 eligible 131403 cumulative choices 285146
+Terminal arity 5 order 5 eligible 12 cumulative choices 1740
+Terminal arity 5 order 7 eligible 120 cumulative choices 19200
+Terminal arity 5 order 9 eligible 1242 cumulative choices 200100
+Terminal arity 5 order 11 eligible 14633 cumulative choices 258632
+Trial 7 after legs 2954 5510 4325
+Unmarked closure depth 10 retained 8676
+Marked seeds 13732
+Marked closure depth 8 retained 25084
+Unmarked terminal tests 165275832
+Terminal arity 4 order 4 eligible 3 cumulative choices 6
+Terminal arity 4 order 6 eligible 12 cumulative choices 30
+Terminal arity 4 order 8 eligible 93 cumulative choices 216
+Terminal arity 4 order 10 eligible 895 cumulative choices 2006
+Terminal arity 4 order 12 eligible 10167 cumulative choices 22340
+Terminal arity 4 order 14 eligible 131403 cumulative choices 285146
+Terminal arity 5 order 5 eligible 12 cumulative choices 1740
+Terminal arity 5 order 7 eligible 120 cumulative choices 19200
+Terminal arity 5 order 9 eligible 1242 cumulative choices 200100
+Terminal arity 5 order 11 eligible 14633 cumulative choices 258632
+All requested tests passed.

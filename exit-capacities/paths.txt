@@ -1,0 +1,4 @@
+All 32 four-port exit strings, four tests each, admit a shorter test.
+Three-port substitutions with a lone exit checked.
+Two inputs on each side or five on one side give saturation or both isolated types for every boundary pair.
+All path checks passed.

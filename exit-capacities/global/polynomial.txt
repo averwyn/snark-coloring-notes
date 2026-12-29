@@ -1,0 +1,7 @@
+Local support 146 of 256, degree 2/3 nullities 0 and 12, spans 8 and 12.
+All eight square-free degree-seven monomials occur.
+Order 20, girth five, bridgeless and no independent set leaving maximum degree one.
+48 accepted words verified, assignment counts for the two root parities: 2 2
+Order 62 both isolated types verified on the chain with shifted triples.
+Order 124 both isolated types verified on the chain with shifted triples.
+Order 186 both isolated types verified on the chain with shifted triples.

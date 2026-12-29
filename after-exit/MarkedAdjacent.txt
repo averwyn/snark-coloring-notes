@@ -1,0 +1,5 @@
+Ordered words 74
+Local edge and path rule checks 496
+Initial assignments and five-cycle checks 234
+Marked path and four-vertex checks 54
+Changes at a forced spin 30

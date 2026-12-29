@@ -1,0 +1,3 @@
+Four arms: 96 admissible tests among 256 words.
+Order 47, girth six, bridgeless, no independent set leaving maximum degree one.
+Exit 45, 20 independent rows, 8 word constructions including complements and both types.

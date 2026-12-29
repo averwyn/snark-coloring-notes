@@ -1,0 +1,205 @@
+== Six.py
+All four ordered saturated-bit pairs excluded after deletion.
+Attainable free states [0, 1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19, 21]
+Both saturated bits attained. Maximum mixed capacities [3, 3]
+== bipartite/Bipartite.py
+Isolated exits and 32 two-vertex path tests passed.
+Three-vertex paths passed for all 16 binary lists and 64 marked instances.
+== bipartite/NearMarks.py
+All 16 uses of the second single-row rule passed.
+All 96 four-cycle tests passed.
+== bipartite/K.py
+columns per orientation 50 forward bad columns 8
+maximum weighted column 0 maximum bad weighted column -48
+== bipartite/AuditK.py
+Actual columns including both phases: 76.
+Excluded columns: 16. Maximum excluded coefficient: -48.
+Normalized forward tuples at equality: [(-1, -1, -1, -1), (-1, 0, -1, 1)]
+Local word tests passed for the final mixed pairs and paths.
+== bipartite/Audit.py
+path patterns 18
+physical columns with both global signs 76 strict exclusions 16
+order per side 2 balanced shapes 1
+order per side 3 balanced shapes 6
+order per side 4 balanced shapes 21
+raw boundary moment equalities 896
+== bipartite/AuditThreeContacts.py
+triples cases repeated-boundary forced-opposite
+0 1 1 0
+1 0 0 0
+2 1 0 0
+3 20 16 0
+4 225 125 0
+5 5612 2652 0
+Split Fano example
+7 1 1 1
+== Transfer.py
+Closing equivalence for 484 pairs passed.
+Possible profiles bounded by 21952
+The two singleton rules passed, including two consecutive singletons.
+Sufficient exterior relations by tag {13: 91, 31: 2, 32: 18, 33: 122}
+Both elementary two-witness certificates passed.
+Long-path stabilization passed.
+== side/TwoSides.py
+Four arms: 96 admissible tests among 256 words.
+Order 47, girth six, bridgeless, no independent set leaving maximum degree one.
+Exit 45, 20 independent rows, 8 word constructions including complements and both types.
+== side/Petersen.py
+J witnesses 16
+(0, 2) 0000011000100111
+(0, 5) 0000110011000110
+(2, 0) 0001000101000111
+(3, 6) 0001110101110110
+(3, 9) 0101000000101101
+(5, 0) 0011000000110110
+(6, 3) 0011011011100110
+(6, 12) 0111011011100110
+(8, 13) 1100110000111111
+(9, 3) 1000010001001011
+(9, 12) 1100010001001011
+(11, 13) 1101110011101100
+(12, 6) 1001110101110110
+(12, 9) 1101000000101101
+(13, 8) 1111000011001111
+(13, 11) 1111010001111010
+pairs 104 mismatches []
+expanded-graph checks 5785
+== side/Rank.py
+checked excess patterns 8292
+checked 60 block and closed graph assignments, m=1 through 30
+All Python checks passed.
+== Relay.cpp
+b=0, discovery kernels 1, representatives 1
+Certification calls 5, individual trials 18, refinements 0
+b=2, discovery kernels 2, representatives 2
+Certification calls 141, individual trials 425, refinements 0
+b=4, discovery kernels 10, representatives 10
+Certification calls 6392, individual trials 16901, refinements 4
+b=6, discovery kernels 83, representatives 64
+Certification calls 375161, individual trials 957652, refinements 12
+b=8, discovery kernels 930, representatives 519
+Certification calls 29620338, individual trials 74447321, refinements 8
+All cases passed in 30002037 certification calls.
+== corridor/Corridor.cpp
+Class 13 count 91
+Class 21 count 1
+Class 22 count 13
+Class 23 count 99
+Class 31 count 2
+Class 32 count 18
+Class 33 count 122
+Order 5, ordered leaves 1, eligible 1, retained so far 1
+Order 7, ordered leaves 7, eligible 7, retained so far 8
+Order 9, ordered leaves 59, eligible 59, retained so far 67
+Order 11, ordered leaves 576, eligible 573, retained so far 518
+Order 13, ordered leaves 6602, eligible 6572, retained so far 2584
+Order 15, ordered leaves 87873, eligible 87566, retained so far 5998
+Base ternary relations including singleton 5999
+Nonsingleton terminal relations by adjacency 6589
+Trial 0 after legs 2493 4468 5504
+Unmarked closure depth 8 retained 9335
+Marked seeds 7170
+Marked closure depth 7 retained 12619
+Unmarked terminal tests 83144608
+Terminal arity 4 order 4 eligible 3 cumulative choices 6
+Terminal arity 4 order 6 eligible 12 cumulative choices 30
+Terminal arity 4 order 8 eligible 93 cumulative choices 216
+Terminal arity 4 order 10 eligible 895 cumulative choices 2006
+Terminal arity 4 order 12 eligible 10167 cumulative choices 22340
+Terminal arity 4 order 14 eligible 131403 cumulative choices 285146
+Terminal arity 5 order 5 eligible 12 cumulative choices 1740
+Terminal arity 5 order 7 eligible 120 cumulative choices 19200
+Terminal arity 5 order 9 eligible 1242 cumulative choices 200100
+Terminal arity 5 order 11 eligible 14633 cumulative choices 258632
+Trial 2 after legs 2954 5510 4325
+Unmarked closure depth 9 retained 8593
+Marked seeds 13998
+Marked closure depth 9 retained 24590
+Unmarked terminal tests 162020866
+Terminal arity 4 order 4 eligible 3 cumulative choices 6
+Terminal arity 4 order 6 eligible 12 cumulative choices 30
+Terminal arity 4 order 8 eligible 93 cumulative choices 216
+Terminal arity 4 order 10 eligible 895 cumulative choices 2006
+Terminal arity 4 order 12 eligible 10167 cumulative choices 22340
+Terminal arity 4 order 14 eligible 131403 cumulative choices 285146
+Terminal arity 5 order 5 eligible 12 cumulative choices 1740
+Terminal arity 5 order 7 eligible 120 cumulative choices 19200
+Terminal arity 5 order 9 eligible 1242 cumulative choices 200100
+Terminal arity 5 order 11 eligible 14633 cumulative choices 258632
+Trial 7 after legs 2954 5510 4325
+Unmarked closure depth 10 retained 8676
+Marked seeds 13732
+Marked closure depth 8 retained 25084
+Unmarked terminal tests 165275832
+Terminal arity 4 order 4 eligible 3 cumulative choices 6
+Terminal arity 4 order 6 eligible 12 cumulative choices 30
+Terminal arity 4 order 8 eligible 93 cumulative choices 216
+Terminal arity 4 order 10 eligible 895 cumulative choices 2006
+Terminal arity 4 order 12 eligible 10167 cumulative choices 22340
+Terminal arity 4 order 14 eligible 131403 cumulative choices 285146
+Terminal arity 5 order 5 eligible 12 cumulative choices 1740
+Terminal arity 5 order 7 eligible 120 cumulative choices 19200
+Terminal arity 5 order 9 eligible 1242 cumulative choices 200100
+Terminal arity 5 order 11 eligible 14633 cumulative choices 258632
+All requested tests passed.
+== corridor/Universal.cpp
+Class 13 count 91
+Class 21 count 1
+Class 22 count 13
+Class 23 count 99
+Class 31 count 2
+Class 32 count 18
+Class 33 count 122
+Order 5, ordered leaves 1, eligible 1, retained so far 1
+Order 7, ordered leaves 7, eligible 7, retained so far 8
+Order 9, ordered leaves 59, eligible 59, retained so far 67
+Order 11, ordered leaves 576, eligible 573, retained so far 518
+Order 13, ordered leaves 6602, eligible 6572, retained so far 2584
+Order 15, ordered leaves 87873, eligible 87566, retained so far 5998
+Base ternary relations including singleton 5999
+q 0 contexts 21954
+q 2 contexts 33183
+q 7 contexts 33760
+(0,5,5) (10,5,10)
+(0,5,5) (10,5,15)
+(0,5,5) (10,10,5)
+(0,5,5) (10,15,5)
+(0,5,5) (10,15,15)
+(0,5,15) (5,10,10)
+(0,15,5) (5,10,10)
+(5,0,5) (10,5,10)
+(5,0,5) (10,5,21)
+(5,0,5) (10,10,10)
+(5,0,5) (10,15,21)
+(5,0,10) (10,5,21)
+(5,0,10) (10,10,0)
+(5,0,15) (10,5,10)
+(5,0,15) (10,5,15)
+(5,0,15) (10,10,5)
+(5,0,15) (10,15,5)
+(5,0,21) (10,5,15)
+(5,0,21) (10,15,5)
+(5,5,0) (10,10,5)
+(5,5,0) (10,10,10)
+(5,5,0) (10,21,5)
+(5,5,0) (10,21,15)
+(5,5,10) (10,15,5)
+(5,5,10) (10,15,21)
+(5,5,10) (10,21,5)
+(5,5,10) (10,21,21)
+(5,10,0) (10,0,10)
+(5,10,0) (10,21,5)
+(5,10,5) (10,5,15)
+(5,10,5) (10,5,21)
+(5,10,5) (10,21,15)
+(5,10,5) (10,21,21)
+(5,10,10) (10,5,5)
+(5,10,10) (10,5,21)
+(5,10,10) (10,21,5)
+(5,10,10) (10,21,21)
+(5,10,21) (10,5,10)
+(5,10,21) (10,5,15)
+(5,10,21) (10,10,5)
+(5,10,21) (10,15,5)
+Sufficient pairs 41
+All GNU C++20 checks passed.

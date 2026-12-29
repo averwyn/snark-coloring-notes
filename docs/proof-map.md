@@ -18,6 +18,41 @@ flowchart TD
     D["Residual enumeration and count"] --> E
 ```
 
+## Proofs added in v0.2.0
+
+```mermaid
+flowchart TD
+    S["Bipartite substitution and lifting"] --> K["ThroughFive §2 · minimal counterexample"]
+    K --> L["§3 · layout and parity description"]
+    L --> A["§§4–6 · plans, failure branches, Tait alternatives"]
+    L --> B["§7 · input lists and masks"]
+    A --> R["197,299 initial states excluded"]
+    B --> R
+    R --> C["§8 · last state excluded by cut switches"]
+    C --> T["ThroughFive Thm 1 · bipartite index at most 5"]
+    E["One-edge deletion hypothesis"] --> D["AfterExit Thm 1 · saturation alternative"]
+    E --> H["AfterExit §§14–31 · other capacities and mixed exit"]
+    D --> P["AfterExit Thm 3 · offer P or N"]
+    H --> P
+```
+
+* The [index proof](../index-bounds/ThroughFive/Proof-map.md) needs a proof that the initial states and failure branches cover the candidate graphs. The [run log](../index-bounds/ThroughFive/Reproduction.txt) records the computations. Section 8 uses the exclusions at index five in a separate argument. This result supersedes the earlier small-cut hypothesis for index five.
+* The [exit proof](../after-exit/Proof-map.md) works when deletion of the chosen port and at most one other edge suffices for bipartiteness. It does not assume that all three prescribed trials work.
+* The [flow argument](../index-bounds/FlowCriterion/README.md) and [component notes](../index-bounds/OneSide/README.md) provide independent sufficient conditions with no index limit. They do not extend the enumeration to arbitrary index.
+
+```mermaid
+flowchart TD
+    O["Ordinary attachment words"] --> D["UnifiedSelection Thm 1 · distance bound"]
+    O --> U["Thm 2 · joint exception choices"]
+    L["Local star assignments and tree parity completion"] --> U
+    U --> F["§3 · refined rank after disconnection"]
+    S["Lemma 3 · switch a maximum cut"] --> T["Thm 4 · rank h minus 1"]
+    K["Region count in the ring"] --> W["Thm 5 · all optimal triples"]
+    A["Four local patterns and seed witnesses"] --> W
+```
+
+The [selection proof map](../unified-selection/Proof-map.md) includes the connected, one-crossing and rank-deficient cases. The [interior exception results](../interior-exceptions/Proof-map.md) and [restrictions on terminal changes](../beyond-endpoints/Proof-map.md) use different families. The optimal triples in Theorem 5 refer only to its own family. Neither the optional [two-terminal computation](../unified-selection/EdgePieces.md) nor the [fragment construction](../unified-selection/PairPoles.md) is needed for that theorem.
+
 ## What the computations establish
 
 - [Exit, Theorem 2](../prescribed-exits/Exit.pdf). The [edge list](../prescribed-exits/obstruction/G60.txt) gives the first block. [check.py](../prescribed-exits/obstruction/check.py) computes the two-terminal relation and checks a coloring after closing the ports. [series.py](../prescribed-exits/obstruction/series.py) checks the repeat identity used in the proof for arbitrary m. The RUP certificate provides a second check of failure at state 7 for the first block.
@@ -44,5 +79,6 @@ See [Five](../capacities/Five.pdf), [Mixed](../mixed-edges/Mixed.pdf), [Joint](.
 
 1. Does every triangle-free snark admit a locally irregular two-edge-coloring?
 2. Can one always bound the order of each mixed path by five?
-3. Can every eligible block offer P or N under the hypotheses needed in Exit, Theorem 3?
-4. What is the minimum order of a block failing the original three trials? The current interval is 19 through 60, or 20 through 60 for two ports.
+3. Can every eligible block offer P or N without the deletion hypothesis in AfterExit?
+4. Can the exceptions always be chosen when the reserved regions overlap or the refined rank gain falls short?
+5. What is the minimum order of a block failing the original three trials? The current interval is 19 through 60, or 20 through 60 for two ports.

@@ -1,0 +1,1349 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},
+pdftitle={Repeated contacts at small edge cuts}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Repeated contacts at small edge cuts}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.01}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathrm{GF}(2)}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\PN}{\mathsf{PN}}
+\newcommand{\Om}{\Omega}
+\newcommand{\capA}{h_{\rm maj}}
+\newcommand{\capB}{h_{\rm min}}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Repeated contacts at small edge cuts\par}
+\medskip
+{\large A terminal alternative for locally irregular two-edge-colorings\\
+after deleting an exit and one exceptional edge\par}
+\medskip
+{\small Research manuscript with reproducible local checks}
+\end{center}
+\begin{abstract}
+Let $r$ be a prescribed port of a triangle-free subcubic block.
+Suppose $H=G-r$ is bridgeless and becomes bipartite on deletion of
+an exceptional edge. Assume the terminals, the two other neighbors
+of the terminal opposite that edge and both endpoints of the edge
+are six distinct cubic vertices of $G$. We study ten boundary
+positions when the terminals lie in opposite parts. We prove the
+terminal alternative whenever the four defect positions occupy
+distinct maximal tight parts and the four positions at the other
+branch have a repetition. We also prove it for at most two shared
+parts when neither four-position list has an internal repetition.
+The argument uses independent phase changes, reversal of three-contact
+pieces and exact comparisons of boundary counts. We obtain further
+tests for three or four shared parts and a separate theorem for two
+crossed pairs at the defect. These results require no lower bound on
+the size of a cyclic cut. The general one-edge case remains unresolved.
+\end{abstract}
+
+\section{The terminal alternative}
+Write the two colors as bits. If $d(v)$ sums the three bits at $v$, the
+two color degrees are $d(v)$ and $3-d(v)$. A locally irregular coloring
+therefore requires $d(u)\ne d(v)$ on every edge $uv$.
+We call $v$ saturated at sums zero and three, and mixed at sums one
+and two. The stronger property $\pk_k$ asks the mixed vertices to
+induce paths of order at most $k$, including singletons.
+
+The motivating conjecture of Botler and Lomenha~\cite[Conjecture 2]{BL}
+asks for a locally irregular two-edge-coloring of every triangle-free
+snark. We use the convention that a snark is a connected simple bridgeless
+cubic graph with no proper three-edge-coloring. The two-set assertion
+of~\cite{PN} would remove a block-size restriction in the method of
+\cite[Theorem 8]{Joint}. Other hypotheses of that method would remain.
+
+We use the prescribed-exit framework of~\cite{Exit,PN}. A block is a finite connected simple bridgeless triangle-free graph with
+degrees two and three and at least two vertices of degree two.
+Give each such vertex, called a port, one free incidence. Choose a port
+$r$ as exit. At each other port independently impose $P$ or $N$, defined
+below. For a mixed vertex the bit occurring twice is the majority bit
+and the remaining bit is the minority bit.
+
+\hd{States.}
+An incidence carries a bit $b$, its vertex sum $d$ and an integer
+capacity $h$. We have $b\le d\le b+2$, with $h=0$ at saturated sums
+and $0\le h\le4$ at mixed sums. The indices in each mixed entry
+increase with capacity.
+\[
+\begin{array}{c|ccc}
+ b &\text{saturated}&\text{majority}&\text{minority}\\ \hline
+ 0&0&1,\ldots,5&6,\ldots,10\\
+ 1&21&16,\ldots,20&11,\ldots,15
+\end{array}
+\]
+Write $\Om$ for the 22 states, $T=\{0,21\}$ and $Q=\Om\setminus T$.
+A word at a vertex has three states whose common sum equals the sum
+of the bits. At a mixed vertex the three capacities sum to four and
+have minimum zero. There are 74 ordered words, forming $W$.
+The edge relation $M$ requires equal bits, unequal sums and, on an edge
+between mixed vertices, capacities summing to at least five.
+
+Let $X_{ab}$ contain $T$, the majority states of capacity at least $a$
+and the minority states of capacity at least $b$. Write
+\[
+ P=X_{21},\qquad N=X_{12},\qquad Y=X_{11}=P\cup N.
+\]
+Inputs constrain the free states on the block itself. Write $D$ for the
+set of attainable free states at $r$. Its exterior offer $M[D]$ consists
+of states compatible across a new edge with some state in $D$.
+Assertion $\PN$ asks that $P\subseteq M[D]$ or $N\subseteq M[D]$.
+The choices witnessing different states may be different.
+
+
+\hd{Path budgets.}
+A mixed mark uses at least one or two units according to its type.
+In a component of $m$ mixed vertices, each mixed edge uses at least
+five units and has positive capacity at both ends. Mixed degree is
+at most two by the zero minimum, and a cycle is impossible since
+$5m>4m$. On a path of order $m$, including an isolated vertex, the
+available slack at the ends is $5-m$. In order along a path assign
+$j-1+s,5-j-s,0$ to the preceding, following and spare positions
+at vertex $j$, for any integer $0\le s\le5-m$. A missing neighbor
+position can hold a mark. This realizes every split of the slack,
+so a mixed mark must be an endpoint and it suffices that path
+order plus total input charges be at most five.
+Delete $r$, retaining the two newly exposed incidences at its neighbors
+$x,y$. Keep the original inputs, including any at $x,y$. Write
+$H=G-r$. The two terminals are distinct and nonadjacent. The graph
+$H$ is connected since otherwise an edge at $r$ is a bridge.
+
+
+We say that $H$ satisfies the \emph{terminal alternative} if it admits
+an assignment respecting all original inputs in which either
+\begin{enumerate}
+\item both terminals are mixed and their exposed bits agree, or
+\item both terminals are saturated.
+\end{enumerate}
+The first option is equivalent to saturating $r$. The second is equivalent
+to attaining capacity four at a mixed $r$.
+The equivalences follow directly from $M$. A saturated $r$ forces
+mixed neighbors of its bit and accepts any such neighbors. Four units
+on a mixed free incidence leave zero on the other positions, which
+requires both neighbors saturated. Conversely with both neighbors
+saturated, choose a free bit making $r$ mixed. Equal terminal bits
+give a minority free bit, and different bits give a majority free bit.
+Hence only one of the two types needs to reach four for this alternative.
+
+\subsection{The lists and the result}
+Suppose $H$ is bridgeless, nonbipartite and $H-uv$ has bipartition
+$(A,B)$ with $x\in A$, $y,u,v\in B$. The exceptional edge $uv$ is the
+\emph{defect}. Denote the two neighbors of $x$ in $H$ by $p,q$.
+Until the last application to an adjacent defect, assume the six
+vertices $x,p,q,y,u,v$ are distinct and cubic in $G$. At $x,y$
+the position toward $r$ remains available, without charge.
+All induced assignments on a region keep its crossing positions.
+An outgoing spin at a saturated vertex must match the incoming
+spin at the other end of that edge.
+
+Initially use $A\setminus\{x\}$ as saturated variables, and the
+unmarked vertices of $B\setminus\{p,q,y,u,v\}$ as ordinary
+nonconstant triples. Each of the following lists counts positions,
+even if a variable occurs several times.
+\[
+\begin{array}{ccl}
+\toprule
+\text{List}&\text{Size}&\text{Positions on the variable side}\\ \midrule
+W&4&\text{at the neighbors of }p,q\text{ other than }x\\
+Y&2&\text{at the neighbors of }y\text{ in }H\\
+F&4&\text{at the neighbors of }u,v\text{ other than each other}\\ \bottomrule
+\end{array}
+\]
+List notation is local and separate from the names of state sets.
+For each list, \emph{support} means the set of maximal tight parts
+bearing an odd number of its positions, defined in Section 2.
+Let $m$ count maximal parts touching both $W$ and $F$.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(388,104)(-28,-7)
+\linethickness{0.65pt}
+\qbezier(44,69)(28,77)(12,85)\qbezier(44,69)(28,61)(12,53)
+\qbezier(44,21)(28,29)(12,37)\qbezier(44,21)(28,13)(12,5)
+\qbezier(44,69)(60,57)(76,45)\qbezier(44,21)(60,33)(76,45)
+\qbezier(76,45)(125,45)(174,45)
+\qbezier(125,45)(125,57)(125,69)
+\qbezier(174,45)(192,54)(210,63)\qbezier(174,45)(192,36)(210,27)
+\qbezier(300,69)(316,77)(332,85)\qbezier(300,69)(316,61)(332,53)
+\qbezier(300,21)(316,29)(332,37)\qbezier(300,21)(316,13)(332,5)
+{\color{ink}\linethickness{1.5pt}
+\qbezier(300,21)(300,45)(300,69)\put(125,45){\makebox(0,0){\Large$\bullet$}}
+\put(12,85){\makebox(0,0){\small$\bullet$}}\put(12,53){\makebox(0,0){\small$\bullet$}}
+\put(12,37){\makebox(0,0){\small$\bullet$}}\put(12,5){\makebox(0,0){\small$\bullet$}}
+\put(210,63){\makebox(0,0){\small$\bullet$}}\put(210,27){\makebox(0,0){\small$\bullet$}}
+\put(332,85){\makebox(0,0){\small$\bullet$}}\put(332,53){\makebox(0,0){\small$\bullet$}}
+\put(332,37){\makebox(0,0){\small$\bullet$}}\put(332,5){\makebox(0,0){\small$\bullet$}}
+\put(-12,45){\makebox(0,0){$W$}}
+\put(225,45){\makebox(0,0){$Y$}}
+\put(348,45){\makebox(0,0){$F$}}}
+\def\mixdot#1#2{\put(#1,#2){\makebox(0,0){\Large$\bullet$}}\put(#1,#2){\makebox(0,0){\color{white}\normalsize$\bullet$}}}
+\mixdot{44}{69}\mixdot{44}{21}\mixdot{76}{45}
+\mixdot{174}{45}\mixdot{300}{69}\mixdot{300}{21}
+\put(45,84){\makebox(0,0){$p$}}\put(45,6){\makebox(0,0){$q$}}
+\put(76,31){\makebox(0,0){$x$}}\put(125,31){\makebox(0,0){$r$}}
+\put(174,31){\makebox(0,0){$y$}}\put(283,69){\makebox(0,0){$u$}}
+\put(283,21){\makebox(0,0){$v$}}\put(286,45){\makebox(0,0){$f$}}
+\end{picture}
+\caption{The three lists of contacts. The small dots indicate positions
+in the incidence system and can represent repeated variables. Open
+circles are mixed in the first construction. The filled exit is saturated.}
+\end{figure}
+
+
+\noindent\begin{minipage}{\linewidth}\begin{thm}\label{main}
+Under these hypotheses suppose the four positions of $F$ are in four
+different maximal tight parts. Then $H$ satisfies the terminal
+alternative if either of the following holds.
+\begin{enumerate}
+\item At least one part contains two positions of $W$.
+\item The positions of $W$ are in four different parts and $m\le 2$.
+\end{enumerate}
+In particular, under either condition, if $r$ cannot be saturated
+then $x,y$ can be simultaneously saturated in $H$.
+\end{thm}\end{minipage}\par\medskip
+A part cannot hold three positions of $W$. It would have no
+remaining slot, and adding $p,q,x$ would leave just one edge out
+in $H$ toward the part containing $y$. A similar argument with
+$u,v$ excludes three positions of $F$. No tight part holds both
+positions of $Y$, since adding $y$ would leave at most one edge
+out, missing $x$. Thus the first assertion exhausts exactly the
+distributions $2+2$ and $2+1+1$. It permits arbitrary overlaps with
+$F$ and $Y$.
+
+\hd{Proof organization.}
+Section 3 proves the second assertion and restricts the case $m=3$.
+Section 4 gives further sufficient conditions for $m=4$.
+Section 5 treats $2+2$. Sections 6 and 7 settle the positive and
+crossed cases for $2+1+1$ and reduce the parallel case to Section 8.
+This proves the first assertion. Sections 9 and 10 treat paired defect
+positions separately. Section 11 changes the geometry to an adjacent
+defect. Each section specifies its own local letters.
+
+The preceding manuscript~\cite{Odd} treats the same-side case and
+the case without cyclic cuts of size less than six. Its ten-position
+theorem requires no internal repetition and $m\le 1$. Our proof uses
+its two-edge region lemma and the bipartite tail lemmas quoted below.
+No enumeration of blocks by order enters Theorem~\ref{main}.
+
+\section{Local assignments and linear constraints}
+\subsection{Two local rules}\label{two-local-rules}
+
+All bits on an edge agree. Saturated vertices impose their bits on every incident position. If a mixed vertex is isolated among mixed vertices, it suffices that its incident bits be nonconstant. At a marked isolated vertex there is always a choice of its free bit once its two edge bits are known. Its free position can take all four units, regardless of input type.
+
+Consider a mixed path on two vertices. Suppose one endpoint is marked with one further prescribed edge bit \(e\). If the other endpoint has two prescribed bits, the input bit on the first can be chosen to give distinct mixed sums. Indeed the four positions off the path edge should have odd parity. At the end with a repeated pair use the opposite bit on the path edge. The input charge is at most two and the available slack is three. If both endpoints are marked and their remaining edge bits are \(e,f\), the assignment exists for every \(e,f\) unless both marks have type \(P\). For \(P,P\) it exists exactly when \(e\ne f\). To see this, correct the two off-path bits at the second end by complementation. Among the four corrected positions exactly one must be exceptional. Its position is a minority bit at its vertex. When \(e=f\), the ordinary corrected bits differ, and the two free positions must both be majority. When \(e\ne f\), the ordinary corrected bits agree and we can put the exception on either mark. If there is a \(P\), choose that mark when possible. With two \(N\)'s an exceptional input costs two and the other costs one. The only excess over slack is two majority \(P\) inputs.
+
+Next let \(p,x,q\) be a mixed path with cubic center \(x\), whose third edge goes to a saturated vertex of bit \(t\). The four other positions at \(p,q\) have a bit list \(z\), possibly including one free input. If \(z\) is constant at \(a\), take \(t=a\). If \(z\) has odd weight and majority \(a\), take \(t=1-a\). These choices always work. In the constant case put \(1-a\) on both path edges. In the odd case put \(1-a\) at the end with a repeated pair and \(a\) at the other end. Both endpoints have sum \(1+a\) and the center has sum \(2-a\). With one free input its charge is at most two, precisely the available slack. A single free bit in \(z\) can always give odd weight. The file \file{OneEdge.py} checks these local rules directly from the words.
+
+\subsection{An incidence lemma}\label{an-incidence-lemma}
+
+We will saturate an independent part of a bipartite graph, sometimes with a few vertices removed from that part. Each chosen saturated vertex gives one bit variable. A remaining ordinary cubic vertex all of whose neighbors are variables gives a nonconstant triple constraint. In the applications the variables and the triple vertices are on opposite sides of the bipartition, and every triple has three distinct neighbors. In addition we may require a family of binary linear equations, each having even row weight. Work over \(\mathrm{GF}(2)\).
+
+For a subset \(I\) of triple vertices use the incidence graph of all variables and \(I\), including isolated variables. In a component \(C\) let \(k_C\) be its number of variables minus its number of triples. There are exactly \(3k_C\) unused incidence positions at its variables, counting free port positions too. In particular \(k_C\ge1\), since equality of the two counts would give a closed cubic component of \(G\) missing the exit. Let \(d_I\) be the dimension of the coefficient vectors on the additional rows giving even total on every component. The sufficient condition for all right sides is \[
+          d_I\ \le\ \sum_C (k_C-1)\qquad\text{for every }I. \tag{I}
+\] Indeed the pair differences of the triples in \(I\) span the even-sum space on each component, by a spanning tree. Condition (I) on the empty set makes the additional rows independent. Modulo them the rank of this family of differences is \(\sum_C(|V_{\rm var}(C)|-1)-d_I\ge |I|\). We can select an independent pair difference from each triple modulo the additional rows. For completeness, first solve any proper nonempty tight subfamily and quotient by its span. Every remaining subfamily then has the required rank by applying the bound to its union with the tight family. If none is tight, choose a nonzero representative from one family and quotient by it. The other nonempty proper subfamilies had a unit of slack. This proves the selection assertion by induction, with the single-family case immediate. Set each selected difference to one and solve the independent equations.
+
+A connected incidence subgraph of difference one is \emph{tight},
+including a single variable. Two tight subgraphs sharing a variable
+have a tight union, since difference is additive under union and
+intersection and each nonempty subgraph has positive difference.
+Maximal tight subgraphs therefore partition the variables.
+With one row, failure of the sufficient test requires all components
+tight with the row even on each. Failure of the test alone gives no
+conclusion about a particular right side.
+
+
+\subsection{Contraction and reversal}
+An incidence subgraph consists of a choice of variables and triples,
+retaining every neighbor of each chosen triple. It may include
+isolated variables or be disconnected. Write $k$ for the number
+of variables less the number of triples. Contract the maximal tight
+subgraphs by fixing one internal solution in each, with its global
+complement still available. This gives one binary phase per part.
+An ordinary triple left over uses three different parts. If it met
+two, it would merge them at difference one, and if it met one it
+would create a closed cubic component. Each remaining occurrence
+is thus a signed phase. A prescribed inequality of two signed bits
+changes only the right side of the equation for their difference.
+All rank tests remain valid. Expanding any phase subgraph preserves
+$k$ and all its specified boundary positions. A tight phase subgraph
+can therefore only be a singleton. A subset of previously distinguished
+positions can be retained through an expansion even if the variables
+at those positions coincide.
+
+We use spins $(-1)^b$, writing an odd list for one with product $-1$.
+In the initial orientation a successful assignment uses a mixed
+edge $uv$, the mixed path $p,x,q$ and an isolated mixed $y$.
+It suffices to make $F$ odd, make $W$ odd or constant, and ensure
+that the chosen exposed spin $t$ at $x$ is accepted at $y$, meaning
+that its two other spins are not both $t$. A split pair at $y$
+accepts either choice.
+
+For a tight part with three free positions on its variable side,
+\emph{reversal} makes its triple vertices saturated and its variables
+mixed. Treat the boundary spins as free inputs for this calculation.
+In uniform ordinary assignments, the mean of any two boundary spins
+multiplied together changes by a factor $-1/3$ upon reversal.
+To see this, take independent uniform signs on all edges and free
+positions, with the factor
+\[
+ 1+\lambda(s_1s_2+s_2s_3+s_3s_1)
+\]
+at each vertex. Use $\lambda=1$ for saturation and $-1/3$ for
+a nonconstant triple. These are positive multiples of the required
+indicators. A term surviving averaging selects both ends of each
+used edge. In the partition sum the two sides select equally many
+pairs, while an insertion of two boundary spins forces one extra
+pair on the original variable side. Reversal preserves the partition
+sum and multiplies the inserted sum by $-1/3$. This also proves
+nonemptiness after reversal. By sign symmetry the reversed
+probability of a prescribed triple $s$ is
+\[
+  2^{-3}\left(1-\tfrac13\sum_{i<j}s_i s_j
+                    \mathbb E_{\rm orig}[Z_iZ_j]\right).
+\]
+It vanishes exactly when the original triples all belong to
+$\{s,-s\}$. This identity counts positions at repeated vertices
+as well. Independence of two remaining inputs conditional on the
+other positions will only be used at distinct vertices.
+
+\hd{External lemmas from the accompanying manuscript.}
+Section 9 of~\cite{Odd} applies when an unmarked region containing
+$u,v$ avoids $p,q,x,y$ and the two neighbors of $y$, has just
+two edges out, one each to $p,q$, and has a feasible assignment
+saturating its inside attachment vertices. Both possible relative
+signs are covered. The proof permits the other two neighbors at
+$p,q$ to overlap the neighbors of $y$. For bipartite regions with
+two free boundaries on the same side, Section 7 below uses the
+even-tail results in the accompanying notes of~\cite{Odd}, including
+the separate two-mark exceptions. Those notes and the preceding
+paper are included in the archive. The last application also uses
+Sections 4 and 5 of~\cite{Odd}.
+
+
+\section{Shared parts and two independent roots}
+
+We use the setting of Section 1. For the moment assume that the contacts in each list occupy distinct maximal tight parts, allowing intersections between lists. Put \(m=|\operatorname{supp}W\cap\operatorname{supp}F|\). Here and below a contact is a position, and the two positions of \(Y\) always lie in different parts. Use the phase system with arbitrary internal solutions chosen at the start. We allow signed occurrences in a triple and write the actual spins on contact positions, including their fixed signs.
+
+\textbf{Theorem.} The terminal alternative holds for \(m\le 2\). For \(m=3\) the same conclusion holds unless at least one of the following conditions is satisfied. Let \(a\) be the part meeting \(W\) but not \(F\), and \(b\) the part meeting \(F\) but not \(W\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The two \(Y\) contacts are in \(a,b\), respectively.
+\item
+  There is a phase subgraph of difference two containing \(a,b\) and both positions of \(Y\).
+\end{enumerate}
+
+In fact condition 1 is a special case of condition 2 if disconnected subgraphs are included. The exceptional configurations are further restricted below. There are no assumptions on the number of cyclic cuts.
+
+\subsection{An assignment with two roots}
+
+Let a phase subgraph \(C\) have difference two. Fix two distinct phases \(e,f\) in it. Then there is a family of four ordinary assignments in which \(e,f\) are independent, and each other phase is a fixed sign times one of them. We can insist that every phase except \(f\) is a fixed sign times \(e\).
+
+Indeed, match each triple to a distinct phase different from \(e,f\). For any nonempty subset of triples, its incident phases outnumber it by at least two, since a tight phase component is a singleton. Thus the required matching exists by Hall's condition, and only \(e,f\) are unmatched. Direct two arcs out of each matched phase to the other two phases of its triple. The set of phases unable to reach \(e\) is closed under all outgoing arcs. Together with their matched triples they have difference one, since they contain \(f\) but not \(e\). They consist of \(f\) alone. For every phase other than \(e,f\), take an arc decreasing the distance to \(e\), and set opposite spins on the corresponding two occurrences of its triple. These choices give the four assignments. This proof also covers two isolated phases.
+
+\subsection{Splitting off six contacts}
+
+Suppose first that a subgraph \(C\) of difference two carries two positions of each list. It exhausts its six available slots. Hence all other phases and triples form an independent system \(D\). Both systems may be complemented separately. In each system let \(w\) and \(g\) denote the products on its two \(W\) positions and two \(F\) positions, respectively. Both products can individually have either sign, by the single-row rule. If the two sets of phases for the pairs differ, their symmetric difference is nonempty and its product can have either sign as well. Consequently at least three of the four values of \((w,g)\) occur. With coincident supports \(g=\delta w\) for a fixed sign \(\delta\).
+
+The argument below also applies when \(C\) consists of two separate parts each carrying one contact of all three lists. If both systems attain at least three combinations, the following elementary argument works. Try \(w_C=-1,\ w_D=+1\) with opposite \(g\)'s. The majority in \(W\) comes from \(D\), so we may complement \(C\) at will to fit \(y\). If this fails, each indicated \(w\) allows just one \(g\), the same in both. Take \(w_C=+1\) and \(g_C\) opposite that common sign. Then \(D\) can supply either value of \(w_D\) at the required \(g_D\). A constant pair in \(D\) aligned with that in \(C\), or a split pair there, gives opposite exposed spins at \(x\). One is accepted at \(y\).
+
+If \(C\) has \(g_C=\delta w_C\) and \(D\) has at least three combinations, try \(w_D=+1,\ g_D=\delta\) with \(w_C=-1\). If this fails, \(D\) supports both values of \(w_D\) with \(g_D=-\delta\). Use \(w_C=+1\) and finish as before.
+
+Now suppose \(g_D=\delta w_D\) and the two supports in \(C\) differ. If the conclusion fails, every assignment of \(C\) must satisfy the following implications.
+
+\begin{itemize}
+\tightlist
+\item
+  When \(g_C=-\delta\), the two \(W\) spins and the two \(Y\) spins in \(C\) are all equal. In fact \(D\) takes a constant \(W\) pair. A split pair in \(C\) would work by complementation. With a constant pair of spin \(s\), use \(s\) also in \(D\), so failure requires both \(Y\) spins to be \(s\).
+\item
+  When \(g_C=\delta\) and the \(W\) pair in \(C\) is constant at \(s\), both \(Y\) spins are \(-s\). Indeed \(D\) supplies a split pair and the required exposed spin is \(-s\).
+\end{itemize}
+
+Root the assignment of \(C\) at the two \(F\) phases \(e,f\), choosing \(f\) outside the \(W\) pair. At least one \(Y\) phase differs from \(f\). Start at \(g_C=-\delta\) and flip just \(f\). Both \(W\) spins and at least one \(Y\) spin stay fixed. The two implications are incompatible. This finishes the split except when both supports coincide on both sides, which requires \(m=4\).
+
+\subsection{Exhausting the rank failures}
+
+Try to impose odd parity on all three lists. A successful trial gives a mixed edge at \(uv\), an odd list at the path \(p,x,q\), and a split pair at \(y\). Assume \(m\le 3\). In a violating subfamily denote by \(d\) the dimension of the coefficient combinations even on each component, taking combinations of the three named rows even when dependent. An all-singleton failure requires dependence. For \(m<4\) the only possibility is \(W+F=Y\) in binary phase coordinates, requiring \(m=3\) and the private parts carrying the two positions of \(Y\).
+
+When \(d=2\) with a nonsingleton component, there is just one such component \(C\), of difference two. All nonzero membership columns outside it are identical since they annihilate a common two-dimensional space. At least four positions lie outside. When \(d=3\) all contact positions are in nonsingleton components. A single component of difference at most three cannot carry ten positions. Thus two components of difference two carry six and four, since they have even multiplicities of every list. Take \(C\) to be the one with six.
+
+For \(d=2\), a column consisting of a single list or of \(Y\) with one other list can only account for four or more outside positions by accounting for exactly four, with even multiplicities. A column containing all three lists must occur twice, putting the two isolated three-position parts in the preceding split. A column containing \(W,F\) alone occurs either twice or three times. Three occurrences leave precisely \(a,b\) and the two \(Y\) positions in \(C\). Two leave two of each list inside.
+
+In the remaining six-position cases, all list counts are even. A full list together with \(Y\) in \(C\) would close a component of \(H\) on adding \(y\) and either \(u,v\) or \(p,q,x\). For \(W^4 F^2\), impose odd \(W\) inside and make the remaining pair of \(F\) give odd parity overall, by one row on the exterior. Complement the exterior at \(y\) as necessary. For \(F^4 W^2\), make \(F\) odd inside by the single-row rule. The resulting region with \(u,v\) included has two saturated contacts, necessarily one toward each of \(p,q\) by bridgelessness. It is unmarked, avoids both contacts of \(Y\), and the region lemma of the preceding paper applies for either relative spin. The distribution \(W^2 F^2 Y^2\) has already been settled. This proves the theorem.
+
+\subsection{A second necessary subgraph when three parts are shared}
+
+Assume the terminal alternative fails with \(m=3\). Denote by \(s_1,s_2,s_3\) the three shared parts or their spins at \(W\), and by \(\delta\) the product of the three fixed ratios of the \(F\) spins to the \(W\) spins. Write \(a,b\) also for the actual private spins. A phase subgraph capturing all of \(W,F\) has difference at least four. Otherwise, adjoining \(p,q,x,u,v\) leaves at most one edge toward the remainder containing \(y\).
+
+Take an inclusion-maximal phase subgraph \(C\) of difference two containing \(a,b,Y\), possibly disconnected. It cannot contain an \(s_i\), since then the six-position split applies. It has at most two slots toward exterior triples. No exterior triple uses two phases of \(C\), since adjoining it with its third neighbor would enlarge \(C\), or reduce its difference below two. An internal choice of spins on \(C\) may therefore be represented by one phase \(c\), with signs on its remaining incidences. The exterior system obtained in this way has no nonsingleton tight subgraph. Indeed any subgraph containing \(c\) lifts by increasing the difference by one, and a nonsingleton tight one would contradict maximality. A subgraph of difference zero containing \(c\) is impossible by the same lift. In particular a subgraph capturing \(c,s_1,s_2,s_3\) has difference at least three.
+
+Consider any assignment inside \(C\) with \(ab=\delta\). If either \(Y\) spin equals \(a\), request \(s_1=a\) and \(s_1s_2s_3a=-1\) in the exterior. These two independent rows are available. Failure requires a component of difference two carrying all four phases, just excluded. Both lists \(W,F\) are now odd with \(W\) majority \(a\), so \(y\) accepts the exposed spin \(-a\). Consequently both \(Y\) spins must equal \(-a\) whenever \(ab=\delta\).
+
+Use the two-root assignment in \(C\) with \(e=a,f=b\). A position of \(Y\) away from \(b\) now keeps spin \(-a\) for both choices of \(b\). It suffices to arrange \[
+                       s_1=s_2=s_3=-\delta b .
+\] Indeed \(F\) is odd and the path accepts exposed spin \(a\), whether \(W\) is constant or odd. If \(b\) has no incidence to an exterior triple, impose just equality of the three \(s_i\) in the contracted exterior and then choose \(b\). If these equalities fail, the rank test supplies a subgraph of difference two capturing all three \(s_i\). Indeed for equalities on a set of \(l\) phases meeting \(j\) components the dimension of combinations even on each is \(l-j\), so failure gives total difference less than \(l\) on these components. Such a subgraph uses all six slots on the shared positions, hence omits \(c\). Adjoin the singleton \(b\) in the original system to get a subgraph \(E\) of difference three containing \(s_1,s_2,s_3,b\).
+
+Otherwise \(b\) has exactly one incidence to an exterior triple. If \(C\) is connected, \(b\) already uses one position toward \(F\) and at least one in \(C\). If it is disconnected, its two phases are precisely \(a,b\) and \(b\) also carries a position toward \(Y\). In the exterior, now represent \(C\) by two independent root phases \(a,b\) as in the two-root assignment. Each has at most one incidence there. All triples still use distinct phases and all nonempty subgraphs have positive difference. For the latter assertion, a zero-difference component cannot contain either root with unused slots and so would be an original zero-difference component.
+
+Impose the displayed signed equalities on \(s_1,s_2,s_3,b\). Failure supplies a subgraph of difference at most three containing these four phases. Each of the four has at least two unused slots, so its difference is three. It cannot include the other root since ten slots would be needed. It is therefore an original subgraph \(E\) of difference three. This verifies the following stronger necessary condition in both cases.
+
+\textbf{Corollary.} A failure with \(m=3\) requires a pair of phase subgraphs \[
+ k(C)=2,\quad C\supseteq\{a,b\}\cup\operatorname{supp}Y,\qquad
+ k(E)=3,\quad E\supseteq\{s_1,s_2,s_3,b\},\qquad C\cap E=\{b\}.
+\] Their union has difference four. After adjoining \(p,q,x,y,u,v\), there are just two spare variable slots. Either both are marks, or they go by two edges to a connected bipartite remainder. This follows since a single edge to any nonempty remainder would be a bridge of \(H\).
+
+\subsection{Four shared parts}
+
+Here all four pairs lie in distinct shared parts. If their four contact ratios can have positive product, the rows on \(W,F\) coincide with consistent right sides. Impose odd \(W\) and a split \(Y\) pair. The two supports have sizes four and two. A violating component of difference two carrying the four shared phases would already require eight slots. Thus the two rows are feasible. Otherwise every relative sign within a shared pair is fixed in all its internal assignments, and their product is negative. All four \(W\) spins can be made equal, since a rank failure would put all four shared parts in a subgraph of difference at most three. Then \(F\) is odd. Failure of the terminal alternative requires both \(Y\) contacts to have the common \(W\) spin in every such assignment.
+
+
+\section{Four shared parts with a reversible piece}
+
+Suppose every contact of \(W\) shares its maximal tight part with a contact of \(F\), one of each per part. By the preceding section, the only case requiring work has fixed ratios \(\lambda_i\) of \(F\) to \(W\) spins in the four parts, with product \(-1\). For each part name its three contact vertices \(w,d,z\) in order, the first facing a branch at \(x\), the second facing the exceptional edge, the third carrying the remaining slot. We count positions even at coincident vertices.
+
+\textbf{Theorem.} It suffices that one of the four parts \(T\) has \(w\ne d\) and satisfies any of the following conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The third slot is a mark. If \(z=w\), require this mark to be \(N\).
+\item
+  The third slot is an edge \(zh\) with \(h\ne y\) and \(z\) different from \(w,d\).
+\item
+  The third slot is an edge to \(y\), the three contact vertices are distinct, and the other position at \(y\) is outside the four shared parts.
+\end{enumerate}
+
+There are further cases in the proof when \(h=y\). No outside vertex other than \(y\) requires an additional separation condition.
+
+\subsection{Choosing assignments outside the piece}
+
+Call the three other parts the specified roots. Let \(a,b,c\) be their actual \(W\) spins and let \(\lambda\) be the ratio in \(T\). We may assume that in every ordinary assignment with \(W\) constant both \(Y\) spins equal that constant. Otherwise the defect is odd and we are done. For any phase subgraph containing \(s\) shared parts its difference is at least \(s\), by adding the missing parts as singletons and applying the four-part bound. This holds even for disconnected subgraphs.
+
+Work in the exterior phase system, deleting \(T\) and, if its third slot goes to an ordinary triple \(h\), deleting that triple. Its two exterior contacts are in distinct parts, as otherwise the triple would have involved only two maximal tight parts. In this case reserve one of the two contacts as an additional root as follows. Add a temporary two-position row on those contacts for matching purposes. Match all rows, including this temporary row, to distinct phases avoiding the three specified roots. For a subset not including the temporary row the difference bound gives Hall's condition. For a subset including that row, temporarily remove it, retaining its two phases and all other incident phases. If \(s\) specified roots occur there, adjoining \(T,h\) gives an original subgraph of the same difference containing \(s+1\) shared parts. Its difference is at least \(s+1\), proving Hall's condition also in this case. Drop the temporary row, leaving its matched phase \(f_0\) as an additional root. In other cases match just the ordinary triples avoiding the specified roots.
+
+Direct arcs from each matched phase to the two others of its ordinary triple. When \(f_0\) is present, every phase except \(f_0\) can reach an unmatched phase other than \(f_0\). Indeed the phases unable to do so would form a subgraph of difference one containing \(f_0\), hence just that singleton. In the absence of \(f_0\) every phase reaches an unmatched one, by positivity of the difference. As before, assign opposite spins along arcs decreasing the distances to those roots, one arc per matched phase. Thus every spin is a signed copy of a free root and no other phase copies \(f_0\). If the temporary row was used, its two positions can now be given either product by adjusting \(f_0\) alone.
+
+When \(h\ne y\), or the third slot is a mark, choose a position of \(Y\) off \(f_0\), possible because its two positions are in distinct parts. Its spin is a positive copy of one of \(a,b,c\). Indeed, take \(a=b=c\), give \(T\) this same spin at \(W\), and make the missing pair at \(h\) split using \(f_0\) if necessary. This restores an ordinary assignment. A marked \(h\) simply chooses its input bit. The chosen position must always equal the common spin. This rules out any other free root and fixes the sign. The resulting copy is unchanged by later choices at \(f_0\).
+
+\subsection{Reversing the piece}
+
+Exchange the saturated and mixed classes inside \(T\). The reverse mean product at \(w,d\) is \(-\lambda/3\). Condition on all spins except those two inputs. Because the vertices are distinct, their two choices are conditionally independent. The product contributes zero unless both other pairs are constant. Thus there is a choice of constant off-pairs with common spins \(+1\) at \(w\) and \(-\lambda\) at \(d\), by complementation. Where \(z\) is distinct from both, keep the off-pair there as obtained, discarding its temporary boundary bit if it is an edge. A marked \(z\) distinct from both can remain isolated mixed. If \(z=w\) or \(z=d\) with a mark, retain that mark bit in the constant pair.
+
+Label so \(w\) faces \(p\) and \(d\) faces \(u\). Order \(a,b,c\) so that \(a\) is the remaining contact at \(p\). Use exposed spin \(t=+1\). Choose exactly one of \(a,b,c\) positive. The mixed path \(w,p,x,q\) has off-lists \[
+             (+,+),\quad (a),\quad (+),\quad (b,c).
+\] Its successive edge spins are \((-,-,+)\) if \(a=+1\), and \((-,+,-)\) otherwise. A mark at \(w\) is a majority bit and \(N\) costs just one unit. At \(d\) either mark costs at most two units.
+
+Write \(g\) for the remaining spin at \(u\), \(l,m\) for those at \(v\), and \(E=-\lambda\). The product \(glm\) equals \(E\), since the three remaining ratios have product \(-\lambda\) and \(abc=+1\). The path \(d,u,v\) has off-lists \[
+                   (E,E),\quad (g),\quad (l,m).
+\] It works unless \(l=m=-E\). In fact \(l=m=E\) gives a constant list, and a split pair gives \(g=-E\). The exceptional condition fixes two of the three signs \(a,b,c\), so excludes at most one choice of the positive position.
+
+If \(y\) is outside this reversal, avoid also the position copied at \(y\). This leaves a choice. For a third edge \(zh\), the mixed edge there needs a product opposite to that of the retained pair at \(z\). Set it by \(f_0\), or use the mark at \(h\). The path budgets are respected and the terminals are mixed with common exposed spin \(+1\).
+
+\subsection{When the third edge meets the other terminal}
+
+Suppose \(h=y\) and all three contact vertices of \(T\) are distinct. In this case \(T\) has no ordinary exterior triple. In the exterior forest, the remaining spin at \(y\) must copy one of \(a,b,c\) positively by the constant-list argument. The edge \(zy\) requires this copied spin to be negative if the retained pair at \(z\) is constant, and positive if it is split. The former case works at once. The latter also works unless the copied position is the unique excluded choice in the defect test.
+
+When there is an excluded choice, direct the forest toward all roots except that one. Every other phase reaches one of these roots by the same singleton argument, applied with the excluded root in place of \(f_0\). Thus the only possible obstruction requires the other \(Y\) position to lie in exactly that excluded part. In particular condition 3 suffices.
+
+There is also a direct test for the exceptional coincidence of parts. Suppose in reverse one can obtain a split off-pair at \(w\) and constant off-pairs at \(d,z\). The signs on those constant pairs do not matter, since the pair at \(z\) only needs the opposite product at \(y\) and we can complement the piece. Now the following finite calculation finishes the case. Use the three ratios \(\mu_a,\mu_b,\mu_c\) on the other contacts, and let \(j\) denote the position supplying \(g\). Let \(i\) be the excluded position. Seek \(a,b,c\) and an exposed bit \(t\) with the sign at \(i\) opposite \(t\). Use the paths with off-lists \[
+  ((+,-),(a),(t),(b,c)),\qquad ((+,+),(g),(l,m)).
+\] Here \(g,l,m\) are obtained by multiplying each of \(a,b,c\) by its fixed ratio and taking position \(j\) first. To check the calculation loop over the eight ratio triples and three choices of \(j\), retaining each excluded \(i\) found by the preceding test. Loop over the sixteen choices of \(a,b,c,t\), and over all edge signs of each path. Accept a path if its sums are all of absolute value one and consecutive sums differ. Each of the eighteen retained cases admits a choice. The first path is unmarked, as is the second. This last finite supplement is independent of the proof of conditions 1 to 3.
+
+\subsection{Switching both contacts at one defect endpoint}
+
+Here is a different sufficient condition, including cases where the third positions in both pieces repeat the contacts at the branches.
+
+\textbf{Theorem.} Assume the four shared parts of this section. At one defect endpoint, say \(u\), suppose both of its contacts \(d_1,d_2\) differ as physical vertices from their respective partners \(w_1,w_2\). For each \(j=1,2\), assume \(z_j\ne d_j\) or that the third position at \(d_j\) is a mark. Then the exit can be saturated.
+
+In the consistent-ratio case this was shown in Section 3. In the remaining case use the fixed ratios of negative total product. Set \(u\) saturated at \(U\). Within each of these two parts start with an ordinary assignment. When \(z_j\ne d_j\), the two internal neighbors of \(d_j\) cannot both have split off-pairs, since that would allow changing \(d_j\) alone in the ordinary assignment, contradicting the fixed ratio. All constant pairs have spin opposite the old spin at \(d_j\). Change \(d_j\) to mixed. The path of order three centered there can therefore be completed for one of the two input spins from \(u\). Complementing the initial assignment allows us to use the desired \(U\). When \(d_j\) itself carries the third position as a mark, use instead the one-mark mixed edge to its sole internal neighbor. In all cases the \(W\) spin and any third spin entering the exterior are unchanged from the chosen phase.
+
+Call the resulting first two \(W\) spins \(a,b\). Choose the other two \(W\) spins \(c,d\) with \(cd=-ab\). Of the two choices at most one makes both spins at \(v\) equal to \(U\). Fix the other choice so \(v\) is isolated mixed. Now \(W\) is odd. It remains to make at least one \(Y\) position equal the majority of \(W\).
+
+Match the ordinary phase triples avoiding all four shared phases, using the difference bound at the start of the section. Direct the forest toward the unmatched phases \textbf{other than} the unique minority phase of \(W\), leaving that phase free. All other phases can reach those roots, by the same difference-one argument used earlier. Choose a \(Y\) position outside the minority phase. It must copy positively one of the other three \(W\) spins. Indeed, before making either switch, use this same forest with all four \(W\) spins equal. The assumption at the start of the section excludes both an independent root and a negative copy. Returning to the chosen phases and making the switches preserves that \(Y\) contact. Hence the exposed spin opposite the majority works. The mixed paths in this construction have order at most three.
+
+\subsection{Switching both contacts at a branch}
+
+\textbf{Proposition.} At one branch, say \(p\), assume for both contacts that \(w_j\ne d_j\) and either \(w_j\ne z_j\) or \(w_j\) carries a mark. Let the two associated parts be \(A_1,A_2\). The exit can be saturated unless some subgraph of difference two contains \(A_1,A_2\) and both \(Y\) positions.
+
+Use the same fixed-ratio reduction. Saturate \(p\) at \(P\) and switch the two vertices facing \(p\) as above. Write \(a,b\) for their old spins, and \(c,d\) for the spins at \(q\). Select \(cd=ab\), so \(F\) is odd, and set \(t=-Pab\) for the mixed edge \(xq\). We can still interchange \((c,d)\) and \((-c,-d)\). Match the ordinary triples avoiding the four shared phases and use the sign-copy conclusion for \(Y\) from the all-equal trial.
+
+If at most one of \(a,b\) equals \(t\), avoid directing any other phase to that one root. At least one \(Y\) phase then copies either the opposite spin or one of \(c,d\). In the latter case take the sign of \(c,d\) accordingly. If \(a=b=t\), consider the phases unable to reach any unmatched phase outside \(A_1,A_2\). Together with their matched triples they have difference two and include \(A_1,A_2\). Unless the stated subgraph exists, one \(Y\) phase can reach another root. Choose a path to such a root and complete a forest by directing other vertices along shortest paths toward the selected path or any unmatched phase. An independent root or a negative copy again contradicts the all-equal trial. Thus this position copies \(c\) or \(d\), and we finish by choosing \(c=d=-t\).
+
+
+\section{Two repeated pairs in the four positions at the terminal}
+
+Use the hypotheses of Section 1 without the restrictions on the lists. Thus \(H=G-r\) is bridgeless, \(H-uv\) has parts \(A,B\), and \(x\in A,\ p,q,y,u,v\in B\) are distinct cubic vertices of \(G\), with \(p,q\) the neighbors of \(x\) in \(H\). Use variables \(A\setminus\{x\}\), ordinary triples at the cubic vertices of \(B\setminus\{p,q,y,u,v\}\), and the four, two and four positions \(W,Y,F\) at \(p,q\), at \(y\) and at \(u,v\), respectively.
+
+\textbf{Theorem.} Suppose the four positions of \(F\) lie in four distinct maximal tight parts, and the four positions of \(W\) lie in two maximal tight parts with two in each. Then the terminal alternative holds. There is no restriction on overlaps between the lists.
+
+A tight part has three spare positions. The two contacts of \(Y\) are in distinct maximal tight parts, since adding \(y\) to a part containing both leaves at most one edge to the nonempty remainder. Call the two parts at \(W\) \(T_1,T_2\). Their third slots are edges \(z_i h_i\), with \(z_i\in A\cap T_i\) and \(h_i\in B\) in the exterior of \[
+                     U=T_1\cup T_2\cup\{p,q,x\}.
+\] Indeed this set has only two slots left in \(H\) and the outside contains \(y,u,v\). They must lead to different vertices, since adding a common endpoint would again leave at most one edge to a nonempty remainder. In particular both pieces are unmarked.
+
+\subsection{Phases before any reversals}
+
+Fix an ordinary assignment within each maximal tight part, retaining one phase bit to complement its spins. Every remaining triple meets three different parts by maximality, so gives a signed nonconstant triple on the phases. The incidence test applies as in \emph{Two four-position rows in the central piece}. Expanding a phase subgraph preserves its difference and captures all the positions of the lists in the parts involved. The only tight components in the phase system are singleton variables.
+
+The two rows prescribing odd parity on \(F,Y\) can always be imposed together. In an all-tight obstruction their different support sizes exclude cancellation. Otherwise the only possible failure involves one component of difference two containing all six positions. Adding \(u,v,y\) would close a component of \(H\) missing \(x\). This is impossible.
+
+If the products of the two designated spins in \(T_1,T_2\) can be different, choose such internal solutions before solving these rows. Then \(W\) is odd irrespective of phase. The path \(p,x,q\) determines the saturated exit spin \(t\), the split pair at \(y\) accepts it and \(uv\) works. It remains to consider two products forced to the same sign in all separate assignments.
+
+\subsubsection{Both products are positive}
+
+Write \(s_1,s_2\) for the two parts. Prescribe odd parity on \(F\), equality of the two repeated spins in \(s_1\) with the two in \(s_2\), and inequality of a chosen contact of \(Y\) with the common spin. This makes \(W\) constant at \(t\), and \(y\) accepts \(t\). Let \(j\) be the part of the chosen contact. Use only choices with \(j\notin\{s_1,s_2\}\), of which there is at least one since \(h_1,h_2\) are distinct.
+
+In phase coordinates the three supports are the four parts of \(F\), \(\{s_1,s_2\}\), and \(\{s_1,j\}\). They are independent since three parts cannot contain all four. We claim that rank failure gives an incidence subgraph of difference two containing \(s_1,s_2,j\). In the rank test let \(d\) denote the dimension of combinations even on every component. All-tight failures are excluded by independence.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(d=2\) there is one component of difference two and all others are singletons. All nonzero coefficient columns on the singletons are identical. Count the nine positions consisting of \(F,W\) and the chosen contact. At least three must be on the singletons. The columns of \(s_1,s_2,j\) are distinct from one another and from the column of a part carrying just \(F\) among these positions. The part \(j\) accounts for at most two positions. Either \(s_i\) could account for three only if it also contains a position of \(F\). In that event adding this singleton to the component of difference two gives a subgraph of difference three containing all nine positions. This is impossible as shown below. Thus only positions in parts outside \(s_1,s_2,j\) can be on the singletons.
+\item
+  For \(d=3\) no used part is a singleton, and \(s_1,s_2,j\) must be in a common component by the two pair rows. A single component of difference three covering all nine positions is impossible. The common component therefore has difference two.
+\end{itemize}
+
+Indeed a subgraph of difference three covering all nine positions uses all its spare positions. Adding \(p,q,x,u,v,y\) leaves at most one edge out in \(H\), the second contact of \(y\). It cannot exhaust \(H\) since that second contact would require a tenth spare position. This proves the claim.
+
+If the other contact of \(Y\) already belongs to \(s_1\) or \(s_2\), the claimed subgraph covers all of \(W,Y\). Otherwise a failure for each choice gives two such subgraphs. Their intersection includes two distinct maximal parts, so has difference at least two. Their union has difference at most two and covers \(W,Y\). In both cases adding \(x,p,q,y\) would close a component missing \(u,v\). Some choice must therefore succeed.
+
+\subsection{Both products are negative}
+
+The two designated vertices within each part are now distinct and have opposite spins in the original orientation. In reverse, by the three-contact identity, we can arrange that the off-pairs at these two vertices are both constant at the same spin. Indeed the reversed product has mean \(1/3\). Conditional on all positions except the two designated inputs, they are independent and their product has mean zero unless both are forced. A positive mean therefore yields the indicated two constant pairs. Their common spin can be prescribed by complementation. We may discard the two temporary inputs after fixing the off-pairs. One of the vertices can also be \(z_i\).
+
+We distinguish the layout with both contacts of one part at \(p\) and both of the other at \(q\), called parallel, from the crossed layout in which each part meets both \(p,q\). A repetition at \(z_i\) means it is one of the two designated vertices in its part.
+
+\subsubsection{Exterior rows}
+
+Keep \(A\) saturated outside \(U\) for now. Omit triples at \(u,v,y\) and at every \(h_i\) that will meet a mixed \(z_i\). When \(z_j\) is retained saturated, a position from \(z_j\) to an ordinary triple at \(h_j\) can be represented by a degree-one variable. Its chosen spin is met by the phase of \(T_j\). A tight subgraph using this variable would lift to a tight subgraph of the original system by replacing it with \(T_j\). Thus any exterior positions of \(F\) remain in different tight parts.
+
+If \(h_i\) is unmarked and outside \(u,v,y\) and is to meet a mixed \(z_i\), either parity is available on its two exterior neighbors. Failure gives a tight exterior subgraph containing both positions. It cannot contain an artificial variable since that would require two further spare slots. Adjoining it together with \(h_i\) enlarges \(T_i\) at unchanged difference one, impossible.
+
+If neither \(h_i\) is an endpoint of \(uv\), we can impose one such parity and odd weight on \(F\) simultaneously. The four distinct tight parts at \(F\) prevent an all-tight failure. Any other rank failure would put all six positions in one component of difference two. Adding \(h_i,u,v\) would leave only the crossing to \(z_i\). Likewise if neither endpoint is \(y\) and neither meets the defect, odd weight on \(F,Y\) is available simultaneously, as before. When both \(h_i\) are defect endpoints, the two remaining exterior positions of \(F\) can be prescribed any relative parity by the one-row test.
+
+\subsubsection{One reversed piece with an independent exit spin}
+
+In the parallel layout choose either piece \(T_1\) to reverse, naming its common neighbor \(p\). In the crossed layout this construction uses a piece \(T_1\) with no repetition at \(z_1\). Keep \(T_2\) in its original orientation.
+
+\begin{itemize}
+\tightlist
+\item
+  In the parallel layout saturate \(p\) at spin \(t\). Reverse \(T_1\) with both incoming spins \(t\), using a temporary third input. Such equal spins are possible by the three-contact identity. The edge \(xq\) then works with exit spin \(t\), since the other two contacts of \(q\) are opposite.
+\item
+  In the crossed layout use the two constant off-pairs of spin \(t\) in \(T_1\). For spins \(S,-S\) in \(T_2\) at \(p,q\), respectively, use the path from the first reversed contact through \(p,x,q\) to the second. Its edge spins in order are \(-t,-S,S,-t\). Its majority spins alternate and the exposed spin at \(x\) is \(t\).
+\end{itemize}
+
+The two positions at \(z_1\) other than the crossing have now been fixed. Discard the temporary third input. Complementing \(T_1\) and changing \(t\) together preserves the product of the off-pair at \(z_1\). The phase at \(T_2\) may be chosen independently.
+
+If \(h_1\) is not a defect endpoint, use the mixed edge \(z_1h_1\). For \(h_1\ne y\) the necessary parity there follows by the exterior rows, or directly from its mark. If \(h_2\) is on the defect, set the phase at \(T_2\) to give odd parity on \(F\), otherwise use the row on \(F\). Choose \(t\) last to keep \(y\) isolated mixed. When \(h_1=y\), no row there is needed. Set \(t\) last to give odd parity on the edge \(z_1y\), using the unchanged product at \(z_1\).
+
+If \(h_1=u,\ h_2=v\), write \(I,J\) for the exterior contacts at \(u,v\). Use the mixed path \(z_1,u,v\). If the fixed pair at \(z_1\) is split, impose \(I=-J\) and take \(z_2=J\). Either phase at \(T_1\) works. If the pair has repeated spin \(D\), impose \(I=J\). For \(D=I\) take \(z_2=J\), obtaining a constant list. For \(D=-I\) take \(z_2=-J\), obtaining an odd list with majority \(-I\). Again either phase works, so \(t\) is available to complete \(y\).
+
+\subsubsection{A repeated contact facing a vertex off the defect}
+
+We use the following facts for a crossed piece \(T_i\) with \(z_i\) at \(p\). Call its contact at \(q\) \(e_i\). The vertex \(z_i\) has one internal neighbor \(g_i\). In every original solution the pair at \(g_i\) away from \(z_i\) must be constant at the spin of \(e_i\). Otherwise changing \(z_i\) alone preserves the triples and contradicts the opposite spins. In reverse we can put any spin \(G_i\) at \(g_i\) and make the off-pair at \(e_i\) constant at \(G_i\), by the two constant off-pairs above. Discard both temporary outside inputs at \(z_i\) after fixing \(g_i\). These statements also hold upon exchanging \(p,q\).
+
+Suppose exactly one of \(h_1,h_2\) is a defect endpoint. Name it \(h_2=u\). If the preceding construction does not apply, the layout is crossed and \(z_1\) repeats a contact, say at \(p\). This time saturate \(x,y\) together. Outside \(U\) saturate all of \(B\) except \(u\), in particular \(h_1,v\). The other neighbor \(I\) of \(u\), besides \(v,z_2\), is an exterior vertex of \(A\). Use ordinary triples at all unmarked exterior vertices of \(A\) except \(I\). Make \(Iu\) a mixed edge, setting the spin at \(z_2\) by the phase of the retained \(T_2\) to give odd parity. A mark at \(I\) allows either phase.
+
+Write \(S,-S\) for the two spins now supplied by \(T_2\) at \(p,q\). Saturate \(x\) at \(S\) and reverse \(T_1\) with \(G_1\) opposite the spin at \(h_1\). The mixed edge \(pz_1\) sees a constant pair at \(p\) and a split pair at \(z_1\). The mixed edge \(qe_1\) sees a split pair at \(q\) and a constant pair at \(e_1\). This proves the assertion when exactly one attachment reaches the defect.
+
+\subsubsection{Both third positions repeat}
+
+Only the crossed layout with repetitions in both pieces and either zero or two attachments to the defect remains. Return to \(A\) saturated in the exterior. In a simultaneous reversal put saturated spins \(P,Q\) at \(p,q\). In each piece choose \(G_i\) opposite the spin of the neighbor of \(e_i\) among \(p,q\). Then \(e_i\) is isolated mixed. The off-pair at each \(z_i\) has product \(-PQ\).
+
+\textbf{Neither attachment reaches the defect.} If neither \(h_i\) equals \(y\), impose odd weight on \(F,Y\). The pair at \(y\) accepts either \(t\). If one \(h_i\) is \(y\), impose just the row on \(F\). At each \(h_i\) consider its other two contacts, one being \(t\) when \(h_i=y\). A mark in such a pair is freely selectable. If the two pair products can be made equal, take \(PQ\) equal to this common product. The two mixed edges \(z_i h_i\) now work. Choose the simultaneous sign of \(P,Q\) to make \(x\) isolated mixed for the chosen \(t\). This includes every case with \(h_i=y\) or with a marked \(h_i\).
+
+Assume the pair at \(h_1\) is split and the pair at \(h_2\) is constant at spin \(D\). Both are unmarked and \(y\) accepts either \(t\).
+
+\begin{itemize}
+\tightlist
+\item
+  Suppose \(z_1,z_2\) meet \(p\). Use the original assignments in the two pieces, with \(e_1=-D,\ e_2=D\), then switch both \(z_i\) to mixed. Saturate \(p\) at \(D\). The path \(g_1,z_1,h_1\) uses an odd list with majority \(-D\), and \(g_2,z_2,h_2\) uses a constant list at \(D\). The mixed edge \(xq\) works with \(t=D\).
+\item
+  Suppose \(z_1\) meets \(p\), \(z_2\) meets \(q\). Keep \(T_2\) in the original orientation at \(z_2=-D,\ e_2=D\), making \(h_2\) isolated mixed. Change \(e_2\) to mixed. Its two internal neighbors were ordinary triple vertices, with at least one pair away from \(e_2\) constant at \(-D\), since otherwise \(e_2\) could be flipped alone. Every constant pair has this spin. Use the path with center \(e_2\), saturating \(p\) at \(P=-D\) if both are constant, \(P=D\) if just one is. Reverse \(T_1\) with \(G_1=P\). The edge \(z_1h_1\) works since the pair at \(h_1\) is split. Take \(t=-D\). The mixed path \(x,q,e_1\) has center contact \(-D\). Its off-list is constant \(-D\) when \(P=-D\) and has odd weight with majority \(D\) otherwise.
+\end{itemize}
+
+\textbf{Both attachments reach the defect.} Name them \(h_1=u,\ h_2=v\) and denote their exterior spins by \(I,J\). If \(z_1\) meets \(p\) and \(z_2\) meets \(q\), impose \(I=J\) and reverse both pieces with \(P=-Q\) as above. The path \(z_1,u,v,z_2\) has constant off-pairs at \(P,Q\), and successive edge spins \(-P,-I,-Q\). The terminal \(x\) is isolated mixed with arbitrary \(t\).
+
+If both meet \(p\), impose \(I=-J\). We may choose \(t\) to be either one of \(I,J\) by exchanging the indices in the following construction. Take \(t=I\) and saturate \(p\) at \(I\). In the first piece use \(z_1=-I,\ e_1=I\), then switch \(z_1\) to mixed. Its internal neighbor \(g_1\) has off-pair \(I,I\). Reverse the second piece with \(G_2=I\). The mixed path \(g_1,z_1,u,v,z_2\) has successive edge spins \(-I,-I,I,-I\), giving alternating mixed sums. The path \(x,q,e_2\) has constant list at \(I\) and center contact \(I\). In both constructions choose \(t\) to complete the isolated mixed vertex \(y\).
+
+This exhausts the layouts and attachments. Every mixed component of order four or five is unmarked. The only possible marked edges outside isolated marked vertices have at most one mark and order two. This proves the theorem.
+
+
+\section{One repeated pair among the four positions at the terminal}
+
+Use the setting of Section 5. Suppose the four positions of \(F\) lie in four distinct maximal tight parts. Suppose one maximal tight part \(C\) contains two positions of \(W\), with vertices denoted by \(a,a'\), possibly identical. The other two positions have vertices \(b,c\) in distinct maximal parts outside \(C\). The two contacts of \(y\) lie in distinct maximal parts by bridgelessness of \(H\). A named vertex may also stand for its position, part or spin as appropriate.
+
+\textbf{Theorem.} If some ordinary assignment inside \(C\) has \(a=a'\) in spins, the terminal alternative holds.
+
+We work in the contracted system of phases of maximal tight parts as in Section 5. Every expansion of a collection of phase components has difference equal to the sum of their differences and captures all the positions in their parts. The difference of an intersection including two distinct maximal parts is at least two. Indeed every nonempty incidence subgraph has positive difference, and one of difference one would be connected and tight. Incidence subgraphs need not be connected.
+
+\subsection{Three exclusions}
+
+\begin{itemize}
+\tightlist
+\item
+  A subgraph of difference at most three cannot contain all of \(F,W\). Its at most nine slots would leave at most one edge out on adjoining \(u,v,p,q,x\), with \(y\) still outside. In the same way a subgraph of difference two cannot contain \(W,Y\), since adding \(p,q,x,y\) closes a component missing \(u,v\).
+\item
+  We may exclude a subgraph \(D\) of difference two containing all four positions of \(F\) and the two at \(b,c\). These use all its slots. Make \(F\) odd using the incidence lemma inside \(D\), possible since the four positions belong to distinct maximal tight parts. Then \(D\cup\{u,v\}\) is unmarked with only two edges out, its inside ends \(b,c\) saturated. They must go to different vertices of \(p,q\), since adding a common neighbor would give a bridge in \(H\). The region lemma, including the equal-spin variant, applies. Neither contact of \(Y\) can lie here since no slot remains. The region is connected, since any separate component would need at least two edges out. This proves the terminal alternative in the excluded case.
+\item
+  We may also exclude a subgraph \(D\) of difference two containing \(C\), both \(Y\) positions and two positions of \(F\). All six slots are used. Hence its incidence system and the remaining system are independent. Use the chosen assignment with \(a=a'\) within \(C\) and impose a split pair on \(Y\) by one row on the phases in \(D\). The two \(Y\) positions belong to distinct parts. The resulting product on the two \(F\) positions in \(D\) determines the required product on the other two, realizable by one row in the remaining system. The contacts \(b,c\) are in that remaining system. If they differ, \(W\) is odd. If they agree, complement the remaining system to make all four positions of \(W\) constant. In either case \(F\) is odd and the split pair at \(y\) accepts the required exit spin. Here and below expanded phase subgraphs contain their maximal parts whole.
+\end{itemize}
+
+\subsection{Two possible obstructions for a chosen contact}
+
+Fix the stated assignment within \(C\) and arbitrary internal solutions in the other parts. Choose a contact \(j\) of \(Y\) outside \(C\). At least one exists. Request the following three rows, adjusting right sides for the chosen internal spins. \[
+           bc=-1,\qquad a j=+1,\qquad \prod F=-1 .
+\] The supports in phase coordinates are \(\{b,c\},\{C,j\}\) and the four parts of \(F\). Success gives an odd \(W\) with majority \(a\), so \(t=-a\) works at \(x,y\) and the defect is legal.
+
+We claim failure of the rank test implies at least one of the following alternatives.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  A subgraph of difference two contains \(C,b,c,j\).
+\item
+  There are two disjoint subgraphs of difference two. The first contains \(C,j\) and two of the positions of \(F\), the second contains \(b,c\) and the other two positions of \(F\).
+\end{enumerate}
+
+In counting, remember the nine positions of \(W,F\) and the chosen position \(j\) of \(Y\). The part \(C\) carries two of the counted positions even though its phase occurs in only the second equation.
+
+If the rows are dependent, the size-four row must be the sum of the two size-two rows. Thus their supports are disjoint and taken together are exactly the four parts at \(F\). Taking the two pairs of parts separately gives alternative 2.
+
+Suppose the rows independent. Write \(d\) for the dimension of row combinations even on every component of a violating subfamily. The tight components can only be singletons. Thus \(d=1\) cannot give a violation.
+
+If \(d=2\) there is one component of difference two and all others are singletons. Every nonzero coefficient column on the singletons is the same, by orthogonality to the two-dimensional space. At least three counted positions occur on these singletons, and they must come from at least two parts, since adding just one part to the component of difference two cannot cover \(W,F\) by the first exclusion.
+
+\begin{itemize}
+\tightlist
+\item
+  If the common column involves neither size-two row, the component contains \(C,b,c,j\), giving alternative 1.
+\item
+  If it involves the first size-two row, both \(b,c\) are outside. They cannot both meet the second row, so neither meets it. Both carry an \(F\) position to supply at least three counted positions. Taking those two parts and the component of difference two gives alternative 2.
+\item
+  If the common column involves the second size-two row, both \(C,j\) are outside and neither meets the first row. Either both carry an \(F\) position and we have alternative 2, or the component of difference two contains \(b,c\) and all four positions of \(F\), already excluded.
+\end{itemize}
+
+If \(d=3\), every used part belongs to a nonsingleton component. A single component of difference at most three is excluded. Thus there are two components of difference two. Each size-two support lies in a single component. If together, this gives alternative 1. If separate, the four positions of \(F\) are evenly distributed on each component. They cannot all be with \(C,j\) since that requires seven slots, and cannot all be with \(b,c\) by the region exclusion. Thus alternative 2 holds.
+
+\subsection{Comparing the two choices}
+
+If one \(Y\) position lies in \(C\), either alternative for the other would give a subgraph of difference two containing \(W,Y\) or containing \(C,Y\) and two positions of \(F\). These were excluded. Hence assume both positions \(j,k\) lie outside \(C\).
+
+If alternative 1 holds for both, the two subgraphs intersect in at least \(C,b,c\), so their union has difference at most two and contains \(W,Y\), impossible. If alternative 1 holds for one choice and alternative 2 for the other, take the first subgraph and the subgraph in alternative 2 containing \(b,c\). Their intersection has difference at least two. Their union therefore has difference at most two and would capture at least seven positions, namely \(W\), the first chosen position and two of \(F\).
+
+It remains that alternative 2 holds for both choices. Write \(J_j,J_k\) for the two subgraphs containing \(C\), and \(K_j,K_k\) for the respective companions containing \(b,c\). Let \(F_j,F_k\) be the two-element subsets of positions of \(F\) assigned to \(J_j,J_k\), respectively.
+
+If \(J_j,J_k\) share any part other than \(C\), their union has difference at most two and contains \(C,Y\) and at least two positions of \(F\), impossible. Thus any common position of \(F_j,F_k\) must lie in \(C\), which can hold at most one. The union \(K_j\cup K_k\) has difference at most two since the intersection contains the two distinct parts of \(b,c\). If \(F_j,F_k\) are disjoint, this union contains \(b,c\) and all of \(F\), excluded by the region lemma. If their intersection is a single position, the union captures \(b,c\) and the three other positions of \(F\). Adding the tight part \(C\) now gives difference at most three containing \(W,F\), again excluded. This proves the theorem.
+
+\subsection{When the repeated pair is always opposite}
+
+Here is a further necessary condition in the case left by this theorem. Assume \(a=-a'\) in every ordinary solution of \(C\), and that the terminal alternative fails. Then at least one of these subgraphs exists.
+
+\begin{itemize}
+\tightlist
+\item
+  A subgraph of difference two contains \(b,c\) and both positions of \(Y\).
+\item
+  A subgraph of difference three contains \(b,c\), both positions of \(Y\) and all four positions of \(F\).
+\end{itemize}
+
+All subgraphs may be chosen as unions of whole maximal tight parts and additional triples. For this assertion we use the first two exclusions only, which do not assume \(a=a'\).
+
+For each contact \(j\) of \(Y\) try to impose \(b=c=j\) and odd parity on \(F\). This suffices since \(t=-b\) works. If \(j\) is in either of the two parts of \(b,c\), their two parts alone give a subgraph of difference two containing \(b,c,j\). Otherwise the equalities are two independent phase equations on three parts, and the four-position row is independent of them. In a violating subfamily let \(m\) be the number of components meeting these three parts. The subspace of combinations even on every component from the two equality rows has dimension \(3-m\). Indeed their span is the full even space on three coordinates.
+
+If no combination involving the \(F\) row is even on every component, the rank violation implies that the sum of the differences over the \(m\) components is less than three. Otherwise the sum is at most three. If the sum is exactly three, all remaining components must be singletons, and none can meet \(F\) since their \(F\) positions are in distinct parts. Thus either a subgraph of difference two covers \(b,c,j\), or a subgraph of difference three covers \(b,c,j\) and \(F\).
+
+Repeat for the second contact of \(Y\). The two resulting subgraphs have intersection of difference at least two since they both capture \(b,c\). If they both capture \(F\) as well, the intersection has difference at least three by the region exclusion. The union therefore has the claimed size bound, with \(F\) captured whenever a difference-three subgraph was used. A union of difference two already gives the first outcome.
+
+In the second outcome the part \(C\) is outside the subgraph, since all ten positions require at least ten slots. Adjoining \(C\) and the six named vertices \(p,q,x,y,u,v\) leaves only two spare positions, one each on the subgraph and on \(C\). Either the entire graph has been exhausted with exactly two marks on the variable side, or the remaining graph is an even bipartite tail on the other side of a two-edge cut. In the latter case it is connected and all its bridges separate its boundary vertices, by bridgelessness of \(H\).
+
+
+\section{One forced negative pair at the terminal}
+
+Use the setup of Section 6 with \(a=-a'\) in every ordinary assignment of \(C\). In particular \(a,a'\) are distinct vertices. Write \(z\) for the vertex holding the last slot of \(C\). This slot is a mark or an edge \(zh\). In the parallel layout \(p\) sees \(a,a'\) and \(q\) sees \(b,c\). In the crossed layout \(p\) sees \(a,b\) and \(q\) sees \(a',c\).
+
+Suppose throughout that the terminal alternative fails. There is an ordinary assignment with odd \(F\) and split \(Y\) by the two-row observation of Section 5. There is also an assignment with odd \(F\) and \(b=c\), since failure of the two-row test requires a subgraph of difference two capturing \(F,b,c\), excluded in Section 6. In any such assignment both positions at \(Y\) must have spin \(-b\), since \(t=-b\) is feasible on the path \(p,x,q\). Thus neither \(b\) nor \(c\) is a vertex at \(Y\). Also in every assignment with odd \(F\) and split \(Y\) we have \(b=-c\).
+
+\subsection{Parallel layout off the defect}
+
+Here the slot at \(z\) must be an edge since \(C\cup\{p\}\) has only one other outgoing position. Suppose \(h\) is outside the defect. Reverse \(C\), using a common input from \(p\) at \(a,a'\), and saturate \(p\) at that input \(P\). This is possible by the three-contact identity. Discard the temporary input at \(z\), retaining its other two spins and their product. The mixed edge \(xq\) works for \(t=-Pbc\).
+
+Outside \(C\), keep \(A\setminus\{x\}\) saturated, imposing ordinary triples except at \(h\). The two exterior rows prescribing odd \(F\) and the required parity at \(h\) for the mixed edge \(zh\) pass by the same argument as in the four-contact supplement of the preceding manuscript. Indeed a tight subgraph with both exterior positions at \(h\) would enlarge \(C\) on adding \(h\), and a subgraph of difference two with all six positions gives a bridge on adding \(h,u,v\). A mark at \(h\) handles its own row. If \(h=y\), use just the row on \(F\) and choose \(t\) for the edge \(zh\). For \(h\ne y\), choose \(t\) for the isolated \(y\). Complement the reversed \(C\) including \(p\) if necessary to get the required \(P\), preserving the product at \(z\). This proves that a parallel failure needs \(h=u\) or \(h=v\).
+
+\subsection{An extension lemma for a subgraph of difference two}
+
+Assume there is a subgraph \(J\) of difference two as in the first outcome of Section 6, carrying \(b,c,Y\). It excludes \(C\), since a subgraph of difference two carrying \(W,Y\) was excluded. Write \[
+                 U=J\cup C\cup\{x,p,q,y\}.
+\] There are just three spare positions in \(U\), two in \(J\) and the slot at \(z\), all on side \(A\). Each is a mark or goes to the exterior. In particular neither \(u\) nor \(v\) is in \(U\).
+
+\textbf{Lemma.} Any spins prescribed on the positions from \(U\) into the exterior can be extended there with the exterior \(A\) saturated, the defect mixed edge legal and all other exterior \(B\) vertices isolated mixed.
+
+Use an artificial variable for each incoming position to an ordinary exterior triple, with one incidence there. At a marked exterior vertex the incident spins from \(U\) do not need a row. Let \(k\) count the prescribed positions at the defect, and let \(l\le 3-k\) count the artificial variables. There are \(4-k\) exterior defect positions. Necessarily \(k\le 2\), since for \(k=3\) adding the defect to \(U\) leaves a single edge out. No tight exterior subgraph contains two of the exterior defect positions. A tight subgraph without an artificial variable is a tight subgraph of the original system and one with such a variable has at most one further spare slot. Two artificial variables cannot be in one tight subgraph.
+
+Use the phase system of the exterior. If \(k=2\), one nonzero row imposes the required product on the exterior pair, and complementation fits at most one artificial variable. If \(k=1\), require the product of the remaining three positions. For \(l=0\), use complementation alone. Otherwise prescribe their product relative to the first artificial variable, and prescribe the relative sign of the two artificial variables when \(l=2\). In the latter case a rank failure with all components tight would have to cancel three distinct defect parts against just one artificial part. A component of difference two capturing the three defect positions and both variables would need seven spare slots. This proves availability for \(k=1\), including the one-row case.
+
+Let \(k=0\). For \(l\le 2\), use the row on all four defect positions and at most one pair row on artificial variables. The four distinct parts cannot be canceled by two, and a difference-two component cannot capture eight positions.
+
+When \(k=0,l=3\), impose the two relative signs on the artificial variables and odd \(F\). In a violating subfamily let \(m\) components meet the three artificial variables. The space of combinations of the first two rows even on every component has dimension \(3-m\), exactly as in the last argument of Section 6. Hence either the \(m\) components have total difference at most two or they have total difference three and carry the entire defect list. The former uses six spare slots for the three artificial variables alone. Replacing these variables by their contacts in \(U\) gives a closed component missing the defect. The latter needs ten slots, impossible. This proves the lemma.
+
+The lemma allows the spins on the three crossing positions to be specified independently even at coincident vertices. In applications they are prescribed inputs to the exterior. Consistency at their other ends is checked separately.
+
+\subsection{\texorpdfstring{A single switch in the crossed layout with \(J\) of difference two}{A single switch in the crossed layout with J of difference two}}
+
+Choose an assignment in \(J\) with \(Y\) split. By the extension lemma every such assignment has \(b=-c\). For a contradiction suppose \(b\) is not a vertex of either of the two spare positions in \(J\). Then \(b\) has two internal triple neighbors. If both off-pairs at these vertices were split, \(b\) could be flipped in isolation. Thus at least one off-pair is constant, and every constant off-pair has spin \(-b\). Switch \(b\) alone in \(J\) to mixed and saturate \(p\) at spin \(P=-b\) if both pairs are constant, \(P=b\) if just one. This gives a legal path of order three centered at \(b\). The mixed edge \(xq\) can be completed by the free \(t\) since \(Y\) is split.
+
+The partner of \(b\) at \(p\) is \(a\). We switch \(a\) in \(C\) to mixed as well. If \(a\ne z\), the same argument about two internal off-pairs applies, using the forced opposite spins \(a,a'\). Complement the assignment of \(C\) to fit the prescribed \(P\) for the three-vertex path centered at \(a\). Apply the extension lemma to the unchanged positions going to the exterior. This works also for \(a'=z\).
+
+If \(a=z\), its unique internal neighbor \(g\) has its pair off \(a\) constant, since \(a\) cannot be flipped in isolation. The spin \(E\) of this pair is freely selectable by complementing \(C\), independently of \(P\). A mark at \(a\) allows the one-mark edge \(ga\).
+
+Otherwise apply the extension lemma with a temporary spin \(-P\) crossing to \(h\) and the actual spins crossing from \(J\). If \(h\) is outside the defect, its other two contacts are either constant at \(P\) or split, since \(-P\) gives a nonconstant triple. A possible mark is included in this pair. In the constant case put \(E=P\) and in the split case put \(E=-P\). The path \(g,a,h\) works in either case, with at most one endpoint mark.
+
+If \(h=u\), write \(I\) for the remaining spin at \(u\) and \(D,L\) for the pair at \(v\). The temporary solution gives \(P=IDL\). Replace the temporary edge at \(a\) and the old mixed edge \(uv\) by the mixed path \(g,a,u,v\). The choices are the following. \[
+\begin{array}{c|cc|ccc}
+(D,L)&E&P&ga&au&uv\\ \hline
+(I,I)&-I&I&I&-I&-I\\
+D\ne L&I&-I&-I&I&-I\\
+(-I,-I)&I&I&-I&-I&I
+\end{array}
+\] These are the four-vertex rules of the four-contact supplement of the preceding manuscript. The case \(h=v\) is symmetric. The products and nonconstant triples at the other vertices have not changed. Set \(t\) for \(xq\) after all phases have been chosen.
+
+Consequently in any crossed failure with \(J\) of difference two, \textbf{both spare positions of \(J\) are at the very vertices \(b,c\)}, one each. A mark there is impossible, since the one internal neighbor and its mark allow the one-mark mixed edge for either \(P\) in the same proof. Each must therefore be a crossing edge. In particular neither \(b\) nor \(c\) has two internal neighbors. Each has one, say \(g_b,g_c\), which must have constant off-pair at \(-b,-c\) respectively whenever \(Y\) is split. This follows again by flipping a single variable and using extension. The two internal neighbors are distinct, since \(b=-c\) precludes both pairs being constant at a common neighbor.
+
+\subsection{The second outcome with a subgraph of difference three}
+
+Let \(J\) now have difference three and contain \(b,c,Y,F\) as in the second outcome of Section 6. Write \(w\) for the vertex of its one last position. Opposite \(J\) is \(C\) with its last position at \(z\). The two remaining positions are both marks or give a nonempty even tail \(L\) with vertices \(h_C,h_J\) facing \(C,J\), respectively. The parallel layout was already excluded since \(h_C\) cannot be on the defect.
+
+Inside \(J\) choose an assignment with odd \(F\) and split \(Y\), which exists by restriction of the global assignment. Then \(b=-c\). More generally every such assignment has \(b=-c\), since the two positions of \(C,J\) can both stay saturated with arbitrary spins. Indeed marks accept them and any intervening even tail can make \(h_C,h_J\) both mixed with any prescribed relative sign of their free spins.
+
+If \(z\) differs from \(a,a'\), reverse \(C\) so that both off-pairs at \(a,a'\) are constant at the same spin \(D\), as in Section 5. Complete the mixed path \(a,p,x,q,a'\) with consecutive edge spins \(-D,-b,b,-D\) and \(t=D\). All five vertices are unmarked. The third position of \(C\) is on an isolated mixed vertex. When marked, choose its bit freely to complete the triple. In the even-tail case, fix the free bit at \(h_J\) to match \(w\) and require \(h_J\) mixed. By the even-tail bound for \(Y\) in the bipartite tail supplement an isolated mixed \(z\) with four units at the crossing always fits. A forced minority bit is accepted in either spin and a majority bit, when available, can be selected with either spin.
+
+If \(z=a\) or \(a'\), the same reversal and path work whenever \(L\) admits \(h_J\) mixed and \(h_C\) saturated. First fit the bit at \(h_J\) to \(w\) by complementation, then set \(D\) to the bit supplied by \(h_C\). This replaces the temporary bit needed in the off-pair at \(z\). By the two-mark supplement this leaves just the cases of two marks instead of \(L\), a marked singleton \(L\), or a four-cycle \(L\) whose two other vertices have marks \(P,P\).
+
+Assume by relabelling that \(z=a\). If \(c\) is neither a contact vertex of \(F\) nor \(w\), then \(c\) has two internal ordinary neighbors and no contact at \(Y\). At least one off-pair at its internal neighbors is constant, since \(c\) cannot flip independently without changing \(F\) or \(Y\). Thus switch \(c\) and \(a'\) to mixed, making \(q\) saturated as in the single-switch proof. The slot at \(z\) remains saturated. Fit \(z,w\) to the marks or the tail as above, and complete \(xp\) by the free bit at \(x\).
+
+If \(b\) is neither a contact vertex of \(F\) nor \(w\), switch \(b\) instead, saturating \(p\) at its required spin \(V\). Switch \(a=z\) to mixed, with \(g\) its internal neighbor having constant pair off \(a\). A mark at \(a\) gives the one-mark edge \(ga\). For the marked singleton \(h=h_C=h_J\), choose its mark opposite the spin at \(w\), giving a split pair off \(a\). In the square, make the two marked vertices saturated at opposite spins. Thus \(h_J\) is isolated mixed and \(h_C\) has a split pair off \(a\). In either case choose the constant pair off \(a\) at \(g\) to have spin \(-V\), giving the path \(g,a,h_C\). Finish \(xq\) by the free bit as before.
+
+Consequently a failure in the second outcome requires both \(b,c\) to be in the set consisting of the four contact vertices of \(F\) and \(w\). In particular at least one is a physical vertex of \(F\).
+
+\subsubsection{A prescribed switch at the other contact}
+
+For the exceptional cases with \(z=a\), we need a slightly more flexible version of the switch in \(C\).
+
+\textbf{Lemma.} For either sign \(Q\), make \(a\) saturated at \(-Q\) and \(a'\) mixed with input \(Q\) from a saturated \(q\). This is possible regardless of whether \(a\) has a mark or a remaining outgoing position. In the latter case its outgoing spin is \(-Q\).
+
+Take an original assignment with \(a=-Q,\ a'=Q\). At the two neighbors \(d_1,d_2\) of \(a'\) inside \(C\), at least one off-pair is constant at \(-Q\), by the forced opposite spins. If just one pair is constant in some solution, switching \(a'\) to mixed suffices by the three-vertex rule. Suppose both are constant in every solution.
+
+Delete \(a',d_1,d_2\) from the incidence system of \(C\). In every assignment of this smaller system, both off-pairs must be constant. Otherwise the assignment would extend by choosing the spin at \(a'\) to satisfy the other pair, contradicting the supposition. By the single-row test the two positions of each pair lie in a maximal tight part \(T_i\) of this smaller system. The parts are disjoint since one tight part has only three slots. Neither contains \(a\), which already needs two slots of its own. Each has one more slot, necessarily an edge to an ordinary vertex \(r_i\) of \(B\) outside these parts and the deleted vertices. The parts are unmarked.
+
+Reverse \(T_1\) and saturate \(d_1\) at \(-Q\), giving the same input at the two designated contacts of \(T_1\). This is possible by the three-contact identity. The vertex of the last slot of \(T_1\) is mixed, with a fixed pair away from that slot. Retain an original assignment in \(T_2\), with phase free. Thus \(d_2\) sees a constant pair away from \(a'\). The mixed edge \(a'd_2\) works since the other pair is \(Q,-Q\).
+
+Keep \(A\) saturated in the remaining region of \(C\). Make \(r_1\) and the last contact of \(T_1\) a mixed edge. Represent the input supplied by \(T_2\) by an artificial degree-one variable at \(r_2\) when \(r_1\ne r_2\). We can impose the required parity on the off-pair at \(r_1\). If \(r_1=r_2\), choose the phase of \(T_2\) directly. Otherwise, failure of the single-row test would give a tight part containing both off-pair positions. It cannot use the artificial variable, which requires two further spare positions. Adjoining that tight part and \(r_1\) to \(T_1\) contradicts its maximality in the smaller system. Complement the remaining region including \(T_2\) if needed to set \(a=-Q\), preserving both mixed edges. This proves the lemma.
+
+\subsubsection{Finishing the second outcome}
+
+In all that follows we may use either of two assignments in \(J\), one with odd \(F\) and split \(Y\), the other with odd \(F\) and \(b=c\). The first gives \(b=-c\). In either one, switching \(b\) to mixed with \(p\) saturated at \(V\) allows us to take \(a'=-V\) and \(t=c\), so the edge \(xq\) works. Indeed switch \(a\) to mixed as in the preceding argument. Its internal neighbor \(g\) has constant off-pair at \(a'\), which we choose as \(-V\). With a remaining tail use the split pair at \(h_C\) there as long as \(w\) stays saturated. If \(a\) is marked, the one-mark edge \(ga\) suffices. Similarly, when switching \(c\) to mixed with \(q\) saturated at \(Q\), use the prescribed-switch lemma for \(a=-Q\) and put \(t=b\), giving the edge \(xp\). These choices of \(t\) are legal even when \(b=c\), since the two \(Y\) contacts are then opposite to \(b\).
+
+First suppose \(w\) is one of \(b,c\) and is not a contact vertex of \(F\). Start with split \(Y\). The unique internal neighbor of \(w\) has constant off-pair at \(-w\), since \(w\) cannot flip independently. Switch \(w\) to mixed. A mark at \(w\) gives a one-mark edge, so suppose there is an intervening even tail.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(w=c\), take \(Q=c\). At \(h_J\) use a split pair, by choosing the mark opposite the saturated \(a\) in the singleton or saturating the two marked vertices of the square at opposite spins. This gives the three-vertex path centered at \(c\).
+\item
+  If \(w=b\), both ends \(a,b\) facing the tail are mixed and \(p\) is saturated at \(V\). Make \(h_C,h_J\) saturated at the same spin \(-V\), allowed both in the singleton and the square. The two mixed edges from \(a,b\) to their respective internal neighbors work, since each sees the split pair \(V,-V\) at \(a,b\).
+\end{itemize}
+
+Thus assume \(b,c\) are both physical contact vertices of \(F\). We can always choose one of our two assignments so that the unique minority position of \(F\) is adjacent at a defect endpoint to a position of \(b\) or \(c\). If \(b,c\) meet the same endpoint, use split \(Y\), so one of \(b,c\) is the minority position. Otherwise use \(b=c\), so one of the other positions is the minority. In either case let \(d\) be the contact among \(b,c\) sharing that endpoint with the minority, and name the endpoint \(u\). Write \(D\) for the majority spin. The spins before the switch are \(D,-D\) at \(u\), with \(d=D\), and \(D,D\) at \(v\).
+
+Make \(d\) mixed and saturate its neighbor in \(\{p,q\}\) at spin \(R\). When \(d\ne w\), it has one further neighbor \(j\), an ordinary triple vertex. The pair at \(j\) away from \(d\) is either constant at \(-D\) or split. The path \(j,d,u,v\) works in the former case with \(R=-D\) and successive spins \(D,D,-D\), and in the latter with \(R=D\) and successive spins \(-D,D,-D\). Complete the side at \(C\) and the edge incident with \(x\) as above.
+
+If \(d=w\) has a mark, the path \(d,u,v\) works with a split pair at \(d\) by using the mark opposite \(R\). If \(d=w=b\) faces the tail, put \(R=V\) and take \(h_C,h_J\) saturated at \(-V\), as above. This gives both the split pair at \(d\) and the legal mixed edge at \(a\).
+
+It remains that \(d=w=c\) faces the tail. For the square use \(R=Q=D\), with \(a=-D\). Give \(h_J\) a split pair by saturating the marked vertices at opposite spins. This gives the same four-vertex path with split first pair, with \(h_J\) in place of \(j\). For the singleton \(h=h_J=h_C\) with mark \(P\), use the same path with \(Q=D,\ a=-D\) and mark bit \(D\). Its first edge has spin \(-D\), so the mark is a minority bit and costs one as required.
+
+For the singleton with mark \(N\), change the assignment in \(J\). Keep \(c\) at \(u\), write \(I\) for its partner there, \(K,L\) for the pair at \(v\). When \(b,c\) are at the same endpoint, choose \(b=c\), giving \(K\ne L\). Otherwise choose split \(Y\), so \(b=-c\). If \(K=L\) in this case, the two spins equal \(b\), and odd \(F\) gives \(I=b\). Thus either \(K=L=I\) or \(K\ne L\).
+
+\begin{itemize}
+\tightlist
+\item
+  For \(K=L=I\), take \(Q=I,\ a=-I\) and use mark spin \(-I\) at \(h\). The path \(h,c,u,v\) uses successive spins \(I,-I,-I\).
+\item
+  For \(K\ne L\), take \(Q=-I,\ a=I\) and use mark spin \(I\) at \(h\). The path uses successive spins \(-I,I,-I\).
+\end{itemize}
+
+In both cases the mark bit is in the majority at \(h\), as required for cost one. The prescribed-switch lemma supplies the rest of \(C\) and \(t=b\) works. This proves the terminal alternative whenever the second outcome of Section 6 occurs.
+
+\subsection{Completion of the crossed layout in the first outcome}
+
+Return to \(J\) of difference two, with the spare positions at \(b,c\), both outgoing edges. We need two observations.
+
+\subsubsection{The available signs after deleting one boundary vertex}
+
+Fix the spin \(c\) arbitrarily. In \(J\) we will switch \(b\) to mixed. We can arrange \textbf{either prescribed constant spin} at the off-pair of \(g_b\), while keeping \(c\) saturated at its chosen spin and \(y\) isolated mixed with \(t=c\). The same holds interchanging \(b,c\).
+
+Indeed a solution with split \(Y\) has \(b=-c\) and gives the constant spin \(c\) at the pair of \(g_b\), as shown above. To get the opposite spin, consider \[
+                        T=(J-\{b,c\})\cup\{y\}.
+\] Viewed with \(B\) as variable side, this is a three-contact tight part. Its three available positions are the two toward \(b,c\) at \(g_b,g_c\), and the free position at \(y\). The difference of counts is one in that orientation. It is connected, since every component would have positive difference. The vertices \(g_b,g_c,y\) are distinct.
+
+In the reversed orientation of this part, which restores the original saturation of \(A\), the three input spins \((b,c,t)=(D,D,-D)\) are impossible for either \(D\). In fact all assignments of \(J\) with \(b=c=D\) have both positions of \(Y\) equal to \(-D\), by the exterior extension lemma and the assumed failure. By the three-contact identity all forward solutions on \(T\) must therefore have boundary vector \(\pm(1,1,-1)\). In particular the remaining six reversed input vectors are equiprobable. Explicitly, their probabilities are \[
+ \frac18\left(1-\frac{bc-bt-ct}{3}\right)=\frac16 ,
+\] where the spins in this formula are the three specified inputs. The probabilities count assignments uniformly, since the vertex weights are constant on the allowed tuples.
+
+Compare the assignments with \(b=c=t\) and with \(b=-c,\ t=c\), keeping \(c\) fixed. If in all assignments of the former kind the pair at \(g_b\) were split, each could be mapped injectively to the latter kind just by flipping the input at \(g_b\). This map would be onto by equal counts. But the latter assignments include a split \(Y\) assignment whose pair at \(g_b\) is constant, impossible for an image. Thus some assignment of the former kind has the pair constant, necessarily at \(-c\). This proves the observation.
+
+\subsubsection{A choice of side in the prescribed switch}
+
+We can choose a contact \(d\) of \(C\) among \(a,a'\) so that for either prescribed spin \(V\), \(d\) can be made mixed with input \(V\) from its saturated neighbor among \(p,q\), keeping the other contact saturated at \(-V\) and the vertex \(z\) saturated. If \(z\) repeats a contact, choose the other contact by the prescribed-switch lemma. Suppose \(z\) distinct from both.
+
+For each candidate \(d\), repeat the proof of that lemma with \(d\) in place of \(a'\). If the off-pairs of the two internal neighbors of \(d\) can include a split pair, we are done. Otherwise obtain the two disjoint tight parts \(T_1,T_2\) in the smaller system as there. If one remaining slot is an edge to an ordinary vertex in the smaller system, use this piece as \(T_1\) and reverse it as in that proof. This leaves the other designated contact and \(z\) saturated because neither is in \(T_1\). In case \(T_2\) has no third edge to an ordinary vertex, simply omit the artificial variable from the exterior calculation. Its own independent phase can still be chosen. Complement the retained vertices outside the reversed part if needed to fit \(-V\) at the other contact.
+
+It remains possible that the third slots of the two parts are precisely the two positions at the other contact and \(z\). In this event deleting \(d\) from \(C\) separates those two vertices. Indeed each \(T_i\) together with the respective internal neighbor of \(d\) is a component of \(C-d\). This obstruction cannot hold for both candidates, since if \(a\) separates \(a'\) from \(z\), there is a path from \(a\) to \(z\) avoiding \(a'\). Thus a suitable side exists.
+
+\subsubsection{Joining the switches}
+
+Relabel to take \(d=a\), so \(p\) is saturated at \(V\) and \(a'\) is saturated at \(-V\). Fix the spin at \(c\) and set \(t=c\). The edge \(xq\) is legal since its off-pairs are \(V,c\) and \(-V,c\). The first observation allows arbitrary common spin \(E\) on the pair at \(g_b\), retaining \(c,t\).
+
+Apply the exterior extension lemma with the actual spins from \(z,c\) and a temporary spin \(-V\) from \(b\). If \(z\) is marked, use just the other two inputs. At the outgoing neighbor of \(b\) we now proceed exactly as in the single switch with \(a=z\). Outside the defect a constant pair must be \(V,V\), in which case choose \(E=V\), or the pair is split, in which case choose \(E=-V\). This completes the path through \(b\) with center input \(V\). If the outgoing neighbor is a defect endpoint, the temporary assignment gives \(V=IDL\), and the displayed four-vertex table with \(P=V\) gives the required \(E\) for the mixed path starting at \(g_b,b\). A repeated outgoing neighbor of the other positions causes no problem since \(z,c\) stay saturated. The choice of \(E\) changes no spin supplied to the exterior. All mixed marks are isolated or on a path of order at most three. This completes every crossed case.
+
+
+\section{Completing a parallel pair at the terminal}
+
+We finish the case of exactly one repeated pair of \(W\) with four distinct parts at \(F\). The preceding reductions leave a parallel pair of opposite signs in \(C\), both facing \(p\), with \(z\) adjacent to \(u\). The subgraph \(J\) of difference two contains \(b,c,Y\), where \(b,c\) face \(q\). Here \(J\) denotes a phase subgraph, as in the preceding section. Call the other contact at \(u\) the vertex \(i\), and those of \(v\) the vertices \(d,l\), with spins \(I,D,L\), respectively. All three are in different parts outside \(C\).
+
+\textbf{Theorem.} The terminal alternative holds in this last parallel case.
+
+\subsection{Making one bit free}
+
+The pair \(D,L\) and the pair \(Y\) can be split simultaneously. In a failure of the two-row test, either the supports coincide, or a subgraph of difference two contains all four positions. In either case there is such a subgraph. Its intersection with \(J\) has difference at least two since it contains both phases at \(Y\). Their union has difference at most two and captures \(b,c,Y,D,L\). Adjoining \(C\) gives difference at most three carrying nine of the ten contacts. Adding the six named vertices leaves only the position toward \(i\) to the nonempty remainder, a bridge. Thus both splits are available.
+
+Reverse \(C\), saturating \(p\) at spin \(P\), so that both incoming spins from \(p\) are \(P\). This is possible by the three-contact identity. If the other pair at \(z\) can be constant, take the two splits above. Complement the reversed piece with \(p\) to set the constant pair to \(-I,-I\). This gives the path \(z,u,v\). The edge \(xq\) uses \(t=-Pbc\), accepted at \(y\). Thus assume the pair at \(z\) is split. Its temporary last spin may now be changed arbitrarily, and \(P\) is free by complementation, independently of that last spin. This remains true if \(z\) also faces \(p\).
+
+Except when noted, keep \(y\) isolated mixed and take the edge \(xq\). Choose \(t\) at \(y\) and then set \(P=-tbc\). If \(D=L=-I\) can be obtained, the path \(z,u,v\) works. Hence in any failure \[
+                      D=L\quad\Longrightarrow\quad I=D.       \tag{P1}
+\] We can instead saturate \(u\) at a spin \(U\), with \(z\) isolated mixed, provided \(i\) is made mixed and \(U,D,L\) are nonconstant at \(v\).
+
+\subsection{\texorpdfstring{The other two positions of the vertex at \(i\)}{The other two positions of the vertex at i}}
+
+First use simultaneous splits at \(D,L\) and \(Y\), leaving \(U\) free. We give the details of all possible exceptions to two ordinary cubic neighbors of \(i\). Vertex \(i\) cannot be both a \(W\) and a \(Y\) contact since \(b,c\) differ in spin from both \(Y\) contacts whenever \(b=c\) and \(F\) is odd, an assignment already proved to exist.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(i\) is adjacent to \(q\), it must have an ordinary triple neighbor in \(J\). Otherwise its spin there could be flipped alone with \(Y\) split, contrary to \(b=-c\) in all such assignments by the exterior extension lemma. This argument concerns the physical incidence subgraph expanded from \(J\), allowing new internal assignments. In particular \(i\) cannot then be marked, and its neighbor other than \(u,q\) cannot be marked.
+\item
+  If \(i\) has a mark, use the one-mark edge to its remaining neighbor. When the latter also has a mark, \(U\) can be chosen opposite its remaining contact if both marks are \(P\). For neighbor \(y\) use a one-mark edge with freely chosen \(t\).
+\item
+  If \(i\) is adjacent to \(y\), its other neighbor \(j\) forms the path \(j,i,y\). Choose the exposed bit at \(y\) so the product of its pair is opposite the product at \(j\). Now choose \(U\) for the resulting odd list. The edge \(xq\) fits by choosing \(P\).
+\item
+  If \(i\) is adjacent to \(q\), let its other neighbor be \(j\). The path is \(j,i,q,x\). Denote the other contact at \(q\) by \(s\). The choices \(P,t,U\) are free since \(Y\) is split. If the pair at \(j\) is constant at \(k\), use \(P=s,\ t=U=-k\). If it is split, use \(P=-s,\ t=U=-s\).
+\item
+  For two neighbors outside \(q,y\), if both carry marks the bit \(I\) would be freely adjustable in the ordinary assignment, contradicting (P1) with \(D=L\). If just one carries a mark, choose its bit to make the list of four odd and choose \(U\) on the path of order three centered at \(i\).
+\end{itemize}
+
+\subsection{\texorpdfstring{A necessary negative sign at each contact of \(v\)}{A necessary negative sign at each contact of v}}
+
+We may now assume \(i\) has two ordinary neighbors \(r_1,r_2\) away from \(u\). In any ordinary assignment consider the two pairs at \(r_1,r_2\) away from \(i\). Each constant pair is at \(-I\).
+
+\begin{itemize}
+\tightlist
+\item
+  When \(D=L\), at least one pair is constant by (P1), since otherwise \(i\) could flip alone. If both are constant, make \(i\) mixed with \(U=-I\) using the constant-list path \(r_1,i,r_2\). This keeps \(v\) mixed by (P1).
+\item
+  When \(D\ne L\), any constant pair suffices for the switch to mixed at \(i\), since \(U\) is free. Therefore both pairs must be split in every such assignment.
+\end{itemize}
+
+Fix arbitrary internal assignments at the maximal tight parts. There is an ordinary phase assignment in which the phase at \(d\) can be flipped alone. Indeed match the ordinary triples avoiding that phase. Direct arcs as in the two-root lemma. The phases unable to reach another unmatched phase form a subgraph of difference one containing the avoided phase, hence just its singleton. Choosing decreasing arcs outside it satisfies all triples independently of the avoided phase. This argument is in the ordinary system outside \(C\), which has no ordinary edge into \(C\).
+
+Start with \(D=L\) and flip just the part of \(d\). Exactly one of the four positions at \(r_1,r_2\) must belong to that part. Indeed exactly one of the two pair products changes, and the part has only two slots besides the contact to \(v\). If a triple is internal to the part, all its neighbors would belong to it, including \(i\), impossible. The changed contact started at \(-D\). Thus the unique occurrence is opposite the spin at \(d\) in every internal assignment. The argument for \(l\) is identical. Call these maximal parts \(T_d,T_l\), and their other designated contacts \(d',l'\).
+
+\subsection{A third negative pair}
+
+Delete \(i,r_1,r_2\) from the ordinary system, calling the result \(K\). The two parts \(T_d,T_l\) are intact and still maximal. Denote the two other positions at \(r_1,r_2\) by \(R,S\). They are outside both parts by the preceding argument. Try \(D\ne L\) and \(R=S\) in \(K\). The pair products at \(r_1,r_2\) would be opposite, allowing a mixed path centered at \(i\) with \(u\) saturated. If the parts at \(R,S\) are distinct, failure of the two-row test requires a subgraph of difference two containing all four parts, as their supports are disjoint. Restoring \(i,r_1,r_2\) would give a tight subgraph carrying three positions of \(F\), impossible. Hence \(R,S\) belong to a third maximal tight part \(T_0\) of \(K\). Their spins are always opposite since otherwise \(D\ne L\) can still be imposed by one row after choosing that internal assignment.
+
+The two possible layouts of these three negative pairs have quite different completions.
+
+\subsubsection{\texorpdfstring{Both positions at the same neighbor of \(i\)}{Both positions at the same neighbor of i}}
+
+Suppose \(d',l'\) face \(r_1\) and the two contacts of \(T_0\) face \(r_2\). Reverse \(T_0\) and saturate \(r_2\) at a spin \(V\). Equal inputs \(V,V\) are possible by the three-contact identity. Keep the off-pair at its last slot. Saturate \(u\) at \(U\). The vertices \(i,r_1\) form a mixed edge with off-pairs \((U,V)\) and \((-D,-L)\), which fits on taking \(U=V\) when \(D\ne L\) and \(U=-V\) otherwise. For \(D=L\), choose \(V=D\) so \(v\) is mixed.
+
+If the last slot of \(T_0\) is an edge to an ordinary triple \(h\), make it a mixed edge by omitting that triple in the exterior and imposing the required product at \(h\). The row is available by maximality of \(T_0\) in \(K\), since a tight subgraph containing the two remaining contacts at \(h\) would enlarge it. The ordinary assignments of \(T_d,T_l\) retain their negative signs, since no triple in these disjoint tight parts can use the edge from \(T_0\). A marked \(h\) suffices without the row. Complementing \(T_0\) with \(r_2\) preserves the required product. A free mark on the last slot itself is also allowed at the isolated mixed vertex.
+
+If that last edge goes to \(y\), adjust \(t\) for the resulting mixed edge and choose \(P\) as usual. If it goes to \(q\), retain the earlier assignment with \(D,L\) and \(Y\) split outside \(T_0\), by restriction. Here \(t\) is free. Write \(s\) for the other contact at \(q\). The new path has the last contact vertex of \(T_0\), then \(q,x\). For a split first pair set \(P=t=-s\). For a constant first pair choose its sign \(-s\) by complementation and make \(P,t\) different. We may choose either \(V\), since \(D,L\) are split. This exhausts the last slot, including a repeated vertex.
+
+\subsubsection{\texorpdfstring{One position at each neighbor of \(i\)}{One position at each neighbor of i}}
+
+The three negative parts now link the pairs in \[
+               \{v,r_1\},\qquad \{v,r_2\},\qquad \{r_1,r_2\}
+\] respectively. For each part, at least one of the two ends admits the prescribed switch proved in the previous section. At such an end, for any given spin \(V\) of the outside saturated neighbor, we may make the contact mixed, keeping the contact at the other end saturated at \(-V\) and the third vertex saturated.
+
+The remaining slots of all three parts can supply arbitrary inputs to the ordinary exterior triples. Indeed, represent each part by a phase with at most one incidence in that exterior, disregarding the two contacts at the displayed pairs. To prescribe the three phases up to complementation, a rank failure would require a phase subgraph of difference at most two carrying the three parts. Expanding and adding \(i,r_1,r_2\) then gives difference at most one and captures three defect positions. This is impossible. Thus all three spins are available independently, including temporary ones. The actual spin sent by a switched part need not equal its old spin. This argument prescribes only the third inputs and never imposes the old internal constraints on a switched part.
+
+If neither incident part has an available prescribed switch at \(v\), both have one at their other end. The part between \(r_1,r_2\) has one at, say, \(r_1\). Saturate \(r_1\) at \(V\) and use both switches there. Retain \(T_l\) with any spin \(L\) at \(v\). Saturate \(u\) at \(U=-L\). Now \(z,v\) are isolated mixed, since \(z\) has a split pair and \(v\) sees both \(U,L\). Leave \(i,r_2\) mixed. Their edge sees pairs \((U,V)\) and \((-L,-V)\), of total product \(UL=-1\). Complete \(xq\) as usual.
+
+Otherwise suppose \(T_l\) admits the prescribed switch at \(v\). Saturate \(v\) and \(i\) at the same spin \(V\), so \(z,u\) form a mixed edge with split pair at \(z\). Switch \(T_l\) at \(v\), giving \(-V\) at \(r_2\). Choose \(T_0\) in its original orientation with \(-V\) at \(r_1\). Thus both \(r_1,r_2\) are mixed regardless of the input at \(d'\). Only the contact \(d\) at \(v\) needs to be made mixed in \(T_d\).
+
+If \(d\) is different from the third vertex of \(T_d\), change \(d\) alone to mixed. At least one pair away from \(d\) at its internal neighbors is constant by the forced opposition to \(d'\). The path centered at \(d\) therefore works for one sign of its center input, and complementation fits \(V\). The three exterior inputs can be fitted as above.
+
+If the last slot repeats \(d\), its unique neighbor \(g\) in \(T_d\) has a constant off-pair of spin \(E\) equal to the spin at \(d'\), freely chosen by phase. A mark at \(d\) gives a one-mark edge \(gd\). For a last edge to an ordinary or marked \(h\), use temporary spin \(-V\) in the exterior. Its off-pair at \(h\) is either constant \(V,V\) or split. In the first case take \(E=V\), in the second \(E=-V\), giving the path \(g,d,h\). A possible mark at \(h\) fits its two units of slack.
+
+For a last edge to \(y\), choose \(t\) to give a split pair there, then use \(E=-V\). For a last edge to \(q\), write \(s\) for the other contact, choose \(t\) first to fit \(y\), and use the path \(g,d,q,x\) with off-lists \[
+                   (E,E),\quad(V),\quad(s),\quad(P,t).
+\] Take \(E=-V,\ P=-t\) if \(s=-V\), and \(P=t,\ E=-t\) if \(s=V\). In every case the choices of \(E\) leave all the other exterior inputs unchanged. This completes the proof.
+
+
+\section{A crossed defect with a prescribed pair of boundary bits}
+
+Use the notation of the ten-position setting of Section 1. In particular \(H\) is connected and bridgeless, \(H-uv\) is bipartite with classes \(A,B\), and \(x\in A,\ y,u,v\in B\). The six vertices \(x,p,q,y,u,v\) are distinct and cubic in the original block. Work on \(A\setminus\{x\}\) with ordinary triples at unmarked vertices of \(B\setminus\{p,q,y,u,v\}\). A tight piece consists of a connected incidence subgraph with one more variable than triple and contains every neighbor of each selected triple. The list \(F\) consists of the four contacts at \(u,v\) other than their common edge. We use the incidence lemma, mixed path rules and three-contact counting identity of the bipartite deletion theorem.
+
+Suppose two disjoint tight pieces \(T_1,T_2\) cover the four positions of \(F\). If each piece meets both \(u,v\), say that the pairing is crossed. Write \(d_i,e_i\) for the contact vertices of \(T_i\) toward \(u,v\), respectively. They are distinct by triangle exclusion. Each piece has one more position \(z_i h_i\), counting multiplicity, with \(z_i\in T_i\cap A\). Indeed a free position would leave at most one edge from \(U=T_1\cup T_2\cup\{u,v\}\) to the rest of \(H\), which contains \(x\). Hence \(U\) has no marks and both \(h_i\) lie in the exterior. They are distinct because adjoining a common endpoint leaves at most one edge to the remainder containing \(x\). We allow \(z_i=d_i\) or \(z_i=e_i\).
+
+\textbf{Theorem.} Suppose that the pairing is crossed and in each piece the spins at \(d_i,e_i\) in all ordinary assignments have fixed product \(\epsilon\), the same for both pieces. Then \(U\) admits \(z_1,z_2\) mixed with any prescribed spins on their respective positions toward \(h_1,h_2\). All mixed paths have order at most three. In particular any exterior assignment in which both \(h_1,h_2\) are saturated can be used without a restriction on their spins. There is no hypothesis on the four contacts \(W\) at the other terminal.
+
+\subsection{A two-terminal subgraph of a rigid piece}
+
+Recall the exact three-contact identity. Let \(N\) be the number of ordinary assignments on a tight piece with its variable side saturated, and \(n(\tau)\) the number having ordered boundary spins \(\tau\in\{\pm1\}^3\). Let \(m(\tau)\) count ordinary assignments after interchanging the two sides, with incoming spins \(\tau\). Then \[
+             2m(\tau)=N-n(\tau)-n(-\tau).
+\] Indeed close the three positions with a single new triple vertex and with edge signs \(\tau\). In the original orientation the closure excludes exactly the two indicated boundary triples. In the reverse orientation the new vertex is saturated and supplies \(\tau\) or \(-\tau\). Complementation identifies the two counts. The two closed counts agree by the three-contact expansion. There are equally many vertices in the two parts, and in every surviving term the number of selected pairs on each side is the same. Each selected edge contributes its sign in either orientation. The counting argument allows distinct positions at the same vertex. Summing this identity gives \(3N\) reversed assignments with unrestricted inputs. Multiplying first by a two-position product and summing gives the factor \(-1/3\) for its mean. Also any two input spins can be prescribed, since at most one complementary pair of full triples can be excluded.
+
+We need the following local statement. Let \(T\) be a tight piece with boundary positions \(d,e,z\) on its variable side. Assume that its boundary triples in the original orientation are always \[
+                     (D,\epsilon D,\lambda D),
+                 \qquad \epsilon,\lambda\in\{\pm1\}.
+\] Thus, by the signed three-contact identity, its reversed nonconstant triples accept every input triple except these two. The same holds with repeated contact vertices. In the reversed system fix the incoming spins \(L,Z\) at \(d,z\) with \(Z=-\lambda L\). Either spin at \(e\) then extends.
+
+\textbf{Lemma.} Under these conditions one of the following alternatives holds.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  We can make the two other bits at \(e\) different in a reversed ordinary assignment with the given inputs \(L,Z\).
+\item
+  With the same inputs at \(d,z\), we can make \(e\) saturated at either prescribed spin. The vertices at \(d,z\) stay mixed. Besides isolated mixed vertices there is just one mixed edge inside \(T\).
+\end{enumerate}
+
+To prove the lemma we allow coincidences at the three contact positions. If \(e\) occurs also at \(d\) or \(z\), its two other bits include a fixed bit. In the absence of a nonconstant pair there, the incoming spin at \(e\) would be fixed, contrary to availability of both spins.
+
+Now suppose \(e\) distinct from both other contacts and alternative 1 impossible. Omit the reversed triple \(e\), and represent the other two incoming positions by separate degree-one variables. No solution of these remaining triples has a nonconstant pair at \(e\). Indeed such a pair would admit either incoming spin there. By the forbidden triples this forces \(Z=-\lambda L\) on the other positions, and complementation would give the chosen \(L,Z\). The one-row incidence test therefore gives a tight piece \(K\) in the reversed system containing both internal neighbors of \(e\). It cannot contain an artificial leaf, since the leaf's two spare positions and the two contacts to \(e\) would use four slots. In particular it does not contain \(d\) or \(z\) as triples.
+
+The subgraph \(P=K\cup\{e\}\) has two boundary positions, one at \(e\), the other an edge \(ja\) to the remaining part of \(T\), where \(j\) is a variable of \(K\) and \(a\) is on the original variable side of \(T\). The last edge must exist by connectivity. The remainder \(T'=T-P\) is an original tight piece with boundary positions \(d,a,z\). Indeed \(P\) has equally many vertices on each side, and each remaining triple retains its three neighbors. The count of variables less triples on the remainder is one, and each nonempty component contributes positively, so it is connected.
+
+In the original orientation \(a\) is saturated and \(j\) mixed. For each spin of \(a\), ordinary assignments in \(P\) exist. To see this, represent the incoming bit at \(j\) by a degree-one variable, solve the ordinary triples and complement if needed. The spin at \(e\) must be a fixed sign times that at \(a\), since otherwise fixing an ordinary assignment on \(T'\) would allow both spins at \(e\) while preserving \(d,z\). Thus \(T'\) still has a rigid boundary triple of the same form, with possibly changed sign in the middle but the same \(\lambda\). Further, in every such original assignment on \(P\) the two internal bits at \(j\) agree. If they differed we could use the other incoming bit without changing the spin at \(e\), contradicting the fixed relation between \(a,e\).
+
+Repeat the removal if necessary, always at the middle position of the remaining rigid piece. Each step strictly decreases the order. Thus in a final piece the reversed system admits a nonconstant off-pair at its middle contact with the prescribed inputs \(L,Z\). When at least one removal has occurred, the union of the removed subgraphs forms a chain from \(e\) to this last contact. Give that chain its original orientation. The bit of \(e\) can be set arbitrarily by complementation. Each successive subgraph can be matched by its phase, and the last mixed vertex \(j\) of the chain has a constant internal pair. Replace its temporary incoming bit and the temporary bit at the last contact of the reversed piece by the mixed edge linking them. Its four other bits have odd weight. This proves alternative 2.
+
+\subsection{Conditional signs}
+
+Use \(u\) saturated at spin \(L\) and seek \(v\) mixed. In the reversed \(T_i\), condition on the input \(L\) at \(d_i\) and the prescribed spin \(Z_i\) at \(z_i\). Both inputs can always be prescribed by the three-contact identity. Describe an available off-pair at \(e_i\) by \(+\) if constant \(L\), by \(-\) if constant \(-L\), and by \(0\) if nonconstant. Let \(m_i\) be the conditional mean of the product of \(L\) and the incoming bit at \(e_i\), in a uniform random ordinary reversed assignment. Write \(\rho_i\) for the original mean product of the spins at \(d_i,z_i\). Then \[
+             m_i=-\epsilon\frac{1+t_i}{3-t_i},
+          \qquad t_i=\rho_i L Z_i.
+\] Indeed the original three pair means on \(d_i e_i,d_i z_i,e_i z_i\) are \(\epsilon,\rho_i,\epsilon\rho_i\). Reversal multiplies each by \(-1/3\), and all odd moments are zero by complementation. Conditioning on the two inputs in this three-bit distribution gives the displayed expression. Conditional on the remaining positions, a constant off-pair forces the remaining input to be its opposite, and a nonconstant pair permits both signs. Thus the possible descriptions \(+,-,0\) contribute \(-1,+1,0\) respectively to the mean.
+
+Dropping the input bits at \(e_1,e_2\), the path \(e_1,v,e_2\) works with descriptions \(+,+\), or with \(-,0\) in either order. Its center contact is \(L\). The following argument covers both signs.
+
+\begin{itemize}
+\tightlist
+\item
+  For \(\epsilon=+1\), a negative mean supplies \(+\). Choose \(L\) to make both means negative if possible. Otherwise \(|\rho_i|=1\) for both pieces and \(\rho_1 Z_1=-\rho_2 Z_2\). One piece has mean \(-1\), the other zero. The latter can also supply \(+\) unless only \(0\) is available there.
+\item
+  For \(\epsilon=-1\), a mean strictly between zero and one supplies \(-\) and also one of \(0,+\). Two such means thus suffice. If just one piece has \(|\rho_i|=1\), choose \(L\) so that its mean is zero. At mean zero either \(0\) is available, or both signs are. Either choice combines with the other piece whose mean lies strictly between zero and one.
+\item
+  For \(\epsilon=-1\) and both \(|\rho_i|=1\), first suppose \(\rho_1 Z_1=\rho_2 Z_2\). Choose \(L\) making both means zero. We succeed unless the only available description in each piece is \(0\). If the two corrected spins instead differ, the means are \(1,0\). We need \(0\) at the zero-mean piece in order to combine it with \(-\). If it is unavailable, apply the lemma there, which is applicable since \(t_i=-1\) and the original triple is rigid. Make \(e_i\) saturated at \(-L\). At the other piece keep the pair \(-L,-L\). The mixed edge from its endpoint to \(v\) has odd weight on the four remaining bits because those at \(v\) are \(L,-L\). This case is complete.
+\end{itemize}
+
+For the two as yet unfinished situations, interchange \(u,v\), now saturating \(v\) at spin \(\epsilon L\). All \(t_i\) are unchanged because the original correlation with the third position is multiplied by \(\epsilon\). At a zero-mean piece where the original trial allowed only the nonconstant pair, the new trial must permit a constant pair. In fact the reversed incoming triple \[
+                        (L,\epsilon L,Z_i)
+\] is possible since \(Z_i=-\rho_i L\) and \(|\rho_i|=1\). If both positions could have only nonconstant pairs in their respective trials, the pairs at \(d_i,e_i\) in this assignment would both be nonconstant. The vertices \(d_i,e_i\) are distinct, so changing both incoming bits would preserve every reversed triple. This gives the forbidden triple \((-L,-\epsilon L,Z_i)\). Thus a constant pair is available, and since the mean is zero, both constant signs are available. In the positive-product case this supplies \(+\) alongside the other piece's \(+\). In the negative-product case with two zero means this supplies \(+\) in both pieces. All stated paths fit the budgets. This proves the theorem.
+
+\subsection{Removing the hypothesis on the original products}
+
+\textbf{Theorem.} For every crossed pairing, \(U\) admits \(z_1,z_2\) mixed with either prescribed spin at each outgoing position. All mixed paths have order at most five and no vertex of \(U\) is marked.
+
+Call a piece rigid if its original boundary has just one complementary pair of triples. The signed three-contact identity shows that a nonrigid piece accepts every prescribed input triple in the reversed orientation.
+
+If at least one piece is rigid, we can finish directly. The earlier theorem covers equal forced products. In the remaining cases choose a rigid piece so that the other piece is nonrigid or rigid with positive product. This is possible by choosing the negative product first if both are rigid with different products. In the chosen piece take the trial with \(t_i=-1\), giving zero mean. It offers both constant signs in this trial or after interchanging \(u,v\) as in the final paragraph of the earlier proof. In the other piece, for the same choice of saturated endpoint of spin \(L\), the input at the other endpoint can be \(-L\). Indeed the prescribed triple then has opposite first two spins, so is accepted there. The second piece therefore offers \(+\) or \(0\), which suffices.
+
+Suppose now neither piece is rigid and no trial has yet worked. For either choice of the saturated endpoint and either value of its spin \(L\), each piece accepts either remaining input bit. In particular it offers \(+\) or \(0\), and also \(-\) or \(0\). Neither piece can offer \(-\). Otherwise the other could not offer \(0\), hence would offer both constant signs. The first piece could offer neither \(+\) nor \(0\), impossible.
+
+In any reversed ordinary assignment, conditional on the internal positions and the third input, the first two inputs are independently free or forced since the two contact vertices are distinct. They must either both be free or both be forced to opposite signs. Otherwise, choose equal incoming spins at the two positions, at least one forced. Taking the other position to face the saturated defect endpoint would give the forbidden description \(-\). The assertion holds for either value of the third input by complementation. In particular, for either third input, each nonrigid piece admits an assignment with \textbf{both inputs free}, by using equal input spins. Its two off-pairs are then nonconstant.
+
+We use this property on \(T_2\). It remains to realize the following assignment on \(T=T_1\), allowing \(d,e\) and hence \(u,v\) to be interchanged. Use the prescribed spin \(Z\) at \(z\), make \(d,z\) mixed and \(e\) saturated at some spin \(L\) determined during the construction, and use \(L\) at the incoming position of \(d\). Then \(u\) is saturated at \(L\), and the contact of \(T_2\) at \(u\) is isolated mixed. The other contact of \(T_2\) forms a mixed edge with \(v\), since its own off-pair is nonconstant and the pair at \(v\) is \(L,L\).
+
+\subsubsection{\texorpdfstring{A new pair of tight pieces inside \(T\)}{A new pair of tight pieces inside T}}
+
+Work in the reversed orientation of \(T\), omitting the triples at \(d,e\) and using a degree-one variable for the input at \(z\). The off-pairs at \(d,e\) always have equal parities, with any constant pairs opposite to each other. Indeed any solution of the remaining triples extends by choosing the two missing inputs independently. In particular \(z\) differs from both contact vertices, since otherwise varying its input alone would change just one parity.
+
+The one-row test for odd weight on the four off-positions therefore fails. Take two disjoint maximal tight pieces \(K_1,K_2\) in this new incidence system, each containing two of those positions. They have variables in \(B\) and triples in \(A\). Neither contains the artificial variable of degree one since it costs two further slots. Each remaining position of \(K_i\) goes by an edge \(s_i t_i\) to an exterior triple vertex \(t_i\in A\). Here \(s_i\in K_i\), and \(t_i\) may equal \(z\). The endpoints \(t_1,t_2\) may coincide.
+
+Ordinary assignments in these two pieces extend independently when \(Z\) is initially left free. Indeed represent their two outputs by artificial degree-one variables in the exterior. Their relative parity can be prescribed since a tight component cannot hold two such variables, and complementation adjusts their common phase. Include the variable at \(z\) without prescribing it for this argument. Thus if \(K_1\) meets \(e\) twice and \(K_2\) meets \(d\) twice, their pairs are always nonconstant. Otherwise both would have to be constant and could be made equal by the independent phases. If each meets both \(d,e\), the two contact spins of each piece are always opposite. To see this, choose any assignment on each and complement them independently to make the two spins at \(d\) equal. Then both spins at \(e\) must be the opposite of those at \(d\).
+
+We will use the following exterior observation. Omit the triple at \(t_1\), keeping the input variable at \(z\) and a separate variable for the spin at \(s_2\) when \(K_2\) remains in the original orientation of this new system. Then either parity of the remaining pair at \(t_1\) can be prescribed. A failure would put its two contacts in a tight piece. No artificial variable can occur in it, since such a variable already uses at least two further slots, or is isolated. Adding this piece and the triple at \(t_1\) enlarges \(K_1\) at unchanged difference, a contradiction. The argument works also with the triple at \(t_2\) omitted and no variable representing \(s_2\), provided \(t_1,t_2\) are distinct. Complementing sets the input at \(z\) equal to \(Z\) without changing the prescribed parity. If the spin at \(s_2\) occurs, we will match its resulting value by choosing the common phase of the interior construction, including \(L\).
+
+\subsubsection{The parallel case}
+
+Reverse \(K_1\) with the same input \(L\) at both contacts from \(e\). This is possible by the three-contact identity. Discard the temporary third input. The mixed edge \(s_1 t_1\) can be completed by the exterior observation. Keep \(K_2\) in its previous orientation. Its pair at \(d\) is nonconstant so \(d\) is isolated mixed with the incoming spin \(L\). Its phase fits the exterior. This proves the claim in this case.
+
+\subsubsection{\texorpdfstring{Crossed contacts inside \(T\)}{Crossed contacts inside T}}
+
+Write \(c_i,b_i\) for the contacts of \(K_i\) at \(d,e\), respectively. They have opposite spins in every ordinary assignment on \(K_i\). First suppose that the two third positions do not repeat their contacts at the same one of \(d,e\). Exchange \(d,e\) and the indices when necessary so that \(s_2\ne b_2\) and \(s_1\ne c_1\).
+
+Keep the orientation of \(K_2\), changing just \(b_2\) to mixed. At least one of the two off-pairs at its internal neighbors is constant. Otherwise flipping only \(b_2\) would preserve the assignment, contrary to its forced opposition to \(c_2\). Every constant pair has the spin of \(c_2\). Thus a mixed path centered at \(b_2\) works with \(e\) saturated at spin \(L\), where \(L\) is the spin of \(c_2\) if both pairs are constant and its opposite if just one is. The overall phase will be chosen later.
+
+Reverse \(K_1\) with the incoming spin \(L\) at \(b_1\), initially leaving the third position free. The mean product of the inputs at \(b_1,c_1\) is \(1/3\), also after conditioning on the first input. In particular a constant pair \(-L,-L\) at \(c_1\) is available. If the spin at \(c_2\) is \(-L\), use this pair. If the spin at \(c_2\) is \(L\) and a nonconstant pair is available at \(c_1\), use that pair. Both choices give the mixed edge \(d c_1\) odd weight on its four other positions. The other edge \(s_1 t_1\) is mixed and can be completed by the exterior observation. Complementing the interior simultaneously, including \(L\), preserves its required parity and matches \(s_2\).
+
+It remains possible that \(c_2\) has spin \(L\) and the reversed system never gives a nonconstant pair at \(c_1\). Apply the removal argument of the lemma to \(K_1\) at its middle position \(c_1\), with first position \(b_1\) and third position \(s_1\). Here the third input is temporarily unrestricted and we only assume the forced relation between the first and middle positions. The argument still applies. Indeed, complementation removes the restriction on the first bit in testing existence of a nonconstant pair. Every removal preserves the forced relation, possibly changing its sign, since the chain has a fixed transmission sign in the original orientation. Stop when the current middle position \(c^*\) can have a nonconstant off-pair. This happens at latest if it coincides with another boundary position. For a coincidence with the first position, either incoming spin at the middle is possible given the first. For a coincidence with the third position the free third bit itself can make the pair nonconstant.
+
+Use the removed chain in its original orientation with \(c_1\) saturated at \(-L\). The vertex \(d\) is now isolated mixed. If \(c^*\ne s_1\), the mixed edge from the last vertex of the chain to \(c^*\) has a constant pair at the chain end and a nonconstant pair at the other. The separate edge \(s_1 t_1\) is handled by the exterior observation as before.
+
+If \(c^*=s_1\), write \(\sigma\) for the sign in the original relation \(c^*=\sigma b_1\) in the final tight piece. The off-pair at the last vertex \(j\) of the chain is constant \(-\sigma L\). Indeed \(c_1=-L\) corresponds in the original system to \(b_1=L\), so the chain's temporary incoming spin at \(j\) is \(\sigma L\). Reverse the final tight piece with \(b_1\) receiving \(L\). The remaining contact at \(s_1\), other than the two middle and third positions, has spin \(\sigma L\). If all three positions coincide this is direct. Otherwise let the spin of the remaining contact be \(J\). The two boundary inputs at \(s_1\) can both be changed to \(-J\), so the forbidden triple with \(b_1=L\) and \(s_1=-J\) in both positions rules out \(-J=\sigma L\). Thus \(J=\sigma L\). Use the mixed path \(j,s_1,t_1\) with nonconstant exterior pair at \(t_1\), obtained by the exterior observation. The required list has odd weight and the correct majority. Again the common interior phase including \(L\) fits \(s_2\).
+
+\subsubsection{Both third positions repeat at the same contact}
+
+Exchange \(d,e\) if necessary so that \(s_1=b_1,\ s_2=b_2\). In each \(K_i\), the unique internal neighbor \(g_i\) of \(b_i\) must have a constant off-pair equal to the spin of \(c_i\), since otherwise \(b_i\) could be flipped independently. Use both original orientations in this system, changing just \(b_1,b_2\) to mixed. The two \(c_i\) spins may be chosen independently.
+
+For \(t_1\ne t_2\), omit both triples and make the pair at \(t_1\) nonconstant by the exterior observation, fitting \(Z\) by complementation. If the pair at \(t_2\) is constant set \(L\) equal to its spin, otherwise choose \(L\) freely. Use the paths \(g_i,b_i,t_i\), each with center contact \(L\) at the saturated \(e\). For each nonconstant exterior pair choose the spin at \(c_i\) equal to \(-L\), and for a constant exterior pair choose \(L\). These choices satisfy the path rule. In particular \(c_1\) has spin \(-L\), so \(d\) is isolated mixed with the incoming spin \(L\).
+
+For \(t_1=t_2=t\), omit its triple, fit the prescribed \(Z\), and let \(L\) be the remaining spin at \(t\). Choose both \(c_i\) of spin \(-L\). Then \(g_1,b_1,t,b_2,g_2\) is an unmarked mixed path with successive edge spins \(L,-L,-L,L\). Its majority spins alternate, and \(d\) is again isolated mixed. This finishes the proof.
+
+
+\section{Applying the crossed-pair theorem}
+
+Assume the setup and crossed pairing of Section 9. Write \[
+  L=H-U,\qquad U=T_1\cup T_2\cup\{u,v\}.
+\] The two attachment edges are \(z_i h_i\), where \(h_i\in B\cap L\). By bridgelessness \(L\) is connected. A solution of the terminal alternative on \(L\) with both \(h_i\) saturated lifts directly to \(H\). This is the only interface requirement used below. The bits at the two attachments can be equal or unequal.
+
+\textbf{Corollary.} Suppose \(y\notin\{h_1,h_2\}\), and denote the two neighbors of \(y\) in \(L\) by \(a,b\). In the incidence system on \(L\), saturate \(B\setminus\{y\}\), using ordinary triples on unmarked \(A\) vertices other than \(a,b,x\). The terminal alternative holds in any of the following cases.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Exactly one of \(a,b\) is marked, or both are marked with \(N\).
+\item
+  Neither is marked, and no tight piece meets two of their four contacts other than the edges to \(y\).
+\item
+  Neither is marked, and the four contacts split into two pairs in two tight pieces. There exist ordinary assignments on those pieces giving different products on the two pairs.
+\item
+  Neither is marked, and the two rows requiring odd weight on the four contacts and on \(p,q\) pass the incidence test. The test can also be applied after contraction of maximal tight pieces with fixed internal assignments and independent signs for their phases.
+\end{enumerate}
+
+In particular these conditions impose no separation requirement on the original list \(W\) at \(p,q\). The attachments may meet \(p,q\) and may carry ordinary marks. Such a mark accepts either saturated state. Every attachment has one fewer edge in \(L\), and its unused incidence is counted in the rank arguments.
+
+\textbf{Proof.} First, the row requiring \(p,q\) to differ passes the single-row test. Any tight piece containing both would have just one spare slot after accounting for its two edges to \(x\). Adjoining \(x\) would leave at most one edge to the rest of \(H\), which contains \(y\). This contradicts connectivity and bridgelessness. Here and below all counts use the original positions of the graph, including the deleted attachment edges, marks and the two exposed positions at \(x,y\).
+
+Make \(p,q\) different, so \(x\) can be isolated mixed with either exposed bit. Use the mixed path \(a,y,b\). An odd list of its four off-path positions suffices, with the exposed bit at \(y\) determined by the three-vertex rule. A single mark allows this odd list. For two \(N\) marks, use the same bit on both marks as on the first ordinary position. For equal ordinary positions this gives a constant list, otherwise it gives an odd list. In the latter case take the path edge at the first endpoint opposite its ordinary bit and the other path edge equal to the first ordinary bit. Both marks have majority status in either case and cost one each, exactly the available slack. This proves cases 1 and 4.
+
+For case 2 the four-position row meets four different tight components in any all-tight subfamily, so it cannot cancel against the two-position row. A failure of the two-row test would therefore require one component of difference two, all others tight, with both rows even on every component. Both \(p,q\) and all four contacts then lie in the exceptional component. Its six slots are exhausted. Adjoining \(a,b,x,y\) leaves no edge in \(H\) toward \(U\), a contradiction.
+
+For case 3 replace each specified piece by one variable representing its phase and adjust signs on outgoing positions. Each piece already uses two boundary positions at \(a,b\), so no remaining ordinary triple can use two positions of either piece. Expanding contracted pieces preserves the difference of every incidence subgraph. In particular the row on \(p,q\) still passes its one-row test because expanding a tight subgraph containing both would contradict the first paragraph. Solve the signed incidence system with this row and the chosen internal assignments up to their phases. Complementing each entire piece preserves its pair product. Thus the four-position list has odd weight as required, proving case 3.
+
+\textbf{A further sufficient test.} In case 4, after contracting maximal tight pieces label the two rows by their sets of odd-multiplicity parts. It suffices that the sets are nonempty and distinct, and that no component of difference two contains their union. Indeed all tight components in the contracted system are singletons. A failure involving only those components would give a row dependence. Otherwise both rows have even total on every component, forcing both supports into the component of difference two. A zero coefficient row with its prescribed parity already attained can simply be omitted.
+
+\subsection{Parallel defect contacts}
+
+The following reduction concerns the other pairing of \(F\). It does not invoke the crossed-pair theorem. Suppose the two contacts at \(u\) are in a tight piece \(C\) and those at \(v\) in a tight piece \(D\). Choose both maximal. They are disjoint since a tight piece cannot hold four positions. The remaining position of \(C\) must be an edge \(zh\) to the exterior of \(C\cup\{u\}\). Otherwise the edge \(uv\) is a bridge. Flip the bipartition on \(C\cup\{u\}\), moving the unique defect to \(zh\). This leaves the terminal colors unchanged. If \(h\) is \(p,q\) or \(y\), the new defect meets one of the terminal cases. If \(h\) is marked, the new defect has a marked endpoint.
+
+Suppose \(h\notin\{p,q,y\}\) is unmarked. In the new incidence system for the defect \(zh\), the set \((C\cup\{u\})\setminus\{z\}\) is tight. Its variables are the old triple vertices of \(C\) together with \(u\), its triples are the old variables other than \(z\), and its three unused positions go to \(z,z,v\). All old variables of \(C\) were unmarked. Every included triple has all its neighbors in the displayed variable set. The difference is one and hence the set is connected.
+
+No new tight piece can contain both contacts at \(h\). If it met the displayed piece, the union would be tight with at least four boundary positions. Otherwise it omits the newly introduced triple \(v\), since that triple includes \(u\). It is therefore a tight piece of the original exterior. Adding it and \(h\) to \(C\) contradicts maximality of \(C\). Finally no tight piece can meet three of the four positions of any defect. Its three slots would be exhausted and adding both ends of the defect would leave only one edge to the part containing \(x\). Thus the new defect has support exactly two with its repeated pair local at \(z\). This reduces the parallel support-zero case to a local pair of support two or a terminal or marked-endpoint case. It does not assert that all support-two cases have been solved. \#\# A flexible pair of positions
+
+In the reverse system just used, case 3 also holds when \textbf{one} tight piece meets exactly two positions of the four-contact list and the product on those positions takes both signs in ordinary assignments of the piece. This includes a list with support two. First enforce \(p\ne q\). Choose a new internal assignment of the piece giving odd weight on the whole four-contact list. All other positions of that list are outside the piece. By complementation preserve the spin at the third boundary position of the piece. It may be a contact at \(x\), an ordinary edge, a mark, or an attachment toward \(U\). Thus all other constraints remain satisfied.
+
+The same argument applies in the original orientation, without any hypothesis that the pairing of \(F\) is crossed. Here the lists are \(W,Y,F\) of sizes four, two and four. A tight piece containing exactly two positions of one four-position list, on which both products are attainable, permits dropping that entire parity row. Indeed it can be repaired after all other rows have been met by the incidence lemma. This works simultaneously for a flexible pair in each of \(W,F\), since the two tight pieces must be disjoint by the tight union property. In that case only the row \(Y\) is needed, and this row passes because a tight piece containing both positions at \(y\) would give a bridge after adjoining \(y\). Thus the terminal alternative holds in particular when both four-position lists have flexible pairs.
+
+If both contacts in a pair of \(F\) lie in a tight piece and the other two in a disjoint tight piece, it also suffices that there be ordinary assignments of these pieces with different pair products and that the two rows \(W,Y\) pass. In each of the two pieces keep the third boundary spin as above. In particular the two rows pass if no tight subgraph meets two positions of \(W\), by the six-slot argument of case 2 with the roles of \(x,y\) interchanged. The closed set in this argument would miss the two defect endpoints, even if an omitted defect contact belonged to a variable of the incidence system.
+
+\subsection{\texorpdfstring{When one attachment is the terminal \(y\)}{When one attachment is the terminal y}}
+
+Suppose \(h_1=y\) and write \(w\in A\) for the other neighbor of \(y\) in \(H\). Use the crossed setup again. Let \(r_i\) be the mean original spin product on \(d_i,e_i\) in \(T_i\). Assume that at least one \(r_i\) is negative or that both are positive. This includes both equal forced products. Saturate \(B\setminus\{y\}\) in \(L\), using ordinary triples at unmarked \(A\) vertices other than \(x,w\). The terminal alternative follows whenever \(w\) is marked, or when the two rows on \(p,q\) and on the two contacts at \(w\) other than \(y\) satisfy the incidence test for arbitrary right sides.
+
+To see this, choose the names of \(u,v\) so that \(e_1\ne z_1\). Perform the direct trial of Section 9 with \(u\) saturated at spin \(D\), this time with the third inputs temporarily free. The mean product of the first two reversed inputs, conditional on the first being \(D\), is \(-r_i/3\), by complementation and the three-contact identity. Each piece offers \(+\) or \(0\), and \(-\) or \(0\), since this mean is strictly between \(-1\) and \(1\). As in Section 9, failure to join implies neither piece can offer \(-\), and one can offer only \(0\). This would force one \(r_i\) to vanish and the other to be nonnegative. Thus the trial succeeds, with \(z_1\) isolated mixed inside \(U\) because the mixed path there meets only \(e_1,v,e_2\).
+
+Keep the third spin of \(T_2\) and discard the temporary third spin of \(T_1\). Make \(p,q\) different as before. If \(w\) is unmarked, assign the parity of its remaining pair opposite to the parity of the two internal contacts at \(z_1\). Otherwise its mark provides this parity. Complement the exterior to fit the retained bit at \(h_2\). The mixed path \(z_1,y,w\) has odd weight on its four off-path positions and at most one marked endpoint. Its center bit gives the free bit at both \(y,x\), proving the claim.
+
+
+\section{Adjacent defect after deleting the exit}
+
+Let \(G\) be a finite connected simple bridgeless triangle-free graph of degrees two and three, with a degree-two exit \(r\) and at least one other degree-two vertex. Let \(x,y\) be the neighbors of \(r\). Use the local rules of Section 5 of the preceding manuscript with no cyclic cut or order assumption. Assume \(H=G-r\) is nonbipartite and itself bridgeless, and that \(J=H-uv\) is bipartite. In \(J\) let \(x\in A\) and \(y,u,v\in B\) with \(y\notin\{u,v\}\) and \(xu\in E(H)\). Write \(p\) for the other neighbor of \(x\) in \(H\). The two terminals are cubic in \(G\), by bridgelessness of \(H\). We seek both saturated, or both mixed with equal exposed bits. A mark is an ordinary prescribed \(P\) or \(N\) input.
+
+If \(u\) is marked, switching the side of \(u\) moves the exceptional edge to \(xu\). The first theorem of Section 5 of the preceding manuscript applies after interchanging the two terminals and the names of the sides. Hence let \(u\) be cubic and write \(a\in A\) for its neighbor other than \(x,v\). Triangle exclusion gives \(p\ne v\).
+
+We will also use the following elementary reduction. If a two-edge cut of \(H\) includes \(uv\) and separates \(x,y\), switching one shore makes the other cut edge the sole exceptional edge and places \(x,y\) in the same part. Restoring \(r\) in the other part gives a block made bipartite by one edge deletion. Section 4 of the preceding manuscript then proves the terminal alternative.
+
+\textbf{Scope.} The marked-\(p\) and shared-neighbor results below are unconditional under the preceding assumptions. For disjoint branches the remaining results concern cubic \(p,a,b,c\) and give sufficient tests on seven contact positions. They leave open configurations with repeated parts and configurations with marks at the distinct second neighbors. Where a statement excludes a sole mark in \(B\), the exclusion refers to the entire graph. None of these exclusions asserts a counterexample.
+
+Use the incidence and path conventions of Section 2. In every orientation impose nonconstant triples at all ordinary isolated cubic mixed vertices, using the incidence lemma. At an isolated mixed vertex with a mark one can choose its input bit to make the triple nonconstant. Every mixed path below has order at most four. At order four no mark is used except in the explicitly checked local calculation (B). Bits in equations are taken modulo two. Vertex names may stand for their bits. The product of a pair refers to the product of the spins \((-1)^{\rm bit}\). An incidence subgraph includes all neighbors of its selected triples. Its difference is its number of variables minus its number of triples. It has three unused variable slots per unit of difference. A tight piece is a connected incidence subgraph of difference one.
+
+\subsection{A marked neighbor p}
+
+\textbf{Proposition.} If \(p\) is marked, the terminal alternative always holds.
+
+Write \(b\) for its other neighbor. First let \(b=a\). This vertex cannot be marked, since \(x,p,a,u\) would then have only \(uv\) to the rest. Let \(m\) be its third neighbor. Saturate \(x\) and all vertices of \(B\setminus\{p,u\}\), and solve all ordinary triples off the mixed path \(u,a,p\). Put the bit of \(v\) at \(x\). If \(m=v\) in bits, the mark at \(p\) gives the constant list by using the same bit. Otherwise use the opposite bit at that mark, obtaining odd weight with majority the bit of \(v\), as required.
+
+Now suppose \(b\ne a\). Use the same saturated set, leaving two mixed pairs \(ua,pb\). The first allows the bit \(T\) of \(x\) to be chosen freely if \(a\) is marked. Otherwise let \(m,n\) be the other neighbors of \(a\), so the first pair requires \(T=1+v+m+n\) in binary notation. The second pair causes no restriction unless \(p,b\) are both marked \(P\). In this case let \(h\) be the other neighbor of \(b\). The requirement is \(T=1+h\). The only case still to handle has cubic \(a\) and two \(P\) marks.
+
+If \(h\notin\{u,v\}\) is cubic, change the orientation. Saturate \(A\setminus\{x,b\}\) and \(p\), leaving the mixed pair \(bh\) and the mixed path \(x,u,v\). This description includes \(h=y\). The marked pair allows arbitrary off-edge choices. The other pair of positions at \(x\), toward \(p\) and at its free contact, can be chosen freely to complete the three-vertex path for the fixed center contact \(a\) and the pair at \(v\). A mark at \(v\) costs at most two units. If \(h=y\), its marked pair permits the exposed bit just chosen. Otherwise make the two neighbors of \(y\) different by a single ordinary parity row. They are both saturated variables. Failure would give a tight subgraph containing both, which together with \(y\) would have at most one edge toward the nonempty rest containing \(x\). Thus \(y\) accepts either exposed bit.
+
+The possibility \(h=u\) forces \(b=a\), already handled. If \(h=v\), try \(m+n=0\) in the first orientation. Failure gives a maximal tight piece \(C\) containing \(m,n\) in that system. Its third position is an edge \(zg\), with \(z\in C\), since otherwise \(C\cup\{a\}\) has only \(au\) to the rest. Here \(g\) is an exterior vertex other than \(x,a,b\). In fact \(v=h\) uses two positions toward \(b,u\), so it is not in \(C\). Reverse \(C\) and saturate \(a\). Solve inside the ordinary triples on the original variables except \(z\). In the exterior choose \(T=1+v\), so \(u\) is isolated mixed and \(pb\) is feasible. For the crossing mixed edge \(zg\) prescribe the needed parity on the other two contacts of \(g\) if cubic. Rank failure would enlarge \(C\) via a tight piece and \(g\), a contradiction. If \(g\) is marked, its input suffices. The terminal \(y\) is outside \(C\) since all three spare slots are edge positions.
+
+It remains that \(h\ne v\) is marked. Use the first orientation, prescribing \(h+v+m+n=0\). If it fails, two disjoint tight pieces contain two of the four positions each, counting multiplicity. The piece containing the position at \(h\) has its last slot occupied by that mark. The union of both pieces with \(p,b,x,u,a\) thus has at most one outgoing edge and must exhaust \(H\). The other piece has its last slot at \(y\). It cannot contain both \(m,n\) since adjoining \(a\) would leave just one edge out. Hence it has \(v\) and one of \(m,n\). Its cut consists of \(uv\) and an edge toward \(a\), and separates \(y\) from \(x\). Apply the two-edge cut reduction. This proves the proposition.
+
+\subsection{The seven exterior positions}
+
+In the sections on seven positions suppose \(p\) is cubic, with neighbors \(b,c\) besides \(x\), and \(a,b,c\) are distinct cubic vertices. Let \(W\) be the four other positions at \(b,c\), and let \(D\) be the three positions \(v,m,n\), where \(m,n\) are the neighbors of \(a\) besides \(u\). These are all positions on variables in \(B\setminus\{p,u\}\). Use those variables and all ordinary cubic triples of \(A\setminus\{x,a,b,c\}\).
+
+Take the maximal tight parts as in the phase contraction of Section 2. Choose an ordinary solution inside each part, leaving its simultaneous complement freely selectable. Remaining triples have three different part variables with fixed signs. Every nonempty incidence subgraph on the part variables has positive difference, and the only tight connected subgraphs are singletons. The difference is preserved on expansion. We refer to distinct part variables as distinct parts. Write \(w_i\) for the four actual contact bits on \(W\), and \(d\) for the sum of the three actual bits on \(D\), always modulo two. The fixed offsets from the internal choices are retained in these expressions.
+
+In the first construction saturate these variables and \(x\). The mixed edge \(ua\) determines \(T=1+d\) at \(x\). The path \(b,p,c\) works exactly when \[
+               \mathrm{wt}((w_i+d)_{i=1}^4)\in\{1,4\}.        \tag{A}
+\] Equivalently four of the five positions \(w_1,w_2,w_3,w_4,d\) are equal and one differs. We will use two kinds of sufficient tests.
+
+\begin{itemize}
+\tightlist
+\item
+  Reserve a part occurring once in \(D\) and nowhere on \(W\), requesting odd weight on \(W\). Choose its phase to put \(d\) equal to the majority bit of \(W\).
+\item
+  Reserve a part occurring once on \(W\), at \(i\), and absent from \(D\). Require the single row \(d+\sum_{j\ne i}w_j=1\). Then \(T=\sum_{j\ne i}w_j\). Choose \(w_i\) to be the majority of those three bits. If the three are constant, all four now equal \(T\). Otherwise the four have odd weight with majority opposite \(T\).
+\end{itemize}
+
+To reserve a part \(s\), shorten the remaining triples using it to two positions, requiring unequal signed values there. The incidence argument on shortened lists is the one in Section 5 of the preceding manuscript. Every nonempty component has positive difference even after shortening, since a component using a shortened list recovers difference at least two on restoring \(s\). If a nonzero even row on the other variables fails the rank test, all components in a violating subfamily are tight after shortening. Each touching the row contains a shortened list and an even number of row variables. There are at most two such components since \(s\) has an unused contact. Restoring \(s\) in each separately gives one or two subgraphs of difference two. In the second case they intersect precisely at \(s\), use one occurrence each there, and their union has difference three.
+
+We use two counts repeatedly. Distinct maximal difference-two subgraphs in the contracted system intersect in at most one variable. Indeed a subgraph containing two distinct variables has difference at least two. The union and intersection counts then force a common difference-two enlargement. Also no such subgraph can contain six of the seven positions, counted with multiplicity. Its six slots would all be used. Adjoining \(x,p,u,a,b,c\) leaves at most one edge to the rest, which still contains the seventh contact. This contradicts bridgelessness of \(H\).
+
+\subsubsection{Seven distinct parts}
+
+\textbf{Theorem.} If the seven positions belong to seven distinct parts, the two terminals can be saturated simultaneously.
+
+Try the second reservation test for every \(i\). In each failure a single restored subgraph cannot accommodate all seven positions, so the other six split as two and four. The larger restored subgraph \(C_i\) contains five of the seven positions including the reserved one. It uses just one occurrence of that reserved variable. Any two \(C_i\) share at least three of the seven variables and therefore belong to a common difference-two enlargement. As six positions are impossible, they must all contain the same five. The intersection of \(C_i,C_j\), for different reserved variables, has difference two by the same counting argument. Yet it has five designated slots and at least two further slots since each of the two reserved variables has degree at most one there. This contradicts its six slots.
+
+\subsubsection{A single overlap between the two lists}
+
+\textbf{Theorem.} Suppose the two lists are internally distinct in parts, and one part \(z\) meets both. If this is the only overlap, the terminals can be saturated simultaneously.
+
+Write the other three parts of \(W\) as \(i,j,k\) and the other two of \(D\) as \(s,t\). Put \(L=\{i,j,k,s,t\}\). For each of \(i,j,k\) the second test uses as its row all four other members of \(L\), since both occurrences at \(z\) cancel. Assume all tests fail. No difference-two subgraph contains \(L\). Otherwise the first test reserving \(s\) would fail only by a split into two pairs. One restored piece containing \(s\) and two of the three parts \(i,j,k\) could merge with the subgraph on \(L\), and the other one containing \(s,z\) and a remaining part could also merge with it. The resulting union contains all seven positions, impossible. A single restored piece in that first test already has six positions and is impossible.
+
+Consequently for each of \(i,j,k\) the two restored pieces split the remaining members of \(L\) into two pairs. Their maximal difference-two enlargements remain distinct and each contains exactly three members of \(L\), since sharing any further member would merge them. The resulting triples of \(L\) cover every pair except possibly \(s,t\), with no pair covered twice by different triples. Exactly three triples are needed, as there are ten pairs and at least nine are covered. The one missed pair leaves its two members each incident with three covered pairs. This is impossible, since each triple covers an even number of pairs at each member.
+
+\subsection{Reversing a subgraph of difference three}
+
+\textbf{Lemma.} Suppose an incidence subgraph of difference three contains all seven positions. Then both terminals can be saturated simultaneously, except possibly when the only mark of \(G\) belongs to \(B\).
+
+Take such a subgraph \(K\) maximal by inclusion in the original incidence system. If \(y\) is among its variables, eight of its nine slots have been used. Adjoining \(x,p,u,a,b,c\) leaves at most one outgoing edge in \(H\). Thus the whole graph is covered, with the last slot a mark on a variable of \(B\), giving the stated exception.
+
+Otherwise the remaining two slots must lead to the exterior, since the latter contains \(y\) and a single edge would be a bridge. Write these edges \(z_i h_i\) with \(z_i\in K\cap B\). Both the inside and the outside endpoints are distinct. A common inside endpoint would have only one edge to the rest of the enlarged inside. Adding a common outside endpoint to the inside would leave at most one edge to the remaining exterior containing \(y\).
+
+Reverse \(K\), making its triple vertices and \(a,b,c,x\) saturated. The former variables are mixed. Take as ordinary triples all these former variables except \(v,z_1,z_2\), retaining \(a,b,c\) as variables but choosing \(x\) later. Prescribe \(b\ne c\). If the row fails, a maximal inner tight piece \(L\) contains \(b,c\). Two of its three spare slots occur toward \(p\). If \(a\in L\), the third is toward \(u\). Adjoining \(x,p,u\) would then leave just the edge \(uv\) toward the rest, a contradiction. Thus \(a\notin L\). The third spare position of \(L\) lies on an edge \(tz\), with \(t\in L\cap A\) and \(z\) a former variable of \(K\) outside \(L\). Take an ordinary solution on \(L\), leaving its phase free.
+
+If \(z\) is an ordinary inner triple, prescribe opposite bits on its other two neighbors in the remaining inner system with \(L,z\) deleted. The single-row test must pass, since a tight obstruction could be adjoined to \(L\) with \(z\) as a new triple to contradict maximality. Thus every phase of \(L\) remains possible. If \(z\) is a crossing endpoint other than \(v\), its two inner bits need no initial restriction. In both situations \(x\) is freely selectable. After setting it, complement \(L\) if necessary to make \(p\) isolated mixed. The same freedom holds if the original row \(b\ne c\) succeeded.
+
+If \(z=v\) and \(v\) is not a crossing endpoint, let \(j\) be the other neighbor of \(v\) besides \(t,u\). It differs from \(a\) by triangle exclusion. Choose a phase of \(L\) and a bit \(X\) at \(x\) that make \(p\) mixed. To complete the mixed edge \(uv\) require \(a+j=1+X+t\). Failure in the remaining inner system would give a tight piece containing \(a,j\). It has two slots toward \(u,v\). Its union with \(L,p,x,u,v\) then has at most one edge to the rest of \(H\) containing \(y\), impossible. This solves the inner edge. Whenever \(v\) is not a crossing endpoint and \(x\) was free, simply choose \(X\) by odd parity on \(uv\).
+
+If \(v=z_i\), use the path \(u,v,h_i\). In all cases take \(X=a\). When \(z=v\), choose the phase of \(L\) after this to make \(p\) mixed. The center contact of the path is now fixed. If it equals \(X\), request a constant exterior pair at \(h_i\) and use exterior complementation to set it to \(X,X\). Otherwise request opposite bits in that pair. This gives odd weight with majority \(X\). A mark at \(h_i\) can realize either parity and has enough slack. When \(z\ne v\), or when there is no \(L\), the same choice of \(X\) works.
+
+The other crossing edges are mixed pairs. For each unmarked exterior endpoint impose parity on its other two positions to meet the path or edge rule. The exterior has \(B\) saturated, including \(y\), and all ordinary triples except those at the crossing endpoints. A single-row failure would adjoin a tight piece and the corresponding exterior triple to \(K\) at unchanged difference. A joint failure with neither individual obstruction would yield a difference-two incidence subgraph containing all four contacts of the rows. Indeed a violating all-tight subfamily then splits both rows between the same two components. If one component has difference two, the two rows must be even on every component and thus both lie in that component. No higher excess permits a violation. Adjoining this subgraph and both exterior triples would again enlarge \(K\). These contradictions give the exterior assignment. Its possible complementation preserves all parities and finishes the proof.
+
+\subsection{Six or more distinct parts, subject to one exception}
+
+\textbf{Theorem.} If at least six parts meet the seven positions, then both terminals can be saturated simultaneously, except possibly when the sole mark lies in \(B\) and the unique repeated pair lies within one of the lists. For an internal repetition assume below that there is no difference-three subgraph containing the seven positions, by the preceding lemma.
+
+If the repeat lies in \(W\), denote the remaining two positions by \(i,j\). For equal values \(R,R\) on the repeat, require \(R=d,\ i\ne j\). For opposite values on the repeat, require \(i=j=d\). The two rows in each case are independent on part variables and ensure (A). Joint failure would yield a difference-two subgraph containing their supports. In the first case this includes all positions. In the second case adjoining the one missing part gives a difference-three subgraph containing all seven. Both conclusions are impossible.
+
+If the repeat lies in \(D\), the sum \(d\) is the bit of the remaining part plus a fixed offset. We thus have five distinct signed variables in (A). For any one of the five, reserve it and require odd parity on the other four. Then set the reserved one to the majority of those four. If a failure is witnessed by one restored subgraph it has difference two and contains all five, so adjoining the repeated part gives difference three on all seven positions. In a split failure we have two difference-two pieces through the reserved variable, each containing two of the other four. Their maximal enlargements remain distinct and each contains exactly three of the five specified variables. If all five tests fail these triples would cover all ten pairs exactly once. The number ten is not divisible by three, a contradiction.
+
+The same five-variable argument applies whenever \(W\) has four distinct parts and \(d\) is the signed phase of a fifth, and either all seven positions occur in these five parts or just one further part carries both canceled positions. In particular it includes a triple of \(D\) in a single part.
+
+\subsection{Further overlaps and triple occurrences}
+
+\textbf{Theorem.} If the four \(W\) parts are distinct and the three \(D\) parts are distinct, then both terminals can be saturated simultaneously, with the possible exception of a sole mark on \(B\) and at least two overlaps. The same conclusion subject to the sole-mark exception holds whenever exactly five parts meet the lists, one of them three times.
+
+Again exclude a difference-three subgraph containing all seven positions. Suppose first that the two lists have two parts in common. Reserving the private \(D\) part gives the row on \(W\). In a failure it must split between two restored pieces of difference two, since one piece could not contain all seven positions. Their union has difference three and contains all seven positions, already excluded.
+
+For three overlaps, label the common parts \(1,2,3\), so that \(d=w_1+w_2+w_3+\delta\) for a fixed bit \(\delta\). When \(\delta=1\), reserve the fourth part without a row and choose its bit by the majority rule, since \(T=w_1+w_2+w_3\). Otherwise prescribe \(w_1=w_2=w_3\) while reserving the fourth part. In a rank failure with a nonzero combination on an all-tight shortened partition, two of \(1,2,3\) lie together. Restoring the reserved phase produces a difference-two subgraph. Adjoin the remaining one of \(1,2,3\) if absent. The result would cover all seven positions with difference at most three. In the only other possible failure, both rows are even on all components and just one component has difference two after shortening. All three common parts must be together, and restoring the reserved phase or adding it as a singleton again gives a subgraph of difference at most three. Thus we may set the fourth bit opposite the first three, obtaining (A).
+
+Finally suppose a part \(R\) contains three of the seven positions and all remaining parts occur once each. For three or two positions from \(D\), the five-variable reduction applies. For three from \(W\), write \(q\) for the majority of the three bits, itself a signed phase of \(R\), and \(j\) for the last bit. Require \(d=q\). Require also \(j\ne q\) if the three are equal and \(j=q\) otherwise. These two independent rows together touch all five parts, so the two-row test succeeds. If just two positions of \(W\) are in \(R\), their bits are equal or opposite. In the equal case call their value \(q\), require \(d=q\) and make the other two \(W\) bits different. This uses four singleton parts, since \(R\) cancels in the first row. A difference-two obstruction together with \(R\) would have difference three. In the opposite case equate the other two \(W\) bits to \(d\), using independent rows meeting all five parts. The two-row test again passes. Each assignment gives (A).
+
+\subsection{A shared neighbor of the two branches}
+
+\textbf{Theorem.} Suppose \(p\) is cubic and \(a=b\). The terminal alternative holds for every placement of marks. This result also covers \(a=c\) after interchanging \(b,c\).
+
+If \(a\) is marked, the shore \(x,p,a,u\) has cut \(pc,uv\). Apply the cut reduction. The case where only \(c\) among \(a,c\) is marked is treated in the last subsection. For now suppose \(a,c\) are cubic. Write \(m\) for the third neighbor of \(a\), and \(j,k\) for the other neighbors of \(c\). In the orientation saturating \(x\) and \(B\setminus\{u,p\}\), the path \(u,a,p,c\) has contacts \[
+                      (T,v),(m),(T),(j,k),
+\] where \(T\) is the bit at \(x\). This works if \(v+m+j+k=0\). For \(v=m\) and \(j=k\), take \(T=1+j\). For \(v\ne m\) and \(j\ne k\), take \(T=v\). Thus try this row with the ordinary triples at the cubic vertices of \(A\setminus\{x,a,c\}\). Suppose no ordinary assignment has the requested parity.
+
+There are then two disjoint tight pieces \(C,D\) each containing two positions of the list, counting repetitions. Label them so that \(v\) is in \(C\). Choose each piece inclusion-minimal for its designated pair inside the two disjoint pieces supplied by the rank test. Thus if both designated positions are at one vertex the piece is that singleton. Either the two remaining slots are both free or both are edges to the exterior, by bridgelessness after adjoining \(x,p,a,u,c\). In the latter case the exterior contains \(y\) and at least one mark. Its two attachment vertices \(h_C,h_D\in A\) are distinct since adjoining a common endpoint would leave at most one edge to the part containing \(y\). The exterior is connected since a separate component could have only one attachment.
+
+The two original assignments of \(C,D\) can be chosen independently. In the exterior represent their outgoing bits by degree-one variables when the corresponding triples are present. Two such variables admit any relative parity, since a tight piece containing both would need four spare slots. Complementation fits their absolute bits. It follows that the two designated pair products are constant and opposite in the pieces.
+
+Here are two facts used in the reversed construction.
+
+\begin{itemize}
+\tightlist
+\item
+  If the two remaining slots are edges, the exterior with \(A\) saturated and \(y\) mixed admits at least three of the four complementary orbits on the bits at \(h_C,h_D\) and the free position of \(y\). Indeed each pair admits either parity. In the ordinary incidence system treat the position at \(y\) as a degree-one variable incident with the triple \(y\). A tight obstruction for \(h_C,h_D\) uses two positions at the attachments. It cannot include the artificial variable, which costs two additional slots. Thus it excludes the triple \(y\), and its last slot would give at most one edge to the nonempty rest containing \(y\). For a pair containing this artificial variable and one attachment, all three slots would already be used, leaving no room for the other attachment. Two complementary orbits cannot give both parities on every pair, because for their two representatives at least two coordinates change in the same way.
+\item
+  In a reversed tight piece with the contacts \(v\) and one other prescribed contact at distinct vertices, fix the second input to a bit \(L\). When the third input may vary, the other pair at \(v\) admits at least two of the types \(AA=(L,L), OO=(1-L,1-L), H=\text{different}\). This follows from the three-contact identity. The conditional product mean between the two specified inputs, given the second, is \(-\sigma/3\) for the original fixed product \(\sigma\). Conditional on the off-pair the contribution is \(-1,1,0\) respectively, so at least two types occur. For \(\sigma=+1\) the type \(AA\) occurs, and for \(\sigma=-1\) the type \(OO\) occurs. Drop the temporary input at \(v\). Also recall that a reversed piece rejects a prescribed boundary triple only if all its original boundary triples have exactly that orbit. Indeed the probability of a prescribed spin triple \(s\) in reverse is \[
+  \frac18\left(1-\frac13\sum_{i<j}s_i s_j
+           \mathbb E_{\rm original}[z_i z_j]\right)
+  \] by the pair identity and complementation symmetry. This vanishes only if all three signed products are always one. In particular any two input bits admit a choice of third input.
+\end{itemize}
+
+First suppose both remaining slots are actual edges. Reverse both pieces and saturate the exterior \(A\) vertices as well as \(a,c\). Use the mixed path \(p,x,u,v\) with contacts \[
+                      (a,c),(t),(a),\text{pair at }v .
+\] The exposed bit of \(y\) should be \(t\). For a heterogeneous pair at \(v\), take \(c=a,t=1-a\). For a constant pair \((1-a,1-a)\), take either \(c=a,t=a\) or \(c=1-a,t=c\). These follow from the four-position path rule directly.
+
+In the parallel layout \(C\) meets \(v,m\) and \(D\) meets \(j,k\). The positions at \(v,m\) are on distinct vertices by triangle exclusion. In the second fact above use \(L=a\). If type \(OO\) occurs, keep one such assignment in \(C\). Both choices of \(c\) are accepted in the reversed \(D\) at its first two inputs by some third input. The resulting two exterior triples are in distinct orbits since the bit at \(h_C\) is fixed but \(t\) differs. If \(OO\) does not occur, the type \(H\) occurs and the product in \(C\) is positive. The negative product in \(D\) means equal inputs \(c,c\) are accepted for either third input. Again there are at least two orbits, so one is accepted by the exterior.
+
+In the crossed layout let \(C\) meet \(v,j\) and \(D\) meet \(m,k\). First suppose \(v\ne j\). Use \(L=c\) in the second fact and fix \(c\). The types \(OO,H,AA\) give respectively \[
+                 (a,t)=(c,c),(c,1-c),(1-c,c).
+\] If the product in \(C\) is positive then either \(OO\) or \(H\) exists and gives equal inputs at \(D\), whose product is negative. Both third inputs of \(D\) are possible. If the product in \(C\) is negative and \(AA\) occurs, use the unequal inputs at \(D\) with the same freedom. Otherwise \(OO,H\) occur. Use a common accepted third input at \(D\) with the two equal inputs \(a=c\). The two resulting orbits differ at \(t\) while this third input is fixed. This always gives at least two orbits. If \(v=j\), the third slot of \(C\) is an edge incident with that common vertex and \(C\) is a singleton. Choose \(a=c\) and \(h_C=1-c\) to obtain a heterogeneous pair at \(v\). The product in \(D\) is negative and the same freedom at its third position applies.
+
+It remains that the last two slots are free. The layout must be crossed, since \(D\) with both \(j,k\) would have a single edge out after adjoining \(c\). If \(y\) lies in \(C\), the cut at \(C\) includes \(uv\) and separates \(x,y\), so the earlier reduction applies. Thus \(D\) has its last position at \(y\) and the last position in \(C\) is a mark.
+
+If \(v\) is unmarked then \(v\ne j\), since a singleton at \(v=j\) would have the third slot at the mark. Fix \(c\) and use the crossed construction again. Each of two different types at \(v\) gives a different \((a,t)\), and the mark at the remaining position of \(C\) need only be met at an isolated mixed vertex. The reversed \(D\) accepts at least one of the two different orbits \((a,c,t)\).
+
+Finally suppose \(v\) is marked. Instead saturate \(u,p\) and use \(x\) isolated mixed. Reverse \(D\). If \(v\ne j\), keep the original orientation of \(C\) except that \(v\) is made mixed. Its unique internal neighbor is a mixed vertex with its two other contacts saturated. The one-mark edge there permits arbitrary choices of the bit at \(u\) and the phase of \(C\). If \(m\ne k\), use the two mixed edges \(am,ck\), choosing an ordinary solution in the reversed \(D\) with the free bit at \(y\) denoted by \(t\), and keeping the off-pairs at \(m,k\). One can set the bit at \(p\) opposite \(t\), then choose \(u\) to complete \(am\) and the phase of \(C\) to complete \(ck\) via \(j\). If \(m=k\) this vertex is the singleton \(y\). Use \(u\ne p\), \(j=p\), and \(t=1-p\) for the path \(a,y,c\).
+
+If \(v=j\), then \(C\) is a marked singleton and \(D\) has negative product, so \(m\ne k\). Its reversed system has a choice of constant off-pairs at \(m,k\) of the same bit \(L\) by the three-contact identity. Set \(u=L,\ p=1-L\), using \(am\) as a mixed edge and \(v,c,k\) as a mixed path, with the free mark at \(v\) set to \(1-L\). Its list has majority \(L\) and odd weight. Either exposed bit at \(x\) is possible, so it can match \(y\). All paths in these constructions respect their input charges.
+
+\subsubsection{The marked fourth neighbor}
+
+We finish the shared-neighbor theorem when \(c\) is marked. Assume \(a=b\) is cubic, let \(m\) be the third neighbor of \(a\), and let \(j\) be the neighbor of \(c\) other than \(p\). We have \(j\ne u\) and \(m\ne v\). Work initially with \(p,u\) and \(A\setminus\{a,c,x\}\) saturated. In any construction leaving \(y\) separate from the named mixed paths, make its neighbors different when needed. This single row is available because a tight piece containing both would leave at most one edge out after adjoining \(y\), as in the marked-\(p\) proof.
+
+If \(j=m\), that vertex is unmarked. A mark would leave only \(uv\) out of \(x,p,u,a,c,m\). Choose \(u\) so \(v\) is isolated mixed, always possible after fixing its other positions. Use the path \(a,m,c\), with center bit \(L\) denoting the contact at \(m\) other than \(a,c\). If \(m=y\), set \(L=u\). For \(L=u\) choose \(p=1-u\) and the mark at \(c\) equal to \(p\). For \(L\ne u\) choose \(p=u\) and the mark equal to \(L\). Both give odd weight with majority \(1-L\). With \(m=y\) the two bits at \(x\) already differ, so take the common exposed bit \(L\). Otherwise make \(x\) mixed and use the same exposed bit at \(y\).
+
+Now \(j\ne m\). If \(j=v\), it cannot be marked because \(x,p,c,v,u,a\) would have just the edge \(am\) to the rest. Use the mixed pairs \(am,cj\). These also work if \(j\) is unmarked and different from \(v\), or if \(j\) is marked and \(c,j\) are not both \(P\). The second pair accepts arbitrary off-pair choices. If \(j\ne v\), choose \(u\) to leave \(v\) isolated mixed. If \(j=v\), the bit at \(u\) is arbitrary. Choose \(p\) for \(am\), then the exposed bit to make \(x\) mixed. A separate \(y\) accepts it by the row above and \(y=j\) accepts it by the one-mark rule. For \(y=m\) instead take \(p=1-u\) and set the common exposed bit equal to the other saturated contact at \(m\). This gives odd off-edge parity on \(am\).
+
+It remains that \(j\ne m,v\) and both \(j,c\) are marked \(P\). Write \(\ell\) for the other neighbor of \(j\). Here we use a small local calculation, checked directly by Adjacent.py. Keep \(A\setminus\{a,c,x\}\) saturated, including \(\ell\), and keep the vertices of \(B\setminus\{p,u\}\) mixed. The vertices \(m,v\) have two off-positions each, including a possible mark or the exposed bit if \(m=y\). Given arbitrary ordinary off-bits, the bit at \(\ell\), and a common exposed bit, the local vertices \(x,p,u,a,c,j,m,v\) can be completed except possibly when \[
+ m,v\text{ are both unmarked},\qquad
+ \text{the off-pairs at }m,v\text{ equal }
+ (1-\ell,1-\ell),(\ell,\ell)\text{ respectively}.       \tag{B}
+\] Only three saturated sets on \(p,u,a,c,j\) are needed, namely \(\{p,u\},\{a,c\},\{c,u\}\). The check uses path enumeration from the 74 words with all mark charges, and allows either common exposed bit. At \(m=y\) the specified bit is used both there and at \(x\).
+
+To avoid (B), take the ordinary triples off this configuration, omitting \(y\). If \(m,v\) are unmarked, the ordinary variable positions toward \(m,v\), together with \(\ell\) toward \(j\), number at least four, even when \(m=y\). If every ordinary assignment had all these bits fixed relative to \(\ell\) as in (B), each of the corresponding single-row tests for the contrary parity would fail. All the variables in these positions would therefore belong to the same maximal tight piece as \(\ell\). This contradicts the three available slots, counting positions with multiplicity. Choose an assignment violating one prescribed relation in (B). A separate \(y\) may now choose its exposed bit to remain mixed, without any additional row. The local calculation finishes the construction.
+
+\subsection{Verification}
+
+Run \texttt{python\ -B\ Adjacent.py} with assertions enabled. The program is standalone. It enumerates all allowed capacity words at mixed vertices, checks all shared edge labels on the short paths and enforces the input charges at marked positions. In the last calculation each of \(m,v\) has four unmarked ordered pairs, two choices with a \(P\) mark, and two with an \(N\) mark. Together with \(\ell,t\) this gives \(8\cdot 8\cdot 2\cdot 2=256\) inputs. Exactly the four in (B) fail all three displayed saturated sets. The proof excludes those inputs by a choice in the exterior. The other checks cover the local bit choices for the marked-\(p\) proof, the crossing and shared paths, and rule (A). The incidence, cut and counting arguments are proved in the text and are outside the scope of the finite tests.
+
+\section{Two obstructions to a fixed orientation}
+The program \file{Witness.py} constructs two blocks of orders 25
+and 37. They show why the first system of parity equations alone
+cannot prove a universal result. In both, one part has contacts
+$w,d$ of opposite spins in every ordinary assignment. The remaining
+three shared parts are single vertices, with spins $a,b,c$. The
+lists are $W=(w,a,b,c)$, $F=(d,b,a,c)$ and $Y=(a,b)$.
+An odd $F$ forces $W$ even. A mixed path of order three with a
+given center contact requires its four endpoint contacts to be
+constant or odd, by the two possible alternating sequences of sums.
+So $W$ must be constant. Its common spin is then the exposed spin
+of $x$ and is rejected at $y$.
+
+For a reproducible construction, take as triples the seven translates
+of $(0,1,3)$ modulo seven. In the smaller example split the first
+occurrence of 0 into a new variable 7, with $w=7,d=0$ and a mark
+at 7. For the larger example remove the first triple, and insert
+a second copy of all seven triples translated to labels 7 through
+13, replacing 7 in the first new triple by 0. This gives $w=1,d=7$
+and a mark at 3. In both examples the remaining mark is at $c$.
+The incidence systems have 10 and 50 ordinary assignments
+respectively, all with $w=-d$. The script gives the full graphs,
+checks all one-edge deletions for connectivity, and verifies the
+exceptional edge and absence of triangles.
+
+For both blocks, all four choices of the two input types admit a
+saturated exit. Six witnesses use the reversal of Section 4. In
+the order-25 example a $P$ mark at the repeated vertex $w$ is
+outside that construction. For these two input strings the script
+uses another saturated set and verifies the resulting assignment
+against all original edge and word constraints. Each adjacency
+list is ordered by increasing neighbor label with a possible
+additional free position last. Indices refer to the zero-based
+word list in \file{base.py}. These examples are obstructions only
+to the stated initial orientation.
+
+\subsection{Two tests of the last parallel switches}
+The file \file{ParallelExample.py} tests the two final constructions
+of Section 8 on two blocks of order 101. Each contains six disjoint
+copies of the smaller incidence system above. The repeated pair at
+$p$ is forced opposite. In its reversal, with the two inputs from
+$p$ equal, the remaining off-pair is always split. After contraction
+the three ordinary triples have supports
+\[
+    \{b,c,T_0\},\qquad \{i,T_d,T_0\},\qquad \{i,T_l,T_0\}.
+\]
+Every nonempty subfamily has difference at least two on its incident
+variables. The program checks the signs as well. In each instance
+there are 24 initial phase choices with a legal defect, none of
+which completes the original terminal construction. In one instance
+the new assignment saturates $r_1,u$ and leaves $i,r_2$ mixed. In
+the other, $v,i$ are saturated. The program supplies and checks
+all 101 words for each of the four input strings on each block.
+The intended choices of saturated vertices are fixed before the
+word search. The separate check in \file{Stars.py} also rejects an
+invalid choice with $i,r_1$ both saturated on their common edge.
+
+\clearpage\section{Limits of the result}
+For four different defect parts a failure in the setting of
+Theorem~\ref{main} must now use four different parts at $W$ as
+well. Three shared parts require the two intersecting subgraphs
+in Section 3. Four shared parts require fixed relative signs with
+negative product and must escape every reversal in Section 4.
+With repeated defect positions the independent-bit conclusion in
+Section 9 needs suitable exterior states. It does not prescribe
+mixed capacities. Cases with bridges in $H$, near the terminals
+or with marks at the branch vertices need separate arguments.
+This work gives no proof for all one-edge deletions. Even a
+general proof of the terminal alternative would leave a second
+capacity bound for the two-set assertion and the remaining steps
+toward the conjecture of Botler and Lomenha.
+
+The proofs apply to all orders in their stated ranges. Short local
+calculations, tests of rank patterns, a separate check against
+adjacent saturated vertices, and exact witnesses are available
+with the manuscript. Run \file{python -B verify.py} after extracting
+the archive. The programs check the listed computations. They
+do not formalize the graph-theoretic proofs.
+This AI-assisted working manuscript has not undergone external
+peer review.
+
+\begin{thebibliography}{5}
+\bibitem{Odd} One exceptional edge after deleting an exit.
+Preceding project manuscript and bipartite tail supplements,
+included as \file{OddEdge.pdf} and \file{OddEdge.zip}.
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{Joint} Joint extension at adjacent cubic vertices.
+Project working paper, Theorem 8.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/joint-extension/Joint.pdf}{Version 0.1.0}.
+\bibitem{Exit} A prescribed exit can fail in a bridgeless block.
+Project working paper, section on bounded blocks.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf}{Version 0.1.0}.
+\bibitem{PN} What must a block transmit in a locally irregular coloring?
+Project working paper and computational supplements, in particular
+the two-set criterion and the recursive relation table.
+\end{thebibliography}
+\end{document}

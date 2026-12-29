@@ -1,0 +1,4 @@
+Majority with one positive pair: 32
+Majority changes with one triple contact changing at most: 288
+Simultaneous switches with opposite inputs at u: 8
+Five-vertex path in both layouts: 16

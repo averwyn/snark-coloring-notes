@@ -1,0 +1,812 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={},
+pdftitle={Capacity at an unsaturable exit}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Capacity at an unsaturable exit}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\linespread{1.01}
+\widowpenalty=6000
+\clubpenalty=6000
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\file}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\pk}{\mathcal P}
+\newcommand{\PN}{\mathsf{PN}}
+\newcommand{\Om}{\Omega}
+\newcommand{\capA}{h_{\rm maj}}
+\newcommand{\capB}{h_{\rm min}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Capacity at an unsaturable exit\par}
+\medskip
+{\bfseries Path reductions and simultaneous boundary conditions\\[2pt]
+for locally irregular two-edge-colorings\par}
+\medskip
+{\small Working paper with computational supplements}
+\end{center}
+\begin{abstract}
+We study the two boundary types at an exit that cannot be saturated.
+The target is capacity four in one type and at least three in the other,
+in possibly different assignments. We give an exact test after deleting
+the exit and prove that both types attain four in the unsaturable case for blocks
+with at most ten cubic vertices and arbitrarily many ports. We prove the
+same conclusion for every block of order at most 19.
+For unrestricted numbers of cubic vertices we give sufficient conditions
+from a cut and from changes of a given assignment. A family of order
+$60+28j$ shows that the bound three is sharp and that the two witnesses
+can require a simultaneous change on linearly many vertices.
+An exact thirteen-vertex test converts a particular obstruction on a
+link into failure at an unsaturable exit. The existence of such a link
+and the unrestricted assertion remain undecided.
+\end{abstract}
+
+\section{The question}
+
+Write the two colors as bits. If $d(v)$ sums the three bits at $v$, the
+two color degrees are $d(v)$ and $3-d(v)$. A locally irregular coloring
+therefore requires $d(u)\ne d(v)$ on every edge $uv$.
+We call $v$ saturated at sums zero and three, and mixed at sums one
+and two. The stronger property $\pk_k$ asks the mixed vertices to
+induce paths of order at most $k$, including singletons.
+
+The motivating conjecture of Botler and Lomenha~\cite[Conjecture 2]{BL}
+asks for a locally irregular two-edge-coloring of every triangle-free
+snark. We use the convention that a snark is a connected simple bridgeless
+cubic graph with no proper three-edge-coloring. The two-set assertion
+of~\cite{PN} would remove a block-size restriction in the method of
+\cite[Theorem 8]{Joint}. Other hypotheses of that method would remain.
+
+A block is a finite connected simple bridgeless triangle-free graph with
+degrees two and three and at least two vertices of degree two.
+Give each such vertex, called a port, one free incidence. Choose a port
+$r$ as exit. At each other port independently impose $P$ or $N$, defined
+below. For a mixed vertex the bit occurring twice is the majority bit
+and the remaining bit is the minority bit.
+
+\hd{States.}
+An incidence carries a bit $b$, its vertex sum $d$ and an integer
+capacity $h$. We have $b\le d\le b+2$, with $h=0$ at saturated sums
+and $0\le h\le4$ at mixed sums. The indices in each mixed entry
+increase with capacity.
+\[
+\begin{array}{c|ccc}
+ b &\text{saturated}&\text{majority}&\text{minority}\\ \hline
+ 0&0&1,\ldots,5&6,\ldots,10\\
+ 1&21&16,\ldots,20&11,\ldots,15
+\end{array}
+\]
+Write $\Om$ for the 22 states, $T=\{0,21\}$ and $Q=\Om\setminus T$.
+A word at a vertex has three states whose common sum equals the sum
+of the bits. At a mixed vertex the three capacities sum to four and
+have minimum zero. There are 74 ordered words, forming $W$.
+The edge relation $M$ requires equal bits, unequal sums and, on an edge
+between mixed vertices, capacities summing to at least five.
+
+Let $X_{ab}$ contain $T$, the majority states of capacity at least $a$
+and the minority states of capacity at least $b$. Write
+\[
+ P=X_{21},\qquad N=X_{12},\qquad Y=X_{11}=P\cup N.
+\]
+Inputs constrain the free states on the block itself. Write $D$ for the
+set of attainable free states at $r$. Its exterior offer $M[D]$ consists
+of states compatible across a new edge with some state in $D$.
+Assertion $\PN$ asks that $P\subseteq M[D]$ or $N\subseteq M[D]$.
+The choices witnessing different states may be different.
+
+\hd{Unsaturable exits.}
+Write $\capA,\capB$ for the maximum \emph{internal} capacities at
+$r$ in the two mixed types, using $-1$ if a type never occurs. For
+$D\cap T=\varnothing$ the desired conclusion is
+\begin{equation}
+ \max(\capA,\capB)=4,\qquad \min(\capA,\capB)\ge3. \label{goal}
+\end{equation}
+This formulation includes $D=\varnothing$ as a potential failure.
+Complementing every bit preserves the inputs. A saturated state at $r$
+supplies all of $Q$ outside, and any mixed state supplies $T$.
+Compatible mixed states have opposite types. Thus~\eqref{goal} is
+equivalent to $\PN$ when saturation is impossible. In general, $\PN$
+is equivalent to $D$ meeting each of the four sets
+\begin{align*}
+ F_{\rm mix}&=Q,&
+ F_4&=T\cup\{i\in Q:h(i)=4\},\\
+ F_{\rm maj}&=T\cup\{i\in Q:\text{majority},\ h(i)\ge3\},&
+ F_{\rm min}&=T\cup\{i\in Q:\text{minority},\ h(i)\ge3\}.
+\end{align*}
+The last three tests alone are equivalent to the implication from
+unsaturability to~\eqref{goal}. This distinction matters in reductions.
+
+\section{An exact test without a decomposition}
+
+Charge a mixed input its minimum required capacity, either one or two.
+An admissible bit labeling has unequal adjacent sums, and its mixed
+components are paths. Mixed inputs must be endpoints and a path of
+order $p$ must satisfy
+\[
+ p+\sum_{\text{inputs on the path}}\text{charge}\le5.
+\]
+The exit carries no charge. The path description follows directly from
+the words. A mixed edge needs positive capacity at both ends. The zero
+minimum bounds mixed degree by two, and $5e\le4p$ rules out cycles
+in a component with $e$ edges. A path has slack $5-p$ for its ends.
+For the converse, at vertex $j$ in order along the path assign
+$j-1+s,5-j-s,0$ toward the preceding, following and spare incidences,
+with $0\le s\le5-p$. Use a free position for a missing neighbor when
+needed. This realizes any required split of the slack. An isolated
+mixed vertex can put all four units on its free incidence. Thus four
+at $r$ means that $r$ is isolated among mixed vertices. Three or more
+also permits a mixed edge to a cubic vertex and no other mixed vertex
+in that component.
+
+Delete $r$ and retain the two newly exposed incidences at its neighbors.
+Let $I$ be the entire relation of internal states at those positions,
+keeping all existing inputs. The rows below describe individual pairs
+of $I$. Write $S$ for a saturated incidence and $Z$ for a mixed one.
+\begin{thm}\label{local}
+Saturation is possible exactly when $I$ contains two mixed states of
+the same bit. If there is no such pair, the following table gives all
+ways to obtain capacity at least three, in either order of the entries.
+The count refers to ordered pairs in $\Om^2$.
+\[
+\begin{array}{cllrc}
+\toprule
+ &\text{entries}&\text{bits and other conditions}&\text{count}&
+ \text{type and maximum}\\ \midrule
+ E&S,S&\text{equal}&2&\text{minority }4\\
+ D'&S,S&\text{different}&2&\text{majority }4\\
+ U&S,Z&\text{equal},\ h(Z)=4,\ Z\text{ minority}&4&\text{minority }3\\
+ V&S,Z&\text{different},\ h(Z)=4&8&\text{majority }3\\
+ \bottomrule
+\end{array}
+\]
+Using the row labels for the existence of a pair in $I$, condition
+\eqref{goal} is precisely
+\[
+       (E\land(D'\lor V))\quad\lor\quad(D'\land U).
+\]
+\end{thm}
+\begin{proof}
+At a saturated exit both neighbors must be mixed with the same edge
+bit. Conversely any such pair works. At a mixed exit with four units
+free, both neighbors must be saturated. Equal bits force the minority
+free bit, and unequal bits permit either choice, both majority.
+With three units free and one mixed neighbor the edge to it takes one
+unit at $r$, requiring four at the other end. For equal edge bits the
+sum at $r$ is forced, so the neighbor must have the minority type.
+For unequal bits choose the free bit to avoid the mixed neighbor's sum.
+Two mixed neighbors need two positive positions, leaving zero at the
+free position by the word rule. This proves the classification. There
+are 200 saturated cases and 268 further pairs with no short witness.
+The calculation in \file{Check.py} checks all 484 cases.
+\end{proof}
+
+If a terminal has a mixed majority state of capacity four, all its other
+neighbors along edges are saturated. Its other two bits are different.
+It cannot carry a second, positive input charge. Flipping its terminal
+bit changes its mixed sum while preserving all constraints. In particular
+it cannot occur opposite a mixed state in $I$ under unsaturability.
+The projection onto each terminal separately would lose this restriction.
+
+\section{Reducing paths of ports}
+
+For $X\subseteq\Om$ put $B(X)=\{(i,j):(i,j,k)\in W,\ k\in X\}$.
+Products of relations use existential composition. For a string $s$ of
+ordinary inputs, set
+\[
+ R(s)=M B(s_1)M\cdots B(s_l)M,\qquad R(\varnothing)=M.
+\]
+Here a letter stands for its input set. For a string $u r v$ containing
+the exit, put $R_F(u r v)=R(u)B(F)R(v)$.
+These are relations at the two incidences \emph{outside} the indicated
+path. The outside graph can have further inputs, bridges and incidences
+at a common vertex. Once the outside states are fixed, membership in
+the indicated relation is exactly the extension test.
+
+\begin{prop}\label{long}
+Suppose a path of ports consists of $r$ and two consecutive input
+vertices on each side, or of $r$ at one end and five consecutive
+input vertices on the other side. Assume the remaining graph has
+a word assignment with its two new positions unrestricted.
+If $r$ cannot be saturated, both types attain four. With two on each
+side, unsaturability requires all four inputs to be $P$ and every
+attainable outside pair to be $(0,21)$ or $(21,0)$.
+\end{prop}
+\begin{proof}
+For $i$ either mixed type, let $F^i=T\cup\{z\in Q:z\text{ has type }i,
+h(z)=4\}$. For all 16 strings in the first case and 64 oriented strings
+in the second, $R_{F^i}=\Om^2$ for both $i$. In the first case $R_T$
+is full except on $PPrPP$, where it omits precisely the indicated
+pairs. These products are verified by \file{Paths.py}. Apply the two
+full relations to any one attainable outside pair.
+\end{proof}
+
+\begin{thm}\label{min}
+Consider a smallest block violating the implication from unsaturability
+to~\eqref{goal}. The maximal path of ports containing $r$ has at most
+three vertices. Each other path of consecutive ports has at most three
+vertices. A three-vertex path away from $r$ must have adjacent outside
+ends. If the exit path has exactly three vertices, its outside ends are
+nonadjacent and there is another input elsewhere, then the only possible
+failure is $F_{\rm maj}$, with $r$ in the middle.
+\end{thm}
+\begin{proof}
+Cycles have both saturated and mixed witnesses. For three through five
+ordinary inputs the matrices $B(T)R(s)$ and $B(Q)R(s)$ each have
+a nonzero diagonal entry, by the direct calculation in \file{Paths.py}.
+A longer cycle reduces by replacing four successive ordinary inputs
+by two $P$ inputs, as justified below. In a noncycle block the outside
+ends of a path of consecutive ports are distinct. Otherwise there is a
+cycle attached through a bridge.
+
+Write $\mathcal F=\{F_4,F_{\rm maj},F_{\rm min}\}$.
+The following inclusions are finite calculations on 22 states.
+\begin{enumerate}
+\item $R(PP)\subseteq R(s)$ for every ordinary string of length four,
+and $R(P)\subseteq R(PPP)\subseteq R(t)$ for every ordinary string
+$t$ of length three.
+\item For every four-vertex string $s$ containing $r$ and every
+$F\in\mathcal F$, some string $t$ containing $r$ with two or three
+vertices and some $J\in\mathcal F$ satisfy $R_J(t)\subseteq R_F(s)$.
+The same holds with $J=F=Q$.
+\item For a three-vertex exit string $s$, $R_{F_4}(r)\subseteq R_F(s)$
+for every $F\in\mathcal F$, except possibly when $r$ is in the middle
+and $F=F_{\rm maj}$.
+\end{enumerate}
+For reproducibility, loop over the $2^l$ ordinary strings at length $l$.
+In the second check insert $r$ at each possible position for $l=3$.
+For each of the four target sets try all shorter strings at $l=1,2$
+and the stated choices of $J$. Accept an inclusion when every row of
+the left matrix is a subset of the corresponding row of the right one.
+In the third check use $l=2$. The pair-set computation in \file{Paths.py}
+gives all inclusions.
+
+A replacement by a path with at least two internal vertices preserves
+simplicity, triangle exclusion and bridgelessness, by lifting cycles.
+A single internal vertex is safe when the outside ends are nonadjacent.
+The replacements used here leave at least one ordinary input.
+An absent test on the longer path implies an absent test on the shorter
+one by inclusion. In particular an absent test from $\mathcal F$ again
+forces unsaturability. These observations prove every assertion by
+minimality. No hypothesis on smaller blocks with saturable exits was
+used.
+\end{proof}
+
+\section{Two isolated types with arbitrarily many ports}
+
+Retain $r$ and suppress every other degree-two vertex. Let $b$ be the
+number of cubic vertices and $s$ the number of edges in this rooted
+multigraph that had at least one suppressed vertex, counting parallel
+edges separately. The convention for $s$ matters at the two edges
+incident with $r$. Cycles can be handled separately.
+
+\begin{thm}\label{core}
+The exterior offer contains $Y$ for every choice of inputs in each of
+the following ranges.
+\[
+       b\le10,\qquad b=12,\ s\le6,\qquad b=14,\ s\le4 .
+\]
+In particular, if saturation is impossible, both internal types attain
+four. The number of degree-two vertices is unrestricted.
+\end{thm}
+The earlier calculation in~\cite{Exit} gave $P$ for $b\le10$ and
+for $b=12,14$ with $s\le4,2$ respectively. At an unsaturable exit
+this supplied majority capacity four and minority capacity at least
+three. The new test requires four in both types and permits two more
+subdivided positions in each of the last two ranges.
+
+\begin{proof}
+The new computation checks exterior states $0,2,7$. Their rows of $M$
+are the mixed states of bit zero, $\{0,10\}$ and $\{0,5\}$, respectively.
+The last two rows express saturation or the appropriate capacity-four
+witness after complementation. They can use different assignments.
+A mixed state gives $T$ outside, so the three tests give precisely the
+requirement that the offer contain $Y$.
+
+We detail the reduction and the modified search in \file{Both.cpp}.
+For a chain of $j$ edges let $L_j$ be the intersection of $R(s')$
+over all input strings $s'$ of length $j-1$. Reversing all strings
+shows symmetry. The sizes for $1\le j\le7$ are
+$80,228,282,464,434,484,484$. Direct multiplication gives
+$L_2\subseteq L_4$ and $L_3\subseteq L_5$. All longer chains are full
+because extending a full relation by one input preserves fullness.
+For cycles, closing the chain at $r$ gives a full offer for every
+length at least four, checked by the same words.
+
+In the remaining rooted multigraph loops would separate a cycle by
+a bridge or isolate the root. A triple edge would exhaust a component
+without the root. Use chain lengths $1,2,3$ on a single edge. For a
+parallel pair use the following unordered choices
+\[
+             (1,3),\quad(1,4),\quad(2,2),\quad(2,3),\quad(3,3).
+\]
+A direct edge forces the other length to be at least three. The
+inclusions above therefore give a lower relation for every original
+choice, preserving all direct positions. Exclude all-direct triangles
+and require some nondirect edge. This enforces the second port.
+
+Start discovery at the degree-two root, assigning remaining neighbors
+in nondecreasing order with new labels introduced successively.
+Consecutive unused columns with equal assigned prefixes may be
+interchanged, so the first is tried first when only one is used.
+Connectivity and bridges are checked by edge identity. A duplicate
+is dropped only on equality of two complete adjacency codes under
+actual vertex numberings fixing the root. Thus at least one copy of
+every permitted multigraph survives.
+
+For each edge or parallel pair let $A_i$ be the current set of choices.
+The search covers the product of these sets. Bound $s$ below by the
+sum of the minimum nondirect counts. Discard a product exceeding
+the bound, and at equality keep only minimum choices in every factor.
+Start with a nondirect choice wherever one is possible, avoiding
+direct edges in both members of a pair when possible. Any triangle
+still present is forced. If no nondirect edge occurs, none is available.
+Otherwise try to increase the number of direct edges while preserving
+these validity checks. A representative exceeding the bound on $s$
+may also be used to obtain a witness.
+
+Search for vertex words starting at $r$, propagating the allowed sets
+along the chosen chain relations. Trying different word orders only
+accelerates the search. Each resulting assignment is checked at the
+root and at every chain. For trial 2 retain all choices $B_i\subseteq A_i$
+accepted by this assignment. If the root has state 0 the same witness
+also gives trial 7. Otherwise obtain a second witness for trial 7 and
+intersect the retained choices with those accepted by this witness.
+In either case the chosen representative remains in $\prod_i B_i$.
+All choices in this product work since chain interiors are disjoint.
+Cover the remainder recursively by the disjoint products
+\[
+       \prod_{j<i}B_j\ \times (A_i\setminus B_i)
+              \ \times\prod_{j>i}A_j
+\]
+with nonempty middle factor. Each product strictly shrinks.
+Perform a separate cover for trial 0. No required witness fails.
+Here are the counts for both covers together. Searches count calls
+for individual trials, including any second witness.
+\[
+\begin{array}{r|rrr}
+\toprule
+ b&\text{representatives}&\text{recursive calls}&\text{searches}\\
+\midrule
+2&1&27&25\\
+4&3&652&606\\
+6&12&20{,}496&19{,}508\\
+8&64&879{,}925&845{,}868\\
+10&437&53{,}896{,}166&51{,}845{,}360\\
+12&3{,}712&155{,}144{,}346&113{,}774{,}553\\
+14&37{,}902&225{,}391{,}596&117{,}105{,}626\\
+\bottomrule
+\end{array}
+\]
+This proves the theorem. The records in \file{both.txt} include the
+discovery counts. The computation in \file{Minority.cpp} checks
+trial 2 separately in the earlier ranges. A different search in
+\file{Kernels.cpp} also verifies the weaker $\PN$ conclusion for
+$b\le8$ by Theorem~\ref{min}. Its reduction and counts are in
+\file{Kernels.md}.
+\end{proof}
+\section{Small unsaturable exits}
+
+\begin{prop}\label{small}
+Up to isomorphisms preserving the exit and the input labels, precisely
+two instances of order at most 16 have an unsaturable exit. Both have
+$(\capA,\capB)=(4,4)$. With exactly two ports every instance of order
+at most 20 admits saturation.
+\end{prop}
+\begin{proof}
+The separate bit search in \file{Small.cpp} fixes $r=0$ and constructs
+triangle-free graphs row by row. For completeness choose a numbering
+maximizing the upper triangular adjacency string in row order with a
+one preferred to a zero. Within this numbering fresh neighbors get the
+next unused labels. Among successive future labels with identical
+previous neighbors one cannot skip the first and take the second.
+Consecutive processed nonroot rows having the same earlier neighbors
+share at least one, hence are nonadjacent by triangle exclusion. Their
+first difference on later columns must favor the earlier row. Exchanging
+the labels proves both ordering rules. The search tries both possible
+degrees at each nonroot vertex, tests each edge deletion and requires
+at least one other port. In \file{Two.cpp} only rows permitting exactly
+two ports are kept, and the order is even by degree parity.
+
+For each vertex use the eight bit triples as its initial domain, with
+the free bit last at ports. At $r$ set the free bit to zero by symmetry
+and prescribe the sum. Propagate shared bits and unequal sums across
+edges. On vertices forced mixed, reject a cycle, a branch, an internal
+input or an excessive path cost using the cheapest remaining charge.
+These conditions are necessary for every completion and exact at
+singleton domains. Branching exhausts the domains. First try saturation
+with charge two at all mixed inputs. A success covers every prescription.
+On failure test each input mask and compare all exceptional instances
+by color-preserving vertex bijections.
+
+For orders 4 through 16 the program processes 6,390,635 eligible leaves
+representing 599,106,610 prescriptions with multiplicity. Four failed
+occurrences yield the two representatives below. For two ports through
+order 20 there are 36,048,212 eligible leaves and no failure. The records
+are \file{small.txt} and \file{two.txt}.
+\end{proof}
+
+\hd{Independent check of the representatives.}
+All inputs are $P$. For order 11 their labels are $1,2,6,8$ and for
+order 13 they are $3,4$. The edges in lexicographic order are
+\begin{center}
+\small\ttfamily
+\begin{tabular}{rl}
+11 & 0-1 0-2 1-3 2-4 3-5 3-6 4-7 4-8 5-7 5-9 6-10 7-10 8-9 9-10\\
+13 & 0-1 0-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 5-10 6-11 6-12\\
+   & 7-9 7-11 8-10 8-12 9-12 10-11
+\end{tabular}
+\end{center}
+With the exit bit fixed to zero, \file{Check.py} enumerates $2^{18}$
+and $2^{20}$ edge and input bit strings. The numbers of isolated
+witnesses for sums one and two are $(20,10)$ and $(24,12)$ respectively.
+No saturated witness occurs. Changing any nonempty subset of the
+inputs to $N$ permits saturation in both graphs. The bit strings of
+sample witnesses are in \file{check.txt}.
+
+The hypothesis of an additional port matters. Subdividing one edge
+of $K_{3,3}$ once and taking the subdivision vertex as sole port gives
+maxima $(3,3)$ without saturation. A different one-port graph of order
+11 has maxima $(3,-1)$. The direct enumerations and a one-port family
+of orders $47+28j$ are in \file{links/Theta.md} and
+\file{links/Examples.py}. These graphs do not disprove the block assertion.
+
+\begin{cor}\label{nineteen}
+On every block of order at most 19 an unsaturable exit has
+$(\capA,\capB)=(4,4)$. In particular an instance with an unsaturable
+exit failing~\eqref{goal} has order at least 20 and at least twelve
+cubic vertices.
+\end{cor}
+\begin{proof}
+There are at most 16 cubic vertices since their number is even and
+there are at least two ports. At $b=12$ or $14$ we have
+$s\le19-b-1$, within the bounds of Theorem~\ref{core}. The smaller
+values of $b$ are covered there as well. With $b=16$ there are two or
+three ports. Proposition~\ref{small} covers the first case. In the
+second case \file{Three.cpp} runs the same bit search with exactly
+three ports at order 19. Its 31{,}875{,}210 eligible leaves give two unsaturable occurrences, isomorphic to each other, with both maxima four.
+The independent program \file{Check19.py} recomputes the representative's path
+relations from the edge lists in \file{three.txt}. The implication
+under study does not require a mixed witness at a saturable exit.
+\end{proof}
+
+\section{Sufficient conditions for arbitrarily many cubic vertices}
+
+\subsection{A cut with edges inside both parts}
+
+A defect of a partition $(A,B)$ is an edge with its ends in one part.
+Let $a,b$ count the defects in $A,B$, respectively.
+The following result uses a partition of the vertex set and no
+prescribed construction of the block.
+
+\begin{thm}\label{cut}
+Suppose the girth is at least five and the defects form a matching.
+Require distance at least five between the endpoint sets of distinct
+defects, at least three from each defect to every port and at least
+four from each defect to $r$. Suppose every edge cut separating two
+cycles has size at least
+\[
+       \left\lceil\frac{9\max(a,b)+6\min(a,b)+33}{5}\right\rceil .
+\]
+Then either saturation is possible or both mixed types attain four.
+\end{thm}
+
+\begin{proof}
+We give the construction and orientation argument here.
+The full counting proof of the rank bound used below is in
+\file{global/TwoSides.md}, Theorems 1 and 2, which form part of the
+proof. Orient the partition initially with $r\in B$. Write $p_A,p_B$
+for the port counts, $\tau=1$ if $r\in B$ and $\tau=0$ otherwise. Put
+\[
+       d_*=(b-a+p_A+2p_B)/3.
+\]
+Saturate the vertices of $A$ off the defects, assigning one binary
+variable to each. An $A$-defect has four distinct neighbors in $B$,
+called arms. Each arm sees two further variables. An ordinary cubic
+vertex of $B$ off the defects and arms requires a nonconstant triple
+of variable bits. A $B$-defect requires odd parity on its four contacts.
+At an $A$-defect require odd parity on its eight contacts, and at each
+endpoint with arm pairs $i,j$ and $k,l$ require
+$(i,j,1-k,1-l)$ to be nonconstant. If $r\in B$, assign either parity
+on its two contacts.
+
+To see the role of the signed quartets, two unequal pairs allow either
+bit at a saturated endpoint. One repeated pair $e,e$ and one unequal
+pair allow either saturation or a mixed endpoint with defect bit $1-e$.
+Two repeated pairs must agree, say on $e$, and allow saturation with
+bit $1-e$ or mixing with bit $e$. Odd parity makes exactly one endpoint
+of the second kind. If the other has two unequal pairs, saturate the
+other. If it has two pairs repeated at the same value as the first
+repeated pair, also saturate the other. In the remaining case saturate
+the first. Both ends then agree on the defect bit. A mixed endpoint
+with its arms forms a path of order three. A $B$-defect gives a path
+of order two. Every mixed port is isolated. In particular the two
+root parities in $B$ give the two isolated types.
+
+The rank bound in the supplement selects one pair difference from
+each nonconstant list, independently modulo all prescribed parity
+rows. Its sufficient count is
+$d_*-\tau\ge\max(1,|W_0|)$ for a set $W_0$ of ports of $B$.
+The distance assumptions give the local incidences needed there
+with $W_0$ all ports of $B$, in either orientation. The displayed cut
+bound dominates the sufficient bound in either orientation.
+If $d_*\ge p_B+1$, this proves both types directly. Otherwise interchange
+the parts. Now $\tau'=0$ and $d_*'=p_A+p_B-d_*\ge p_A$.
+This gives saturation unless $d_*'=p_A=0$. In the exceptional case
+$d_*=p_B\ge2$ in the original orientation and all variables are cubic.
+Each has at most one contact toward arms, defect ends and the exit
+combined, so one can omit $r$ from $W_0$. The count now suffices.
+\end{proof}
+
+The direct rank test has no distance hypothesis. For example, the
+47-vertex graph in \file{global/TwoSides.py} has a certificate of rank
+20 and no independent set leaving maximum degree one.
+The supplements \file{global/Routing.md} and \file{global/Polynomial.md}
+give further sufficient tests using edge-disjoint paths and a Boolean
+polynomial of degree three. They also give families with $\pk_3$.
+Inserting the specified Petersen graph with one edge removed on a
+saturated-to-mixed edge gives triangle-free snarks of orders
+$7n^2+7$ for odd $n\ge7$ and $62m+10$ for $m\ge1$.
+These examples have two-edge cuts. The constructions supply colorings
+and require no assertion that the original exits are unsaturable.
+
+\subsection{Switching an existing witness}
+
+There is a second test that starts from any isolated witness. Fix its
+saturated set $S_0$. On an ordinary mixed path $v_0,\ldots,v_{p-1}$
+away from $r$, correct each external bit at $v_i$ by adding $i$
+modulo two. The corrected bits are constant except for one position.
+Indeed the majority bits alternate and each mixed edge uses exactly
+one minority position. Of the $p$ minority positions exactly one
+remains external. Conversely direct the path edges toward the vertex
+with the external exception and use the minority bit at each tail.
+
+After eliminating free inputs, the permitted words on the contacts
+with $S_0$ are unrestricted, constant, odd on four positions, constant
+or odd on four positions, or constant except at one position.
+The full input table and its derivation are in \file{switch/Switches.md}.
+Partition contacts into groups whose bits may be toggled together.
+For unrestricted words use singletons, for constant words one group,
+and for odd words any perfect pairing. For a word with one exception
+pair it with any other position and group the remaining positions.
+For the constant-or-odd rule at a constant word separate any singleton
+from the other three. At an odd word use any perfect pairing or separate
+its exceptional position from the rest.
+
+\begin{prop}\label{split}
+With $S_0$ fixed, both isolated types are possible if and only if one
+can choose the partitions so that the two neighbors of $r$ belong to
+different equivalence classes generated on $S_0$ by the groups.
+\end{prop}
+\begin{proof}
+A permitted difference of two constant words is constant. Between odd
+words it has even weight and admits a pairing into equal toggles.
+For the one-exception rule the difference toggles the old and new
+exceptions up to complementation, or is constant. The extra option
+for constant-or-odd words permits exactly the transitions between a
+constant word and an odd word. Thus every switch is constant on the
+groups of some choice, and every union of resulting classes is a switch.
+This respects repeated contacts. The input table reconstructs the
+mixed paths independently. At $r$ the type changes exactly when its
+neighboring bits change relative parity.
+\end{proof}
+
+If $r$ is internal to a mixed path and cannot be saturated, its free
+bit is majority. Otherwise changing it alone gives saturation. The
+supplement further proves that no input lies on this path. The two
+arms, ordered with the arm containing the exception first, have lengths
+$(2,1),(2,2)$ or $(3,1)$. Under any allowed splitting on the other
+paths their ordinary contacts meet at most $2,3,3$ classes, respectively.
+These are necessary conditions on an existing assignment.
+
+\section{Why a bounded local repair cannot suffice}
+
+\begin{thm}\label{phase}
+For every $j\ge0$ there is a two-port block of order $60+28j$ with
+input $P$, unsaturable exit and $(\capA,\capB)=(3,4)$. Its exact
+offer is $N$. In every sequence of feasible assignments from a minority
+witness of capacity four to a majority witness of capacity at least
+three, some single step changes the saturation status of at least $7(2j+1)$
+vertices and changes at least $5(2j+1)$ internal edge bits.
+A changed saturation status on that step occurs at distance $6j+3$
+from the exit.
+\end{thm}
+\begin{proof}
+Use the explicit construction of \file{switch/Phases.md}, with labels
+in \file{switch/phase.py}. Its variable part is a series of $2j+1$
+copies of the 14-vertex piece $C$ with graph6 string
+\file{MSP@@?QCOS@C@Q@D?} and terminals 0 and 1. Enumerating the
+bits of $C$ gives two possibilities for its terminals. Either both
+are saturated with arbitrary bits, or both are mixed with majority
+bits and maximal capacity pairs $(1,3),(3,1)$. Equal bits across an
+edge between like cases would give equal sums, so the cases alternate.
+
+Call the phase zero if the first copy has saturated terminals and one
+otherwise. For a relation $J$ of the chain and internal relation $I_C$
+of $C$, appending two copies sends $J$ to $JMI_CMI_C$. Applying this
+operation twice gives the same retained pairs as applying it once,
+in either starting phase. The supplementary calculation of the fixed
+part gives these exact exit indices with free bit zero.
+\[
+ \begin{array}{c|l}
+ \text{phase}&\text{attainable indices for all }j\\ \hline
+ 0&1,2,6,7,8,9,10\\
+ 1&1,2,3,4
+ \end{array}
+\]
+This gives the stated maxima and forces a phase change. On a copy of
+$C$ the two phases have respectively 2 and 8 possible mixed sets,
+and 8 and 32 internal bit strings. The minimum distances across the
+two families are seven vertices and five bits by direct comparison.
+At a phase change every copy changes case. Both terminals of the
+middle copy are at distance $6j+3$ from $r$, since the outside ends
+are at distance three and the terminals of each copy are at distance
+five from each other. This proves all three bounds simultaneously.
+\end{proof}
+
+The theorem allows arbitrary intermediate exit states and even a
+complementation of an entire assignment. It leaves open constructions
+which change large sets together or pass through infeasible assignments.
+It also proves that replacing three by four in~\eqref{goal} would fail.
+
+\section{A fixed test for an exceptional two-terminal relation}
+
+Take a connected simple triangle-free link $H$ with distinct attachment
+vertices $x,y$. Counting the two attachment positions and the ordinary
+inputs, every vertex has three incidences. Allow an input at a terminal
+and require at least one input. Assume every bridge separates $x,y$.
+Let $I_H$ be the entire attainable internal pair relation at the two
+positions. Define
+\[
+ B_i=\{z\in Q:z\text{ is majority or }h(z)\le i\},\qquad
+ D_i=\{(0,0),(21,21)\}\cup (B_0\times B_i),\qquad i=0,1.
+\]
+The notation $B_i$ is separate from the word projection $B(X)$.
+The sizes of $D_0,D_1$ are 146 and 170. Terminal order matters.
+
+Construct a graph $J$ on vertices $0,\ldots,12$ with the following
+edges.
+\begin{center}
+\small\ttfamily
+0-3 0-4 1-3 1-5 2-4 2-6 3-7 4-8 5-6 5-8 6-7 7-8\\
+0-10 1-9 9-10 2-11 11-12 9-12
+\end{center}
+Attach $x$ to 11 and $y$ to 12. Take vertex 10 as the exit. The graph
+$J$ is itself bridgeless and triangle-free. The two new edges bypass
+all bridges of $H$ and have a return through the two pieces. Distinctness
+of the terminals prevents a new triangle. Thus the result is a block
+with the required additional input.
+
+\begin{thm}\label{tester}
+The following equivalences require no assumption about smaller blocks.
+\begin{enumerate}
+\item The new exit is unsaturable exactly when
+$I_H\subseteq D_1\cup\{(0,21),(21,0)\}$.
+\item It is unsaturable and fails~\eqref{goal} exactly when
+$I_H\subseteq D_1$. In this case neither capacity reaches four.
+\item It is unsaturable with $\capB<3$ exactly when $I_H\subseteq D_0$.
+\end{enumerate}
+Every unsaturable instance passing this test has both capacities four.
+\end{thm}
+\begin{proof}
+Enumerate the bits on $J$, imposing equality of shared bits and
+inequality of adjacent sums. For each surviving assignment keep the
+maximal simultaneous capacity allocations at positions $11,12,10$
+by the path rule of Section 2. At two exposed ends of the same path
+keep every split of the slack. An internal mixed position takes zero.
+These allocations dominate every possible allocation with the same
+bits and sums. They preserve all tests across the two joining edges
+and all maxima at 10. This gives a set $L$ of 152 triples.
+For each ordered pair $(i,j)$ take
+\[
+       \{k:(u,v,k)\in L,\ u\in M[i],\ v\in M[j]\}.
+\]
+The calculated outcomes are as follows.
+\[
+\begin{array}{crrr}
+\toprule
+\text{saturation}&\capA&\capB&\text{pairs}\\ \midrule
+\text{yes}&3&3&294\\
+\text{yes}&4&4&18\\
+\text{no}&4&4&2\\
+\text{no}&3&3&24\\
+\text{no}&3&-1&64\\
+\text{no}&-1&-1&82\\
+\bottomrule
+\end{array}
+\]
+The last two rows together are exactly $D_0$, the last three are
+$D_1$, and the two unsaturable pairs with both maxima four are
+$(0,21),(21,0)$. The program \file{Check.py} checks the membership
+identities separately for every pair. Taking unions over $I_H$ proves
+the theorem, also for an empty relation.
+\end{proof}
+
+\begin{cor}\label{infeasible}
+If $I_H\subseteq D_1$, joining $H$ to a series of any positive even
+number of copies of $C$ from Theorem~\ref{phase}, by the two end
+edges, gives a system with no feasible assignment under the original
+inputs.
+\end{cor}
+\begin{proof}
+The two terminal states of $H$ are simultaneously saturated or
+simultaneously mixed. In the first case both end copies of $C$ must
+have mixed terminals. In the second case a mixed terminal of $C$
+could only supply a majority bit with capacity at most three.
+A majority bit of $H$ would have the same sum at equal bits, and
+a minority bit would contribute at most one. Thus both end copies
+must have saturated terminals. Either outcome contradicts alternation
+on an even series.
+\end{proof}
+
+This is an infeasibility statement with prescribed inputs. It does
+not furnish a closed cubic graph without a locally irregular coloring.
+If the terminals of $H$ are nonadjacent and have no common neighbor,
+a direct closing edge is also legitimate. The only pairs in $D_1\cap M$
+are $(5,7)$ and $(20,12)$, and $D_0\cap M$ is empty.
+
+\hd{Where the exceptional relation arises.}
+The supplement \file{links/Theta.md} treats two junctions joined by a
+path through $r$ and two further links. It gives sufficient conditions
+on the exterior relations of the links, including at least one with an
+input. Each junction is a singleton or an eligible three-port frame
+of order at most 15. The finite comparisons give $N$, then $Y$ if one
+junction is nonsingleton, and $\Om$ if both are nonsingletons.
+
+In the direct-edge case \file{links/Descent.md} allows the other
+link to be arbitrary with at least one input. For a smallest failure
+of \emph{full} $\PN$ of this form it proves that one junction is a
+singleton and that stripping two adjacent terminal vertices leaves an
+$H$ with $I_H\subseteq D_1$ in some order. This direction uses
+$\PN$ on smaller blocks. Theorem~\ref{tester} gives an unconditional
+converse construction from such an $H$, with no assertion that the
+constructed graph is minimal. The supplements \file{links/Common.md}
+and \file{links/Runs.md} restrict common neighbors and consecutive
+inputs at the ends of a minimal obstruction. They do not exclude all
+such links.
+
+\section{Remaining question and verification}
+
+For an arbitrary unsaturable exit, Theorem~\ref{local} still requires a
+simultaneously saturated pair after deletion of the exit, and a second
+pair of a specified kind. We have no proof that these pairs must always
+exist. A counterexample would need at least twelve cubic vertices and at least twenty vertices in total by
+Corollary~\ref{nineteen}. The obstruction of Theorem~\ref{phase}
+limits arguments by local changes. It satisfies the desired bound.
+No counterexample to the bound or solution of the general snark
+conjecture is established here.
+
+The companion archive includes the proofs cited by filename, the
+relation table used for the junction comparisons, complete source
+code and the calculation records. Run \file{python -B verify.py}
+for the direct checks or add \file{-{}-full} to repeat the longer
+enumerations. Finite tests are used only with the explicit reductions
+given here and in the supplements. This AI-assisted working paper has
+not undergone external peer review.
+
+\begin{thebibliography}{4}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{Joint} Joint extension at adjacent cubic vertices.
+Project working paper, Theorem 8.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/joint-extension/Joint.pdf}{Version 0.1.0}.
+\bibitem{Exit} A prescribed exit can fail in a bridgeless block.
+Project working paper, section on bounded blocks.
+\href{https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf}{Version 0.1.0}.
+\bibitem{PN} What must a block transmit in a locally irregular coloring?
+Project working paper and computational supplements, in particular
+the two-set criterion and the recursive relation table.
+\end{thebibliography}
+\end{document}

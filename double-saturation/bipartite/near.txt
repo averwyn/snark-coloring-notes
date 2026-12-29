@@ -1,0 +1,2 @@
+All 16 uses of the second single-row rule passed.
+All 96 four-cycle tests passed.

@@ -1,0 +1,15 @@
+order 5, eligible 1
+order 7, eligible 4
+order 9, eligible 30
+order 11, eligible 293
+order 13, eligible 3494
+order 15, eligible 48797
+Nonfull ordered leaves 72, positive total weights 4 x 12 8 x 20 10 x 3 12 x 37
+Distinct normalized slots 13
+Ordered cubic tests 2197, positive and repaired 1188
+Positive and repaired at input 3995577: 69
+Positive and repaired at input 4122429: 69
+Positive and repaired at input 3733425: 69
+Exit trial 3, tip repair pairs 47
+Exit trial 8, tip repair pairs 96
+All checks passed.

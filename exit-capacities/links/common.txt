@@ -1,0 +1,5 @@
+Marked terminal checks 4
+Marked common neighbor checks 2
+Four-cycle relation 296 lifted complement 146
+Single cubic common neighbor exclusions 4316 all mixed 8
+Marked side reductions passed.

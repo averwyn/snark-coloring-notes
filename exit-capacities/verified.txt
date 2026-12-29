@@ -1,0 +1,182 @@
+== Paths.py
+All 32 four-port exit strings, four tests each, admit a shorter test.
+Three-port substitutions with a lone exit checked.
+Two inputs on each side or five on one side give saturation or both isolated types for every boundary pair.
+All path checks passed.
+== Check19.py
+1 RqKOOGC?_C?G?O?H?CO?g?CO?IO?PO 62 maximal triples, unsaturable, both isolated types
+Order-19 checks passed.
+== Check.py
+Boundary cases (no short, majority 3, minority 3, majority 4, minority 4): 268 8 4 2 2
+n 11 ports [1, 2, 6, 8] edge strings tested 262144
+Saturated counts in input-mask order: 0 4 4 8 28 33 32 37 28 32 33 37 56 61 61 66
+All P, exit sum 1 isolated witnesses 20 first 1010101011000110000
+All P, exit sum 2 isolated witnesses 10 first 1111100011110111000
+n 13 ports [3, 4] edge strings tested 1048576
+Saturated counts in input-mask order: 0 2 2 4
+All P, exit sum 1 isolated witnesses 24 first 101100111010110000000
+All P, exit sum 2 isolated witnesses 12 first 111111011010000000000
+Test graph L`A?ogG@GC_LY? retained 152 triples. Pair counts: [((False, -1, -1), 82), ((False, 3, -1), 64), ((False, 3, 3), 24), ((False, 4, 4), 2), ((True, 3, 3), 294), ((True, 4, 4), 18)]
+D1 versus even C series: disjoint. D1 versus a direct edge: (5,7), (20,12).
+All independent checks passed.
+== links/Examples.py
+Order 7 internal [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14, 16, 17, 18, 19] exterior 3991353
+Order 11 internal [1, 2, 3, 4, 16, 17, 18, 19] exterior 2156289
+Order 13, inputs 3995577 3995577 exterior 4126653
+Order 13, inputs 3995577 4122429 exterior 4194303
+Order 13, inputs 4122429 3995577 exterior 4194303
+Order 13, inputs 4122429 4122429 exterior 4194303
+Order 47+28j, internal [1, 2, 3, 4, 16, 17, 18, 19] exterior 2156289
+All direct examples passed.
+== links/Common.py
+Marked terminal checks 4
+Marked common neighbor checks 2
+Four-cycle relation 296 lifted complement 146
+Single cubic common neighbor exclusions 4316 all mixed 8
+Marked side reductions passed.
+== links/runs.py
+Paths between terminals, 14 strings and 4032 raw pairs.
+Two marked neighbors, both terminal orientations: 12288 triples.
+One-sided removals: 16896 triples.
+Two P inputs and separated endpoints: 4640 triples.
+Coincident and adjacent endpoints, relation sizes: 484 7944
+All checks passed.
+== switch/phase.py
+C distance 5. Order, ports, simplicity, no triangles, no bridges and distances checked for j=0..4.
+C maximal tuples 12 F maximal tuples 72
+C internal bit strings [8, 32] mixed masks [2, 8] minimum distances (vertices, edges) [7, 5]
+Fixed relations (chain, a, b, f) 16 172 60 22
+Phase 0 j=0 relation sizes 400 60 40 410 bit-zero exit [1, 2, 6, 7, 8, 9, 10]
+Phase 0 j>=1 relation sizes 400 60 40 410 bit-zero exit [1, 2, 6, 7, 8, 9, 10]
+Phase 1 j=0 relation sizes 48 12 84 402 bit-zero exit [1, 2, 3, 4]
+Phase 1 j>=1 relation sizes 64 12 84 402 bit-zero exit [1, 2, 3, 4]
+The two phases together offer exactly N. All checks passed.
+== switch/splits.py
+Ordinary paths: 41 oriented input cases, 186 corrected words, 1564 ordered transitions.
+Arms: 20 oriented obstructions, 3154 partitions including repetitions, 442 locked.
+Locked counts by lengths: [((2, 1), 24), ((2, 2), 186), ((3, 1), 232)]
+Largest number of groups in a locked partition: [((2, 1), 2), ((2, 2), 3), ((3, 1), 3)]
+Maximum dimensions of bad switch subspaces: [3, 5, 3]
+Order 60 saturated, flexible, mandatory rank, b, deficits, lower bound: 24 3 14 0 1 1 0
+Order 74 saturated, flexible, mandatory rank, b, deficits, lower bound: 29 6 16 1 4 4 1
+All checks passed.
+== global/TwoSides.py
+Four arms: 96 admissible tests among 256 words.
+Order 47, girth six, bridgeless, no independent set leaving maximum degree one.
+Exit 45, 20 independent rows, 8 word constructions including complements and both types.
+== global/Polynomial.py
+Local support 146 of 256, degree 2/3 nullities 0 and 12, spans 8 and 12.
+All eight square-free degree-seven monomials occur.
+Order 20, girth five, bridgeless and no independent set leaving maximum degree one.
+48 accepted words verified, assignment counts for the two root parities: 2 2
+Order 62 both isolated types verified on the chain with shifted triples.
+Order 124 both isolated types verified on the chain with shifted triples.
+Order 186 both isolated types verified on the chain with shifted triples.
+== global/Routing.py
+Petersen closure verified, both bits, internal mixed matching and non-Tait.
+n=7, order 340, defects 11 and 14, rank 146, both isolated types and closure passed.
+n=9, order 564, defects 19 and 22, rank 242, both isolated types and closure passed.
+n=11, order 844, defects 29 and 32, rank 362, both isolated types and closure passed.
+All Python checks passed.
+== Small.cpp
+n 4 leaves 1 eligible 1 weighted 8 without saturation 0 cumulative isomorphism classes 0
+n 5 leaves 2 eligible 2 weighted 20 without saturation 0 cumulative isomorphism classes 0
+n 6 leaves 6 eligible 6 weighted 66 without saturation 0 cumulative isomorphism classes 0
+n 7 leaves 20 eligible 19 weighted 268 without saturation 0 cumulative isomorphism classes 0
+n 8 leaves 66 eligible 64 weighted 1112 without saturation 0 cumulative isomorphism classes 0
+n 9 leaves 240 eligible 224 weighted 4964 without saturation 0 cumulative isomorphism classes 0
+n 10 leaves 905 eligible 848 weighted 23296 without saturation 0 cumulative isomorphism classes 0
+Example 1 n=11 colors rPP---P-P-- edges 0-1 0-2 1-3 2-4 3-5 3-6 4-7 4-8 5-7 5-9 6-10 7-10 8-9 9-10 capacities 4 4
+n 11 leaves 3550 eligible 3267 weighted 113556 without saturation 1 cumulative isomorphism classes 1
+n 12 leaves 14420 eligible 13368 weighted 573282 without saturation 0 cumulative isomorphism classes 1
+Example 2 n=13 colors r--PP-------- edges 0-1 0-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 5-10 6-11 6-12 7-9 7-11 8-10 8-12 9-12 10-11 capacities 4 4
+n 13 leaves 60508 eligible 55781 weighted 2984912 without saturation 3 cumulative isomorphism classes 2
+n 14 leaves 261813 eligible 243446 weighted 15977302 without saturation 0 cumulative isomorphism classes 2
+n 15 leaves 1165496 eligible 1083263 weighted 87643712 without saturation 0 cumulative isomorphism classes 2
+n 16 leaves 5326243 eligible 4990346 weighted 491784112 without saturation 0 cumulative isomorphism classes 2
+== Two.cpp
+n 4 leaves 0 eligible 0 weighted 0 without saturation 0 cumulative isomorphism classes 0
+n 6 leaves 1 eligible 1 weighted 2 without saturation 0 cumulative isomorphism classes 0
+n 8 leaves 8 eligible 8 weighted 16 without saturation 0 cumulative isomorphism classes 0
+n 10 leaves 68 eligible 68 weighted 136 without saturation 0 cumulative isomorphism classes 0
+n 12 leaves 711 eligible 709 weighted 1418 without saturation 0 cumulative isomorphism classes 0
+n 14 leaves 8717 eligible 8679 weighted 17358 without saturation 0 cumulative isomorphism classes 0
+n 16 leaves 123095 eligible 122616 weighted 245232 without saturation 0 cumulative isomorphism classes 0
+n 18 leaves 1944415 eligible 1938546 weighted 3877092 without saturation 0 cumulative isomorphism classes 0
+n 20 leaves 34055224 eligible 33977585 weighted 67955170 without saturation 0 cumulative isomorphism classes 0
+== Three.cpp
+Example 1 n=19 colors rPP---------------- edges 0-1 0-2 1-3 2-4 3-4 3-5 4-6 5-7 5-8 6-9 6-10 7-11 7-12 8-13 8-14 9-15 9-16 10-17 10-18 11-13 11-15 12-14 12-17 13-16 14-18 15-17 16-18 capacities 4 4
+n 19 leaves 32012519 eligible 31875210 weighted 127500840 without saturation 2 cumulative isomorphism classes 1
+== Both.cpp
+b=2, discovery kernels 1, representatives 1
+Certification calls 27, individual trials 25
+b=4, discovery kernels 3, representatives 3
+Certification calls 652, individual trials 606
+b=6, discovery kernels 16, representatives 12
+Certification calls 20496, individual trials 19508
+b=8, discovery kernels 128, representatives 64
+Certification calls 879925, individual trials 845868
+b=10, discovery kernels 1331, representatives 437
+Certification calls 53896166, individual trials 51845360
+b=12, discovery kernels 16626, representatives 3712
+Certification calls 155144346, individual trials 113774553
+b=14, discovery kernels 240771, representatives 37902
+Certification calls 225391596, individual trials 117105626
+All cases passed in 435333208 certification calls.
+== Minority.cpp
+b=2, discovery kernels 1, representatives 1
+Certification calls 15, individual trials 14
+b=4, discovery kernels 3, representatives 3
+Certification calls 303, individual trials 283
+b=6, discovery kernels 16, representatives 12
+Certification calls 9420, individual trials 8972
+b=8, discovery kernels 128, representatives 64
+Certification calls 385942, individual trials 370075
+b=10, discovery kernels 1331, representatives 437
+Certification calls 21455930, individual trials 20593520
+b=12, discovery kernels 16626, representatives 3712
+Certification calls 5795402, individual trials 3171930
+b=14, discovery kernels 240771, representatives 37902
+Certification calls 2670892, individual trials 829916
+All cases passed in 30317904 certification calls.
+== Kernels.cpp
+Path and cycle reductions checked. Root trials 4 + 33
+Cubic vertices 2 leaves 1 bridgeless 1 tree nodes 28 searches 241 positive groups 10
+Cubic vertices 4 leaves 3 bridgeless 3 tree nodes 282 searches 4205 positive groups 138
+Cubic vertices 6 leaves 27 bridgeless 22 tree nodes 14178 searches 225307 positive groups 7007
+Cubic vertices 8 leaves 273 bridgeless 220 tree nodes 920600 searches 15878014 positive groups 458166
+== links/Theta.cpp
+Class 13 count 91
+Class 21 count 1
+Class 22 count 13
+Class 23 count 99
+Class 31 count 2
+Class 32 count 18
+Class 33 count 122
+Order 5, ordered leaves 1, eligible 1, retained so far 1
+Order 7, ordered leaves 7, eligible 7, retained so far 8
+Order 9, ordered leaves 59, eligible 59, retained so far 67
+Order 11, ordered leaves 576, eligible 573, retained so far 518
+Order 13, ordered leaves 6602, eligible 6572, retained so far 2584
+Order 15, ordered leaves 87873, eligible 87566, retained so far 5998
+Base ternary relations including singleton 5999
+Trial 0, pairs 88, retained 2493 3503 6403, tests 38411528
+Trial 2, pairs 202, retained 2954 3892 5949, tests 35687949
+Trial 8, pairs 210, retained 2033 2520 4243, tests 25453655
+Trial 7, pairs 202, retained 2954 3892 5949, tests 35686490
+Trial 1, pairs 200, retained 461 445 584, tests 1787404
+All junction checks passed.
+== links/Descent.cpp
+Order 5, ordered leaves 1, eligible 1, retained so far 1
+Order 7, ordered leaves 7, eligible 7, retained so far 8
+Order 9, ordered leaves 59, eligible 59, retained so far 67
+Order 11, ordered leaves 576, eligible 573, retained so far 518
+Order 13, ordered leaves 6602, eligible 6572, retained so far 2584
+Order 15, ordered leaves 87873, eligible 87566, retained so far 5998
+Base ternary relations including singleton 5999
+Trial 0, retained 2493, checks 14955506, exceptions 6, second stage 0
+Trial 3, retained 2591, checks 15543408, exceptions 2, second stage 2
+Trial 8, retained 2033, checks 12195966, exceptions 0, second stage 0
+Trial 2 or 7, retained 1187, checks 7120812, exceptions 4, second stage 2
+All descent checks passed.
+All GNU C++20 checks passed.

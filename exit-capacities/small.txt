@@ -1,0 +1,15 @@
+n 4 leaves 1 eligible 1 weighted 8 without saturation 0 cumulative isomorphism classes 0
+n 5 leaves 2 eligible 2 weighted 20 without saturation 0 cumulative isomorphism classes 0
+n 6 leaves 6 eligible 6 weighted 66 without saturation 0 cumulative isomorphism classes 0
+n 7 leaves 20 eligible 19 weighted 268 without saturation 0 cumulative isomorphism classes 0
+n 8 leaves 66 eligible 64 weighted 1112 without saturation 0 cumulative isomorphism classes 0
+n 9 leaves 240 eligible 224 weighted 4964 without saturation 0 cumulative isomorphism classes 0
+n 10 leaves 905 eligible 848 weighted 23296 without saturation 0 cumulative isomorphism classes 0
+Example 1 n=11 colors rPP---P-P-- edges 0-1 0-2 1-3 2-4 3-5 3-6 4-7 4-8 5-7 5-9 6-10 7-10 8-9 9-10 capacities 4 4
+n 11 leaves 3550 eligible 3267 weighted 113556 without saturation 1 cumulative isomorphism classes 1
+n 12 leaves 14420 eligible 13368 weighted 573282 without saturation 0 cumulative isomorphism classes 1
+Example 2 n=13 colors r--PP-------- edges 0-1 0-2 1-3 1-4 2-5 2-6 3-7 4-8 5-9 5-10 6-11 6-12 7-9 7-11 8-10 8-12 9-12 10-11 capacities 4 4
+n 13 leaves 60508 eligible 55781 weighted 2984912 without saturation 3 cumulative isomorphism classes 2
+n 14 leaves 261813 eligible 243446 weighted 15977302 without saturation 0 cumulative isomorphism classes 2
+n 15 leaves 1165496 eligible 1083263 weighted 87643712 without saturation 0 cumulative isomorphism classes 2
+n 16 leaves 5326243 eligible 4990346 weighted 491784112 without saturation 0 cumulative isomorphism classes 2

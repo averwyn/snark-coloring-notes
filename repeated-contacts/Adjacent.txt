@@ -1,0 +1,5 @@
+Word count: 74
+Marked p and crossing-path checks passed.
+Marked c,j: inputs 256 blocked by (B) 4
+Shared-neighbor four-path and switch checks passed.
+Five-position rule and reservation fallback passed.

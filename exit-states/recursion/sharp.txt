@@ -1,0 +1,7 @@
+C exterior sizes for 1,2,3 copies 428 284 428
+P D tuples 64 left exterior 464 joint exterior 480 offer 4126653
+N D tuples 72 left exterior 468 joint exterior 480 offer 4126653
+saturated D tuples 36 left exterior 380 joint exterior 480 offer 4126653
+except 1 and 16 D tuples 76 left exterior 468 joint exterior 480 offer 4126653
+majority 0 D tuples 26 left exterior 470 joint exterior 484 offer 4194303
+majority 1 D tuples 26 left exterior 470 joint exterior 484 offer 4194303

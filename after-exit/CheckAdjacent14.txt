@@ -1,0 +1,9 @@
+7 {'assignments': 68, 'graphs': 7, 'sat+mixed': 68}
+8 {'assignments': 92, 'graphs': 8, 'sat+mixed': 92}
+9 {'assignments': 1264, 'graphs': 68, 'sat+mixed': 1264}
+10 {'assignments': 3116, 'graphs': 134, 'sat+mixed': 3116}
+11 {'assignments': 22932, 'graphs': 732, 'sat+mixed': 22932}
+12 {'assignments': 73296, 'graphs': 1734, 'sat+mixed': 73296}
+13 {'assignments': 436132, 'graphs': 8150, 'sat+mixed': 436132}
+14 {'assignments': 1618920, 'graphs': 22002, 'sat+mixed': 1618920}
+totals {'assignments': 2155820, 'graphs': 32835, 'sat+mixed': 2155820}

@@ -1,0 +1,31 @@
+Class 13 count 91
+Class 21 count 1
+Class 22 count 13
+Class 23 count 99
+Class 31 count 2
+Class 32 count 18
+Class 33 count 122
+All 311 previous rows covered. Neither orientation of the 376-pair family contains any of the 89 earlier ordinary rows.
+Checked algebra, 240550 coverage tests and 221 exit tests
+6 ports, order 6, 60 leaves, 60 eligible, 8 representatives, cumulative coverage 1192068, exits 221
+6 ports, order 8, 1230 leaves, 1230 eligible, 105 representatives, cumulative coverage 13710429, exits 221
+4 ports, order 4, 3 leaves, 3 eligible, 3 representatives, cumulative coverage 13711461, exits 221
+4 ports, order 6, 12 leaves, 12 eligible, 12 representatives, cumulative coverage 13715604, exits 221
+4 ports, order 8, 93 leaves, 93 eligible, 93 representatives, cumulative coverage 13747734, exits 221
+4 ports, order 10, 898 leaves, 897 eligible, 897 representatives, cumulative coverage 14057697, exits 221
+4 ports, order 12, 10231 leaves, 10182 eligible, 10182 representatives, cumulative coverage 17576814, exits 221
+3 ports, order 5, 1 leaves, 1 eligible, 1 representatives, cumulative coverage 17576817, exits 476
+3 ports, order 7, 7 leaves, 7 eligible, 7 representatives, cumulative coverage 17576838, exits 2258
+3 ports, order 9, 59 leaves, 59 eligible, 59 representatives, cumulative coverage 17577015, exits 17276
+3 ports, order 11, 576 leaves, 573 eligible, 573 representatives, cumulative coverage 17578734, exits 163151
+3 ports, order 13, 6602 leaves, 6572 eligible, 6572 representatives, cumulative coverage 17598450, exits 1836674
+3 ports, order 15, 87873 leaves, 87566 eligible, 87566 representatives, cumulative coverage 17861148, exits 24138863
+2 ports, order 4, 0 leaves, 0 eligible, 0 representatives, cumulative coverage 17861148, exits 24138863
+2 ports, order 6, 1 leaves, 1 eligible, 1 representatives, cumulative coverage 17861149, exits 24138863
+2 ports, order 8, 5 leaves, 5 eligible, 5 representatives, cumulative coverage 17861154, exits 24138863
+2 ports, order 10, 38 leaves, 38 eligible, 38 representatives, cumulative coverage 17861192, exits 24138863
+2 ports, order 12, 383 leaves, 382 eligible, 382 representatives, cumulative coverage 17861574, exits 24138863
+2 ports, order 14, 4700 leaves, 4685 eligible, 4685 representatives, cumulative coverage 17866259, exits 24138863
+2 ports, order 16, 65802 leaves, 65637 eligible, 65637 representatives, cumulative coverage 17931896, exits 24138863
+2 ports, order 18, 1034896 leaves, 1032945 eligible, 1032945 representatives, cumulative coverage 18964841, exits 24138863
+All checks passed.

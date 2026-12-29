@@ -1,0 +1,3 @@
+Forward and exceptional switches: 48
+Opposite orientation, parallel edges and terminal choices: 272
+Crossed triples and marked reversals: 16

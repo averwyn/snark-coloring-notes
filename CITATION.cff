@@ -6,8 +6,8 @@ authors:
   - name: "averwyn"
     website: "https://github.com/averwyn"
 repository-code: "https://github.com/averwyn/snark-coloring-notes"
-url: "https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.1.0"
-version: "0.1.0"
+url: "https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.2.0"
+version: "0.2.0"
 keywords:
   - graph theory
   - snarks

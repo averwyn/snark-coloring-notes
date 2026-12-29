@@ -1,0 +1,4 @@
+Mixed-edge and order-four path checks: 28
+Heawood and six vertex sums, both orientations, checked edge deletions: 510
+Forced-opposite examples with an equal-spin switch: 4
+Connected tight incidence systems, 3 through 7 variables: {'pieces': 195222, 'pair tests': 503634, 'fixed equal': 630}

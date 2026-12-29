@@ -1,0 +1,9 @@
+triples cases repeated-boundary forced-opposite
+0 1 1 0
+1 0 0 0
+2 1 0 0
+3 20 16 0
+4 225 125 0
+5 5612 2652 0
+Split Fano example
+7 1 1 1

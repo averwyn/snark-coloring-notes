@@ -1,0 +1,2 @@
+{'s saturated': 8, 's mixed': 4, 'a=s, m=y': 4, 'a=s, m ordinary': 8, 'forward path': 32, 'reversed layouts': 8, 'last attachment': 16}
+80 local checks passed

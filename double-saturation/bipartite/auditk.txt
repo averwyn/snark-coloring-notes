@@ -1,0 +1,4 @@
+Actual columns including both phases: 76.
+Excluded columns: 16. Maximum excluded coefficient: -48.
+Normalized forward tuples at equality: [(-1, -1, -1, -1), (-1, 0, -1, 1)]
+Local word tests passed for the final mixed pairs and paths.

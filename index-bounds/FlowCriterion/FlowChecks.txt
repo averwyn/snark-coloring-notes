@@ -1,0 +1,10 @@
+Network tests 630 including 5 positive and 625 negative cases
+t base order edges saturated uncut_X uncut_Y remainder_components degree0 degree1 degree2 degree3
+0 10 1400 2100 640 160 10 6 322 384 376 318
+1 12 1680 2520 768 192 12 7 390 468 444 378
+3 16 2240 3360 1024 256 16 9 522 628 588 502
+5 20 2800 4200 1280 320 20 11 654 788 732 626
+All checks passed.
+Checked all 2100 edges from witness1400.txt
+Positive small networks: 120
+Odd-path tests with a repeated contact: 42

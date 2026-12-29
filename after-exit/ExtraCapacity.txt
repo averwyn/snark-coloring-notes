@@ -1,0 +1,3 @@
+Full words, charge tests, and terminal capacities: 160
+Two boundary contacts and the two switched branches: 36
+Three and four common parts: 256

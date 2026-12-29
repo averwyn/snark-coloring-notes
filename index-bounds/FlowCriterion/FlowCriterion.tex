@@ -1,0 +1,451 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={A flow criterion for locally irregular two-colorings of cubic graphs},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape A flow criterion for locally irregular two-colorings}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\linespread{1.035}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\irr}{\chi'_{\mathrm{irr}}}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\texttt{#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries A flow criterion for locally irregular\\[4pt]
+two-colorings of cubic graphs\par}
+\smallskip
+{\small Supplementary research note}
+\end{center}
+\begin{abstract}
+We give a sufficient condition for a prescribed independent set
+in a cubic graph to be precisely the set of vertices saturated
+in a locally irregular two-edge-coloring. It uses integral flows
+on a network built from incidences with the complementary trees.
+An application gives triangle-free snarks of order $140n$ and
+bipartite index at least $n$ for every even $n\ge10$.
+In a specified cut of these graphs the uncut edges are a matching
+with edges on both sides, and deleting their endpoints leaves at
+least $1+n/2$ components. This cut need not be maximum.
+\end{abstract}
+
+\section{A criterion for a fixed independent set}
+Let $G$ be a finite simple cubic graph and let $S$ be an independent
+set. A valid weighting puts a bit on each edge so that the sums of
+incident bits at adjacent vertices differ. This is a locally irregular
+two-edge-coloring since the number of edges of bit zero at a vertex
+is three minus its sum. A vertex is \emph{saturated} when its three
+bits agree. The question considered here is when $S$ can be exactly
+the set of saturated vertices. We use the tree description of
+\cite{Independent}. Our aim is to replace a family of rank conditions
+in that description by flows on the original incidences.
+
+Suppose $G-S$ is a forest in which every component is either a single
+edge or a tree of odd order. Write $\mathcal P$ for the single-edge
+components and $\mathcal T$ for the odd trees, including singletons.
+For $P\in\mathcal P$ let $Q_P$ be its four ends in $S$, counting
+one for each edge between $P$ and $S$. Assume these four ends are
+distinct for each $P$ and the sets $Q_P$ are pairwise disjoint.
+Set $Q=\bigcup_P Q_P$. The ends of edges from odd trees into $S$
+may repeat.
+
+Form a bipartite multigraph $J$ on $\mathcal T$ and $S$ with an edge
+for each incidence between the corresponding sets in $G$.
+For a nonempty subfamily $I\subseteq\mathcal T$ write
+\[
+ N(I)=N_J(I),\quad q(I)=|N(I)\cap Q|,\qquad
+ w(I)=|E_J(N(I),\mathcal T\setminus I)|.
+\]
+The count in $w(I)$ includes multiplicities. Put
+$L(T)=8(|V(T)|-1)$.
+
+\begin{thm}\label{flow}
+Under the stated hypotheses $S$ is realizable as the saturated set
+if for every nonempty $I\subseteq\mathcal T$,
+\begin{equation}\label{condition}
+   q(I)+4w(I)\ \ge\ 9+\sum_{T\in I} L(T).
+\end{equation}
+This condition is testable by at most $|\mathcal T|$ maximum-flow
+computations. Neither a maximum cut nor an upper bound on bipartite
+index is needed.
+\end{thm}
+
+To perform the test, choose a root $T_0\in\mathcal T$. Give the
+arc from the source to each $T$ capacity $L(T)$ plus nine at
+$T_0$. Give each incidence arc from $T$ to $s\in S$ capacity
+$10+\sum_T L(T)$ and its reverse capacity four. Each $s\in Q$
+has a unit arc to the sink. Require all arcs from the source to
+be saturated. For a cut with trees $I$ on the source side, putting
+all of $N(I)$ there is necessary for any cut cheaper than the
+total supply. Putting precisely $N(I)$ there minimizes the cost
+for this $I$. By the max-flow min-cut theorem the test requires
+$q(I)+4w(I)\ge\sum_{T\in I} L(T)+9[T_0\in I]$. Varying the root
+gives \eqref{condition}. When there are no odd trees the test is
+empty.
+
+\section{Proof of the criterion}
+All linear algebra is over $\FF$. Put one variable $a_s$ at each
+$s\in S$ and give all its incident edges that bit. On each tree
+component $C$ outside $S$ fix a bipartition $b_v\in\bits$.
+There are $m_C=|V(C)|+2$ edges from $C$ to $S$. List them as
+$s_i v_i$ and put $z_i=a_{s_i}+b_{v_i}$.
+
+\begin{lemma}\label{link}
+If on each tree the list of $z_i$ has a unique minority entry,
+the variables extend to a valid weighting with saturated set $S$.
+\end{lemma}
+\begin{proof}
+Write $\eta$ for the majority of the $z_i$ on that tree. Give
+$v$ majority bit $b_v+\eta$. Root the tree at the vertex carrying
+the unique minority entry. Put the majority bit of the parent on
+each parent-child edge. It is the minority bit at the child.
+Thus each vertex in the tree has exactly one minority incidence,
+its sum is one plus its majority bit as an integer, and the sums
+alternate along all tree edges. Sums at the vertices of $S$ are
+zero or three, so every external comparison holds.
+\end{proof}
+
+For a single-edge component $P$, the list has length four.
+Odd weight is sufficient, giving the equation
+$\sum_{s\in Q_P}a_s=1$ since each endpoint contributes its
+bipartition bit twice. Its coefficient row is the indicator of
+$Q_P$. These rows are independent by disjointness. Denote their
+span by $B$.
+
+For an odd tree $T$ let $V_T$ be the subspace of even weight in
+$\FF^{m_T}$. Let $\phi_T:V_T\to\FF^S/B$ send a word to the
+coefficient row obtained by adding its entries at each common
+exterior end and taking the quotient. We claim that
+\begin{equation}\label{rank}
+      \dim\sum_{T\in I}\phi_T(V_T)\ \ge\
+          \sum_{T\in I}|V(T)|\qquad(I\subseteq\mathcal T).
+\end{equation}
+
+\subsection{Counting the lost rank}
+In the incidence multigraph on $I\cup N(I)$ let the components
+have tree sets $I_i$ and exterior sets $N_i$. Write
+\[
+ d_i=|N_i|-\sum_{T\in I_i}|V(T)|,\quad
+ q_i=|N_i\cap Q|,\quad w_i=w(I_i).
+\]
+There are no edges from $N_i$ to another tree of $I$.
+Counting incidences at $N_i$ gives
+\[
+        3d_i=q_i+w_i-2\sum_{T\in I_i}(|V(T)|-1).
+\]
+Condition~\eqref{condition} applied to $I_i$ is therefore equivalent
+to $q_i\le4d_i-3$.
+
+Before quotienting, the images span precisely the rows of support
+in $N(I)$ with even weight on each $N_i$. Indeed each pair of
+positions in one tree gives the difference of the two exterior
+coordinates, and paths give every such difference in a component.
+The resulting dimension is $\sum_i(|N_i|-1)$.
+
+Let $m$ count those $P$ with $Q_P\subseteq N(I)$. Form a binary
+matrix $A$ with these $m$ columns and entries
+$A_{iP}=|N_i\cap Q_P|\bmod2$. Denote its rank by $r$. By
+disjointness, no other row of $B$'s defining basis can appear in
+a linear combination supported on $N(I)$. The even-weight
+conditions on the remaining coefficients are $A x=0$. The
+dimension lost in the quotient is therefore $m-r$.
+
+Let $q_i'$ count only the contacts in $N_i$ of the $m$ columns
+retained. Since $q_i'\le q_i\le4d_i-3$,
+\[
+                 q_i'\le4(d_i-1)+[q_i'\text{ is odd}].
+\]
+Every odd $q_i'$ gives a nonzero row of $A$. The supports of a
+basis of its columns cover all nonzero rows and each column has
+weight at most four. Hence
+\[
+                 4m=\sum_i q_i'\le4\sum_i(d_i-1)+4r .
+\]
+This gives \eqref{rank} on subtracting $m-r$ from
+$\sum_i(|N_i|-1)$.
+
+\subsection{Independent equations}
+For each $T$ let $\lambda_{ij}(u)=u_i+u_j$ on $V_T$. These forms
+span its dual, since their common annihilator consists of constant
+even words and $m_T$ is odd. We show that one pair $i,j$ can be
+selected per tree such that the sum of the maps $\phi_T$ is
+injective on $\bigoplus_T\ker\lambda_{ij}$.
+
+Let $K$ be the kernel of the sum map on $\bigoplus_T V_T$
+and let $d=\dim K$, $h=|\mathcal T|$. By \eqref{rank} we have
+$d\le h$. Extend the forms on each summand by zero and restrict
+them to $K$. For any set of trees $J_0$ the common annihilator
+of the associated forms in $K$ is
+$K\cap\bigoplus_{T\notin J_0}V_T$. By \eqref{rank} this has
+dimension at most $h-|J_0|$. Thus the forms supplied by $J_0$
+span at least $d-h+|J_0|$ dimensions. Adjoin to each family
+the same $h-d$ dummy basis vectors in a complementary space.
+Every subfamily now spans at least its size. By the independent
+representatives theorem of Rado~\cite{Rado} we can choose $h$
+independent representatives. The genuine representatives span
+$K^*$. Replacing dummy choices by arbitrary genuine forms
+preserves this spanning property and proves the injectivity claim.
+
+For the chosen pair in each tree require $z_i+z_j=1$ and
+require all the other entries to be equal. The coefficient
+rows are the images of a basis of $\ker\lambda_{ij}$, using
+the pair $i,j$ and star differences on the other positions.
+There are $m_T-2=|V(T)|$ such rows. They are independent modulo
+$B$, jointly over all trees. Together with the single-edge
+equations the system thus has a solution for the specified
+right-hand sides, including the constant bipartition terms.
+The differing pair leaves exactly one minority position.
+Lemma~\ref{link} proves Theorem~\ref{flow}.
+
+\subsection{A cut with all uncut edges on one side}
+Suppose the uncut edges form a matching in one class $X$, the
+other class $Y$ is independent, and deleting the matching endpoints
+leaves a graph $H$ of minimum degree at least two. Take $S=Y$.
+Then the odd trees are singletons and $J=H$. The contacts $Q$ are
+exactly the degree-two vertices of $H$, each with a single edge
+to the matching. If every component of $H$ is bridgeless with at
+least nine contacts, \eqref{condition} holds. Indeed for a nonempty
+connected incidence block the equality $3d_i=q_i+w_i$ holds.
+If $w_i=0$ the block is a whole component, and if $w_i\ge2$ then
+$q_i+4w_i\ge9$ by divisibility. The same conclusion holds with
+bridges provided that no bridge shore containing exactly two
+contacts has its bridge end on that shore in $Y$. When $w_i=1$,
+divisibility and the exclusion give $q_i\ge5$. This proves a
+sufficient condition for arbitrarily many components.
+
+\section{A family with unbounded bipartite index}\label{family}
+A snark here is a simple connected bridgeless cubic graph with
+no proper three-edge-coloring. The construction uses three-edge
+cuts and does not claim cyclic four-edge-connectivity. The
+bipartite index $b$ is the minimum number of edges whose deletion
+gives a bipartite graph.
+
+\begin{thm}\label{familythm}
+For each even $n\ge10$ there is a triangle-free snark $G_n$ of
+order $140n$ with $b(G_n)\ge n$ satisfying Theorem~\ref{flow}.
+The prescribed set $S$ has size $64n$. There is a cut with
+$16n$ uncut edges on one side and $n$ on the other, all forming
+a matching. Removing their endpoints gives a graph of minimum
+degree two with at least $1+n/2$ components.
+\end{thm}
+
+\hd{Base.}
+Start with the Petersen graph on two cycles of length five
+with indices in $\mathbb Z/5\mathbb Z$, steps one and two on
+the cycles respectively, and spokes between equal indices.
+Orient each cycle cyclically and orient the spokes toward the
+second cycle. This connected bridgeless cubic graph has no
+Tait coloring. Indeed a perfect matching uses an odd number
+of spokes. Three would leave the same two indices to be adjacent
+on both cycles, which is impossible. Five leave two odd cycles
+in the complement. With one spoke at index zero up to rotation,
+the remaining matching edges are forced by the two four-vertex
+paths. The complement contains a five-cycle through first-cycle
+indices $0,1$, second-cycle indices $1,4$, and first-cycle index
+$4$, in that order. Thus no perfect matching has a complement
+of even cycles.
+
+Expand a vertex to a triangle $(n-10)/2$ times, distributing its
+three edges one to each new vertex and retaining their directions.
+Orient each triangle cyclically. Each expansion preserves
+bridgelessness. In a Tait coloring the three edges leaving any
+odd shore of boundary size three have distinct colors, by counting
+incidences of each color. Such a coloring would descend to the
+previous graph. The resulting oriented base has no Tait coloring
+and each outdegree is one or two. Exactly half have outdegree one
+by the degree sum.
+
+\hd{Main part at a base vertex.}
+Build a tree with a central node of degree five, five children,
+two children of each child and two children of each of those ten
+vertices. Join the twenty leaves in a cycle. Subdivide three
+distinct edges of this rim once, marking the three new vertices
+as sockets. The resulting graph has $39$ vertices and
+$35+23=58$ edges. Call its vertices centers. Each socket will
+carry one base edge. If the corresponding base vertex has outdegree
+one, add a separate copy of $K_{3,3}$ with six further centers.
+Join sockets according to the base edges, using each socket once.
+Denote this intermediate graph by $J_0$. It has one main component
+and $n/2$ additional components $K_{3,3}$. All are simple and
+bridgeless. In particular every edge of the depth-three tree
+separates sets of leaves that are joined by the rim, and cycles
+of the base lift through the connected main parts.
+
+\hd{From centers to the cubic graph.}
+Subdivide each edge of $J_0$ once. The new subdivision vertices
+form $S$. Assign each such vertex to its own part on internal
+edges, and to the tail part on a base edge. Replace each central
+degree-five node by a path $x,y,z$ of order three, attaching two
+of its incidences to $x$, one to $y$ and two to $z$. Other centers
+are unchanged. Each member of $S$ has degree two so far.
+
+There are $58+2=60$ members of $S$ assigned to an outdegree-two
+part and $58+1+9=68$ in an outdegree-one part. In each part
+group the assigned vertices into sets of four. For each group
+add two new adjacent vertices and join each of them to a
+different pair of the four vertices. Use the following choices.
+\begin{enumerate}
+\item Take the two members of $S$ at $x$ and two other main
+members near the central node for the first group. Put the two
+at $x$ on different ends of the new edge.
+\item In a part with an extra $K_{3,3}$, group its nine subdivision
+vertices in triples, each triple joined by this construction to
+one fresh main member of $S$ in the same part.
+\item Group the remaining members of $S$ in fours arbitrarily.
+\end{enumerate}
+
+The resulting graph is cubic and simple. Its components outside
+$S$ are single edges, singletons and the indicated paths. No
+vertex of $S$ is attached to two vertices of the same such tree.
+Hence the graph is triangle-free. Splitting each central node
+into a path preserves bridgelessness of the main component.
+Indeed each of the new edges separates two groups of branches
+connected by the rim, and the cycles through old edges lift.
+The three joining groups at each extra component connect it
+to the main component even if any one group is omitted. Thus
+before adding any given group its four ends can already be
+connected using the other groups. Each edge of its joining tree
+lies on a path between two of its ends, hence on a cycle in the
+full graph. This proves connectedness and bridgelessness.
+
+The part orders are $39+2+60+30=131$ and $45+2+68+34=149$.
+Their average is $140$, and the average contribution to $S$ is
+$64$. Each part has three outgoing edges. A Tait coloring would
+give three distinct colors at every base vertex by the
+odd-shore count above. This is impossible. The first group in
+each part makes a five-cycle through $x$, two subdivision vertices
+and the two ends of its new edge. These $n$ cycles are vertex
+disjoint, hence $b(G_n)\ge n$.
+
+Take side $Y$ to consist of $S$ and all path middles $y$, and
+$X$ to consist of the remaining vertices. The uncut edges in $X$
+are exactly the $16n$ new group edges. In $Y$ they are the $n$
+edges joining path middles to their subdivision vertices. They
+form a matching. Removing their endpoints disconnects each of
+the $n/2$ extra subdivided copies of $K_{3,3}$ from the main
+parts. Each remaining subdivision vertex has two neighbors, each
+path end retains two and each unaffected center loses at most one
+neighbor. This proves the assertion about the specified cut.
+
+\hd{Flow test.}
+In the notation of Theorem~\ref{flow}, $Q=S$ and $J$ is the
+subdivision of $J_0$. Each path corresponds to a special center of
+degree five in $J_0$ with supply $16$. Other centers have supply
+zero. At every special center we can send $25$ units to distinct
+members of $S$ in its own depth-three tree. On each of the five
+branches send five units, using one on the first subdivision
+vertex and passing four to the first child. Send two along
+each next edge, using one at its subdivision vertex and passing
+one to the next child. Use this last unit on one edge to a leaf.
+The reverse incidence capacities of four are respected and these
+routings have disjoint supports for distinct special centers.
+
+If $I$ contains $\ell\ge1$ special centers, the routing from
+those centers must either reach a sink arc at $N(I)$ or first
+cross an incidence counted by $w(I)$. Hence
+$q(I)+4w(I)\ge25\ell\ge16\ell+9$. Otherwise $I$ consists of
+$k>0$ ordinary degree-three centers. Then
+$2q(I)=3k+w(I)$ by counting incident edges of $J_0$.
+If $w(I)>0$ it is at least two by bridgelessness. Thus
+$q(I)+4w(I)=(3k+9w(I))/2\ge9$. If $w(I)=0$, $I$ contains
+at least one entire extra $K_{3,3}$, giving $q(I)\ge9$.
+This proves \eqref{condition} in all cases and completes
+Theorem~\ref{familythm}.\qed
+
+\clearpage
+\linespread{1.0}\selectfont
+\section{Construction of a witness and verification}
+The proofs above do not use a finite search. The supplementary
+programs construct a prescribed weighting for each generated graph.
+They can also be used with other cubic graphs satisfying the hypotheses
+of Theorem~\ref{flow}.
+
+\hd{Flow.}
+The program first routes the common supplies $L(T)$, then tests
+each nine-unit increase separately in a copy of that residual
+network. This allows rerouting the common supply. The flow test is
+compared with direct enumeration of all nonempty subsets of centers
+on $630$ small networks. These test networks need not arise from
+cubic graphs.
+
+\hd{Linear algebra.}
+Use star differences to represent $V_T$. Eliminate their images
+after the rows of $B$, recording the dependencies to obtain a basis
+of $K$. For each pair $i,j$ in each tree evaluate $\lambda_{ij}$
+on that basis. This gives a list of candidate binary rows for the
+tree. The program seeks $d$ independent rows from distinct trees.
+It starts from unrepresented trees. If a candidate is dependent
+on the current rows, its expression in those rows identifies the
+trees whose choices it can replace. A shortest path to a candidate
+outside the current span augments the selection. In fact along
+such a path each replacement uses the displaced row and no row
+displaced later, since an arc to the latter would shorten the path.
+Thus these replacements give a triangular change of basis, and
+the last row increases the rank. If the search stops before rank
+$d$, the reachable trees have all their candidates in the span of
+the selected rows of reachable trees. Together with at most one
+representative per unreachable tree this would preclude a selection
+of rank $d$, contrary to Section~2. Any remaining tree may use
+an arbitrary pair. Eliminate the resulting equations, set the free
+variables to zero, and apply Lemma~\ref{link}.
+
+\hd{Explicit tests.}
+The script \texttt{verify\_flow.py} builds the following graphs,
+checks the cuts and disjoint odd cycles, constructs the weightings,
+and verifies the integer sums on every edge. Here $n$ is the base
+order, $h$ is the number of components after removing the uncut
+endpoints in the exhibited cut, and $n_i$ counts vertices of sum $i$.
+
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $|V|$ & $|E|$ & $h$ & $n_0$ & $n_1$ & $n_2$ & $n_3$\\
+\midrule
+10 & 1,400 & 2,100 & 6 & 322 & 384 & 376 & 318\\
+12 & 1,680 & 2,520 & 7 & 390 & 468 & 444 & 378\\
+16 & 2,240 & 3,360 & 9 & 522 & 628 & 588 & 502\\
+20 & 2,800 & 4,200 & 11 & 654 & 788 & 732 & 626\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $n=10$, \texttt{witness1400.txt} lists all $2{,}100$
+edges, their bits and the independent set. The construction gives a
+lower bound on the bipartite index without determining its exact
+value. Theorem~\ref{flow} makes no claim that a suitable $S$ must
+exist in every triangle-free snark. It leaves the general conjecture
+in \cite{BL} open here.
+
+OpenAI Codex assisted with the arguments, software and manuscript.
+This research note awaits external review.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \ax{2612.37965}.
+\bibitem{Independent} \emph{Independent sets and locally irregular
+edge-colorings of cubic graphs}.
+\href{https://github.com/averwyn/snark-coloring-notes/tree/v0.1.0/independent-sets/independent}{Working note on the independent-set criterion}.
+\bibitem{Rado} R.~Rado. A theorem on independence relations.
+\emph{Quart. J. Math. Oxford Ser.} \textbf{13} (1942), 83--89.
+\end{thebibliography}
+\end{document}

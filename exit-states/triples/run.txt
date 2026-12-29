@@ -1,0 +1,16 @@
+order 5, tested 1, eligible 1, three classes 0, four classes 1
+order 7, tested 7, eligible 4, three classes 0, four classes 4
+order 9, tested 59, eligible 30, three classes 9, four classes 21
+order 11, tested 576, eligible 293, three classes 20, four classes 273
+order 13, tested 6602, eligible 3494, three classes 13, four classes 3481
+order 15, tested 87873, eligible 48797, three classes 30, four classes 48767
+Distinct profiles including singleton 179
+Common output 3733425, common input 3729201
+Free-position offers with multiplicity, all / Y / one / neither: 52597 20 2 1
+Cubic pairs by test (full, NAE, pair parity, two singletons):
+case 0 profiles 31912, with multiplicities 2768862869
+case 1 profiles 3, with multiplicities 3
+case 2 profiles 125, with multiplicities 1527
+case 3 profiles 1, with multiplicities 1
+Cubic with degree-two input, full 105235, pair parity 5
+All signature checks passed.

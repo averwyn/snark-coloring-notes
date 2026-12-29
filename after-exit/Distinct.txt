@@ -1,0 +1,8 @@
+common end path 16
+common y 1
+distinct branches 104
+physical crossings 49
+same cubic g 4
+same marked g 4
+two repeated vertices 16
+verified 194

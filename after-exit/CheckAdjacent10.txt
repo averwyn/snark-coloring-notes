@@ -1,0 +1,5 @@
+7 {'assignments': 68, 'graphs': 7, 'sat+mixed': 68}
+8 {'assignments': 92, 'graphs': 8, 'sat+mixed': 92}
+9 {'assignments': 1264, 'graphs': 68, 'sat+mixed': 1264}
+10 {'assignments': 3116, 'graphs': 134, 'sat+mixed': 3116}
+totals {'assignments': 4540, 'graphs': 217, 'sat+mixed': 4540}

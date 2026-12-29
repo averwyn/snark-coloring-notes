@@ -1,0 +1,9 @@
+3 vertices, 1 presentations, 8 marked cases, 0 exceptions
+4 vertices, 1 presentations, 4 marked cases, 1 exceptions
+5 vertices, 4 presentations, 50 marked cases, 0 exceptions
+6 vertices, 5 presentations, 68 marked cases, 0 exceptions
+7 vertices, 23 presentations, 478 marked cases, 0 exceptions
+8 vertices, 39 presentations, 1068 marked cases, 0 exceptions
+9 vertices, 177 presentations, 6192 marked cases, 0 exceptions
+10 vertices, 372 presentations, 18276 marked cases, 0 exceptions
+26144 marked cases checked.

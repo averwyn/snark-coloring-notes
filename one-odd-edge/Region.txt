@@ -1,0 +1,7 @@
+fixed distinct pairs: 18
+forced switches: 1860
+minimal rigid +1: 12
+minimal rigid -1: 2
+prescriptions: 45608
+systems: 5701
+All three-contact checks passed.

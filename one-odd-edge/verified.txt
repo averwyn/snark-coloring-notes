@@ -1,0 +1,98 @@
+== Moments.py
+Signed moment coefficients including the odd orders: 3224
+Legal-edge moment equalities: 8
+000 -> 011
+001 -> 100
+010 -> 001
+011 -> 011
+100 -> 100
+101 -> 000
+110 -> 011
+111 -> 100
+Four marked cases passed.
+== OneEdge.py
+All 74 words and local edge and three-vertex path cases passed.
+Forward contact product -1 cross order 32 same-end order 36 ordinary assignments 10
+Exterior case with the exit in A, order 38
+Forward contact product 1 cross order 60 same-end order 64 ordinary assignments 50
+Exterior case with the exit in A, order 66
+Marked pair, bipartite exit deletion, order 31
+Full-graph witness checks passed: 56
+== Near.py
+One-row choices: 64
+Free-pair word choices: 48
+Bridge example of order 48 blocks both rows for XOR 0 and admits saturated terminals.
+Bridge example of order 62 blocks both rows for XOR 1 and admits saturated terminals.
+== Critical.py
+8 four-vertex table entries, 32 fallback tuples, 32 first-choice tuples passed.
+All five six-position patterns and four rank-two outside patterns checked.
+2560 adversarial boundary choices for the 2+2+2 split passed.
+== Region.py
+fixed distinct pairs: 18
+forced switches: 1860
+minimal rigid +1: 12
+minimal rigid -1: 2
+prescriptions: 45608
+systems: 5701
+All three-contact checks passed.
+== AuditRegion.py
+Local case tuples tested: 124
+All 15 nonempty three-spin orbit supports passed.
+P double coincidence attainable (input XOR, terminal XOR or T): [(0, 'T'), (0, 0), (0, 1), (1, 0)]
+N double coincidence attainable (input XOR, terminal XOR or T): [(0, 'T'), (0, 0), (0, 1), (1, 0)]
+== Examples.py
+Minimum cyclic boundary on the cubic core: 6
+adjacent order 23 terminals 3 9 marks [(0, 11), (0, 13), (1, 7), (1, 8), (1, 12), (2, 8), (2, 9), (2, 13)]
+root 22 state 0 words 49,23,1,37,73,73,45,73,1,1,30,25,54,0,0,42,30,0,73,0,0,59,0
+marked0 order 23 terminals 4 8 marks [(0, 11), (0, 13), (1, 7), (1, 8), (1, 12), (2, 8), (2, 9), (2, 13)]
+root 22 state 0 words 48,1,0,44,1,8,1,59,10,0,0,26,0,28,0,0,0,0,59,26,1,8,0
+marked2 order 21 terminals 8 1 marks [(0, 11), (0, 13), (1, 7), (1, 12), (2, 8), (4, 8)]
+root 17 state 0 words 30,1,10,73,0,18,42,23,1,61,49,49,0,0,73,44,0,0,59,0,26
+marked1 order 21 terminals 2 9 marks [(0, 11), (0, 13), (1, 7), (1, 12), (2, 8), (4, 8)]
+root 19 state 0 words 6,73,1,10,1,45,1,0,37,26,0,55,0,26,73,0,37,37,0,0,0
+== TailAudit.py
+74 words. Signed singleton profiles, marked end capacities and odd-prefix rules passed.
+32 one-mark and two-mark edge tests passed.
+16 two-mark path tests and all explicit constructions passed.
+1504 orientation and tail-profile inclusion checks passed.
+== TailPaths.py
+6 five-vertex path checks passed.
+26 switch completions passed.
+6 repeated-contact path checks passed.
+== EvenChecks.py
+singleton P 20 9
+singleton N 20 10
+square PP 20 14
+square PN 22 20
+square NP 22 20
+square NN 22 16
+All exception profiles passed.
+== EvenSmall.py
+3 vertices, 1 presentations, 8 marked cases, 0 exceptions
+4 vertices, 1 presentations, 4 marked cases, 1 exceptions
+5 vertices, 4 presentations, 50 marked cases, 0 exceptions
+6 vertices, 5 presentations, 68 marked cases, 0 exceptions
+7 vertices, 23 presentations, 478 marked cases, 0 exceptions
+8 vertices, 39 presentations, 1068 marked cases, 0 exceptions
+9 vertices, 177 presentations, 6192 marked cases, 0 exceptions
+10 vertices, 372 presentations, 18276 marked cases, 0 exceptions
+26144 marked cases checked.
+== CoreFour.py
+8 three-vertex completions passed.
+8 paired four- and three-vertex completions passed.
+2 paired five- and three-vertex completions passed.
+8 reverse four-vertex completions passed.
+All Python checks passed.
+== Both.cpp
+b=2, discovery kernels 1, representatives 1
+Certification calls 27, individual trials 25
+b=4, discovery kernels 3, representatives 3
+Certification calls 652, individual trials 606
+b=6, discovery kernels 16, representatives 12
+Certification calls 20496, individual trials 19508
+b=8, discovery kernels 128, representatives 64
+Certification calls 879925, individual trials 845868
+b=10, discovery kernels 1331, representatives 437
+Certification calls 53896166, individual trials 51845360
+All cases passed in 54797266 certification calls.
+Bounded enumeration passed.

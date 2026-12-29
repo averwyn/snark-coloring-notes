@@ -1,0 +1,6 @@
+Initial five positions and companion edge: 40
+Negative-pair reversals and marked edges: 32
+Four-vertex path and nonconstant incoming triples: 8
+Direct contact at the defect: 16
+Alternatives with two exterior edges: 16
+Parallel branches and a prescribed spin at c: 8

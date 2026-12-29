@@ -1,0 +1,2 @@
+17412 positive-product partitions and 106 rank failures classified.
+14190 negative-product partitions and 215 rank failures classified.

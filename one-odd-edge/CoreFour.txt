@@ -1,0 +1,4 @@
+8 three-vertex completions passed.
+8 paired four- and three-vertex completions passed.
+2 paired five- and three-vertex completions passed.
+8 reverse four-vertex completions passed.

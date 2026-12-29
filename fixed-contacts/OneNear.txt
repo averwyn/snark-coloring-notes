@@ -1,0 +1,3 @@
+Single-row path checks including marks: 30
+Parallel, crossed and common-neighbor path checks: 8 + 4 + 4
+Affine probability endpoint checks: 8

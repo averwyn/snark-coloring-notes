@@ -1,0 +1,19 @@
+# Scope and checks for the crossed-pair result
+
+The proof is in Cross.md. Its hypotheses apply to the two original tight pieces containing respectively one position at each end of the defect. They need not be maximal. The result specifies the two exposed bits independently and makes both attachment vertices inside the region mixed. No particular mixed capacities or majority types are asserted.
+
+## Boundary cases checked in the proof
+
+* No mark occurs in \(U\). Triple vertices were unmarked when selected, and a variable-side mark would consume a third slot, leaving at most one edge out of \(U\). The two attachments are real edges to distinct exterior vertices. The proof of the internal theorem does not exclude an external endpoint equal to \(p,q,y\) or an ordinary mark.
+* The external vertex \(h_i\) should be saturated to use the arbitrary-bit conclusion without an additional check. A mixed \(h_i\) needs separate compatibility. UseCross.md treats \(h_i=y\) only under explicit additional hypotheses that permit an isolated mixed endpoint inside \(U\) before joining it to \(y\).
+* The three input positions of a tight piece may repeat a vertex. The first two original contacts are physically distinct by triangle exclusion. Only their distinctness is needed for independent choices while the third input and all internal spins are fixed. In a removal step a new middle position may coincide with another position. This ends the removal, as the other two inputs are fixed or the third is free, and the middle pair can then be split.
+* In the inner decomposition the two outgoing edges can share their exterior endpoint. At a shared endpoint the received external bit and the attachment from the second component are still separate positions. The two artificial variables there are isolated when its triple is omitted. The case where both inner repeated positions face the same contact instead uses a five-vertex path if the exterior endpoint is shared.
+* Interior complementation is used only when the spin of the saturated defect endpoint can still be chosen. The other outer piece has both of its first two inputs free while its third input stays fixed. Thus the prescribed exterior spin on that piece is respected even after changing the interior phase of the first piece.
+
+## Reproduction
+
+Run `python Cross.py` with assertions enabled, using Python 3.10 or later. Cross.txt records the output. The checks use only the standard library.
+
+The first check enumerates supports of allowed rectangles of the first two input bits of a reversed piece with the third input fixed. In a rigid piece exactly three corners of the square occur with equal total multiplicities. There can be at most two two-corner rectangles in such a support. With both present their common corner receives both edge weights, so the other two corners must have singletons and weights one on each edge suffice, with total two or three per corner. With one or no edge rectangle, total one or two suffices. Thus testing positive weights up to three in this support check is exact. For four-corner supports the enumeration even allows arbitrary positive counts. Some abstract supports may not occur in an actual graph. The check verifies the stated alternatives for every pair in this larger collection.
+
+The second check uses signed sums on the short paths. The third builds explicit pairs of tight pieces, including split Fano configurations, repeated boundary vertices, chains of attached configurations and examples with two internal tight pieces at a common remaining endpoint. It searches the 74 local words and directly checks the edge constraints on every returned assignment. The finite graph check tests the theorem on these examples. It does not impose the proof's branching choices or assert a bound on the order of general regions.

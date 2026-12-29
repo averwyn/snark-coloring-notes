@@ -1,0 +1,10 @@
+order 5, eligible 1
+order 7, eligible 4
+order 9, eligible 30
+order 11, eligible 293
+order 13, eligible 3494
+order 15, eligible 48797
+Strong slot pair checks 91, weak frame permutations with reverse witnesses 18
+Primary tables 5, shared side tables 8, independent masks 6, extra masks 3
+Shared cases 80, independent cases 450, including 240 simultaneous flips
+All checks passed.

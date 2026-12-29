@@ -1,0 +1,113 @@
+Python 3.12.10
+g++ (Rev2, Built by MSYS2 project) 14.2.0
+> python.exe -B CheckBonds.py
+1 pins {'cut1': 2, 'diagrams': 2, 'feasible': 4, 'inputs': 6}
+2 pins {'adjacent_connected': 2, 'adjacent_disconnected': 8, 'cut1': 100, 'cut2': 4, 'diagrams': 15, 'feasible': 54, 'inputs': 160}
+3 pins {'cut1': 7056, 'cut2': 336, 'cut3': 8, 'diagrams': 194, 'feasible': 1552, 'inputs': 8952}
+Repeated-label tests 48
+Parity tests 912
+Bond checks passed.
+> python.exe -B CheckSplits.py
+Small split tests 95572, larger samples 78
+Labeled nontrivial subsets 8163996, different children within tests 861957
+Split checks passed.
+> python.exe -B CheckTables.py
+Three-position table entries 432
+Tait side strings 168 families 35454
+Three-colorability tests 4233
+Table checks passed.
+> python.exe -B CheckSubstitution.py
+2 positions, 30 required lists per piece
+  order 6, distinct contacts 2, representatives 1
+  order 8, distinct contacts 2, representatives 2
+  order 10, distinct contacts 2, representatives 7
+  order 12, distinct contacts 2, representatives 28
+3 positions, 64 required lists per piece
+  order 1, distinct contacts 1, representatives 1
+  order 5, distinct contacts 3, representatives 1
+  order 7, distinct contacts 2, representatives 1
+  order 7, distinct contacts 3, representatives 1
+  order 9, distinct contacts 2, representatives 2
+  order 9, distinct contacts 3, representatives 3
+  order 11, distinct contacts 2, representatives 7
+  order 11, distinct contacts 3, representatives 11
+Total boundary lists checked: 2868
+Bipartite index 3
+> python.exe -B three.py
+227
+> python.exe -B check_three.py three.txt
+Index three 387 before switch tests, 227 layouts, 1360 roots
+> g++ -std=c++20 -O3 -D_GLIBCXX_ASSERTIONS -Wl,--stack,33554432 -DINDEX_THREE -fopenmp cover.cpp -o cover3.exe
+> cover3.exe three.txt 8
+starting 0 elapsed 0.0016374
+index 3 layouts 227 roots 1360 paired-star cases 0 failures 0
+calls 15185 plans 9722 terminal plans 6067 cache hits 1321 Tait 32
+three pins 4 bare stars 4 adjacent pairs 0 three-position arms 1960
+max explicit 16 max depth 6
+Bipartite index 4
+> python.exe -B four.py
+Counter({1: 317, 0: 248, 2: 216, 3: 43, 4: 9}) 833
+> python.exe -B check_four.py four.txt --mutations
+crossings matchings raw after_two labeled labeled_roots orbits roots
+0 1 213045 28459 9971 102510 248 2518
+1 16 405104 72288 21904 161600 317 2282
+2 72 262080 64680 15752 83696 216 1176
+3 96 62688 21984 3808 14592 43 166
+4 24 3720 2168 192 592 9 28
+Verified 833 layout orbits and 6170 root masks.
+Reversal and six rejection tests passed.
+> g++ -std=c++20 -O3 -D_GLIBCXX_ASSERTIONS -Wl,--stack,33554432 -DINDEX_FOUR -fopenmp cover.cpp -o cover4.exe
+> cover4.exe four.txt 8
+starting 0 elapsed 0.0012685
+index 4 layouts 833 roots 6170 paired-star cases 0 failures 0
+calls 358530 plans 216830 terminal plans 129042 cache hits 19364 Tait 16
+three pins 1 bare stars 0 adjacent pairs 4 three-position arms 27739
+max explicit 21 max depth 9
+Bipartite index 5
+> g++ -std=c++20 -O3 -D_GLIBCXX_ASSERTIONS -Wl,--stack,33554432 layouts.cpp -o layouts.exe
+> layouts.exe
+- 50653453 2062979 6872 97920
+08 3906560 162950 6467 72292
+0819 341192 11091 417 4012
+0829 341192 14450 1642 15546
+> g++ -std=c++20 -O3 -D_GLIBCXX_ASSERTIONS -Wl,--stack,33554432 check_layouts.cpp -o check_layouts.exe
+> check_layouts.exe layouts.txt
+E stab raw after_two labeled labeled_roots orbits roots
+- 768 50653453 12769665 2062979 28530294 6872 97920
+08 48 3906560 1378086 162950 1811172 6467 72292
+0819 96 341192 146882 11091 108758 417 4012
+0829 16 341192 172812 14450 136928 1642 15546
+Verified 15398 layout orbits and 189770 root masks.
+> python.exe -B test_audit.py check_layouts.exe layouts.txt
+complete list OK
+reversed representatives OK
+omitted orbit OK
+repeated orbit after relabeling OK
+nonmatching crossing OK
+repeated label on triple OK
+suppressible two-piece OK
+disconnected boundary OK
+> g++ -std=c++20 -O3 -D_GLIBCXX_ASSERTIONS -Wl,--stack,33554432 -DINDEX_FIVE -fopenmp cover.cpp -o cover5.exe
+> cover5.exe layouts.txt 8
+starting 0 elapsed 0.0014305
+starting 1000 elapsed 7.24441
+starting 2000 elapsed 13.1697
+starting 3000 elapsed 19.0585
+starting 4000 elapsed 26.9391
+starting 5000 elapsed 32.1705
+starting 6000 elapsed 77.5279
+starting 7000 elapsed 150.434
+starting 8000 elapsed 154.374
+starting 9000 elapsed 157.496
+starting 10000 elapsed 162.461
+starting 11000 elapsed 164.484
+starting 12000 elapsed 167.594
+starting 13000 elapsed 177.615
+starting 14000 elapsed 195.607
+starting 15000 elapsed 197.874
+index 5 layouts 15398 roots 189770 paired-star cases 1 failures 0
+calls 30475825 plans 17442394 terminal plans 9798378 cache hits 1978722 Tait 12
+three pins 27 bare stars 8 adjacent pairs 6 three-position arms 2451017
+max explicit 27 max depth 11
+Verified 197299 roots by the cover. Reserved 1 for the paired-star proof.
+All requested checks passed.

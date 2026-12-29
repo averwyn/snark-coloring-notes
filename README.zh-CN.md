@@ -20,12 +20,12 @@
 
 固定一组最大割，把两侧记为 0 和 1。若某点的整数和奇偶性与侧标记不同，就称它为例外点。未割边的端点叫终端。删去终端得到余图，其中与终端相邻的点叫接点，其余叫内部点。以下每一行都对相应图族的每个最大割成立，各行的图族不同。
 
-| 图的阶数 | 精确结果 | 证明 |
-|---|---|---|
-| $8k+14$，偶数 $k\ge2$ | 最少改动 $k$ 个点，全部改在终端上即可达到下界。 | [总数](index-bounds/ParityDistance/ParityDistance.pdf) |
-| $144m+50$ | 余图至少改动 $m$ 个点，即使终端可以任意改动也一样，且下界可达。 | [余图](beyond-endpoints/BeyondEndpoints.pdf) |
-| $240m+50$ | 终端至少改动 $13m$ 个，接点至少改动 $m$ 个，两个下界可以同时达到。 | [分类](interior-exceptions/InteriorExceptions.pdf) |
-| $42m+34$ | 最少改动 $2m$ 个点。终端、接点、内部点的最优数量组合恰好是所有满足 $t+a+i=2m$ 且 $a\le t$ 的非负整数解。 | [组合](unified-selection/UnifiedSelection.pdf#page=5) |
+| 图的阶数 | 精确结果 |
+|---|---|
+| $8k+14$，偶数 $k\ge2$ | 最少改动 $k$ 个点，[全部改在终端上即可达到下界](index-bounds/ParityDistance/ParityDistance.pdf)。 |
+| $144m+50$ | 余图至少改动 $m$ 个点，即使终端可以任意改动也一样，且[下界可达](beyond-endpoints/BeyondEndpoints.pdf)。 |
+| $240m+50$ | 终端至少改动 $13m$ 个，接点至少改动 $m$ 个，[两个下界可以同时达到](interior-exceptions/InteriorExceptions.pdf)。 |
+| $42m+34$ | 最少改动 $2m$ 个点。终端、接点、内部点的[最优数量组合](unified-selection/UnifiedSelection.pdf#page=5)恰好是所有满足 $t+a+i=2m$ 且 $a\le t$ 的非负整数解。 |
 
 这里 $m$ 为正整数。以上每族都有有效赋权，这些下界说明从最大割出发需要改多少点。例如 [160 阶图](unified-selection/Ring160.txt)最少改 6 个点，三类各改 2 个就能实现。程序按论文中的构造逐边赋权，再用线性方程独立求解，检查了 76、118、160、202 和 286 阶图的 [515 组最优组合与割](unified-selection/Reproduction.txt)。
 

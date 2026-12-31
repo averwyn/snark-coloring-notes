@@ -2,5 +2,7 @@
 * -text
 *.pdf binary
 *.zip binary
+*.xz binary
+through-six/Recorded/* linguist-generated=true
 *.cnf linguist-generated=true
 *.rup linguist-generated=true

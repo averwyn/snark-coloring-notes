@@ -1,0 +1,10 @@
+pure fully settled batches 18 first-pass roots 1542475 closed 1542475 still open 0 not yet in completed batches 0
+bal fully settled batches 64 first-pass roots 13092544 closed 13091594 still open 950 not yet in completed batches 4858748
+second pass 1 reports 133 submitted 14635019 left open in these reports 1784
+second pass 2 reports 51 submitted 842 left open in these reports 24
+second pass 3 reports 50 submitted 16 left open in these reports 0
+Distinct roots closed: 14634069 of 19493767
+Still open after a completed attempt: 950
+Outside completed first-pass reports: 4858748
+Total left for the second implementation: 4859698
+PARTIAL ONLY. Report accounting succeeded. The second proof check is unfinished.

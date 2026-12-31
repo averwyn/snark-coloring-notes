@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the software separately from the manuscript and refer to the relevant theorem for mathematical claims."
+title: "Verification software for When one parity exception suffices in cubic graphs"
+authors:
+  - name: "averwyn"
+    website: "https://github.com/averwyn"
+license: MIT
+keywords:
+  - graph theory
+  - locally irregular edge colorings
+  - snarks

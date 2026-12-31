@@ -9,6 +9,8 @@ FOLDERS = (
     "exit-states", "exit-capacities", "double-saturation", "one-odd-edge",
     "repeated-contacts", "fixed-contacts", "after-exit", "index-bounds",
     "beyond-endpoints", "interior-exceptions", "unified-selection",
+    "through-six", "mixed-leaves", "three-changes", "five-and-six",
+    "small-ports", "four-ports", "four-ports/SmallPorts",
 )
 
 def check_folder(folder):

@@ -1,0 +1,8 @@
+Selected lines from the sample run, omitting local paths and timings
+9374 verified assignments
+36 incidence plans verified
+PASS
+All 432 ordinary and 1296 shared-contact entries agree with exhaustive representative completions.
+Verified 85470 layouts.
+Verified 939398 layouts.
+SAMPLE PASS only. Use --full for all proof derivations.

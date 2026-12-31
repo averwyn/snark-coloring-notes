@@ -1,0 +1,723 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Locally irregular edge colorings at bipartite index six},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Locally irregular edge colorings at bipartite index six}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.015}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\dd}{\partial}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\textnormal{\texttt{#1}}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Locally irregular edge colorings\\[4pt]
+at bipartite index six}\\[10pt]
+{\large A computer-assisted proof for triangle-free snarks}\\[6pt]
+{\itshape Working paper}
+\end{center}
+\begin{abstract}
+Every triangle-free snark of bipartite index six admits binary edge
+weights whose sums distinguish adjacent vertices. This is equivalent
+to a locally irregular two-edge-coloring. The order of the graph is
+unrestricted. We fix a maximum cut and record a bipartite piece by
+its attachment positions and one parity bit. A local assignment may
+force two internal bits at each of several contacts. Failure of a
+piece is witnessed by a shared contact, an adjacent pair or a bond
+of an auxiliary multigraph. A space of changes at the visible
+vertices removes some such witnesses without imposing assumptions
+on the hidden graph. The computation covers $1\,024\,868$ initial
+layouts and $19\,493\,767$ assignments of the parity bits.
+\end{abstract}
+
+\section{Result}\label{intro}
+All graphs in the theorem are finite, simple and connected. A
+\emph{snark} means a bridgeless cubic graph without a proper
+three-edge-coloring, also called a Tait coloring. Our extra
+restriction excludes triangles. In particular we allow four-cycles
+and edge cuts of size two. Write $b(G)$ for the minimum number
+of edges whose removal makes $G$ bipartite. Equivalently, this is
+the least number of edges missed by a cut.
+
+For $w:E(G)\to\bits$ write $d(v)=\sum_{e\ni v}w(e)$. We call $w$
+\emph{valid} if $d(u)\ne d(v)$ on every edge $uv$. In a cubic graph
+the degrees in the two colors are $d(v)$ and $3-d(v)$, so validity
+is equivalent to a locally irregular two-edge-coloring.
+
+\begin{thm}\label{main}
+Every triangle-free snark $G$ with $b(G)=6$ admits a valid weighting.
+\end{thm}
+
+Together with the index-five manuscript \cite{TF} this gives the
+conclusion through index six. The unrestricted question of Botler
+and Lomenha \cite[Conjecture~2]{BL} remains open here. The new step
+has its own enumeration, including at small edge cuts. The proof
+uses the boundary results in \cite{SP}, included with its verification
+files. It does not use the computations for smaller indices.
+
+\hd{Method.}
+Suppose the theorem fails, choose a counterexample of minimum order
+at index six, and fix a maximum cut. Initially only twelve vertices
+are visible. We search for weights at visible vertices that extend
+inside each remaining component. A plan can be certified by solving
+parity equations inside every piece, or by covering the situations
+in which such a solution could fail. In a child of the search we
+retain the new structural information and choose fresh weights.
+A single successful weighting in a child suffices, independently
+of its parent's tentative weights.
+
+The representation and the use of bonds follow \cite{TF}. We use
+more precise small-piece tables, permit up to eight forced positions
+on one piece including positions on opposite sides, and test changes
+of a fixed plan by binary linear algebra. We also allow a contact to
+be exposed without a failed congruence. These extensions make the
+larger search feasible. Sections~\ref{sec:pieces}--\ref{sec:alt}
+give the rules, and Section~\ref{sec:proof} assembles them.
+
+\section{The cut and its pieces}\label{sec:pieces}
+Let $p(v)\in\bits$ be the cut side. The six missed edges form a
+matching $M$, since switching a vertex incident with two such edges
+would improve the cut. Call their ends \emph{terminals}, write
+$D=V(M)$ and call the ends of each edge mates. The crossing edges
+within $D$ form another matching $R$. Otherwise three terminals form
+a two-edge crossing path. Its ends cannot be mates by triangle-freeness.
+Switching the path gains three missed edges and loses at most two
+crossing edges. If $m_s$ edges of $M$ are on side $s$, then
+\[
+   3\bigl(|p^{-1}(0)|-|p^{-1}(1)|\bigr)=2(m_0-m_1).
+\]
+Thus up to interchanging the sides $(m_0,m_1)$ is $(6,0)$ or $(3,3)$.
+
+A \emph{piece} $W$ is a connected induced subgraph all of whose
+internal and outgoing edges cross the fixed cut. A missing incidence
+at an internal vertex is a \emph{position}. Its internal end is the
+\emph{contact} and its visible end the \emph{exterior vertex}. A word
+lists the exterior vertices, one per position. Put
+\[
+ t=t_0+t_1,\qquad \sig_W=\sum_{v\in W}p(v)\pmod 2 ,
+\]
+where $t_s$ counts positions at contacts on side $s$. With $n_s$
+vertices on side $s$ in $W$,
+\begin{equation}\label{balance}
+     3(n_0-n_1)=t_0-t_1,\qquad |W|\equiv t\pmod 2 .
+\end{equation}
+The initial pieces are the components of $G-D$. They have at least
+two positions each by bridgelessness, and $24-2|R|$ altogether.
+At all subsequent stages the visible set contains $D$. A further
+visible vertex has at least one visible edge by construction, so each
+exterior vertex accounts for at most two positions in total.
+
+\hd{Boundary requests.}
+At a position with prescribed incoming bit $c$ and forbidden exterior
+sum $h$, use the code $2c+h$. In order the six requests are
+\[
+                  (0,0),(0,1),(0,2),(1,1),(1,2),(1,3).
+\]
+A request list extends if internal edges can be weighted so that
+internal sums distinguish neighbors and the contact at each position
+avoids its forbidden sum. Several positions may refer to the same
+vertex. We use the following conclusions of the small-piece theorem
+and its proof \cite[Section~7]{SP}.
+
+\begin{lemma}\label{small}
+In the chosen graph the following rules hold for any piece, including
+one arising inside an earlier piece.
+\begin{enumerate}
+\item At two positions the exterior vertices have opposite sides.
+They are adjacent or have a common neighbor. The piece has one of
+two forms. With $x,y$ the ends of a deleted edge of $K_{3,3}$,
+form B is the resulting graph with contacts $x,y$. For A add a path
+$x,x',y',y$ using two new vertices and take $x',y'$ as contacts.
+The value of $\sig_W$ is zero in A, one in B.
+\item At three positions the contacts are on a common side $s$.
+If the exterior vertices are distinct and independent, the piece is
+a singleton. Otherwise, when the contacts are distinct, the required
+representatives are $K_{2,3}$ for $\sig_W+s=0$ and the cube minus a
+vertex for $\sig_W+s=1$, using binary addition.
+\item At three positions with a shared contact and more than one
+vertex, the contact is a leaf. Removing it leaves a piece of type A
+if $\sig_W+s=0$, of type B otherwise.
+\end{enumerate}
+\end{lemma}
+
+For clarity, a two-position piece can be replaced by one edge unless
+there is an adjacency or common neighbor, and at three independent
+distinct exterior vertices one new vertex suffices. The substitution
+result of \cite{SP} lifts the weighting. In the other cases the small
+representatives permit a replacement whenever all their lists extend
+in the old piece. The replacement preserves the index because for
+fixed exterior sides the minimum number of missed edges in the patch
+including the attachments is either zero or one. It is zero precisely
+for opposite exterior sides at two positions or constant exterior
+sides at three. A coloring lifts because two boundary colors must
+agree and three must be distinct. These patterns are available up to
+permutation by closing the piece to a cubic bipartite multigraph.
+The full reduction, including preservation of bridgelessness, is
+proved in \cite{SP}. In part 3 the parity follows on removing the leaf.
+
+\hd{Normalization.}
+Record each two-position piece as a \emph{link}, retaining its type
+when known. Its adjacency or common neighbor test uses only visible
+edges. In fact a common neighbor of opposite-side exterior vertices
+must be incident with a missed edge and hence belongs to $D$. At
+three distinct independent exterior vertices expose the forced
+singleton, checking its prescribed side against $\sig_W$. Reject
+parallel visible edges or a visible triangle. These rejections mean
+the indicated state cannot occur.
+
+A three-position piece with an exterior terminal $u$ repeated twice
+and a third exterior terminal $v$ is impossible. If $u,v$ are mates
+the sole remaining edge from $W\cup\{u,v\}$ is a bridge. Otherwise
+switching $W\cup\{u\}$ preserves cut size but gives two missed edges
+at $v$, a contradiction. This test requires all three positions to
+lead to terminals. Repeated exterior vertices at later stages are
+generally permitted.
+
+\section{Enumerating the initial states}\label{sec:enum}
+Use the digits \wrd{0123456789ab} for the terminals. The pairs of
+$M$ are \wrd{01}, \wrd{23}, \ldots, \wrd{ab}. In the first case
+all terminals have side zero. In the second the last six have side
+one. A \emph{layout} consists of $R$ and the multiset of words.
+Each word itself is a multiset. At $i$ the stock to be partitioned is
+$c_i=2-\deg_R(i)$. Impose the following necessary conditions.
+\begin{enumerate}
+\item Each length is at least two and satisfies \eqref{balance}. At
+length two, with ends $i,j$, the matching $R$ contains $ij$, $i\bar j$
+or $\bar i j$, where a bar denotes the mate. Length three has no
+repeated terminal.
+\item For a subcollection of complete words, let $z_i$ count its
+occurrences of $i$. Take $x\in\bits^{12}$, and let $m(x),r(x)$
+count edges of $M,R$ respectively with different $x$-bits. Put
+\[
+  L(x,z)=r(x)+\sum_i\big[(1-x_i)z_i+x_i(c_i-z_i)\big].
+\]
+For every nonempty proper choice of the indicated pieces and
+terminals together, require
+\begin{equation}\label{cut}
+                L(x,z)-m(x)\ge0,\qquad L(x,z)+m(x)\ge2 .
+\end{equation}
+\end{enumerate}
+Indeed $L$ counts crossing edges leaving that vertex set, with
+$m(x)$ missed edges leaving. Switching the set cannot improve the
+maximum cut, and every nontrivial edge boundary has size at least two.
+
+\hd{Coverage of the enumeration.}
+The program \wrd{gen.cpp} lists partial matchings $R$ up to the
+permutations preserving $M$ and the two classes, with a global swap
+allowed in the balanced case. The two group orders are $46\,080$
+and $4\,608$. For fixed $R$, encode a word with multiplicity vector
+$v$ by $\sum_{i=0}^{11}3^i v_i$. Order words by length and then code.
+Try all subwords of the remaining stock in this order, restricting a
+nonfinal word to at most half the remaining length. Test every new
+subset of the prefix in \eqref{cut}. Subsets involving the last word
+are covered by complementing the switched vertex set. For the two
+minima over $x$, eliminating $x_i$ replaces the two partial costs
+$a,b$ by $\min(a+z_i,b+c_i-z_i)$. This computes the tests for all
+relevant $z$.
+
+Only a lexicographically least representative under the stabilizer of
+$R$ is needed. After a prefix, a smaller next word obtainable while
+preserving the prefix would contradict minimality. For equal lengths
+the comparison includes the sorted image of the entire tied group.
+A strictly smaller sorted prefix stays smaller after the remaining
+equal-length words are inserted into the image, since the new entries
+can only reduce the relevant order statistics. Thus these tests
+retain at least one representative per orbit.
+
+A separate program \wrd{orbits.cpp} enumerates rows using two-bit
+digits. It tests \eqref{cut} by a two-state dynamic program on the
+alternating paths and cycles of $M\cup R$, fixing the first bit
+and testing both choices. Its early symmetry conditions order
+columns within each untouched pair and order such pairs on one side.
+Here a pair is untouched when both ends miss $R$. Ordering the rows
+of each length and these columns simultaneously is possible by taking
+a lexicographically largest matrix in row-major order among the
+allowed permutations. The program compares the resulting layouts
+with the first list by complete encodings of the alternating paths
+and cycles. Each terminal records its side and multiset of row
+indices. Ties of row invariants are permuted. Equality of codes
+exhibits an isomorphism, even when different rows have the same
+numerical invariant. The comparison also checks that each crossing
+pattern and each listed layout is seen exactly once as an orbit.
+
+\hd{From layouts to roots.}
+A link at the initial stage need not specify its type. A forced
+singleton has $\sig_W$ determined by its side. Independently give
+every other piece either value of $\sig_W$, including choices that
+might be unrealizable. Such a decorated layout is a \emph{root}.
+The first free word contributes the low-order bit of the root mask.
+A possible swap of sides in passing to representatives causes no loss,
+since $\sig_W$ then changes by $t\bmod 2$ and all free assignments
+are included.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Missed edges by side & Crossing patterns & Layouts & Roots\\
+\midrule
+$(6,0)$ & 1 & $85\,470$ & $1\,542\,475$\\
+$(3,3)$ & 23 & $939\,398$ & $17\,951\,292$\\
+\midrule
+Total & 24 & $1\,024\,868$ & $19\,493\,767$\\
+\bottomrule
+\end{tabular}
+\caption{Starting states. Each row covers graphs of unbounded order.}
+\label{initial}
+\end{table}
+
+For example, the record
+\[
+           \wrd{-}\quad\wrd{0167}\quad\wrd{2389}\quad
+           \wrd{012344556789aabb}
+\]
+with mask 7 has empty $R$, two words of length four and one of
+length sixteen, each with $\sig_W=1$. Each of \wrd{4}, \wrd{5},
+\wrd{a} and \wrd{b} has two separate incidences in the last word.
+The hyphen denotes the empty crossing matching.
+
+\section{Weighting plans}\label{sec:plans}
+A plan gives three incidence bits at every visible vertex. On
+ordinary visible edges the two bits must agree and the two sums
+must differ. At each remaining position the incidence bit and
+the sum at its exterior vertex form the request $(c_i,h_i)$.
+
+\hd{Small pieces.}
+A link of type A permits every ordered pair of codes except \wrd{11}
+and \wrd{44}. Type B excludes \wrd{00} and \wrd{55}. At an unknown
+link take the intersection. Thus two different requests always
+work. When the requests coincide, \wrd{22} and \wrd{33} work even at
+an unknown link. These lists follow from Lemma~\ref{small} or direct
+enumeration on its representatives.
+
+At a remaining three-position piece first test the representative
+with three distinct contacts. Its list has 162 or 210 entries
+according as $\sig_W+s$ is zero or one. Also consider each possible
+separate position $i$ when the other two share a leaf. For exterior
+labels $u,v$ of the shared pair and $a$ of position $i$, simplicity
+and triangle-freeness require that $u,v$ are distinct and nonadjacent.
+Further, $a$ must coincide with or be adjacent to $u$ or $v$. Indeed
+the leaf and $a$ are the exterior ends of a two-position piece.
+A common neighbor outside that piece must be $u$ or $v$.
+A vertex inside the piece cannot be their common neighbor by the
+opposite sides and crossing edges.
+
+If the two inputs at the leaf are $c_j,c_k$, try $e=0,1$ on its
+remaining edge. Its sum $d_*=c_j+c_k+e$ must avoid $h_j,h_k$, and
+the requests $(e,d_*)$ and $(c_i,h_i)$ must work on the indicated
+link. If a possible shared case fails this test, create a child
+where this particular identification is required, dropping the
+other possible shapes for this word. A plan in that child uses only
+the designated shared case. One cannot infer feasibility for a shared
+contact from the distinct-contact table alone.
+
+\hd{Larger pieces.}
+A connected graph with prescribed incoming bits realizes a list of
+sum parities exactly when their total equals the total incoming bit
+sum modulo two. Necessity follows by counting internal edges twice.
+For sufficiency set the nontree edges to zero and solve up a spanning
+tree. The root equation follows by summation.
+
+In each piece of length at least four choose $f\in\bits$ and prescribe
+the target $r(v)=p(v)+f$ in $\FF$ at each vertex in the piece. Require
+\begin{equation}\label{orientation}
+                   \sum_i c_i=\sig_W+tf\quad\text{in }\FF .
+\end{equation}
+This distinguishes the sums on every internal edge by parity.
+Only the positions $i$ with $h_i\equiv r(v_i)\pmod 2$ at contact
+$v_i$ need attention. Call them \emph{pins}. At every pin require
+$c_i=r(v_i)$. The other two incidences there must both have bit
+\begin{equation}\label{pin}
+                   a_i=[h_i=c_i].
+\end{equation}
+Indeed the only two sums congruent to $c_i$ are $c_i,c_i+2$.
+With no pins, \eqref{orientation} suffices. The search permits up to eight pins per piece. The cap bounds the search, and has no role in
+the sufficiency of the test.
+
+\section{Failure certificates for a large piece}\label{failure}
+Fix a plan. When considering failure inside one word we are free
+to list more cases than can actually occur. In each listed case
+we expose the indicated vertices, make the known edges visible,
+and keep a word for each remaining connected component. Each new
+word has a bit $\sig$ for its own vertex set. The sum of all these new bits is the parent bit less the sum
+of the sides of the exposed vertices, modulo two.
+
+\hd{Shared contacts.}
+If a pin $i$ shares its contact with $j$, the exterior vertices must
+be distinct and on the same side. The remaining internal edge has
+bit $c_j$ by the parity target at the shared contact. Thus the
+request there is automatic when
+\[
+            c_j=a_i,\qquad c_i=a_j\ \text{ if }j\text{ is a pin}.
+\]
+In such a case leave the contact in the graph to be filled by
+parity and set aside these pins. All other such pairs give children
+exposing the leaf and adding one position at the leaf to the
+remaining connected piece. The contact cannot have three positions
+since its piece is connected and has at least four positions.
+
+The remaining pins occur at distinct vertices with one position
+each. Each has two internal neighbors. We give the proof for
+independent pinned vertices first.
+
+\begin{lemma}[Bond certificate]\label{bond}
+If the required bits cannot be filled, there is a nonempty set
+$S$ of the remaining pins such that removing just their contacts
+leaves two connected shores $A,B$. Each removed contact meets each
+shore once. Write $I_A$ for the old positions going to $A$ and
+$k=|S|$. Then
+\begin{equation}\label{failed}
+  \sig_A=1+f(|I_A|+k)+\sum_{i\in I_A}c_i+\sum_{i\in S}a_i
+                         \quad\text{in }\FF .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Remove all remaining pinned vertices. Take one auxiliary vertex
+for each component left and one auxiliary edge for each removed
+vertex, between the components at its two neighbors. Loops are
+allowed. This multigraph is connected. At each component record the
+discrepancy between its total target parity and its incoming bit
+sum, including the bits forced at the removed vertices. Their
+discrepancies sum to zero by \eqref{orientation}, as the bit at
+the original position of each removed contact equals its target
+and its two new bits agree. If every discrepancy is zero, fill each
+component by the parity rule. This also handles the automatic leaves.
+
+Otherwise take a rooted spanning tree of the auxiliary graph.
+There is a nonroot subtree with odd discrepancy sum, for example
+the subtree of a deepest vertex with discrepancy one. The edges
+across its cut form a bond since both shores are connected. Restore
+all removed contacts except those corresponding to that bond. Each
+restoration within one shore leaves its discrepancy unchanged.
+Thus each shore still has discrepancy one, giving
+\eqref{failed} and the asserted structure.
+\end{proof}
+
+\hd{Adjacent pins.}
+Two regimes suffice. In the first we either put all pins on one
+side, or allow at most two pins, with the same forced bit if they
+are on opposite sides. In the second regime we permit arbitrary
+mixed sets up to the cap.
+
+Suppose two pinned contacts $y,z$ are adjacent. Removing them
+leaves at most two components, since each has just one additional
+internal neighbor. If there are two components then removing $y$
+alone already separates the piece. In the second regime include
+\emph{all} single-pin separations for a word with pins on both
+sides, omitting the filter \eqref{failed}. If the remainder after
+deleting the pair is connected, include the child exposing $y,z$,
+their two old positions and the edge $yz$. The new word has two
+new positions, at $y,z$, in place of the two old ones. Its parity
+bit is toggled.
+
+If the only two pins have equal forced bits, we may set their three
+internal edges to that bit. A connected remainder extends by the
+total congruence. For two components a failure on either is exactly
+a failure on the corresponding shore at the single separating pin.
+Indeed restoring the other pin within its shore leaves the
+discrepancy unchanged. This proves sufficiency of the filtered
+single-pin test in the first regime. In a mixed set of more than two
+pins we do not need simultaneous consistency of the forced bits
+across several adjacent pairs. One actual adjacent pair, or the
+single separation just described, already gives a child.
+
+\hd{Enumerating separations.}
+For each required nonempty subset $S$ expose its contacts, add the
+old position edges to the visible graph and use one new position
+from each exposed contact on each of $A,B$. At every old label
+in the remaining word choose how many of its positions go to $A$.
+The smaller number of old positions may be placed on $A$ and an
+ordering used to break ties. Apply \eqref{balance} and, when
+applicable, \eqref{failed}. If two positions at the same exterior
+vertex split and have different bits, retain both choices of
+$\sig_A$ in the parity test. The bit $\sig_B$ then follows by
+subtraction. Two pins at the same exterior vertex have identical
+$c_i$ and $a_i$, so either one gives the same single-pin children
+up to renaming positions.
+
+With no old position on one shore, $k=1$ would give a bridge.
+For $k=2$ in the bond test the new exterior ends are independent
+nonterminals. They cannot be opposite-side vertices with a common
+neighbor, contradicting Lemma~\ref{small}. These two cases are
+omitted. For $k\ge3$ the empty choice of old positions is tested
+as well.
+
+\hd{Alternative exposure.}
+Independently of any failed parity, we may choose a position and
+expose its contact $y$. Either it is a shared leaf, or it has two
+internal edges. In the latter case its deletion leaves a connected
+piece with two new positions at $y$, or it gives a single-contact
+separation with no filter \eqref{failed}. These cases exhaust the
+possibilities. In particular we make no assumption of a drop in
+the maximum word length.
+
+\section{Changing several plans consistently}\label{affine}
+The following test can discard some of the children above. Fix a
+piece $W$ with pins and at least four positions. Write one binary
+variable for the change of each visible incidence. The equations
+below are homogeneous.
+\begin{enumerate}
+\item Preserve the parity at each visible vertex. On an ordinary
+edge equate the changes of the two ends.
+\item If the old sums at the ends of an ordinary edge have the
+same parity, freeze that edge. Equate one change among the other
+two incidences at the first end to one among the other two at the
+second end.
+\item Freeze all three incidences at every visible vertex meeting
+a link or a three-position piece. On every other large piece with
+pins, freeze each input and all incidences at the visible vertices
+of its pins.
+\item Preserve the parity of the input sum on every large piece.
+On $W$ also freeze each pinned input.
+\end{enumerate}
+Here freezing means setting a change to zero. A pin $i$ of $W$ has
+a linear change $\dot a_i$ equal to either of the two changes at
+the other incidences of its visible end. Indeed those two original
+bits equal $1-a_i$ and their changes are equal. Write $\dot c_i$
+for the change of an input.
+
+\begin{lemma}\label{changes}
+For each sensitive piece separately choose a solution of these
+equations for that piece. Adding the solutions preserves all ordinary
+comparisons and the small-piece requests. On a sensitive piece, its
+own change alone determines the new inputs and required bits. Pieces
+with no pins and at least four positions are still fillable by parity.
+\end{lemma}
+\begin{proof}
+Comparisons between sums of opposite parities persist. If the
+parities of two adjacent sums are equal, the distinct sums must
+be $i,i+2$ where $i$ is the common parity. Their common edge has
+bit $i$, and each pair of remaining bits is constant with opposite
+values at the two ends. The equations preserve this property.
+Other sensitive pieces have frozen inputs and frozen pin-end sums.
+Nonpinned positions there remain nonpinned by parity, even if their
+exterior sums change. All the shared requirements in the equations
+are linear, so the sum of the individual changes has the asserted
+properties.
+\end{proof}
+
+Use this freedom only in the following cases.
+\begin{enumerate}
+\item With exactly one pin and a leaf identification $i,j$, the
+equality $a_i=c_j$ can be arranged if $\dot a_i+\dot c_j$ is
+nonzero on the solution space.
+\item With exactly two pins, adjacent and with connected remainder,
+one may arrange $a_i=a_j$ if the values already agree or
+$\dot a_i+\dot a_j$ is nonzero on the space.
+\item For a bond consisting of \emph{every original pin} on $W$,
+the failed discrepancy can be corrected if
+\[
+                 \sum_{i\in I_A}\dot c_i+\sum_{i\in S}\dot a_i
+\]
+is nonzero on the space. The other shore then works by the total
+congruence.
+\end{enumerate}
+In all three cases the repair settles the whole piece in that
+configuration. In particular the last test is never used to repair
+just one of several partial bonds. If two nonpinned occurrences at
+one exterior vertex are split, one can also change the selected
+input by exchanging the two bits whenever they differ or can be
+made different. This preserves the exterior sum. The same exchange
+is allowed at the unpinned position of a one-pin leaf. If both
+occurrences go to the same shore, only the change of their sum is
+used.
+
+\begin{prop}\label{coverage}
+If a plan passes the local checks and every required child is ruled
+out as a counterexample, the parent is ruled out as well.
+\end{prop}
+\begin{proof}
+Fix an actual graph in the parent. An exceptional three-position
+shape that fails its test gives a child, as does a nonautomatic
+leaf involving a pin, unless the one-pin rule fills that piece.
+After setting the automatic leaves aside, adjacent pins give a
+child or a complete filling as above. In the independent case,
+failure gives a bond by Lemma~\ref{bond}. Each such witness is
+included or gives a repair of the entire piece. If there is no
+applicable child in the actual graph, take the indicated repair
+in every piece where needed and use Lemma~\ref{changes}. This
+gives a valid weighting of the graph.
+\end{proof}
+
+\section{Other ways to rule out a state}\label{sec:alt}
+
+\hd{Switches and bridges.}
+Contract each hidden component to a vertex and suppress the resulting
+degree-two vertices for links, retaining parallel edges. A disconnected
+graph or a bridge here is impossible. A proposed switch of contracted
+vertices is interpreted by moving entire pieces. For a link move
+its vertices along with one of its exterior ends. Thus the number of
+lost crossings due to that link is one precisely when its exterior
+ends switch differently. Equations~\eqref{cut} apply again with
+the visible crossing edges and the new positions counted directly.
+
+One quick search starts with one piece, adds visible nonterminals
+with at least two selected neighbors and tries subsets of the
+terminal pairs. To give an upper bound on each cost in \eqref{cut},
+charge one unit on a crossing edge between terminals at each selected
+end. With both ends selected this overcounts by two, so a strict
+violation of the bound suffices. The unsigned test must retain a
+nonempty proper set. At this step the first verifier requires that at least one hidden word remain outside. The second recounts the
+actual boundary of the exhibited set.
+
+\hd{Tait colorings.}
+A Tait coloring also rules out a state. For a link the two colors
+agree, so it acts as one edge. In a remaining piece, pair off positions
+in opposite classes until one class is exhausted. Add the corresponding
+edges, and use one new vertex to close each remaining triple of
+positions, possible by \eqref{balance}. This gives a cubic bipartite
+multigraph.
+
+\begin{lemma}\label{different}
+Two specified distinct added edges of a closure can be given different
+colors in a Tait coloring.
+\end{lemma}
+\begin{proof}
+An even cycle through the first edge can avoid the second. For a
+paired edge use a path through the original piece. At a new vertex
+use one further edge different from the second specified edge and
+a path inside the piece, possibly of length zero. On this cycle
+alternately increase and decrease the edge multiplicities by one,
+increasing the first edge. The resulting cubic bipartite multigraph
+decomposes into three perfect matchings by Hall's theorem. The first
+edge occurs in two matchings, the second in one. A matching using
+the first and missing the second projects to a perfect matching of
+the original closure. Alternating the other two colors on its even
+complementary cycles proves the claim.
+\end{proof}
+
+For each word choose a closure and an inequality as in
+Lemma~\ref{different}. Form the set of color patterns satisfying
+equality on paired positions, three different colors at every added
+vertex, and the inequality. Colors may be renamed within each word.
+The test requires that \emph{every} tuple of patterns, one per word,
+can be extended to the visible vertices by suitable independent
+renamings and colors on visible edges and links. Each actual piece
+admits some pattern in its set. The universal test therefore gives
+a coloring of the whole graph. Trying only a limited number of
+choices of the closures and inequalities does not affect this
+implication.
+
+\hd{A family of squares.}
+There is a useful direct test if $M\cup R$ consists of three
+alternating four-cycles. Delete $D$ and, for every edge of $R$,
+join the two freed positions formerly adjacent to its ends. The
+result is cubic and bipartite, possibly disconnected with parallel
+edges. Give it a Tait coloring. On unfolding, each of the two
+crossing pairs of a square receives a common color on its external
+edges. Choose a color absent from these two colors for both missed
+edges of the square. Each crossing edge then takes the unique
+remaining color at both ends. Thus this entire case is impossible.
+
+\section{The computer-assisted proof}\label{sec:proof}
+
+\hd{What is certified.}
+A state represents all realizations of the visible edges, link types
+and words with their parity bits and specified identifications.
+We ask whether such a state can occur in the chosen minimum-order
+counterexample. Structural exclusions and Tait colorings are terminal
+certificates. So is a plan with no outstanding obligations. Other
+certificates have a finite list of children, generated by a plan
+as in Proposition~\ref{coverage}, or by the independent contact
+exposure of Section~\ref{failure}. Each required child must have
+a certificate. Induction on a completed derivation proves the
+exclusion of its root. In particular the proof does not require a
+strictly decreasing word length or termination of an unlimited
+search on arbitrary inputs.
+
+\hd{Sharing completed derivations.}
+Within one root only completed positive cases are reused. The first
+program serializes the colored incidence multigraph. Visible vertices
+carry their sides, links their types, and word vertices their
+parities and whether they require a shared contact. In the latter
+case the edge to the separate exterior label is counted twice.
+The separate label is recoverable, since the two positions at the
+leaf have distinct exterior labels. Thus the multiplicities are
+$2,1,1$ or $3,1$, and the unique repeated label specifies the
+separate position. Ordinary edges need no color for membership
+in $M$, which is determined by the sides. Color refinement only
+chooses an ordering. Reuse requires exact equality of the full
+serialized data.
+
+Within one separation, unassigned terminal pairs can also be
+interchanged if their sides and remaining roles agree. A role records
+the other visible neighbor, the other word including any separate
+position designation, or the absence of such an incidence. Terminals
+already on a link or crossing terminal edge are excluded. One may
+swap ends of a pair with identical roles or permute equal-role
+pairs, carrying their chosen counts along. These permutations fix
+the other visible vertices and preserve all child data. The test is
+applied \emph{after} checking the failure congruence and the linear
+changes, since the parent plan itself need not have the symmetry.
+
+\hd{Separate checks.}
+The first engine proposes plans by bounded searches and reconstructs
+their incidence data before using them. A short fingerprint may
+suppress further attempts in a witness search. It cannot certify
+success. The second engine reuses the proposed vertex words,
+orientations and contact suggestions. It generates the small tables
+from actual edge assignments, reconstructs pins and comparisons,
+checks symmetries and generates the required children in separate
+code. It uses an explicit basis of permitted changes, whereas the
+first program reduces linear forms modulo the equation space.
+It also has separate cut, bridge and color checks, and serializes
+edges and words directly. This is a second implementation of the
+proof rules with shared search advice. The two runs may explore
+different numbers of nodes.
+
+\input{Computations.tex}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The maximum cut of a minimum counterexample has a root listed in
+Table~\ref{initial} by Section~\ref{sec:enum}. The completed
+derivations just described cover every listed root. Their soundness
+excludes that counterexample.
+\end{proof}
+
+\section*{Availability and status}
+The accompanying archive contains the C++20 sources, Python drivers,
+recorded results, and the small-piece prerequisite. Instructions for
+regenerating the input lists and running the derivations are in
+\wrd{README.md}. The recorded summaries support auditing the run.
+The proof relies on the first implementation. The second
+implementation reuses its search advice and was run only in part.
+Checking the full derivations requires executing the programs.
+OpenAI Codex was used in developing the arguments, writing and running
+the programs, and preparing this manuscript. External peer review
+has not taken place.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{TF} \emph{Locally irregular two-colorings through bipartite
+index five}. Earlier working paper and
+\href{https://github.com/averwyn/snark-coloring-notes/tree/716d690dbf2af3c5abb6b5c5d4e721b1e1909b2f/index-bounds/ThroughFive}{verification archive}.
+\bibitem{SP} \emph{Binary edge weights on bipartite pieces with two or three positions}.
+Companion working paper and verification files, included in the
+directory \wrd{Dependencies/SmallPorts}.
+\end{thebibliography}
+\end{document}
+
+
+

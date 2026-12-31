@@ -1,0 +1,8 @@
+Independent read: cubic, simple, triangle-free, bridgeless. Six components, rank 4.
+All 180 sum comparisons pass. Exceptions at terminals 58 61 68
+Independent packing check: 32 odd cycles, weight 44/4. Maximum cut size 169
+At most 10 uncut edges: UNSAT
+At most 11 uncut edges: SAT
+Proper three-edge-coloring: UNSAT
+Distinguishing weighting with at most 2 exceptions: UNSAT
+Distinguishing weighting with at most 3 exceptions: SAT

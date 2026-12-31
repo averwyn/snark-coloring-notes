@@ -1,0 +1,31 @@
+\hd{Computational record.}
+One call is one entry into the recursive check, possibly a cache
+hit. The limit is per root, with a further search limit of
+$1\,000\,000$ steps for proposing plans. If a root remains open,
+it is retained in full and checked afresh in the next pass.
+Each row includes the two types of maximum cut together.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Engine & Call limit & Roots submitted & Left open & Calls\\
+\midrule
+First & $20\,000$ & $19\,493\,767$ & $2\,354$ & $415\,970\,014$\\
+ & $780\,000$ & $2\,354$ & $73$ & $224\,275\,974$\\
+ & $9\,000\,000$ & $73$ & $2$ & $173\,981\,555$\\
+ & $70\,000\,000$ & $2$ & $0$ & $28\,490\,430$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first engine made $842\,717\,973$ calls. The largest number
+of visible vertices was 60 and the maximum reported depth was 29.
+Neither number bounds the order of the graphs represented. The
+input and output records for all 206 batches have been reconciled
+with both input lists, including the complete keys at each transfer.
+A separate check was paused before completion. Its first pass
+finished 133 of 206 batches, covering $14\,635\,019$ initial roots.
+For each of these batches the two checks listed the same open roots
+at the first limit. A total of $14\,634\,069$ distinct roots had
+closed in the second check after including the completed retries.
+Only complete batches enter these figures. This partial check is
+not used in the proof.

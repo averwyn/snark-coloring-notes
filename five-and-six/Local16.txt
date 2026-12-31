@@ -1,0 +1,11 @@
+Local checks through order 16 before adding local terminals
+local labels 0 external contacts 0 cases 165
+local labels 0 external contacts 2 cases 1293
+local labels 0 external contacts 3 cases 1066
+local labels 1 external contacts 1 cases 927
+local labels 1 external contacts 2 cases 151560
+local labels 1 external contacts 3 cases 46500
+local labels 2 external contacts 0 cases 17793
+local labels 2 external contacts 2 cases 3941685
+local labels 2 external contacts 3 cases 212310
+total 4373299 terminal first 4370775 interior first 2524

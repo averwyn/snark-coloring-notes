@@ -1,0 +1,14 @@
+checked both displayed weights in both orientations
+checked the two far-shore contributions and the free order
+two attachment sides 0 0 cut costs [(2, 1), (3, 8), (4, 20), (5, 24), (6, 35), (7, 64), (8, 60), (9, 24), (10, 11), (11, 8), (14, 1)]
+two attachment sides 0 1 cut costs [(2, 2), (3, 6), (4, 14), (5, 32), (6, 48), (7, 52), (8, 48), (9, 32), (10, 14), (11, 6), (12, 2)]
+checked 512 cut assignments and the leaf comparison
+k=0 l=0 order=70 index=12 tree=46 single exceptions excluded=70 triples verified=12
+k=1 l=0 order=106 index=18 tree=70 single exceptions excluded=106 triples verified=18
+k=0 l=1 order=106 index=18 tree=70 single exceptions excluded=106 triples verified=18
+k=1 l=1 order=142 index=24 tree=94 single exceptions excluded=142 triples verified=24
+k=3 l=2 order=250 index=42 tree=166 single exceptions excluded=250 triples verified=42
+k=0 l=5 order=250 index=42 tree=166 single exceptions excluded=250 triples verified=42
+k=4 l=5 order=394 index=66 tree=262 single exceptions excluded=394 triples verified=66
+totals 1318 single positions; 222 triples
+PASS

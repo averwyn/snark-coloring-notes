@@ -18,6 +18,27 @@ flowchart TD
     D["Residual enumeration and count"] --> E
 ```
 
+## Proofs added in v0.3.0
+
+```mermaid
+flowchart TD
+    P["SmallPorts · hidden pieces with 2 or 3 positions"] --> I["ThroughSix §2 · index 6 reductions"]
+    I --> L["§3 · 1,024,868 layouts and all parity masks"]
+    I --> S["§§4–7 · extension plans and failure branches"]
+    L --> R["§8 · 19,493,767 roots closed by the first program"]
+    S --> R
+    R --> A["ThroughSix Thm 1 · index exactly 6"]
+    B["ThroughFive Thm 1 · index at most 5"] --> C["Combined conclusion through index 6"]
+    A --> C
+    P --> F["FourPorts · four-position restrictions"]
+```
+
+The [index-six proof](../through-six/Proof-map.md) uses the [small-piece result](../small-ports/Proof-map.md). The [four-position paper](../four-ports/Proof-map.md) is separate. Its bound of eight counts vertices removed to reach a core and gives no absolute bound on the core. The [complete first computation](../through-six/Reproduction.txt) supplies the exclusions. The [partial second run](../through-six/SecondStatus.txt) checks acceptance by other routines while sharing candidate generation.
+
+The [two-sided proof](../mixed-leaves/Proof-map.md) combines a leaf change, end-block counts and the tree of regions. It applies to an induced matching with nonempty connected remainder if at most one terminal meets two cut contacts, or if there are at most seven cut contacts. The [70-vertex example](../mixed-leaves/Example70.txt) and its infinite family attain the bound of three exceptions.
+
+The [one-sided proof](../three-changes/Proof-map.md) allows unrestricted cut contacts. The [multiple-component argument](../five-and-six/Proof-map.md) uses different hypotheses and may switch the chosen maximum cut. Its thresholds count components, independently of the index-six enumeration.
+
 ## Proofs added in v0.2.0
 
 ```mermaid
@@ -77,7 +98,7 @@ See [Five](../capacities/Five.pdf), [Mixed](../mixed-edges/Mixed.pdf), [Joint](.
 
 ## Open in this collection
 
-1. Does every triangle-free snark admit a locally irregular two-edge-coloring?
+1. Does every triangle-free snark admit a locally irregular two-edge-coloring? The combined index argument leaves the cases from index seven onward.
 2. Can one always bound the order of each mixed path by five?
 3. Can every eligible block offer P or N without the deletion hypothesis in AfterExit?
 4. Can the exceptions always be chosen when the reserved regions overlap or the refined rank gain falls short?

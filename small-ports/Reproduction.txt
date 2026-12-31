@@ -1,0 +1,22 @@
+Two-position representatives and the cube checked
+Three-position tables checked, 216 ordered requests for each parity
+R  m= 1   intermediate 1
+R  m= 5   intermediate 4
+R  m= 9   witnesses    16
+R  m= 3   intermediate 3
+R  m= 7   witnesses    21
+H  m= 3   intermediate 1
+H  m= 7   intermediate 7
+H  m=11   witnesses    4
+H  m= 5   intermediate 18
+H  m= 9   witnesses    21
+W  m= 3   matrices     1   lists per matrix 12
+W  m= 5   matrices     12   lists per matrix 15
+W  m= 7   matrices     608   lists per matrix 15
+9374 verified assignments
+diagram ((3, 6), (4, 6), (4, 7)) states 2
+diagram ((3, 6), (4, 7), (4, 8)) states 4
+diagram ((3, 6, 7), (4, 6, 8)) states 5
+diagram ((4, 6, 7),) states 25
+36 incidence plans verified
+PASS

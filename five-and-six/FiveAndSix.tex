@@ -1,0 +1,1091 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={When one parity exception suffices in cubic graphs},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape One parity exception in cubic graphs}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.015}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries When one parity exception suffices\\[4pt]in cubic graphs}\\[8pt]
+{\large Five remainder components and a sharp obstruction at six}\\[5pt]
+{\itshape Working paper}
+\end{center}
+\begin{abstract}
+We study binary edge weights whose incident sums distinguish adjacent vertices
+of a cubic graph. Fix a maximum cut with an induced matching of uncut edges.
+Suppose deleting their endpoints leaves $h$ bridgeless components of minimum
+degree two, and the binary matrix of contact counts has rank $h-2$.
+For an odd target sum we prove that a single parity exception suffices
+when $h\le5$. More generally, the number of components is unrestricted
+if at most three independent coordinates remain on the even shore after
+eliminating its internal columns. For an even shore of size four
+we prove existence by combining a change of maximum cut with a
+choice between two terminal repairs. This covers $h\le6$.
+We construct triangle-free snarks of orders $120+8k$, $k\ge0$, with a
+specified maximum cut having six components and rank four, for which the
+minimum is three. A local lemma handles arbitrary numbers of internal
+matching edges with up to three external contacts. The broader existence
+problem for triangle-free snarks remains open in this work.
+\end{abstract}
+
+\section{The question and the results}
+
+Write $s(v)=\sum_{e\ni v}w(e)$ for a weighting $w:E(G)\to\bits$.
+We call it distinguishing if $s(u)\ne s(v)$ on every edge $uv$.
+In a cubic graph the two color degrees are $s(v)$ and $3-s(v)$,
+so this is exactly a locally irregular edge coloring with two available
+colors. Botler and Lomenha~\cite[Conjecture 2]{BL} ask for such a
+coloring of every triangle-free snark. Here a snark is a connected
+bridgeless cubic graph without a proper three-edge-coloring.
+All graphs in the problem are finite and simple. We allow small edge cuts.
+
+Fix a maximum cut, with side labels $p(v)\in\bits$, of a connected
+bridgeless cubic graph $G$. We call $v$ an \emph{exception} if
+$s(v)\not\equiv p(v)\pmod 2$. By double counting, the number of
+exceptions has the parity of $\sum_v p(v)$. We make the following
+assumptions throughout the main results.
+\begin{itemize}
+\item The set $M$ of uncut edges is an induced matching. Call its
+edges \emph{labels} and their endpoints \emph{terminals}.
+\item Deleting all terminals leaves a graph $H$ with components
+$H_1,\ldots,H_h$, each bridgeless and of minimum degree two.
+A vertex in $H$ adjacent to a terminal is a \emph{contact}.
+All other vertices in $H$ are \emph{interior}.
+\end{itemize}
+A terminal has two contacts, called a \emph{pair}. Each contact
+belongs to exactly one pair. All four contacts of a label $e=UV$
+have side $1-c_e$, where $c_e=p(U)=p(V)$. Each component of $H$
+is bipartite and has no cut vertex, since a cut vertex of degree at
+most three would give a bridge.
+
+Write $\eps_i$ for coordinate unit $i$ and $\eta(x)=\eps_i$ for a contact $x$ in $H_i$.
+Use $\FF$ throughout the linear algebra. For each terminal $U$ put
+$a_U=\eta(x)+\eta(y)$ for its two contacts. A terminal is
+\emph{split} if $a_U\ne0$. Order each label $e=UV$ and set
+\begin{equation}\label{base}
+ m_e=a_U+a_V,\qquad P=(m_e:e\in M),\qquad
+ b_i=\sum_{v\in H_i}p(v),\qquad d=b+\sum_{e=UV}a_V .
+\end{equation}
+Thus $P$ counts contacts modulo two. Its columns are even, so its
+rank is at most $h-1$. Reversing an order changes $d$ by a column.
+At rank $h-2$ the left kernel contains precisely two nonconstant rows.
+They are complementary and partition the components into two
+nonempty shores. If $\sum p$ is odd, exactly one shore $B$ has odd
+sum of the entries of $d$. Write $J$ for the even shore. Let $r_J$ be
+the rank of the columns from labels \emph{all four} of whose contacts
+are in $J$. Thus $|J|-r_J$ counts coordinates remaining after ordinary
+changes confined to $J$.
+
+\begin{thm}\label{main}
+If $\rk P=h-2$, $\sum p$ is odd and $|J|-r_J\le3$, then $G$ has a
+distinguishing weighting with exactly one exception. The exception can
+be chosen at a terminal or an interior vertex. The conclusion also holds
+when $|B|=1$, irrespective of $|J|-r_J$. In particular it holds for
+$h\le5$.
+\end{thm}
+\begin{thm}\label{sharp}
+For every $k\ge0$ there is a triangle-free snark of order $120+8k$
+with a maximum cut as above having $11$ uncut edges, $h=6$, rank
+four, $|B|=2$, $|J|=4$ and $r_J=0$. For that cut the minimum number
+of exceptions is three, attained by three terminals.
+\end{thm}
+The quantifier in Theorem~\ref{sharp} concerns a specified cut. The
+graphs themselves have the coloring sought in the conjecture.
+The index of the examples stays fixed while their orders grow.
+The starting point is the ordinary assignment in~\cite{US} and its
+supplements on one missing rank. Those supplements treated $h\le4$
+and the case $|J|\le2$. Theorem~\ref{six} below establishes existence
+beyond the one-exception threshold. We give the proofs needed here, including a
+local argument used to go past two external contacts.
+
+\section{Ordinary assignments and local changes}
+
+An ordinary assignment gives $UV$ bit $c_e$ and the two attachments
+at $U$ bit $t_e$, those at $V$ bit $1-t_e$. The two terminal sums are
+$c_e$ and $c_e+2$ in some order. Conversely, if both terminals keep their
+parities, these are their only possible distinct sums. The shared bit
+must be $c_e$, and the remaining two bits at either end must agree.
+Thus every assignment at such a label is ordinary.
+
+For a connected graph with some prescribed incoming bits, target
+parities can be filled precisely when their sum equals the sum of
+the incoming bits modulo two. To see sufficiency, set nontree bits
+to zero and solve along a spanning tree from the leaves. With ordinary
+assignments the discrepancy vector on $H$ is $d+Pt$. All comparisons
+outside $M$ follow from opposite parities if this vector is zero.
+When it is a unit, we will repair only the indicated component or
+a label meeting it. If already filled vertices meet their target
+parities, removing them and counting their outgoing bits as incoming
+preserves the total congruence. Each new component needs its own
+congruence.
+
+\hd{A terminal change.}
+Suppose $U$ currently has both attachments $1-c_e$ and $V$ has
+both $c_e$. Give $UV$ bit $1-c_e$ and flip exactly one of the two
+attachments at $V$. At each contact of $U$ set the two internal
+bits to $c_e$. The sums at $U,V$ and the contacts of $U$ are
+$3(1-c_e),2-c_e,1+c_e,1+c_e$, respectively. Only $U$ changes
+parity. The discrepancy changes by the unit of the flipped contact
+of $V$. Call the two contacts of $U$ the pins. If $U$ is split,
+removing the pins disconnects neither component. A flip at a unit
+defect therefore suffices. The same argument works for several
+changes when all pins lie in different components.
+
+\hd{An interior change.}
+For an interior vertex $z$ of side $c$ give its incident edges bit
+$1-c$ and the remaining incidences of its neighbors bit $c$.
+This requires that every contact neighbor already have incoming
+bit $c$. The neighbors are independent. The sums at $z$ and its
+neighbors are $3(1-c)$ and $1+c$. Only $z$ changes parity.
+In a component with discrepancy one this suffices if deleting the
+closed neighborhood $N[z]$ leaves a connected graph, possibly with
+additional isolates of side $c$ having all their incoming bits $c$.
+
+\hd{An extremal observation.}
+In one component $K$ take a nonempty set of eligible interior vertices
+on side $c$ and a root surviving every deletion $K-N[z]$. Choose $z$
+maximizing the order of the root component $A$ after deletion. Some
+neighbor $w$ of $z$ meets $A$, by a shortest path to the root.
+Every other candidate outside $A$ must be adjacent to $w$. Otherwise
+deleting its closed neighborhood would preserve $A$ and add $w$.
+As $w$ sees $z$ and $A$, at most one other candidate is outside $A$.
+The incoming bits of freely oriented labels can be chosen after this
+selection, since the components do not depend on those bits.
+
+\section{A component with at most three external contacts}
+
+In this section fix an ordinary assignment with a unit discrepancy
+at $K=H_i$. A label is local if all four of its contacts lie in $K$.
+We can freely reverse local assignments without changing any component
+discrepancy. All contacts of other labels in $K$ are called external.
+
+\begin{lemma}\label{local}
+Suppose $K$ has at most three external contacts and the incoming bit
+at each equals its own side. There is a repair with one exception,
+at an interior vertex of $K$ or a terminal of a local label. No
+nonlocal assignment needs to change.
+\end{lemma}
+
+\begin{proof}
+Write $t(x)$ for the incoming bit at a contact. The ordinary discrepancy
+of $A\subseteq K$ is
+\[
+ D(A)=\sum_{v\in A}p(v)+\sum_{x\in A\text{ a contact}}t(x).
+\]
+In particular $D(K)=1$. A whole pair contributes zero, as does
+each external contact. Thus the number of interior vertices of side
+one is odd. We repeatedly use the following degree count. For a
+bipartite subgraph with classes $X,Y$ count missing incidences to
+degree three, including the incoming positions at contacts. The
+difference of the two counts is $3(|X|-|Y|)$. In particular two
+positions lie on opposite sides, and three all lie on one side.
+
+Suppose no repair of the stated kind works. For every local pair
+$P=\{x,y\}$ the graph $K-P$ must disconnect, since otherwise the
+terminal change with pins $P$ succeeds. It has exactly two components,
+both meeting both deleted vertices by edges, since each deleted vertex
+has degree two and neither is a cut vertex. The contacts of the
+other pair of the same label must stay together. If they split, the
+choice of which attachment to flip solves the two congruences, whose
+sum is already correct. Each of the two components also contains an
+even number of contacts of every other local label. An odd number
+would allow us to reverse that label and solve both congruences.
+
+Two local pairs \emph{cross} if the contacts of one are separated
+by deleting the other. To see symmetry, write $P=\{x,y\}$ and let
+$Q$ have one member in each component of $K-P$. If $x,y$ stayed
+connected in $K-Q$, every remaining part of either component would
+join them, since deleting its one member of $Q$ alone preserves
+connectivity of $K$. This contradicts disconnection. By the even
+counts just proved, if a pair crosses one pair of another label,
+it crosses both. Applying symmetry twice, the two pairs of either
+label then cross both pairs of the other. Pairs of the same label
+never cross.
+
+\hd{No side without an external contact.}
+If possible choose a smallest component $A$ of some $K-P$ with
+no external contact. No complete pair lies in $A$, since its deletion
+keeps the exterior connected through the opposite component and
+yields a smaller such side. Each contact in $A$ therefore belongs
+to a pair crossing $P$. It lies on every $x$--$y$ path through $A$,
+by symmetry. Take such a path and mark $x,y$ and the contacts on it.
+All contacts of $A$ have been marked. Between consecutive marks
+there is either a single edge or a piece of cubic vertices with
+two outgoing edges. Indeed a connection bypassing an intermediate
+mark would give a path avoiding that contact, and marked vertices
+already use both their incident path edges. Thus successive marks
+are on opposite sides, by the degree count. The number of contacts
+in $A$ is even by the label counts. This puts $x,y$ on opposite
+sides, a contradiction.
+
+\hd{A two-position interval.}
+We record an observation about a connected set $C$ of interior
+vertices lying between distinct local contacts $l,r$, with just
+one edge to each and no other outgoing edge. Suppose $K-C$ is
+connected and remains connected after removal of $l$. Let $c$
+be the side of the neighbor of $l$ in $C$. Then $r$ has side $c$.
+Give $l$ incoming bit $c$ by orienting its local label.
+Apply the extremal observation with all side-$c$ vertices of $C$
+and root $r$. Only $l$ can be deleted outside $C$. All surviving
+vertices of the opposite side in $C$ retain their three neighbors,
+at most one of which can be outside the root component. Hence only
+an isolated candidate can remain outside, giving a repair.
+Such an interval is therefore impossible.
+
+\hd{A side with a single contact.}
+Suppose a component $A$ of $K-P$ contains just one contact $t$,
+which is external. The other two missing incidences in $A$ come
+from the edges to $P$. All three lie on side $c=p(t)$, so
+the two classes of $A$ have equal size after excluding $t$.
+If $D(A)=0$, pin $P$ with the terminal change. Its mate is
+outside $A$, and the two edges to $A$ receive identical bits.
+Thus $A$ still satisfies its congruence, and the other component
+does too by summation. We may assume $D(A)=1$. Then $A$ has an
+odd number of interior vertices on each side.
+
+Choose the ordinary incoming bits at both sites of $P$ to be $c$.
+Write $L=K-A$. Its two boundary ends $l_1,l_2$ in $P$ are leaves
+of $L$, so either can be removed without disconnecting $L$.
+Let the edges from them enter $A$ at $x_1,x_2$ of side $c$.
+They are distinct, since otherwise $A$ is a singleton or the
+third edge there is a bridge. The singleton is excluded by oddness.
+Use all vertices of $A$ of side $c$ except $t$ as candidates,
+with root $t$. At most one $l_j$ is removed. Every surviving
+vertex of $A$ of side $1-c$ retains all three neighbors in $A$,
+so belongs to the root component by the extremal observation.
+If the surviving part of $L$ meets that component, at most an
+isolated candidate remains elsewhere and the repair succeeds.
+
+Otherwise $z$ is one of $x_1,x_2$ and the other is the sole
+surviving candidate outside the root component. Neither is $t$.
+Both neighbors of the latter inside $A$ must have been deleted,
+so $x_1,x_2$ have the same two neighbors $y_1,y_2$ inside $A$.
+Move these four vertices from $A$ to $L$ for the next test.
+Each $y_j$ has one further edge going into the new $A$, which
+contains $t$. The new $A$ is connected, since every component
+needs at least two outgoing edges. The enlarged $L$ stays connected
+after deleting either new boundary end $y_j$. Both are interior
+vertices of $K$, so no incoming contact bit is required there.
+The new entrances are still of side $c$ and the two counts of
+interior vertices of $A$ have both decreased by two. Repeating
+this test on the original graph, with the smaller candidate region,
+cannot continue indefinitely. This excludes such a side.
+
+If a side with one external contact includes no crossing pair
+and no contact paired to the other side, take an innermost pair
+cut there, or the given cut if the side is already free of local
+contacts. Its smaller region inside this side must still contain
+the external contact by the no-empty-side argument. This would
+give the single-contact case just excluded. In particular, if
+there are local pairs, some two cross, since each cut has a side
+containing just one external contact.
+
+\hd{Excluding crossings.}
+Suppose labels $E,F$ cross. All eight of their contacts belong
+to a common class of degree-two vertices that occur on exactly
+the same cycles of $K$. Indeed any cycle through one member of
+a separating pair must pass through the other. For crossing pairs,
+the two paths of a cycle between the first pair's members must
+each meet the second pair, by the separation in the reverse direction.
+This proves the assertion for all eight contacts.
+
+Let $W$ consist of all local contacts in this class, and choose a
+cycle through them. Its cyclic order describes the two sides of
+each pair in $W$: deleting that pair separates the two open arcs.
+To make the structure explicit, a connection outside the cycle
+cannot join the interiors of two different gaps between successive
+members of $W$. Such a path together with one arc would create a
+cycle meeting some but not all of $W$. The same holds for a chord,
+and members of $W$ use both incident edges on the cycle. Thus each
+nonempty gap, including everything attached to its interior, has
+just two outgoing edges.
+
+Every local contact outside $W$ has a cycle through it avoiding $W$.
+Indeed if every cycle through it met $W$, but some cycle through
+$W$ missed it, take the symmetric difference of that cycle and one
+through the contact. The two incident edges at each site in $W$
+cancel, and the resulting even graph has a cycle through the contact
+avoiding $W$. Its partner also lies on this cycle. Consequently if
+a gap has no external contact, it contains no local contact outside
+$W$ either: deleting a whole such pair in the gap would leave the
+exterior connected, violating the preceding no-empty-side argument.
+A nonempty gap without external contacts would now be a two-position
+interval as above. Its exterior is connected along the complementary
+arc, even on removing the first endpoint, which is a leaf there.
+We conclude that every gap without external contacts is a single edge.
+
+If there are three external contacts, choose a crossing class $W$
+so that its gaps with exactly one external contact contain no
+local contacts outside $W$. Such a class exists by descent.
+Indeed, if a gap with one external contact contains a local contact,
+its partner also lies there, as shown by the cycle argument. Deleting
+that pair leaves a side entirely inside the gap, necessarily containing
+the unique external contact there. All pairs with a site in the
+gap lie there. If none cross, the innermost argument above applies.
+Thus there is a crossing class entirely in the gap: a cycle through
+one of its contacts avoiding $W$ lies in this gap and contains that
+entire class. For this new class the connected exterior of the old
+gap belongs to one new gap, containing at least two external contacts.
+Every one-external-contact gap that could require further descent
+is strictly inside the preceding gap. Finiteness proves the claim.
+Choose $E,F$ from the resulting class.
+
+The cyclic order of the eight specified sites is, after naming
+the individual pairs and choosing a starting point,
+\[
+        E_1,\ E_2,\ F_1,\ F_2,\ E_2,\ E_1,\ F_2,\ F_1 .
+\]
+Indeed each pair of one label separates the two occurrences of
+each pair of the other label, and the two pairs of one label do
+not cross. For $E$ take the two open intervals between consecutive
+$E$ sites in this display that contain no $F$ site. Define the
+two arcs of an $E$ pair avoiding its mate the \emph{outer parts}
+for $E$. These four open regions, including all attached gap
+interiors, partition $K$ apart from the four $E$ sites. Each outer
+part contains at least one external contact. Thus the two intervals
+together contain at most one.
+
+Each local pair with a member in one of the two intervals has both
+members in their union. Otherwise the pair crosses exactly one of
+$E_1,E_2$, which we excluded. Thus the two intervals together contain
+an even number of intermediate $W$ sites. Between consecutive $W$
+sites in these intervals the sides alternate across a single edge.
+A gap with one external contact instead has three missing incidences,
+including its two boundary edges, by the choice of class. All three
+are on one side. Consequently the two bounding sites then have the
+same side. Since the four $E$ sites have one common side, the number
+of alternations on the two intervals in total is even. The total
+number of steps is also even (two plus the number of intermediate
+sites). There cannot be exactly one gap with an external contact.
+The two intervals therefore contain only local contacts, in whole pairs.
+
+For $i=1,2$ let $T_i$ be the outer part of $E_i$ avoiding its mate.
+If $D(T_i)=0$, pin $E_i$, changing the bit at one contact of its
+mate outside $T_i$. Both edges into $T_i$ get the same bit. Reversing
+the label beforehand if necessary affects no contact in $T_i$.
+This would solve the two congruences. Hence $D(T_1)=D(T_2)=1$.
+The rest of $K$ consists of whole local pairs with total contribution
+zero, contradicting $D(K)=1$. No local pairs remain.
+
+\hd{Only external contacts.}
+When there are none, choose a side with at least two vertices,
+fix a root on it and use all other vertices of that side as
+candidates. Every surviving opposite vertex keeps its three
+neighbors, so only an isolated candidate can lie outside the root
+component. One contact is impossible by degree counting.
+
+With two contacts $a,b$ put $c=p(a)$, so $p(b)=1-c$.
+The sides have equal size, with an odd number of interior vertices
+on each. Each side therefore has even size at least four by simplicity
+and the presence of cubic vertices. Use all side-$c$ vertices except
+$a$ and the two neighbors of $b$, with root $b$. The excluded neighbors
+remain connected to $b$. Outside the root component there can be at
+most $a$ and one other surviving vertex of side $c$. Every surviving
+opposite vertex except $b$ keeps all three neighbors. Hence only
+isolates of side $c$ can remain outside, with the correct bit at $a$.
+
+With three contacts $a,b,d'$ they all have one side $c$. Their class
+has size $n+1$ and the opposite class has size $n$, with $n$ odd
+and at least three. Root at $a$ and use all $n-2$ interior vertices
+of side $c$. In a failure some surviving opposite vertex must lie
+outside the root component, since otherwise only correctly filled
+isolates remain there. Its three neighbors must be $b,d'$ and the
+one possible other candidate outside the root component. Applying
+the same argument for each choice of root shows that every pair of
+contacts shares a neighbor whose third neighbor is interior. Call
+these three distinct common neighbors $w_{ab},w_{ad'},w_{bd'}$.
+They exhaust the two neighbors of each contact.
+Return to root $a$. Since $b,d'$ are both outside, $w_{ab},w_{ad'}$
+were both deleted and their third neighbor is the chosen $z$.
+Thus $a$ is isolated. Choosing instead the other surviving candidate
+leaves both of these neighbors at $a$, contradicting maximality.
+This proves the lemma.
+\end{proof}
+
+The bound of three external contacts is sharp for this local statement.
+Start with $K_{3,3}$ and remove two independent edges. The four
+endpoints are the external contacts, all with input their own side.
+Both remaining vertices are interior and the discrepancy is one.
+An interior exception must give all three incidences its new parity:
+it has three neighbors of that parity and unequal sums across such
+an edge force the shared bit to equal the common parity. A contact
+neighbor would then have two incidences of this parity, forcing its
+sum to equal that of the exception. There is no local label to change.
+
+\section{Counting the labels that meet the odd shore}
+
+The following stronger form allows more missing ranks when a unit
+discrepancy is attainable. Let $S=\im P$, $k_0=h-\rk P$ and suppose
+\[
+ B=\{i:d+\eps_i\in S\}\ne\varnothing,\qquad
+ J=\{1,\ldots,h\}\setminus B .
+\]
+Here $\eps_i$ is a coordinate unit. Define $r_J$ as before.
+Equivalently, in the quotient $\FF^h/S$ all indices of $B$ have
+the same image $[d]$ of their units, and no other index has that
+image. At rank $h-2$ with odd total, this is exactly the earlier
+partition, since $S$ is the space of vectors even on each shore.
+
+\begin{thm}\label{strong}
+Suppose $J$ is nonempty. If no distinguishing weighting with a
+single terminal or interior exception exists, then
+\[
+                         |J|-r_J\ \ge\ k_0+2.
+\]
+For $k_0=2$ such a failure requires $|B|\ge2$.
+\end{thm}
+\begin{proof}
+Assume failure. Call a label indispensable if deleting its column
+lowers the rank. Its coordinate in every expression for a vector
+in $S$ is then the same. Write $y_e$ for a row inducing this
+coordinate, so $y_em_f=[e=f]$ for every label $f$.
+
+We first record two consequences of maximality. For any partition
+of the components of $H$ into two nonempty parts, call a terminal
+split across the partition when it has one contact in each part.
+Place every unsplit terminal in the part of its contacts. At a
+label with at least one split terminal place its two terminals in
+opposite parts. Flipping all vertex sides in one part changes the
+number of uncut edges by
+\begin{equation}\label{switch}
+  \#\{\text{labels with both terminals split}\}
+  -\#\{\text{labels with both unsplit in opposite parts}\}
+  \ \ge\ 0 .
+\end{equation}
+Indeed each split terminal costs one attachment and each label
+joining the parts saves one edge. Placement choices are independent
+by inducedness. There are at least two split terminals across every
+such partition. With none, connectivity contradicts~\eqref{switch}.
+With one, there are no separated unsplit labels. Place that one
+terminal with its mate instead: one attachment is then a bridge.
+
+Consider any contact in $H_i$ with $i\in B$, at a terminal $U$
+whose mate $V$ is split between components. In every ordinary
+assignment with discrepancy $\eps_i$, the incoming bit
+at this contact must equal its own side $1-c_e$. Otherwise the
+terminal change at $V$ repairs the defect. The label $e$ is
+indispensable, since a dependence using $m_e$ would allow reversal
+of its role at fixed discrepancy. For two such tests at $i,j$ on
+the same label, their ordinary bits differ by $y_e(\eps_i+
+\eps_j)$ at any fixed end. In particular
+\begin{itemize}
+\item if the tested contacts are at the same terminal, this value is zero,
+\item if they are at opposite terminals, it is one.
+\end{itemize}
+
+Classify the labels meeting $B$ by their four component indices,
+with repetitions. We use only labels having contacts in more than
+one component, since a local column is zero.
+\begin{enumerate}
+\item A label entirely in $B$ cannot have two split terminals.
+Otherwise the two tests at each terminal give $y_ea_U=y_ea_V=0$,
+contrary to $y_em_e=1$. Across a singleton $i\in B$, no label
+can have both terminals split. Indeed, both would have a contact
+in $H_i$, so the opposite-terminal test at the same index would
+give $0=1$. By~\eqref{switch}, a pair contained in $H_i$ must
+therefore have at least one contact of its mate there.
+Consequently each nonlocal label entirely in $B$ has three contacts
+in one component and one in another. It is indispensable by testing
+a contact of the unsplit terminal. Direct an edge from its singleton
+index to its triple index and call these edges $F_0$.
+\item A label cannot have exactly three contacts in $B$, since the
+sum of its four unit images in the quotient is zero.
+For two contacts in $B$, one possibility is that each terminal
+has one there. Call this type $X$. Its two $B$ indices $i,j$ are
+distinct, the label is indispensable and
+$y_e(\eps_i+\eps_j)=1$.
+\item In the other two-contact case, type $Y$, one terminal lies
+wholly in $B$ and the other wholly in $J$. Its $B$ indices $i,j$
+are distinct by the singleton argument. Apply~\eqref{switch}
+with part $\{i,j\}$. The gain from the label forces a label with
+both terminals split across this part. It must be of type $X$
+on these same two indices: two split terminals entirely in $B$
+have already been excluded, and a label meeting $B$ once cannot
+contribute. Hence the two $J$ indices on the type $Y$ label
+are distinct as well. Otherwise its column would be
+$\eps_i+\eps_j$, contradicting the coordinate row of
+the parallel type $X$ label. Testing its $B$ end shows that the
+type $Y$ label is indispensable.
+\item A label meeting $B$ once, type $Z$, has its other three
+unit images pairwise distinct, by their sum in the quotient.
+Both terminals are split and the label is indispensable.
+\end{enumerate}
+
+Let $x,y,z$ denote the numbers of labels of types $X,Y,Z$.
+The edges $F_0$ form a forest on $B$, since their columns are
+indispensable incidence vectors. Write $t$ for the number of its
+trees, including isolated vertices. A type $X$ edge joins different
+trees: a path in the forest would express its two-unit $B$ projection
+using the forest columns, contrary to $y_e$ taking value one on that
+projection. The same is true for type $Y$ by the parallel edge.
+Counting independent columns gives
+\begin{equation}\label{count}
+       |B|+|J|-k_0=(|B|-t)+x+y+z+r_J.
+\end{equation}
+
+At a vertex $i$ of the forest count one incidence per forest edge
+there, one per $X,Y$ label meeting it, and one per $Z$ label there.
+This degree counts exactly the terminals split across the singleton
+cut $\{i\}$, and hence is at least two. At every source of the directed
+forest it is at least four. To prove this, choose an ordinary assignment
+with discrepancy $\eps_i$. Every nonlocal contact in $H_i$ coming
+from $X,Y,Z$ receives its own side by the split-mate test. The same
+holds at the singleton end of a forest edge: move the unit defect
+to its triple end by reversing just this label. There the unsplit
+terminal has a split mate, so its contacts must receive their own
+side. Before reversal the singleton contact had that same bit.
+As $i$ is a source there are no triple ends here. The degree thus
+counts exactly the external contacts in Lemma~\ref{local}, all
+receiving their own side. Degree at most three gives a repair.
+
+Each tree has a source. Summing degrees and using~\eqref{count} gives
+\[
+  2(|B|-t)+2x+2y+z\ge 2|B|+2t,\qquad
+           |J|-r_J\ge k_0+t+z/2 .
+\]
+If $t\ge2$ this proves the bound. If $t=1$, then $x=y=0$, and
+the first inequality gives $z\ge4$, which suffices as well.
+For $k_0=2$ there are only two different unit images, so $z=0$.
+Then $t\ge2$ and $|B|\ge2$.
+\end{proof}
+
+Theorem~\ref{main} follows immediately. The bound for $h\le5$
+uses $|B|\ge2$ and $|J|\ge4$ in any failure. Notice also that
+if just one maximum cut satisfies the hypotheses of
+Theorem~\ref{main}, it already gives the desired coloring of $G$.
+
+\section{Going past the one-exception bound}\label{sec:switch}
+
+\begin{thm}\label{six}
+Under the hypotheses of Theorem~\ref{main} on the graph, the cut,
+the rank and the odd target, a distinguishing weighting exists if
+$|J|\le4$. It also exists whenever $2\le h\le6$ and a unit
+discrepancy is attainable, irrespective of rank. In these cases some
+maximum cut, possibly different from the one supplied, has a
+distinguishing weighting with at most three exceptions.
+\end{thm}
+
+\begin{proof}
+First consider the rank-free assertion. Under a failure of the
+single terminal or interior repair, the argument of Section 4 gives
+\[
+        \rk P-r_J=|B|-t+x+y+z\ \ge\ |B|+t+z/2\ \ge\ 4.
+\]
+Indeed $t\ge2$ gives $|B|\ge2$, while $t=1$ gives $z\ge4$.
+These counts also apply if $J$ is empty, with $r_J=0$: the
+classification and source argument did not use $J\ne\varnothing$.
+In that case $t=1$ by connectivity, and $z=0$, a contradiction.
+Thus if $h\le6$ only $h=6$, $\rk P=4$ need be considered.
+For arbitrary $h$ the same count proves the single-repair conclusion
+as soon as $\rk P-r_J\le3$.
+
+By Theorems~\ref{main} and~\ref{strong} we now need only consider a failure
+of the single terminal or interior repair with $|B|\ge2$, $|J|=4$,
+$r_J=0$. All labels confined to $J$ have zero column, so each such
+label can be reversed independently. We retain the notation of the
+counting proof. We have $z=0$, $t=2$ and $x+y=4$. Denote the two
+trees of $F_0$ by $A,C$. For now regard a tree as a single coordinate.
+Ordinary choices on its edges can realize every even vector within
+the tree, since a tree's incidence columns span that space.
+
+\hd{The four crossing labels.}
+All four labels run between $A,C$ and have two distinct $J$ indices.
+For $a\in A$, $b\in C$, the vector $\eps_a+\eps_b$ belongs to $S$.
+In any expression for this vector every type $X$ label has coefficient
+one and every type $Y$ label coefficient zero. Indeed the opposite-end
+and same-end tests give these values for their own two $B$ indices,
+and moving the indices along forest paths does not affect the
+coefficients. Projection onto $A$ gives $x$ odd. Applying
+\eqref{switch} to $B$ gives $x\ge y$, so $x=3$ and $y=1$.
+Call the type $Y$ label $F$.
+
+The three type $X$ edges on $J$ sum to zero by the expression
+above. They form a triangle: none is zero and no two can coincide.
+The $J$ projection of $F$ cannot lie in their span since the four
+columns are independent after collapsing the trees. To see this
+last assertion, any dependence after collapse could be lifted by
+adding forest columns. Also the sum of the three projected type $X$
+edges is zero whereas the sum of their full columns after collapse
+is the $A,C$ pair. Thus any dependence on $J$ involving $F$ could
+be adjusted to one after collapse. Write the $J$ ends of $F$ as
+$Q,D$, with $Q$ on the triangle and $D$ off it.
+
+Choose an ordinary assignment with discrepancy a unit in $A$.
+For a crossing label order its ends $U,V$ so that $U$ meets $A$.
+Put $c=p(U)$ and $r=1-c$, separately at each label.
+The two attachments of $U$ have bit $r$, those of $V$ bit $c$.
+Indeed the defect can be moved to the $A$ contact of this label
+using only forest edges. Apply the split-mate test there.
+Direct each triangle edge from the $J$ contact of $U$ (the tail)
+to that of $V$ (the head). Interchanging $A,C$ and taking a unit
+in the new first tree reverses all three arrows. It leaves the
+$B$ attachments of $F$ at their own side.
+
+\hd{Switching a tree.}
+Choose a distinguished triangle edge $j$. Suppose that the two
+endpoints of $j$ are covered by $Q,D$ and the heads of the other
+two triangle edges. Suppose also that their two tail contacts lie
+in distinct components, or that deleting them from their common
+component leaves it connected and they are nonadjacent.
+
+Reverse the side bits throughout $A$, including both terminals of
+every label confined to $A$. On the four crossing labels reverse
+only $U$. This gives another maximum cut: at each such label the
+edge $UV$ becomes cut and the attachment of $U$ outside $A$ becomes
+uncut. We prescribe the new parities everywhere except at $U$ of $j$.
+On $j$ use the reverse of the original ordinary roles, keeping
+$UV$ at $c$. The exceptional $U$ has all three bits $c$. Its
+contact in $A$ now has target $c$ and must receive $r$ on both
+internal edges. This is the only pin in $A$. The mate $V$ has sum
+$c+2r$ and the $J$ contact of $U$ has the opposite parity from $U$.
+
+On each of the other three crossing labels write $x$ for the
+contact of $U$ outside $A$. Keep bit $r$ towards $x$ and put bit
+$t$ on $UV$ and on the attachment into $A$. The two internal bits
+at $x$ must both be $1-t$. Indeed $x$ and $U$ then have different
+sums $r+2(1-t)$ and $r+2t$. At $V$ the two attachment bits can be
+chosen in any order with sum $c+t$ modulo two. All other comparisons
+at these terminals follow from parity.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(126,32)
+\thinlines
+\put(12,10){\makebox(0,0){$\bullet$}}\put(38,10){\makebox(0,0){$\bullet$}}
+\put(68,10){\makebox(0,0){$\bullet$}}\put(99,10){\makebox(0,0){$\bullet$}}
+\put(38,27){\makebox(0,0){$\bullet$}}\put(68,27){\makebox(0,0){$\bullet$}}
+\put(12,10){\line(1,0){87}}
+\put(38,10){\line(0,1){17}}\put(68,10){\line(0,1){17}}
+\put(24,12){\makebox(0,0)[b]{$t$}}
+\put(53,12){\makebox(0,0)[b]{$t$}}
+\put(83,12){\makebox(0,0)[b]{$c+t+b$}}
+\put(35,19){\makebox(0,0)[r]{$r$}}
+\put(71,19){\makebox(0,0)[l]{$b$}}
+\put(12,5){\makebox(0,0){$A$}}
+\put(38,5){\makebox(0,0){$U$}}
+\put(68,5){\makebox(0,0){$V$}}
+\put(99,5){\makebox(0,0){second input}}
+\put(34,27){\makebox(0,0)[r]{$x:\ (1-t,1-t)$}}
+\put(72,27){\makebox(0,0)[l]{first input}}
+\end{picture}
+
+\parbox{.90\linewidth}{\small\textbf{Figure 1.} A crossing label other than
+$j$ after the switch. The two bits beside $x$ are its internal
+bits. The second input of $V$ is determined in $\FF$ by the first
+input $b$ and the shared bit $t$. For $F$ both inputs go to $J$,
+whereas on the two remaining triangle edges one input goes to $C$.}
+\end{center}
+
+First arrange the incoming congruences on $J$. Reversing $j$
+has toggled its two indices. Each head of an undistinguished
+triangle edge has a free input at $V$, and both $Q,D$ have free
+inputs at $V$ of $F$. The covering condition therefore settles
+all four congruences. These choices determine $t$ on $F$. The two
+other $t$ bits are still free: the remaining attachment at each
+corresponding $V$ goes into $C$. Choose the two bits to settle
+the summed congruence on $A$, since each affects it once.
+The summed congruence on $C$ now holds as well. Indeed the number
+of vertices of the remainder in $A$ is even, by counting the four
+external contacts and four for each internal label modulo two.
+The other side reversals affect an even number of terminals. The
+one exception thus gives an even total of prescribed parities,
+and the equations at all terminals are satisfied.
+
+Use forest choices inside each tree to give every component its own
+congruence, using the new ordinary roles within $A$. In $C$ the
+contact $x$ from $F$ is the only site with specified internal bits.
+In $A$ there is just the pin from $j$. The two prescribed tail
+contacts on $J$ can be removed by hypothesis. The removed sites
+all have their prescribed parities, so completion by trees works.
+
+Even when both tails lie in one component, the same argument works
+if a label confined to $J$ has an odd number of contacts on one
+side of their deletion, provided the contacts are nonadjacent.
+There are exactly two sides. Reversing that label does not change
+any whole-component discrepancy but switches both side discrepancies.
+It cannot meet the deleted sites. This proves the additional case.
+
+\hd{The last orientation.}
+For a directed cycle take $j$ to be the edge entering $Q$. For a
+transitive orientation with $Q$ a source or sink, reverse all
+arrows if needed to make $Q$ the source, then take $j$ to be the
+edge from source to sink. In each case the two remaining tails
+are distinct and the covering condition holds.
+
+It remains to treat the transitive orientation with $Q$ in the
+middle. Denote the source and sink by $S_0,T$, respectively.
+There must be a label $G$ confined to $J$ with one contact at
+$D$ on each terminal and both other contacts in the same triangle
+component $W$. Indeed $F$ contributes just one terminal split across
+the singleton $D$, and some further terminal must split there.
+The column of that label is zero. If $W$ is not $Q$, interchange
+the trees if needed to make $W=S_0$.
+
+For explicit calculations use the following indices and pairs.
+Each occurrence of a tree index names the actual contact in that
+tree. Collapsing is used only for the parity calculation.
+\[
+\begin{array}{c|ccccc}
+ &E_0&E_1&E_2&F&G\\ \hline
+ U&(0,2)&(0,4)&(0,4)&(0,1)&(W,5)\\
+ V&(1,3)&(1,3)&(1,2)&(2,5)&(W,5)
+\end{array}
+\qquad
+\begin{array}{c|cccccc}
+ &A&C&Q&T&S_0&D\\ \hline
+ \text{index}&0&1&2&3&4&5
+\end{array}
+\]
+Use the initial cut again. In the table below $0,1$ denote keeping
+or reversing the ordinary roles. The symbol $U_i$ means making $U$
+exceptional and flipping the contact of its mate at index $i$,
+starting with the $U$ attachments at $r$. For $V_i$ reverse the
+ordinary roles first. Order $G$ as desired with initial $U$ bits $r$.
+\[
+\begin{array}{c|ccccc|l}
+ W&E_0&E_1&E_2&F&G&\text{repeated pin index}\\ \hline
+ 2&1&V_4&U_1&1&U_5&\text{none}\\
+ 4&1&U_3&V_0&0&U_4&4\\
+ 4&V_0&U_3&0&1&U_5&4
+\end{array}
+\]
+Every row cancels the unit at $0$: add $m_e$ for each $1$ or
+$V_i$ and $\eps_i$ for each $U_i$ or $V_i$. Each tree has just
+one pin. As before, the internal forest columns settle the individual
+components. This proves the claim if $W=2$.
+
+Suppose $W=4$. Let $x,y$ be the contacts of $E_1,E_2$ in $S_0$
+and $g,h$ the contacts of $G$ there. In the switching argument
+choose $j=E_0$. The two remaining heads are $T,Q$ as required.
+It suffices to consider two cases. Either $x,y$ are adjacent or
+their deletion disconnects $S_0$ with $g,h$ on the same side of
+that deletion. In the adjacent case the rest is connected,
+since each has only one edge left to it and there is no bridge.
+
+We can order $g,h$ so that $x,g$ are nonadjacent and either their
+deletion leaves $S_0$ connected or it separates $y,h$. Here are
+details. Take the region containing $g,h$ between $x,y$.
+Its complement connects $x$ to $y$ through the other region, or
+by the edge $xy$ itself. The chosen region has just one edge to
+each of $x,y$. If one of $g,h$ can be avoided by an $x$--$y$ path
+through this region, choose that one as $g$. It cannot be adjacent
+to $x$. Deleting $x,g$ leaves a connected graph: the vertex $g$
+lies off this path and $x$ lies on a cycle avoiding $g$, so $x$
+still has its two neighbors connected in $S_0-g$. Otherwise both
+contacts occur on every such path. Take as $g$ the one farther
+from $x$ on a fixed path. The other, $h$, is then separated from
+$y$ by deleting $x,g$, since a path from $h$ to $y$ there would
+bypass $g$.
+
+Make $g$ the $U$ contact of $G$ in $S_0$. In the last two rows
+the pins here are exactly $x,g$ with the same prescribed internal
+bits. Among surviving contacts in $S_0$ the two rows differ just
+at $y,h$: the attachment at each changes bit. All labels confined
+to $J$ other than $G$ can be kept identical. If deletion disconnects
+the component, the two resulting congruences thus toggle together
+between the two rows. One row works, since their sum is already
+correct. This supplies a weighting with three terminal exceptions
+in the initial cut, and completes the proof.
+\end{proof}
+
+\begin{cor}\label{unique}
+In the graph and remainder setting of Section 1 suppose $h\ge2$ and
+$d+\eps_i\in\im P$ for some $i$. If the maximum cut is unique up
+to interchanging sides, one terminal exception suffices, with no
+further rank condition.
+\end{cor}
+\begin{proof}
+Apply~\eqref{switch} with the singleton $i$. Equality would give a
+different maximum cut, since at least one other component is
+unchanged. Thus some label has both terminals split across this
+partition. Each has a contact in $H_i$. In an ordinary assignment
+with discrepancy $\eps_i$ exactly one of these two contacts receives
+the bit of the terminals. The change at the other terminal repairs
+the defect.
+\end{proof}
+
+\section{A six-component construction}\label{example}
+
+We prove Theorem~\ref{sharp} by constructing a graph with components
+$B_0,B_1,J_0,J_1,J_2,J_3$ after the terminals are removed. An
+attachment uses one missing incidence at a degree-two vertex, called
+a port. Within each bipartite piece use its two classes as the sides.
+All indices in the construction start at zero.
+
+\hd{Splicing.}
+To splice two disjoint bipartite pieces, delete one internal edge
+of each and join the endpoints across the two pieces with opposite
+sides. We only splice bridgeless connected pieces, so the result is
+connected and bridgeless. A cycle through either removed edge can
+use a path through the other piece, and the two new edges lie on a
+cycle. The same argument works in the remainders whenever the
+removed edges survive deletion of terminals. Each splice here is
+between distinct pieces with distinct endpoints on both sides.
+
+\hd{Building blocks.}
+In $T(r,n)$ take $n+1$ vertices on side $r$ and $n$ on side $1-r$.
+For $n=2$ use $K_{3,2}$. For $n=3$ use $K_{4,3}$ with the three
+edges $t_i b_i$ removed for $0\le i\le2$, where the larger class
+is $t_0,\ldots,t_n$ and the smaller $b_0,\ldots,b_{n-1}$.
+The ports are $t_0,t_1,t_2$. Each pair of ports has a designated
+two-edge path: use $b_0$ for $n=2$, and the unique common neighbor
+for $n=3$. Use $t_0b_1$ or $t_3b_0$, respectively, for splicing.
+These edges avoid the designated paths.
+
+The piece $R$ has six ports in side zero, grouped as
+$(a_i,b_i)$ for $i=0,1,2$. In side one, $c_i$ meets
+$a_i,b_i,a_{i+1}$ with indices modulo three, and a fourth vertex
+$c_3$ meets $b_0,b_1,b_2$. Reserve the paths $a_i c_i b_i$
+and splice at $b_0c_3$. The two pieces $B_0,B_1$ are copies of
+$K_{3,3}$ with sides $x_0,x_1,x_2$ of bit zero and $y_0,y_1,y_2$
+of bit one, deleting $x_0y_0,x_1y_1$. Their ordered ports are
+$x_0,y_0,y_1,x_1$. Reserve $x_0 y_2 x_1$ in each.
+These pieces are simple and bridgeless, directly from the lists.
+
+The following table describes the four $J$ components before the
+last splices. Splice the two pieces in each two-piece row.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Component&First piece&Second piece\\
+\midrule
+$J_0$ & $R$ & $T(1,3)$ named $v_2$\\
+$J_1$ & $T(1,2)$ named $u_1$ & $T(0,3)$ named $v_0$\\
+$J_2$ & $T(1,2)$ named $v_1$ & $T(1,3)$ named $u_2$\\
+$J_3$ & $T(0,2)$ named $v_3$ & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $w[j]$ for port $j$ of a named triple or an ordered $B$ piece.
+Add eight labels $UV$, each with two new terminals. The following
+rows specify the two contacts of each terminal. Give each terminal
+the side opposite its contacts. For $A_i$ use
+$(l_i,r_i)=(v_0,v_3),(u_1,v_1),(u_2,v_2)$ in that order.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Label & $U$ contacts & $V$ contacts\\
+\midrule
+$E_0$ & $B_0[0],a_0$ & $B_1[0],v_0[0]$\\
+$E_i$ for $i=1,2$ & $B_0[i],u_i[0]$ & $B_1[i],v_i[0]$\\
+$F$ & $B_0[3],B_1[3]$ & $b_0,v_3[0]$\\
+$L$ & $a_1,a_2$ & $b_1,b_2$\\
+$A_i$ for $i=0,1,2$ & $l_i[1],r_i[1]$ & $l_i[2],r_i[2]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\hd{Making a snark.}
+The graph so far has 74 vertices. To add a seed, take four vertices
+of side one numbered $0,\ldots,3$. List the pairs
+\[
+           01,\quad23,\quad02,\quad13,\quad03,\quad12.
+\]
+For each pair attach the first two ports of a fresh $T(0,3)$ to
+its two vertices in order. Join the last ports in consecutive pairs
+of copies, using list positions $(0,1),(2,3),(4,5)$. These three
+edges are additional labels. Before the six expansions the skeleton
+is the Petersen graph: the six vertices correspond to the edges
+of a tetrahedron, with opposite edges paired. Splice the first
+$T(0,3)$ of this seed into one of the two new edges of the $J_0$
+splice. Finally splice in $k$ copies of the cube, one at a time,
+using a new edge of the last splice and any edge of the next cube.
+
+This gives $120+8k$ vertices. After removing all terminals, each seed
+triple with its last port deleted induces $K_{3,3}$ minus two disjoint
+edges. The six pieces join the four original vertices in the pattern
+of a subdivided $K_4$, so this part of the remainder is bridgeless
+and connected. The chosen splicing edge is present in this remainder.
+The six component sizes in the displayed order are
+\[
+             6,\ 6,\ 57+8k,\ 12,\ 12,\ 5 .
+\]
+All have minimum degree two. The labels form an induced matching.
+Every port has a unique attachment, excluding triangles through
+terminals. All other edges cross the cut. Connectivity follows
+from the incidence table. The cycles below cover all edges incident
+to terminals outside the seed except the four attachments of $E_1,E_2$
+to the $B$ pieces. These four lie on a cycle using $E_1,E_2$ and
+a path in each $B$ piece. Inside the seed the skeleton is bridgeless,
+and each expanded vertex is connected and bridgeless.
+
+In a proper three-edge-coloring each color crosses a cut with the
+parity of the size of the shore, by counting its incidences. Thus
+the two edges of a splice would have equal colors. Undoing the cube
+splices and then the seed splice restores a colored seed. The three
+boundary edges of each of its triples must all have distinct colors,
+so contraction gives a proper three-edge-coloring of the Petersen
+graph, impossible. The small skeleton can also be checked directly
+by the exhaustive search supplied with the paper.
+
+\subsection{A maximum cut certificate}
+
+An odd cycle needs an uncut edge. Give odd cycles nonnegative weights
+with total load at most one on every edge. Their total weight is a
+lower bound on the number of uncut edges, valid for every cut.
+
+For each $A_i$ there are two odd cycles using $A_i$ and the designated
+path between ports 1 and 2 of one of its two triples. Give each weight
+$1/2$. Within the same two triples we can connect their ports 0 through
+either terminal of $A_i$: follow the designated path to its port,
+pass through the terminal and take the designated path back to port 0
+in the other triple. Call these the two routes. For $i=1,2$, close
+each route through $E_i$ and its attachments to these ports. These are
+odd cycles, given weight $1/2$ each. Similarly take two cycles of
+weight $1/2$ through $L$, using the reserved paths in $R$ at indices
+1 and 2.
+
+For $E_0,F$, their four terminals form a subdivision of $K_4$ after
+one of the two routes of $A_0$ has been chosen. Use $E_0,F$ as
+opposite edges. The other four connections, including their terminal
+attachments, run through the reserved paths of $B_0,B_1$, the path
+$a_0c_0b_0$ of $R$ and the chosen route. These connections have even
+length. Each triangle gives an odd cycle since it contains exactly
+one of the two labels. Average over the two routes, giving each of the
+four triangles weight $1/4$ for each choice of the route.
+
+The total so far is $3+2+1+2=8$. Each $A_i$ route is used with load
+$1/2$. In any one of its triples we use each pair of ports with
+load $1/2$, so even in $K_{3,2}$ every edge has load at most one.
+Each attachment at an $A_i$ terminal is used once for its label cycle
+and once for its route, both at half load. The four-terminal subdivision
+loads each of its six connections at one before averaging. The remaining
+reserved paths are disjoint from these uses.
+
+Finally take the twelve five-cycles of the Petersen skeleton with
+weight $1/4$ each, passing through each expanded vertex on its
+designated port path. Each skeleton edge is in four such cycles,
+as is also verified by listing the cycles. The three designated
+paths in a seed triple are edge-disjoint. The seed adds weight
+three. No splice uses any edge of these cycles. The lower bound
+is therefore eleven, exactly the number of uncut labels in $p$.
+
+\subsection{The lower and upper bounds for this cut}
+
+In row order $B_0,B_1,J_0,J_1,J_2,J_3$ the only nonzero columns
+are those in the following table.
+\[
+\begin{array}{c|cccc}
+ &E_0&E_1&E_2&F\\ \hline
+ B_0&1&1&1&1\\
+ B_1&1&1&1&1\\
+ J_0&1&0&1&1\\
+ J_1&1&1&0&0\\
+ J_2&0&1&1&0\\
+ J_3&0&0&0&1
+\end{array}
+\]
+They are independent. The first three sum to the two-unit vector
+on $B=\{B_0,B_1\}$. The two shores are $B$ and its complement $J$,
+with $r_J=0$.
+
+As a reference give the $U$ attachments of $E_0,E_1,E_2,F$
+bits $0,1,1,0$ respectively, with opposite bits at the $V$ ends.
+Use arbitrary ordinary assignments elsewhere. The discrepancy is
+the unit at $B_0$. For clarity, the parities of the side-one counts
+and of the incoming sums are respectively
+\[
+        (1,1,0,0,1,0),\qquad(0,1,0,0,1,0).
+\]
+The seed contributes $22$ side-one vertices after deletion of its
+six terminals, and each cube contributes four. The sum of all
+side bits is $59+4k$. The only attainable unit discrepancies are at
+$B_0,B_1$. To move between them one must reverse exactly the first
+three of the nonzero columns. Thus in either unit case every contact
+of the defective $B$ piece receives its own side.
+
+Suppose there were just one exception. A vertex having two or more
+neighbors with its actual sum parity must be saturated, meaning its
+three incident bits agree. Indeed for equal parity $c$ the only
+possible distinct sums are $c,c+2$. The common edge must have bit
+$c$, and the nonsaturated end has just one incidence of that bit.
+An exceptional contact would thus be saturated in the color of
+its ordinary terminal, giving that terminal the very same sum.
+This is impossible. An exceptional interior vertex requires a unit
+defect in its component. In either $B$ piece each interior vertex
+has a contact neighbor receiving its own side. This prevents the
+required saturation at the interior vertex: its contact neighbor
+would need the opposite incoming bit to have the other sum of
+the same parity.
+
+An exceptional terminal $U$ also has two neighbors of its actual
+parity, namely its contacts. It must have all bits $1-c_e$.
+Its mate has opposite attachment bits, by its prescribed parity.
+Restoring bit $c_e$ on the label and on both attachments of the
+mate gives an ordinary assignment. Its unit discrepancy occurs at
+the mate contact where the bit changed. But that ordinary bit is
+$c_e$, different from the contact's own side, again impossible.
+The total is odd, so at least three exceptions are necessary.
+
+For equality, start at the reference and reverse $E_1,E_2,F$.
+At $A_0$ start with $U$ attachments zero. Make the following
+terminal changes, naming the contact at the mate whose bit is flipped:
+\[
+\begin{array}{c|c|c|c}
+\text{label}&\text{exceptional end}&\text{flipped contact}&
+              \text{components with pins}\\\hline
+ E_0& U&B_1[0]& B_0,J_0\\
+ E_1& V&u_1[0]& B_1,J_2\\
+ A_0& U&v_3[2]& J_1,J_3
+\end{array}
+\]
+The three flips cancel the remaining discrepancy at $B_1,J_1,J_3$.
+Each component has just one pin, so the parity completion in
+Section 2 works. This proves Theorem~\ref{sharp}.
+
+\section{Scope and verification}
+The local lemma and the counting argument use no finite enumeration.
+The construction has a direct odd-cycle certificate and a direct
+completion for every $k$. The accompanying scripts reconstruct
+the graph, check the packing and solve the fixed-parity problem
+in two ways. They also test the explicit weighting and search for a
+proper three-edge-coloring on the ten-vertex skeleton.
+Both switches of Section~\ref{sec:switch} are also tested on the
+examples. In this construction $Q$ is $J_0$ and the triangle is
+directed cyclically. Switching the tree consisting of $B_0$ gives
+a weighting with just one exception relative to the new cut, by
+taking $j=E_2$. Thus the lower bound of three in Theorem~\ref{sharp}
+depends essentially on which maximum cut is specified.
+An even target with two odd shores, larger deficits, contacts meeting
+more than one terminal and bridges in the remainder require other
+arguments. No obstruction to the original two-coloring conjecture
+follows from the failure of the one-exception bound.
+
+\hd{Status.}
+This is an AI-assisted research draft. The proofs have not undergone
+external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026), \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{US} \emph{Terminal, contact and interior exceptions in cubic graphs}.
+Working paper and supplements,
+\href{https://github.com/averwyn/snark-coloring-notes/tree/716d690dbf2af3c5abb6b5c5d4e721b1e1909b2f/unified-selection}{snark-coloring-notes, unified-selection}.
+\end{thebibliography}
+\end{document}
+

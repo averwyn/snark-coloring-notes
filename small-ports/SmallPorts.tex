@@ -1,0 +1,746 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Binary edge weights on bipartite pieces with two or three positions},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Binary edge weights on bipartite pieces}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.015}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\dd}{\partial}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\textnormal{\texttt{#1}}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Binary edge weights on bipartite pieces\\[4pt]with two or three positions}\\[8pt]
+{\large Small representatives for the triangle-free snark problem}\\[5pt]
+{\itshape Working paper with a computational supplement}
+\end{center}
+\begin{abstract}
+Consider a bipartite graph that becomes cubic when its missing incidences
+are counted. Each such incidence has a specified bit and a vertex sum to
+avoid. We seek binary edge weights distinguishing adjacent vertex sums
+and meeting all boundary conditions. With two missing incidences there
+are two sharp sufficient lists of boundary data. With three, assume the
+contacts are distinct and every proper nonsingleton vertex set has at
+least four edges out, counting missing incidences. The smaller part has
+size $m$. For even $m$ every request feasible on $K_{2,3}$ extends.
+For odd $m\ge5$ all 216 ordered requests extend. The proof uses two
+inductions on pieces with five or six missing incidences, explicit small
+weightings, and four finite trees of parity completions. Consequently,
+in a smallest counterexample at any fixed bipartite index, the connected
+induced pieces having only crossing internal and outgoing edges have at
+most eight vertices for two outgoing edges and nine for three.
+\end{abstract}
+
+\section{Boundary conditions and results}
+
+A \emph{piece} is a finite connected simple bipartite graph, cubic after
+missing incidences called \emph{positions} are counted. Write $t$ for the
+number of positions. The vertex of a position is its \emph{contact}.
+A request $(c,h)$ assigns the position a bit $c$ and a sum
+$h\in\{c,c+1,c+2\}$ to avoid. A solution assigns a bit to each internal
+edge. The sum $d(v)$ of the incident bits includes positions and must
+differ from $h$ at every position of $v$. It must also satisfy
+$d(u)\ne d(v)$ on each internal edge $uv$.
+
+For compact tables encode $(c,h)$ by $2c+h$. Thus the codes in
+increasing order stand for
+\[
+ (0,0),\ (0,1),\ (0,2),\ (1,1),\ (1,2),\ (1,3).
+\]
+Complementing the bits acts on codes by $i\mapsto5-i$.
+For a vertex set $S$ write $\dd S$ for the edges leaving it together
+with the positions in $S$. Throughout, missing incidences count with
+multiplicity. A three-position piece is called \emph{reduced} if its
+contacts are distinct and $|\dd S|\ge4$ for every proper vertex subset
+of size at least two.
+
+\begin{thm}\label{two}
+A two-position piece has $k$ vertices on each side. Its contacts $x,y$
+are in opposite parts.
+\begin{enumerate}
+\item[{\rm A.}] If $k$ is even or $xy$ is an edge, all requests except
+possibly \wrd{11} and \wrd{44} extend.
+\item[{\rm B.}] If $k$ is odd and $xy$ is absent, all requests except
+possibly \wrd{00} and \wrd{55} extend.
+\end{enumerate}
+Both lists are sharp as uniform guarantees in their respective classes.
+\end{thm}
+
+\begin{thm}\label{three}
+Let $W=(X,Y)$ be a reduced three-position piece with its contacts in
+$Y$. Then $|X|=m$, $|Y|=m+1$.
+\begin{enumerate}
+\item If $m$ is even, all 162 ordered requests feasible on $K_{2,3}$
+extend, with its contacts in the larger part.
+\item If $m=3$, the piece is the cube minus one vertex. The only
+failures are the permutations of \wrd{011} and \wrd{445}.
+\item If $m$ is odd and at least five, all $6^3=216$ requests extend.
+\end{enumerate}
+\end{thm}
+
+A \emph{snark} here is a connected simple bridgeless cubic graph
+without a proper three-edge-coloring, also called a Tait coloring. In
+a cubic graph, a valid weighting is equivalent to a locally irregular
+two-edge-coloring. Indeed, the two color degrees are $d$ and $3-d$.
+Botler and Lomenha conjectured the existence of such a coloring on
+every triangle-free snark \cite[Conjecture~2]{BL}.
+The \emph{bipartite index} is the fewest edges whose deletion leaves
+a bipartite graph, equivalently the number of edges missed by a
+maximum cut. Call the two labels of a cut the \emph{sides}.
+
+\begin{thm}\label{main}
+Fix any index $b$. If there is a counterexample at this index, let $G$
+be one of minimum order and fix any maximum cut of $G$. A connected
+induced subgraph whose internal and outgoing edges all cross the cut
+will be called a hidden piece. Every hidden piece with two outgoing
+edges has order at most eight. Every hidden piece with three outgoing
+edges has order at most nine.
+\end{thm}
+
+The theorem describes a necessary feature of a smallest counterexample.
+Pieces with more positions remain unrestricted. In particular the theorem
+leaves the general conjecture open.
+
+\section{Preliminaries and two positions}
+
+For a piece with parts $X,Y$ let $t_X,t_Y$ count its positions.
+Subtracting degree sums gives
+\begin{equation}\label{balance}
+3(|X|-|Y|)=t_X-t_Y,\qquad |X|+|Y|\equiv t_X+t_Y\pmod2.
+\end{equation}
+In particular a piece cannot have just one position. A two-position
+piece has one position on each side and the parts have equal size.
+Three positions are all on one side.
+
+\begin{lemma}[Parity completion]\label{parity}
+A connected graph with fixed bits on its positions realizes prescribed
+sum parities exactly when their total is congruent to the incoming bit
+sum modulo two.
+\end{lemma}
+\begin{proof}
+Each internal edge contributes twice. Conversely give zero to all edges
+off a spanning tree. Set the parent edge last at each nonroot vertex
+working up the tree. The root equation follows from the total.
+\end{proof}
+
+We use the following substitution result from \cite{TF}. For completeness
+Appendix~\ref{app} includes its proof from that manuscript and the filling
+lemma used below. That lemma gives sum two at every contact in a
+nonsingleton piece with at most six positions, all on one side and all
+of input one, while distinguishing all internal edges.
+
+\begin{prop}[Substitution]\label{sub}
+An extension exists in either case below.
+\begin{enumerate}
+\item There are three positions and the total of their input bits
+differs from each forbidden sum.
+\item There are two positions and the two requests are different.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}[Proof of Theorem~\ref{two}]
+By Proposition~\ref{sub} and complementation it suffices to consider
+identical requests with inputs zero. The two-position piece has
+$k\ge3$ by simplicity. Removing either contact leaves a connected
+piece, as is seen by closing with an edge $xy$ and using the absence
+of cut vertices in a connected cubic bipartite multigraph.
+If both forbidden sums are two, give $x$ sum zero. The complemented
+filling lemma on the remainder gives sum one at $y$ and both neighbors
+of $x$, including the case where $y$ is one of them.
+
+Put $x\in X$ and $y\in Y$. For even $k$, give $y$ sum two.
+In the remainder prescribe odd sums on $X$ and even sums on
+$Y-\{y\}$. Two new incoming ones and even $k$ give the congruence.
+Both original contacts avoid zero. If $x,y$ are adjacent, instead
+give $xy$ bit one and the two other internal edges at $x,y$ bits zero
+and one respectively. Their sums are one and two. Removing them leaves
+a connected two-position piece, since one position in a component is
+impossible. Apply Proposition~\ref{sub} with unequal input bits.
+
+For odd $k$ and nonadjacent contacts, give $x$ sum zero and $y$ sum
+two. Give both neighbors of $x$ sum two by putting ones on their
+other incidences. Delete these neighbors and $x,y$. The remaining six
+positions are in $X$, all with input one and forbidden sum two.
+Each component has a positive multiple of three positions. For two
+components apply Proposition~\ref{sub} to both since their input
+totals are three. For one component prescribe odd sums in $X$ and
+even sums in $Y$. The number $k-1$ of remaining vertices in $X$ is
+even. This avoids one at the two original contacts.
+
+For class B, delete an edge $xy$ from $K_{3,3}$. With zero inputs
+the possible ordered contact sums are $(0,1),(0,2),(1,0),(2,0)$,
+as can be checked on all 256 internal assignments. For class A, add
+the path $x,x',y',y$ to this piece, taking positions at $x',y'$.
+Avoiding one at both new contacts with zero inputs would require sums
+zero and two in some order, impossible on their shared edge.
+The checker also verifies both full lists of 36 requests.
+\end{proof}
+
+\section{Reducing the three-position lists}\label{lists}
+
+In a reduced three-position piece, deleting any one or two contacts
+leaves a connected graph. After one deletion there are four positions,
+too few for two components. After two deletions there are five, since
+contacts lie on the same side. Both remainders are nonempty. Every
+component is a proper subset of $W$, so requires at least three positions,
+and exactly three forces a singleton. We use this observation also for
+subsets obtained later. Simplicity gives $m\ge2$.
+
+Write $C=\sum c_i$. We first give three sufficient tests.
+\begin{enumerate}
+\item Accept when $C$ differs from all forbidden sums, by
+Proposition~\ref{sub}.
+\item For a common input $c$ accept if $1+c$ differs from all
+forbidden sums. This follows from the filling lemma and its complement.
+\item Put $r=m+C$ in $\FF$ and prescribe parity $r$ on $Y$ and $1-r$
+on $X$. The total is $C$ modulo two. A position whose forbidden
+sum has parity $r$ is called a pin. Require at most two pins and
+$c_i=r$ for each pin. At its contact set the other two bits equal
+to $a_i$, chosen so that $c_i+2a_i\ne h_i$. There is a unique
+choice. Delete these contacts. The total equation persists, so
+Lemma~\ref{parity} works on the connected remainder. Opposite
+parities distinguish every internal edge.
+\end{enumerate}
+
+\hd{Even $m$.}
+Here is one additional sufficient test. For inputs $0,0,1$ at $x,y,z$
+respectively we can give $z$ sum three, $y$ sum zero and $x$ even sum.
+Give both neighbors of $z$ sum one by putting zeros on their other
+edges. Removing $z$ and these neighbors leaves six positions in $Y$,
+all with input zero. If there are two components, both are singletons
+and we are done. Otherwise remove $y$ also, setting its edges to zero.
+There are at most seven positions left. A separation would require
+a singleton. A singleton in $Y$ could not have been adjacent to $y$,
+and one in $X$ would need all three edges to $y$, since none of the
+earlier six positions was in $X$. Both are impossible. Vertex $x$
+remains. Prescribe even sums in $Y$ and odd sums in $X$. There are
+$m-2$ remaining vertices in $X$, as required. This proves the test
+for forbidden sums $1,h,f$ in the indicated order with $h,f\in\{1,2\}$,
+as well as its permutations and complements.
+
+The union of the four tests equals the set of requests feasible on
+$K_{2,3}$. This comparison involves the $2^6$ internal choices and
+the 216 requests. The function \texttt{small\_tables} in
+\texttt{Verify.py} performs it directly. This proves the even part.
+
+\hd{Odd $m$.}
+Up to permutation and simultaneous complementation, the requests left
+by the first three tests are
+\begin{equation}\label{missing}
+ \wrd{001},\quad\wrd{011},\quad\wrd{012},\quad
+ \wrd{014},\quad\wrd{114},\quad\wrd{124}.
+\end{equation}
+For $m=3$ the degrees determine the cube minus a vertex. Indeed the
+fourth vertex of $Y$ sees all of $X$, and the other three vertices
+of $Y$ miss different vertices of $X$. Checking $2^9$ assignments
+gives the second part of Theorem~\ref{three}.
+
+For \wrd{014} and \wrd{124}, the inputs are $0,0,1$. Take a
+zero-input contact forbidding one, and give it sum zero. Give its two
+neighbors sum two by putting ones on all their other edges. The
+remainder has six positions on $Y$. A separation into two singletons
+is impossible as $m-2\ge1$ vertices of $X$ survive. The number of
+remaining vertices of $Y$ is $m$, odd, and there are five incoming
+ones. Prescribe odd sums on $Y$ and even sums on $X$. This avoids
+both remaining forbidden sums, which are even, and the sums two at
+the two deleted neighbors.
+
+We give separate arguments for the other four lists. The small
+orders $m=3,5,7$ are checked in Section~\ref{finite}, omitting
+\wrd{011} at $m=3$.
+
+\section{Two auxiliary inductions}\label{aux}
+
+Consider a connected piece $(U,V)$ in which every set of at least
+two vertices, including the whole piece, has at least four edges out
+when the positions are counted. We need two cases, written together
+to display the common induction. In both, each position in $U$
+has request $(0,1)$. In case H a specified vertex $b$ of $V$ has a
+single position with request $(1,2)$. There are no other positions in
+$V$. Put $\rho=0$ in R and $\rho=1$ in H.
+\[
+\begin{array}{c|ccccc}
+ & |U|&|V|&t_U&t_V&\text{parameter}\\ \hline
+ \mathrm{R}& n+2&n&6&0& n\text{ odd}\\
+ \mathrm{H}& n&n-1&4&1& n\text{ odd}
+\end{array}
+\]
+
+\begin{lemma}\label{twoaux}
+All these requests extend in R for $n\ge7$, and in H for $n\ge9$.
+\end{lemma}
+
+\begin{proof}
+A candidate $j$ is a degree-three vertex of $U$ not adjacent to $b$
+if $b$ exists. Give $j$ sum three and its three neighbors $p_1,p_2,p_3$
+sum one by setting their other edges to zero. Delete $N[j]$.
+It suffices to prescribe even sums in the rest of $U$ and odd sums
+in the rest of $V$. Each remaining component $A$ needs
+\begin{equation}\label{parcheck}
+              |A\cap V|\equiv 1_{b\in A}\pmod2 ,
+\end{equation}
+where the right side is zero in R. An isolated $U$ vertex satisfies
+this equation. We call this the direct test and try every candidate.
+
+Suppose no direct test succeeds. If there is no candidate, then
+$|U|\le6$, since at most $6-2\rho$ vertices have positions in $U$
+and at most $2\rho$ further vertices are adjacent to $b$.
+Thus $n\in\{1,3\}$ for R or $n\in\{3,5\}$ for H. The value $n=1$
+in H would leave no vertex for $b$.
+
+Otherwise fix a root at any contact in $U$ for R, and at $b$ for H.
+It survives every candidate deletion. Choose $j$ maximizing the
+size of the root component $D$ of the remainder. At least one $p_i$
+meets $D$, by taking a shortest path to the root. Every such $p_i$
+must meet every other candidate outside $D$. Indeed if $j'$ were
+another such candidate missed by $p_i$, removing $N[j']$ would leave
+all of $D$ in place and attach $p_i$ to it. Hence there is at most
+one other candidate outside $D$.
+
+The failures of \eqref{parcheck} occur in pairs since
+$|V|-3\equiv\rho\pmod2$. A component avoiding the root has all
+positions in $U$, so their number is divisible by three. A failure
+there takes at least six positions. The total number after deletion
+is $12-\rho$. In R a failure at the root likewise takes at least six.
+In H the root component has at least five, since $b$ still has its
+two neighbors and \eqref{balance} applies. Thus precisely two
+components remain, $D$ and a six-position component $A$, both failing.
+
+Put $a=|A\cap V|$, which is odd. Then $|A\cap U|=a+2$. Let $e$ be
+the old positions of $A$ and $q=6-e$ its edges to the $p_i$.
+Both components meet the deleted neighborhood, so $1\le q\le5$.
+All but at most one vertex of $A\cap U$ carry old positions, by the
+maximizing choice. No vertex adjacent to $b$ lies in $A$, as $b$
+is in $D$. Hence $e\ge a+1$. Moreover $q=1$ is impossible.
+The complementary set including $j$ has at least two vertices and
+boundary $(6-\rho)-e+q\le2$ in this case.
+If $a\ge3$, then $e\ge4$ and $q\le2$. Equality throughout forces
+one more candidate in $A$. Every $p_i$ meeting $D$ would meet that
+candidate, giving at most three edges to $D$, whereas $6-q\ge4$
+are needed. Thus $a=1$.
+
+Consequently $A$ is a star with center $c\in V$ and three leaves
+in $U$. The root component $D$ is of the original type with parameter
+$n-4$. Its new positions arising from edges to the $p_i$ have request
+$(0,1)$. Any solution of $D$ lifts. To see this choose one edge
+$p_i u$ with $u$ a leaf of $A$. Assign one to $p_i u$ and $cu$,
+and to $jp_\ell$ for $\ell\ne i$. Give all other edges outside $D$
+zero, including those from $D$ to the $p_\ell$. The sums at all
+four new $V$ vertices are one. The sums at $j$ and $u$ are two,
+and at the other two leaves zero. This also verifies all old
+positions of $A$.
+
+We have proved that any failure with candidates must come from a
+smaller failure by adding just this eight-vertex configuration.
+To finish the induction it suffices to start with all pieces without
+candidates and check the first size in each residue class modulo four
+at or above the asserted threshold. At intermediate sizes retain every
+attachment failing the direct test, even if other solutions might exist.
+Section~\ref{finite} gives the enumeration and explicit successful
+weightings at the thresholds. No larger failure can exist, since
+successive reductions would reach one of the verified sizes.
+\end{proof}
+
+\hd{Application to \wrd{114}.}
+We may assume $m\ge9$ is odd. Give the one-input contact sum three and
+its two neighbors sum one, putting zeros on their remaining edges.
+Deleting these three vertices leaves six positions in $Y$ with
+request $(0,1)$, including both old zero inputs. The remainder is
+connected, since otherwise both components would be singletons
+in $Y$. It has the required boundary lower bound as a proper
+subset of $W$. Apply R with $U$ the surviving part of $Y$ and
+$n=m-2$.
+
+\hd{Application to \wrd{001} and \wrd{011}.}
+Choose a contact $y$ forbidding one and let the other two have
+sum two by giving all four of their internal edges one. Removing
+those two contacts leaves a connected piece with four inputs one
+and forbidden sums two in $X$, together with input zero and
+forbidden sum one at $y$. Complement the requests on the remainder
+and use H with $U=X$, $b=y$ and $n=m\ge9$. Complement back.
+Both removed contacts avoid their forbidden sums.
+
+\section{The three different forbidden sums}\label{different}
+
+It remains to treat \wrd{012} for odd $m\ge9$. All inputs are zero,
+and $x,y,z$ forbid $0,1,2$ respectively.
+
+\hd{A common neighbor of $x,z$.}
+Let $c$ be such a neighbor, $a,b$ the other neighbors of $x,z$,
+and $p$ the third neighbor of $c$. We have $a\ne b$ and $p\ne y$.
+In the first exceptional equality the set $\{x,z,c,a\}$ leaves a
+remainder with three positions. In the second, the same holds after
+removing $\{x,y,z,c\}$. Either remainder would have to be a singleton.
+
+Give $c$ sum zero, $a,b$ each sum three, and $p$ sum two by putting
+ones on its two edges other than $pc$. These choices agree on their
+overlaps and give $x,z$ sum one. Delete $x,z,c,a,b,p$. If $p$ sees
+$i$ of $a,b$, there are $7-2i$ remaining positions, with $6-2i$ ones.
+The target is odd on $X$ and even on $Y$, and $m-3$ surviving
+vertices of $X$ give the correct total. A disconnected remainder
+must consist of a singleton and one other component, by the
+boundary lower bound. A singleton in $X$ could have lost at most
+one neighbor, namely $p$. A singleton of $Y$ must be $y$, since
+only $a,b$ could have been its neighbors among the deleted vertices.
+It receives two ones and its old zero, meeting the parity condition.
+The remaining component therefore satisfies its own congruence.
+Every exposed comparison follows from the fixed sums and the
+prescribed parities.
+
+\hd{No common neighbor.}
+Initially give $x$ sum two and $z$ sum zero. Delete these two vertices
+to form $L$, retaining the old position at $y$. The four new
+positions are at distinct vertices of $X$. Two have input one and
+forbidden sum two, and two have input zero and forbidden sum zero.
+Call the latter two positions marked. These choices are provisional
+and will be discarded in the finite cases below.
+
+Take as candidates the vertices of $X$ adjacent in $W$ to none of
+$x,y,z$. There is a candidate since $m\ge9$. Choose $j$ maximizing
+the size of the component $D$ at $y$ after removing $N_L[j]$.
+Write $p_1,p_2,p_3$ for its neighbors. Give $j$ sum zero and each
+$p_i$ sum two, putting ones on their other edges. The remaining
+target is odd in $X$ and even in $Y$. There are $m-1$ surviving
+vertices of $X$ and eight incoming ones, so the total congruence
+holds. If a component fails its congruence, some component away
+from $D$ does.
+
+Such components have all positions in $X$. There are eleven positions
+in total and $D$ takes at least five. Thus outside $D$ there is
+one singleton, two singletons, or one six-position component.
+A singleton must belong to $X$ and fails exactly when it carries a
+mark. For a six-position component let $r$ be its number of vertices
+of $X$, $e$ its number of positions inherited from $L$ and $k$ the
+number marked. It contains $r-2$ vertices of $Y$ and its failure
+condition is
+\begin{equation}\label{oddC}
+                      r+k\equiv1\pmod 2 .
+\end{equation}
+Indeed it receives $6-k$ ones. As before at most one vertex of $X$
+outside $D$ other than $j$ is a candidate, and no neighbor of $y$
+lies there. Consequently $r-1\le e\le4$. If $r=5$, then $e=4$
+and a candidate outside $D$ forces the $p_i$ to send at most
+three edges to $D$, whereas four are required. If $r=4$ and
+$e=4$, the two marks contradict \eqref{oddC}. If $r=4$ and
+$e=3$, the $p_i$ send three edges to $D$. Each $p_i$ meeting $D$
+also meets the extra candidate. All three meet both, so $j$
+and the extra candidate have the same three neighbors. These five
+vertices have only three edges out, contradicting reduction.
+Hence the only possible six-position failure is a star with three
+vertices of $X$ and one center in $Y$.
+
+\hd{Four diagrams.}
+Keep $x,z,j,p_1,p_2,p_3$ and the vertices outside $D$ just described
+explicit. Label $x,z$ by 3 and 4, $j$ by 5 and the $p_i$ by 6,7,8.
+Labels 0,1,2 are the three original positions of $W$. Each row of
+the next table lists, for each singleton or each leaf of the star,
+its neighbors among $3,4,6,7,8$. A star leaf also sees its center.
+The last column counts states of the accompanying parity proof.
+\[
+\begin{array}{clc}
+\toprule
+ \text{vertices of }X\text{ outside }D\text{ other than }j&
+ \text{neighbor lists}&\text{states}\\
+\midrule
+1&(467)&25\\
+2&(367),(468)&5\\
+3&(36),(46),(47)&2\\
+3&(36),(47),(48)&4\\
+\bottomrule
+\end{array}
+\]
+The checker regenerates this table. Take subsets of size three for
+singletons or two for star leaves. No list contains both 3 and 4.
+No label is used more than twice. At least one singleton must see 4
+in the singleton cases. In the star case the number seeing 4 is even
+by \eqref{oddC}. Identify permutations of the rows and of $6,7,8$.
+Drop cases with a proper nonsingleton set of boundary at most three
+visible even when $D$ is treated as one unit. All unused positions
+of the displayed vertices, together with the old position at $y$,
+lead to $D$. Its side sum modulo two follows by subtracting the
+explicit vertices from the original $m+1$ vertices of $Y$.
+
+\hd{Verifying each diagram.}
+We now start anew with just the original three requests. Keep a list
+of connected unexposed pieces, each specified by the exterior labels
+of its positions and the bit $\sigma$ counting its $Y$ vertices
+modulo two. There are no edges between pieces. Label $X$ by zero
+and $Y$ by one. The certificate supplies one bit for every explicit
+edge and position leading into a piece. This includes the fixed
+zero inputs at the three original labels. It also supplies one bit
+$f$ per piece. Inside that piece prescribe parity equal to the side
+plus $f$ in $\FF$. For a piece with $t$ positions the check is
+\[
+                   \sum c_i\equiv \sigma+tf\pmod2.
+\]
+The checker verifies this, all explicit comparisons and the fixed
+inputs. At a position entering a piece the forbidden sum is the
+exterior sum or the original forbidden sum if the exterior label
+is a stub. There is at most one pin over the entire state, defined by
+agreement of this forbidden parity with the contact target.
+At that pin the incoming bit must equal the target parity.
+
+All pieces without a pin extend by Lemma~\ref{parity}. At a sole
+pin with just one position at its contact $v$, give the two remaining
+edges a common bit avoiding the forbidden sum as in Section~\ref{lists}.
+If deleting $v$ leaves a connected remainder, parity completion
+works. Otherwise there are just two connected components, each
+meeting $v$ once. The checker distributes every other position between
+them, adds one position from $v$ to each, and tries both choices of
+the first component's bit. The two bits add to $\sigma+p(v)$ modulo
+two, where $p(v)$ is the side of $v$. If $v$ has two positions
+instead, it is a leaf in the piece. The checker tries every other
+position of the same exterior side and a distinct exterior label.
+It retains one connected piece with one new position from $v$ and bit
+$\sigma+p(v)$. Each child may replace the entire assignment of its
+parent. These operations exhaust all ways the plan can fail.
+
+A piece of length below three is impossible, as is one violating
+\eqref{balance}. Three positions force a singleton, whose side,
+distinct incident labels and bit are checked immediately. Two original
+positions cannot be at a common contact. A proper union of explicit
+vertices and whole pieces with at least two vertices and fewer than
+four edges out is impossible. Each recursive child makes at least
+one new vertex explicit. Thus the checks on the 36 states prove all
+four diagrams. This completes the case \wrd{012}.
+
+\section{Finite checks}\label{finite}
+
+The file \texttt{Families.py} uses incidence matrices with one row per
+vertex of $U$ and one column per vertex of $V$. For the small instances
+of $W$ take $U=Y$, with the contacts first, and $V=X$. A fixed subset
+$T\subseteq V$ minimizes the boundary over choices on the other side
+by including precisely those rows with at least two neighbors in $T$.
+The minimum is
+\begin{equation}\label{minbound}
+ 3|T|+\sum_{u\in U}\min\{0,3-2|N(u)\cap T|\}.
+\end{equation}
+For $|T|\le1$, every set with at least two vertices automatically has
+boundary at least four. In testing $W$ we also omit $T=V$, since the
+unique minimizer is the whole piece, every row having at least two
+neighbors. For R and H we include $T=V$.
+
+For R and H generate the base cases without a candidate by taking all
+multisets of nonempty rows of size at most three respecting the degrees
+and the exclusion of candidates. Apply \eqref{minbound}. For the
+reverse step let $c$ be the new center and list for each of its three
+neighbors the subset of $p_1,p_2,p_3$ to which it is joined. These
+subsets have size at most two and total size $q$ between two and four.
+At most one has size two. It must include every $p_i$ with an edge
+to $D$. The checker tries all such patterns up to sorting the
+$p_i$ by their numbers of neighbors at the star and then sorting the
+rows. It distributes the remaining edges from the $p_i$ among
+available positions of $D$, forbidding parallel edges. Keep all
+matrices satisfying the bound \eqref{minbound} and failing the direct
+test. Exact duplicate matrices are dropped.
+
+\[
+\begin{array}{cccl}
+\toprule
+\text{case}&\text{initial }n&\text{successive matrix counts}&
+\text{final }n\\
+\midrule
+ \mathrm{R}&1&1,\ 4,\ 16&9\\
+ \mathrm{R}&3&3,\ 21&7\\
+ \mathrm{H}&3&1,\ 7,\ 4&11\\
+ \mathrm{H}&5&18,\ 21&9\\
+\bottomrule
+\end{array}
+\]
+The 62 final matrices have explicit weightings. For $W$ use all
+matrices with the specified row and column sums, sorting rows within
+each degree and columns lexicographically in decreasing order. This
+includes a lexicographically largest matrix of every isomorphism
+class. Apply \eqref{minbound}. Counts can include isomorphic duplicates.
+The following table uses all permutations of \wrd{001}, \wrd{011},
+\wrd{012} and \wrd{114}, with \wrd{011} omitted at $m=3$.
+\[
+\begin{array}{rrrr}
+\toprule
+m &\text{matrices}&\text{requests per matrix}&\text{weightings}\\
+\midrule
+3&1&12&12\\
+5&12&15&180\\
+7&608&15&9120\\
+\bottomrule
+\end{array}
+\]
+Together these are 9,374 words of internal edge bits, in
+\texttt{Weights.txt}. The verifier recomputes every degree, sum,
+comparison and boundary condition. It reconstructs the four diagrams
+and their child lists from the rules above, using \texttt{Plans.json}
+only for local assignments. Run \texttt{python -B Verify.py}.
+The proof depends on positive witnesses and the explicit enumeration
+rules. It does not use the correctness of a search heuristic or of
+an unsatisfiability claim by a solver.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{three}]
+The checks supply the bases of Lemma~\ref{twoaux} and cover the small
+orders in \eqref{missing}. For the remaining odd sizes,
+Section~\ref{lists} gives \wrd{014}, \wrd{124},
+Section~\ref{aux} gives \wrd{114}, \wrd{001}, \wrd{011}, and
+Section~\ref{different} gives \wrd{012}. Permuting contact names
+and complementing all bits completes the lists.
+\end{proof}
+
+\section{Hidden pieces in a smallest counterexample}
+
+We detail how the local results give Theorem~\ref{main}. Fix a
+smallest counterexample $G$ at its index, as in that theorem.
+Every vertex is incident to at most one missed edge, since switching
+its side would otherwise enlarge the cut. A hidden piece is disjoint
+from every missed edge.
+
+\hd{Replacement principle.}
+Take a hidden piece with two or three outgoing edges. Its complement
+is connected, since each component would need at least two edges to
+the piece by bridgelessness. Replace it by a smaller bipartite piece
+of the same boundary size, matching its contact sides. We only use
+replacements yielding a simple triangle-free graph. They preserve
+bridgelessness. Indeed the piece closed by an edge for two positions,
+or a new vertex for three, is a connected cubic bipartite multigraph
+and is bridgeless. A cycle in this closure using the artificial
+connection can be completed through the connected exterior instead.
+Exterior edges on old cycles retain an alternate route through the
+replacement. This also accounts for the attachment edges.
+
+For fixed sides at the exterior endpoints, the minimum number of
+missed edges in the piece including the outgoing edges is zero or
+one. It is zero precisely when the endpoint sides are opposite for
+two positions or all equal for three. Otherwise reversing the
+bipartition if necessary leaves just one edge missed. This minimum
+depends only on the exterior labels, so the index is preserved.
+A Tait coloring of the replacement graph lifts. At two positions
+the edge colors agree and at three they are distinct, by counting
+each color modulo two inside the piece. A cubic bipartite closure
+has a Tait coloring by bipartite edge coloring, which can be permuted
+to match those colors. For a weighting it suffices that every request
+accepted on the new piece extends on the old one. Exterior sums and
+all bits at the attachments are then preserved. A strict replacement
+with these properties contradicts minimality.
+
+We recall two consequences from \cite{TF}. At two positions the
+distinct exterior ends must be adjacent or have a common neighbor.
+Otherwise replace the piece by a single edge. The same arguments
+apply, with the two equal incoming bits and different forbidden sums
+on restoring the piece by Proposition~\ref{sub}. At three positions
+distinct independent exterior ends imply that the piece is a
+singleton. Otherwise contract it to one vertex, using part 1 of
+Proposition~\ref{sub} for the lift.
+
+\hd{Two outgoing edges.}
+Use the representatives of Theorem~\ref{two}, of orders eight
+in A and six in B. Each has exactly the guaranteed list of its class.
+The new contacts are distinct and there is no triangle through an
+attachment. This gives the bound eight. More precisely, order six
+forces $K_{3,3}$ minus an edge. At order eight with adjacent contacts,
+deleting them leaves a six-vertex piece, so the class A representative
+is forced. At order eight with nonadjacent contacts, closing by the
+missing edge gives a simple cubic bipartite graph with four vertices
+per part, necessarily the cube. Deleting any edge of the cube accepts
+all 36 requests by the finite check, so the six-vertex representative
+would be a strict replacement.
+
+\hd{Three outgoing edges.}
+If there is a shared contact in a nonsingleton, it is a leaf. Deleting
+it gives a two-position hidden piece, so the original order is at most
+nine. Suppose now that the three contacts are distinct. We show that
+the piece $W$ is reduced.
+
+First, no contact $v$ separates $W$. Otherwise the two components
+of $W-v$ must each contain one other position, to avoid a bridge in
+$G$. Each is a two-position piece. Write $i$ for the exterior neighbor
+of $v$ and $j$ for the other exterior label on one component. The
+two-position rule for $v,j$ implies $j=i$ or $ij$ is a missed edge.
+Indeed the only neighbor of $v$ outside $W$ is $i$, and a common
+neighbor must be incident with a missed edge since $v,j$ are on
+opposite sides. The same conclusion holds at the other component.
+Thus all labels equal $i$, making $G$ bipartite and Tait colorable,
+or the labels lie on one missed edge and use both endpoints.
+In the latter case adjoining the two endpoints leaves just one edge
+out, impossible.
+
+Next, $W$ has no bridge. A bridge would give a shore with just one
+old position. This is a two-position piece with exterior ends the
+old label and the opposite endpoint $v$ of the bridge. Vertex $v$
+cannot be a contact by the preceding paragraph. Thus it has no
+neighbor outside $W$. Adjacency of the two ends is impossible,
+and no neighbor of $v$ can be incident with a missed edge.
+The two-position rule gives a contradiction.
+
+There is no connected two-position subpiece of $W$. Take a maximal
+one if it exists. It has no old position by bridgelessness of $W$.
+Its two exterior ends are in $W$ and cannot have a common neighbor,
+as neither is incident with a missed edge and their sides are opposite.
+They must be adjacent. Adjoining both gives a larger two-position
+subpiece, a contradiction.
+
+Finally a proper connected three-position subpiece has at most
+one old position by bridgelessness. A repeated exterior end would
+belong to $W$ and adjoining it would give a two-position subpiece
+or a closed component. Its three distinct exterior ends have the
+same side and are independent, since at most one lies outside $W$.
+This forces a singleton. Disconnected nonsingleton sets have
+boundary at least four by bridgelessness of $G$. This proves
+reduction.
+
+By Theorem~\ref{three}, any reduced piece of order greater than seven
+can be replaced by $K_{2,3}$. Its three distinct contacts on one
+side create neither a parallel edge nor a triangle, even for repeated
+exterior labels. The remaining possibilities with distinct contacts
+are $K_{2,3}$ and the cube minus a vertex. This proves
+Theorem~\ref{main}.\qed
+
+\hd{Reading off the boundary relation.}
+For three positions at a nonsingleton, the parity of the smaller
+part is the sum in $\FF$ of the side labels inside the piece plus
+the common contact side. At distinct contacts this parity selects
+one of the two small representatives. At a shared contact it
+selects class A for even and B for odd on the two-position remainder,
+which has equally many vertices on each side. Thus there is no need
+to guess the type of that remainder once the shared contact is
+specified.
+
+\appendix
+\input{Substitution.tex}
+
+\section*{Reproducibility and review}
+The proof map, source code, explicit assignments and verification log
+accompany this manuscript. OpenAI Codex was used to develop arguments,
+write and run programs and prepare the manuscript. The independent
+checker recomputes the validity of the assignments. The mathematical
+reductions and the coverage of the enumerations still require human
+review. This draft has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{TF} \emph{Locally irregular two-colorings of triangle-free
+snarks of bipartite index at most five}.
+Working paper and
+\href{https://github.com/averwyn/snark-coloring-notes/tree/716d690dbf2af3c5abb6b5c5d4e721b1e1909b2f/index-bounds/ThroughFive}{verification package}.
+\end{thebibliography}
+\end{document}
+

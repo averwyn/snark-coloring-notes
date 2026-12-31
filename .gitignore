@@ -5,4 +5,6 @@ __pycache__/
 *.obj
 *.aux
 *.out
+!through-six/Recorded/orbit-*.out
+through-six/Run-*/
 *.synctex.gz

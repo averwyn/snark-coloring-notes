@@ -1,0 +1,52 @@
+Running SmallPorts/Hashes.py
+17 files verified
+Running SmallPorts/Verify.py
+Two-position representatives and the cube checked
+Three-position tables checked, 216 ordered requests for each parity
+R  m= 1   intermediate 1
+R  m= 5   intermediate 4
+R  m= 9   witnesses    16
+R  m= 3   intermediate 3
+R  m= 7   witnesses    21
+H  m= 3   intermediate 1
+H  m= 7   intermediate 7
+H  m=11   witnesses    4
+H  m= 5   intermediate 18
+H  m= 9   witnesses    21
+W  m= 3   matrices     1   lists per matrix 12
+W  m= 5   matrices     12   lists per matrix 15
+W  m= 7   matrices     608   lists per matrix 15
+9374 verified assignments
+diagram ((3, 6), (4, 6), (4, 7)) states 2
+diagram ((3, 6), (4, 7), (4, 8)) states 4
+diagram ((3, 6, 7), (4, 6, 8)) states 5
+diagram ((4, 6, 7),) states 25
+36 incidence plans verified
+PASS
+Running Narrow.py
+three positions M E into O 180 204
+three positions R E into O 34 36
+repeated labels, shared contact 0 both lists 34
+repeated labels, shared contact 1 both lists 34
+two positions, adjacent exterior vertices, both lists 34
+all strengthened inclusions passed
+Running Bridge.py
+MM reference 1140 checked 36 range 1140 1156
+MR reference 204 checked 36 range 204 204
+RR reference 36 checked 36 range 36 36
+LL reference 36 checked 36 range 36 36
+all bridge inclusions passed
+Running Verify.py
+request counts C K E O 566 820 898 834
+step 1 {'C': 3, 'K at order six': 1, 'retained': 6} {'AE': 1, 'AO': 1, 'BE': 1, 'BK': 1, 'BO': 1}
+step 2 {'C': 15, 'retained': 13} {'AAE': 2, 'AAO': 3, 'ABE': 1, 'ABO': 1, 'BBE': 2}
+step 3 {'C': 77, 'retained': 9} {'AAAE': 1, 'AAAO': 2, 'AABE': 2}
+step 4 {'C': 64} {}
+histories 23 ordered signatures 94
+two-piece joins 8836 {'C': 8832, 'K': 4}
+all transfer checks passed
+Running Examples.py
+order 10 1174 feasible, requests lost from a single edge 16
+order 12 1248 feasible, requests lost from a four-cycle 16
+core examples passed
+all checks passed

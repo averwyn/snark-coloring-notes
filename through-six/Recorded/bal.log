@@ -1,0 +1,25 @@
+patterns 23 group 4608
+- stab 4608 layouts 246609 roots 6307738 time 2.4432
+06 stab 128 layouts 383508 roots 7453684 time 3.12309
+0617 stab 256 layouts 14002 roots 213588 time 3.16902
+061728 stab 16 layouts 12325 roots 134428 time 3.19063
+06172839 stab 64 layouts 464 roots 3758 time 3.19655
+061728394a stab 16 layouts 144 roots 778 time 3.2017
+061728394a5b stab 96 layouts 16 roots 64 time 3.2062
+0617283a stab 8 layouts 1750 roots 13992 time 3.21366
+0617283a49 stab 4 layouts 242 roots 1404 time 3.21934
+0617283a495b stab 16 layouts 15 roots 60 time 3.22367
+0617284a stab 8 layouts 1544 roots 11788 time 3.22997
+0618 stab 32 layouts 79906 roots 1203232 time 3.34127
+061827 stab 8 layouts 16624 roots 188830 time 3.36427
+06182739 stab 32 layouts 380 roots 3290 time 3.37047
+061827394a stab 8 layouts 81 roots 454 time 3.37674
+0618273a stab 4 layouts 1843 roots 15202 time 3.38323
+0618273a49 stab 2 layouts 204 roots 1230 time 3.38816
+0618273a495b stab 12 layouts 10 roots 50 time 3.39291
+0618274a stab 2 layouts 2870 roots 22508 time 3.39991
+06182a stab 4 layouts 28999 roots 307572 time 3.43214
+06182a4b stab 8 layouts 885 roots 6972 time 3.43756
+0628 stab 16 layouts 138503 roots 1975150 time 3.59484
+06284a stab 12 layouts 8474 roots 85520 time 3.60961
+TOTAL layouts 939398 roots 17951292 nodes 1177193

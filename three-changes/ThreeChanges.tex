@@ -1,0 +1,892 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Three parity changes suffice for a matching on one side with connected remainder},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Three parity changes and a connected remainder}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.015}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\exc}{\mathcal E}
+\newcommand{\wrd}[1]{\textnormal{\texttt{#1}}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Three parity changes suffice for a matching\\[4pt]
+on one side with connected remainder}\\[9pt]
+{\large A sharp bound for locally irregular edge colorings of cubic graphs}\\[6pt]
+{\itshape Working paper}
+\end{center}
+\begin{abstract}
+Let a triangle-free cubic graph have a cut whose uncut edges form a matching
+in one class. Suppose that deleting the ends of these edges leaves a
+nonempty connected graph. We give binary edge weights distinguishing
+adjacent vertex sums while prescribing their parities by the cut at all
+but at most three vertices. When three changes are used, they occur at
+two ends of the matching and one leaf of the remainder. The cut need
+not be maximum. The bound is attained for every maximum cut of a family
+of triangle-free snarks of order $106+36t$ and bipartite index $18+6t$,
+$t\ge0$. The proof allows bridges in the remainder and requires no
+computer-assisted case classification.
+\end{abstract}
+
+\section{Statement and scope}\label{sec:intro}
+All graphs in the statements are finite, simple and connected. In a cubic
+graph $G$, write $d(v)$ for the sum of the weights incident with $v$ under
+a map $w:E(G)\to\bits$. A weighting is \emph{valid} if $d(u)\ne d(v)$
+for every edge $uv$. This is equivalent to a locally irregular two-edge
+coloring, since the degrees of $v$ in the two colors are $d(v)$ and
+$3-d(v)$.
+
+Let $p:V(G)\to\bits$ encode a cut, put $X=p^{-1}(0)$ and $Y=p^{-1}(1)$,
+and write
+\[
+ \exc(w,p)=\{v\in V(G):d(v)\not\equiv p(v)\pmod 2\}.
+\]
+We call its members \emph{exceptions}. Complementing the weights and
+the sides together preserves validity and the exception set. The
+handshake identity for the edges of weight one gives
+\begin{equation}\label{total}
+               |\exc(w,p)|\equiv |Y|\pmod 2 .
+\end{equation}
+
+\begin{thm}\label{main}
+Suppose $G$ is triangle-free and cubic, $Y$ is independent and $G[X]$
+consists of a matching $M$ and isolated vertices. Suppose
+$H=G-V(M)$ is nonempty and connected. There is a valid weighting with
+no exceptions if $|Y|$ is even, and with one or three exceptions if
+$|Y|$ is odd. In the three-exception case, two are in $V(M)$
+and the third is a leaf of $H$.
+\end{thm}
+
+\begin{thm}\label{sharp}
+For each $t\ge0$ there is a triangle-free snark $G_t$ of order
+$106+36t$ and bipartite index $18+6t$. It has a unique maximum cut up
+to interchange of sides. This cut satisfies Theorem~\ref{main} with
+$H$ a tree, and the minimum of $|\exc(w,p)|$ over valid weightings
+equals three.
+\end{thm}
+
+A snark here is a bridgeless cubic graph with no proper three-edge
+coloring. We use the formulation of Botler and Lomenha
+\cite[Conjecture~2]{BL}, which asks for locally irregular two-edge
+colorings of all triangle-free snarks. The hypotheses on the cut
+in Theorem~\ref{main} are additional structural assumptions. There
+is no restriction on the size of $M$. The bipartite index is the
+minimum number of edges to delete to make a graph bipartite,
+equivalently the smallest number of uncut edges over all cuts.
+
+\hd{Relation to earlier work.}
+The earlier note \cite{OS} proves existence under the hypotheses of
+Theorem~\ref{main}. We use its terminal change, leaf graph and
+count on the tree of bridges. The task here is to bound the number of
+exceptions in the original graph. Substituting a bipartite piece for
+a vertex can preserve validity without prescribing parities inside
+the piece. We fill all such pieces directly. A path argument gives
+two incidences for each three-edge component of the leaf graph, and
+a count inside the nontrivial blocks bounds their use. The
+one-exception result of \cite{CR} also allows uncut edges on both
+sides when the uncut matching is induced and $H$ has minimum degree
+at least two. We include all arguments needed for the present bound.
+
+\section{Parity and changes at terminals}\label{sec:terminal}
+\begin{lemma}\label{parity}
+In a connected graph with bits already prescribed at external
+incidences, target sum parities can be completed if and only if their
+sum in $\FF$ equals the sum of the prescribed bits.
+\end{lemma}
+\begin{proof}
+Internal bits contribute twice. Conversely, set the bits of
+nontree edges to zero, then solve on a spanning tree from the leaves
+to a root. The last equation follows by summation.
+\end{proof}
+
+Call an edge of $M$ a \emph{label} and its ends \emph{terminals}.
+Terminals at the same label are mates. Their other neighbors lie in
+$Y$, and we call these neighbors \emph{contacts}. Two contacts at one
+terminal are partners with respect to that terminal. Every contact
+of degree two in $H$ is attached to just one terminal. Every leaf
+of $H$ is attached to two terminals of distinct labels by simplicity
+and triangle-freeness. The case $|H|=1$ is impossible since the
+number of terminal incidences in $H$ is $4|M|$.
+
+For an ordinary label give the matching edge bit zero. Choose one
+terminal to send zero to both its contacts, the other to send one to
+both. Their sums are zero and two. With all labels ordinary we need
+only meet the prescribed parities on $H$, because all further edges
+are crossing. This proves the even case. Assume $|Y|$ odd and, for a
+contradiction, that neither the one-exception nor the specified
+three-exception outcome is attainable.
+
+For $S\subseteq V(H)$ let $\rho(S)\in\FF^{M}$ record, by label,
+the number modulo two of terminal incidences in $S$. In particular
+$\rho(H)=0$. A bridge of $H$ has the same row $\rho$ on either shore.
+Reversing the ordinary choice at a label changes the input to $S$
+by its entry in the row.
+
+\hd{The terminal change.}
+Give a terminal $U$ sum three and put different bits, in either order,
+on the two external edges of its mate $V$. Set both remaining bits at
+each contact of $U$ to zero. Thus $V$ has sum two and each contact
+of $U$ has sum one. All further labels are ordinary. A leaf at $U$
+forces its other terminal to send zero. The only local conflict is
+when both contacts are leaves and their two other terminals are mates.
+
+Delete the two contacts of $U$, which are nonadjacent. The overall
+parity condition on the resulting components holds by summation,
+since only $U$ has changed parity and the deleted contacts have been
+filled correctly. The choices of order at $V$ and at all unfixed ordinary
+labels toggle the component equations according to their coordinates
+of $\rho$. Indeed the two contacts of $V$ are the only remaining
+occurrences of the label of $U$.
+
+Delete all bridges of $H$ and call the nontrivial resulting components
+\emph{blocks}. Their minimum degree is at least two and they have no
+cut vertex, by bridgelessness and maximum degree three. Contracting
+them gives a tree, with all other vertices retained as singletons.
+A degree-two contact is \emph{regular} in a block and a \emph{cut
+contact} otherwise. Both edges at a cut contact are bridges.
+
+\begin{lemma}\label{rules}
+The following conditions hold under our contradiction assumption.
+\begin{enumerate}
+\item If both contacts at a terminal are leaves, their two other
+terminals are mates. A regular contact cannot be partnered to a leaf.
+\item If a cut contact $z$ is partnered to a regular contact or a
+leaf, let $S$ be the side of $H-z$ away from that partner. In the
+regular case $\rho(S)=0$. In the leaf case $\rho(S)$ is zero or
+the unit vector at the other label of that leaf.
+\item Two regular partners belong to the same block. Removing them splits
+this block into two connected parts, each incident with both removed
+contacts. Each part, enlarged by all the branches of $H$ attached there,
+has row zero.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first assertion the terminal change would otherwise leave
+a connected graph, as would deletion of regular contacts in distinct
+blocks. In the second, deleting the indicated partner does not split
+its side, since the partner is not a cut vertex and that side has only
+one link to $z$. Thus there are two equations with consistent total.
+Any nonzero available coefficient solves them. Only the extra label
+at a leaf can have its choice fixed. In the last assertion, deletion
+of either contact alone preserves connectivity, so every part after
+deletion of both meets both. There are at most two parts by their
+degrees. A single part or any nonzero row would permit the change.
+\end{proof}
+
+
+\section{Local fillings with one exception}\label{sec:fill}
+
+A position in a connected bipartite piece represents one missing
+incidence, supplied with a prescribed bit. All degrees counting
+positions are three. Target parities are even on $X$, odd on $Y$.
+A vertex with no position is called full. We will need to correct a
+failed total congruence while preserving parities at all positions.
+
+\hd{Choice of a center.}
+For a full $z\in X$, give $z$ sum three and all its neighbors sum one
+by putting zeros on their two other incidences. For a full $z\in Y$,
+give $z$ sum zero and all its neighbors sum two by putting ones on
+their other incidences. We use only candidates compatible with the
+prescribed bits. Once $N[z]$ has been filled, every remaining comparison
+follows from parity. The total congruence holds with this one change.
+
+Fix a root $a$ and a nonempty set of candidates on the same side
+as each other, with $a$ outside every candidate's closed neighborhood.
+Choose $z$ maximizing the size of the component $D$ of $a$ after deleting
+$N[z]$. Some neighbor of $z$ meets $D$, by a shortest path to $a$.
+Every such neighbor sees every surviving candidate outside $D$.
+Indeed a missed candidate could be used instead of $z$, preserving all
+of $D$ and adding that neighbor. Thus at most one other candidate
+survives outside $D$. Every surviving vertex on the side opposite $z$
+keeps all its neighbors. If the other components meet their congruences,
+$D$ does too.
+
+This settles $M=\varnothing$. Use an arbitrary root in $X$ and all
+other vertices in $X$ as candidates. Outside $D$ at most an isolated
+vertex of $X$ survives, receiving three zeros. Henceforth $M$ is
+nonempty.
+
+\begin{lemma}\label{two}
+Suppose a piece has two positions, at $u\in X$ and $v\in Y$. If
+the total congruence fails, the piece can be filled changing just
+the parity of a full vertex.
+\end{lemma}
+\begin{proof}
+The two sides have equal size $k\ge3$, by degree counting and
+simplicity. If the bit at $u$ is one, use all vertices in $Y$ except
+the root $v$. Each survivor outside $D$ is an isolated candidate
+receiving three ones. If the bit at $v$ is zero, use $X$ with root
+$u$ in the same way.
+
+The remaining bits at $u,v$ are zero and one, so $k$ is even by
+the failed congruence. Use $u$ as root and all vertices in $Y$
+other than $v$ and the two neighbors of $u$ as candidates. This
+leaves at least one choice. The only possible surviving vertices
+of $Y$ outside $D$ are $v$ and at most one other vertex. No vertex
+of $X$ outside $D$ can survive, since it would have three neighbors
+there. The isolated vertices of $Y$ receive three ones, counting
+the position at $v$.
+\end{proof}
+
+\begin{lemma}\label{manyones}
+A piece has three positions in $X$. A specified position at $a$ may
+have either bit, and the other two have bit one. Suppose every vertex
+other than $a$ has internal degree at least two. If the piece is
+not a singleton and its total congruence fails, changing just the
+parity of a full vertex suffices.
+\end{lemma}
+\begin{proof}
+Write $k=|Y|$ within the piece, so $|X|=k+1$. Each vertex in $Y$
+has three neighbors, so $k\ge2$. For $k\ge3$ use root $a$ and all
+vertices in $Y$ avoiding $a$ as candidates. The excluded vertices in
+$Y$ belong to $D$. Thus only isolated candidates can survive outside
+$D$ and they receive three ones. If $k=2$ the piece is $K_{3,2}$
+and all input bits must be one. Give one vertex of $Y$ sum zero
+and the other sum three. The three sums in $X$ are two.
+\end{proof}
+
+\begin{lemma}\label{oneone}
+A bridgeless piece has three positions at distinct vertices $u,v,w$
+in $X$, with incoming bits $1,0,0$. Assume that the exterior vertex
+at $u$ has sum one and the exterior vertices at $v,w$ have odd sums.
+If the total congruence fails, one exception in the piece suffices.
+\end{lemma}
+\begin{proof}
+Here $k=|Y|$ is even. For $k=2$ give $u$ sum three and $v,w$ sum zero,
+so the two vertices of $Y$ have sum one. Otherwise $k\ge4$.
+Use root $u$ and the vertices of $X$ other than $u,v,w$ as candidates.
+Any isolated vertex outside $D$ receives zeros. If a vertex of $Y$
+survives outside $D$, its neighbors are $v,w$ and the one surviving
+candidate $z'$ there. There cannot be two such vertices of $Y$, as
+the remaining edge of $z'$ would be a bridge.
+
+Consequently $z'$ has two neighbors in $N(z)$. The third neighbor of
+$z$ misses $z'$, so it misses $D$ by the maximizing choice. Its two
+other neighbors must therefore be $v,w$. Thus $v,w$ have the same two
+neighbors. Now use root $v$ and the vertices of $Y$ outside this
+common neighborhood as candidates. Their neighbors are compatible
+with the required ones. The only possible survivor outside the new
+root component is an isolated candidate of $Y$, which receives three
+ones. This proves the assertion.
+\end{proof}
+
+\section{The graph of leaves}\label{sec:leaves}
+Join two terminals for each leaf of $H$ incident with both, retaining
+isolated terminals. This graph has maximum degree two. By
+Lemma~\ref{rules}, two steps through a degree-two vertex take a terminal
+to its mate. In particular there are no parallel edges, a triangle
+would require three pairwise mates, and four steps along a path would
+return to its start. Thus each component with an edge is either a path
+of length one, two or three, or a four-cycle.
+
+We give the local weights explicitly in Tables~\ref{tab:square}
+and~\ref{tab:path}. For either a square or a path of length three
+write the terminals in order as $0,2,1,3$ with matching edges $01,23$.
+Write $l,m,r$ for the corresponding leaves in order, and $n$ for the
+closing leaf of a square. The internal edge order is
+\[
+ 01,\ 23,\ 0l,\ 2l,\ 2m,\ 1m,\ 1r,\ 3r,
+ \qquad\text{followed on a square by }3n,\ 0n .
+\]
+Each word of sums follows the vertex order $0,1,2,3,l,m,r$ and
+then $n$ if present. Outgoing bits count in the sums. In particular
+the words can be checked by adding three bits per vertex.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Row & Outgoing at $l,m,r,n$ & Internal bits & Sums\\
+\midrule
+S1 & \wrd{0111} & \wrd{0000111111} & \wrd{12120333}\\
+S2 & \wrd{0010} & \wrd{1111101101} & \wrd{32322131}\\
+\bottomrule
+\end{tabular}
+\caption{Four leaves on a cycle. Both rows change precisely $0,2,l$.}
+\label{tab:square}
+\end{table}
+
+\begin{lemma}\label{square}
+A four-cycle in the graph of leaves gives the required weighting.
+\end{lemma}
+\begin{proof}
+Let $K$ be $H$ without the four leaves. It is connected, and there
+are at least two distinct neighbors in $K$ of those leaves by the
+degree bound. Take a minimal tree in $K$ spanning the distinct
+neighbors. Rename the square so that the neighbor $b$ of $l$ is
+a leaf of this tree. All the marked vertices other than $b$ stay
+together after deleting $b$.
+
+In row S1 put ones on the other two incidences of $b$, so $b$ has
+sum two. This is compatible with any further square leaf at $b$.
+If $K-b$ is connected, complete it by parity with all other labels
+ordinary. Otherwise $b$ has two edges into $K$, giving two components
+after deletion and no other square leaf at $b$. In row S2 put zeros
+on the other two incidences of $b$, so its sum is zero. The component
+without the other marked vertices sees its input parity toggled
+between the rows. Choose the row satisfying this component. The other
+equation follows by summing. All comparisons hold by the table, the
+sums at $b$ and the prescribed parities elsewhere.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Row & Outgoing at $l,m,r,0,3$ & Internal bits & Sums\\
+\midrule
+P1 & \wrd{00011} & \wrd{10100101} & \wrd{3202111}\\
+P2 & \wrd{00011} & \wrd{01101001} & \wrd{2023111}\\
+P3 & \wrd{00011} & \wrd{11011110} & \wrd{2332121}\\
+P4 & \wrd{10111} & \wrd{00110011} & \wrd{2112303}\\
+P5 & \wrd{10101} & \wrd{00000111} & \wrd{0202113}\\
+\bottomrule
+\end{tabular}
+\caption{Three leaves on a path. P1 and P2 change one terminal.
+P3 and P4 change $1,2,m$. P5 leaves all listed parities unchanged.}
+\label{tab:path}
+\end{table}
+
+\hd{A path of length three.}
+Call its two labels \emph{private} to the path. Their entire incidence
+list is given by its three leaves and the two other contacts $y,z$
+at $0,3$, respectively. The latter are distinct cut contacts by
+Lemma~\ref{rules}. Write $A,B,C$ for the neighbors of $l,m,r$ in $H$,
+respectively.
+
+\begin{lemma}\label{center}
+The vertex $B$ separates $A$ and $C$ in $K=H-\{l,m,r\}$. Its three
+edges in $H$ are bridges.
+\end{lemma}
+\begin{proof}
+Choose all other labels ordinarily. Use the outgoing bits of rows
+P1--P3 and complete $K$ with its target parities. This is possible
+since removing the three leaves removes three odd targets and the
+five displayed inputs have even sum. If $y$ has sum one, row P1
+works, and if $z$ has sum one, row P2 works. If $B$ has sum zero,
+row P3 works. Thus in every such completion the two other bits
+at each of $y,z,B$ are both one. In particular $A,C$ differ from $B$.
+
+If $A,C$ were in one component of $K-B$, toggle the edges of a path
+between them avoiding $B$, allowing length zero. Switch to row P4.
+The changed inputs from $l,r$ preserve the parities in $K$ together
+with the path toggle. The sum at $B$ remains two as required. Thus
+$A,C$ are in different components. Since $B$ has degree two in $K$,
+the conclusion follows.
+\end{proof}
+
+
+\section{Two charges for each three-edge path}\label{sec:charges}
+Call a vertex in $Y$ \emph{available} if it is full in $H$ or is a
+degree-two contact whose terminal is isolated in the graph of leaves.
+A charge will mark an incidence from a vertex in $X\cap V(H)$ to
+an available neighbor. We retain the source and the receiving vertex.
+A bridge is \emph{active} if its row is nonzero on at least one
+private label of some three-edge path.
+
+\begin{lemma}\label{charging}
+Every length-three path gives two charges, at distinct sources among
+$A,B,C$. The following restrictions apply.
+\begin{enumerate}
+\item At a receiving cut contact both incident bridges are active.
+A given incidence into a cut contact is charged at most once.
+\item A full vertex of $Y$ receives at most two charges on each
+incidence.
+\item If a charge goes from a singleton into a block, the bridge
+used is active. If its source is in a block, that source has a
+bridge to a private leaf, and gives only one charge.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use the two components at $B$ of Lemma~\ref{center}. If $y,z$ are
+on the $A$ side, take a simple path from $C$ to $B$ on the other side.
+Charge its first and last edges from $C$ and $B$. They are distinct
+even if they share their $Y$ endpoint. Every bridge on this path
+separates $r$ from all four other contacts of the private labels.
+Any degree-two contact on this path is available. Indeed it is
+outside the private labels, and if it had a leaf partner it would
+be a cut contact by Lemma~\ref{rules}. Both its bridge rows would
+be supported on labels outside the private ones, a contradiction.
+The case with $y,z$ on the $C$ side is symmetric.
+
+Suppose next that $y,z$ are on opposite sides. Follow a simple path
+from $A$ to $B$, writing $w$ for its first neighbor. If $w$ is
+available, charge $Aw$. Every bridge used in this way has a nonzero
+private coordinate. The shore at $A$ contains $l$ and at most one
+of $y,z$, so at least one private label has odd count there. The
+same reasoning on either side of a cut contact applies to both
+of its edges. As above, a contact $w$ outside the private labels
+is necessarily available. Nor can $w=z$, for then the shore of
+$H-z$ away from $r$ contains just $l$ among the other four private
+contacts. Its row has two private coordinates, violating
+Lemma~\ref{rules}.
+
+The only remaining case is $w=y$. The vertex $A$ is incident to
+two bridges, to $l$ and $y$, and its last edge $Au$ is a bridge
+as well. The component beyond $u$ contains no contact of the
+private labels. We claim that $u$ is a full singleton in $Y$.
+If it has any terminal neighbors, choose all of them to send zero.
+This is possible since their labels are distinct and outside the
+two private labels. Complete the initial boundary of rows P1--P3
+as in Lemma~\ref{center}. The bit on $Ay$ is one and the bit
+from $l$ is zero, so $Au$ has bit one. At $u$ the other two
+bits must be zero. If instead $u$ belongs to a block, its two
+other edges lie together on a cycle beyond $Au$. They have equal
+bits and we can make both zero by toggling that cycle if necessary.
+
+In either case toggle the path from $y$ through $B$ to $C$,
+avoiding $A$ and $u$, and use row P5. The inputs at $y,C$ flip,
+as do their end edges of the path. Now $y$ has sum one, and the
+sum at $A$ rises to three. All three neighbors $l,y,u$ of $A$
+have sum one. Every other required comparison follows from
+Table~\ref{tab:path} or parity, so $A$ is the only exception.
+This proves the claim. Charge $Au$ to the full singleton $u$.
+Treat the $C$ end in the same way, with the labels reversed.
+
+It remains to check multiplicities. Each charge at its source
+uses a distinct adjacent leaf of its own path. A source can have
+at most two such leaves because the receiving vertex is not a
+leaf. A vertex in a block can have at most one. If two charges use
+the same incidence into a cut contact $v$, their source $a$ has
+leaves from two distinct paths, with four distinct incident labels.
+The terminal at $v$ has yet another label. Choose zero inputs at
+all five terminal incidences, give all three edges of $a$ bit one
+and put zero on the remaining edge at $v$. The neighbors of $a$
+all have sum one. Removing $a$ and its neighbors leaves a connected
+remainder, since this set has just one edge to the rest of $H$.
+Parity completion with $a$ as the only exception gives a
+contradiction. Finally the only off-path charge goes between two
+singletons. All bridges charged into a block are therefore active,
+and an edge to a private leaf at a source in a block is active by
+the two distinct labels at that leaf.
+\end{proof}
+
+\hd{The count.}
+Let $a,s,d$ count components of the leaf graph of lengths one, two,
+three, respectively. Write $L$ for the number of leaves of $H$,
+$C_0$ for its number of cut contacts and $I$ for the number of cut
+contacts whose terminals are isolated in the leaf graph. Then
+\begin{equation}\label{leaves}
+     L=a+2s+3d,\qquad C_0=2a+2s+2d+I.
+\end{equation}
+Indeed the two end terminals of each path each have a cut contact
+by Lemma~\ref{rules}.
+
+Let $P,Q$ count the full singleton vertices in $X,Y$ respectively.
+For each block $D$ let $x_D,y_D$ count its incident bridges at
+vertices of $X,Y$, and let $\lambda_D=x_D+2y_D$. Summing degrees
+on the two sides and counting leaves in the contracted tree gives
+\[
+  3P+\sum_D x_D=L+2C_0+3Q+\sum_D y_D,\qquad
+  L=P+Q+2+\sum_D(x_D+y_D-2).
+\]
+These identities also hold for a tree consisting of a single block.
+Eliminating $P$ and using \eqref{leaves} yields
+\begin{equation}\label{account}
+          2d=2a+2I+6Q+6+\sum_D(2\lambda_D-6).
+\end{equation}
+
+If $H$ is a tree, Lemma~\ref{charging} bounds the number of charges
+by $2I+6Q$, already a contradiction. For general $H$ we must track
+how many of the $2d$ charges visit a block.
+
+\section{What a block can receive}\label{sec:block}
+Write $x,y,\lambda$ for the parameters of one block $D$.
+A regular contact in $D$ whose partner is outside $D$ is called
+external. Let $h=h_D$ count these contacts. Their partners are
+distinct cut contacts counted by $I$ and receive no charge. In fact
+their bridge rows are zero and a unit vector on a label which is
+not private, by Lemma~\ref{rules}.
+
+Let $b_D$ count charges whose source is in $D$ or which enter $D$
+from outside. A source in $D$ uses its own active $X$ bridge to a
+leaf. An entering charge uses an active $Y$ bridge, and at most
+two use that incidence. A source in a block has its two nonleaf
+edges inside that block, so no charge is counted in two blocks.
+In particular,
+\begin{equation}\label{gross}
+     b_D\le \#\{\text{active bridges at }X\text{ in }D\}
+        +2\#\{\text{active bridges at }Y\text{ in }D\}\le\lambda.
+\end{equation}
+
+\begin{lemma}\label{twoactive}
+For a fixed private label, the bridges at $D$ with a one in that
+coordinate number zero or two. In the latter case no pair of regular
+partners in $D$ separates their ends in $D$.
+\end{lemma}
+\begin{proof}
+All four occurrences of the label are outside $D$. They are at
+$l,m,r$ and one of $y,z$ in the path notation. At least two of
+$l,m,r$ are in the same branch outside $D$. Indeed $B$ is a
+singleton separating $A$ and $C$, so the branch containing $B$
+contains $m$ and at least one of the two other leaves. Thus four
+different branches cannot all have odd count. The second assertion
+follows from the zero rows in Lemma~\ref{rules}.
+\end{proof}
+
+We shall prove
+\begin{equation}\label{local}
+                  b_D\le 2\lambda-6+2h
+\end{equation}
+with one special case costing two additional units. We first
+record the structure of cuts inside a block.
+
+\hd{Marks and paired contacts.}
+Mark the internal end of each incident bridge and each external
+regular contact. Give a mark weight one on $X$ and two on $Y$,
+so their total weight is $\mu=\lambda+2h$. The other degree-two
+vertices of $D$ occur in $j$ pairs of regular partners, all on $Y$.
+In any bipartite piece, the two counts of missing incidences differ
+by a multiple of three, by summing degrees. In particular
+\begin{equation}\label{mod}
+                    \mu+4j\equiv 0\pmod 3 .
+\end{equation}
+
+A \emph{sector} is a connected part of $D$ with just two edges
+to its complement in $D$, both leading to paired contacts outside
+the part whose partners are also outside. Its complement is
+connected by bridgelessness. Each shore obtained by deleting
+a pair of regular partners is a sector.
+
+\begin{lemma}\label{sectors}
+Every sector contains at least one $X$ mark or at least two $Y$
+marks. If paired contacts are present in $D$, one of the following
+statements applies.
+\begin{enumerate}
+\item There are two disjoint sectors containing no paired contacts,
+each of mark weight $1\bmod 3$. A sector of weight one among these
+can be taken to be a shore of a pair, and its unique marked bridge
+is inactive.
+\item Two pairs cross, giving four disjoint sectors in cyclic order.
+A sector among the four containing only one incident bridge of $D$
+has that bridge inactive.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If a sector contains a whole pair, the shore of that pair avoiding
+the connected complement gives a strictly smaller sector inside it.
+Repeat until no whole pair remains. Any paired contact still inside
+has its partner outside and is a separator between the two exits.
+Indeed a through path avoiding that contact would connect the two
+exits even after removal of the partner. Every surviving component
+on either side meets an exit, as deletion of just one vertex of a
+block preserves connectivity. This would contradict
+Lemma~\ref{rules}.
+
+List these separators on a through path, beginning and ending
+the list with the exterior contacts. Consecutive listed vertices
+are in $Y$, so each intervening portion is nonempty. Each has
+just two edges to the listed vertices. A component or chord joining
+different open intervals would bypass a separator, and the listed
+vertices already have degree two in the block. The two missing
+incidences in a portion lie on $X$, and all its other missing
+incidences are marks. Thus their mark weight is $1\bmod 3$. This
+proves the first assertion.
+
+If no pair meets both shores of another pair, take minimal pair
+shores within the two sides of any pair. Neither can contain a whole
+pair or a single paired contact. Their weights follow as above.
+A single weight-one mark is an inactive bridge, by the zero row of
+its augmented shore.
+
+Otherwise two pairs cross. Each contact of the second pair
+separates the two contacts of the first along its shore, by the
+same through-path argument. Deleting all four gives four sectors
+in alternation between the two pairs, nonempty since the contacts
+are all on $Y$. For a private label the parity of its occurrences
+beyond the bridges in each sector must be the same in all four.
+Indeed each consecutive two sectors and their intervening contact
+make up a shore of one pair, and no private label occurs inside $D$.
+By Lemma~\ref{twoactive} the common parity cannot be one.
+\end{proof}
+
+
+\begin{lemma}\label{blockbound}
+Inequality \eqref{local} holds except possibly for
+$x=2,\ y=h=0$. In this latter case $b_D=0$.
+\end{lemma}
+\begin{proof}
+The case $\lambda=0$ would mean that $H$ is a single block.
+With no marks, no regular pair is possible, contradicting
+$M\ne\varnothing$. Inequality \eqref{gross} settles
+$\lambda+2h\ge6$, and Lemma~\ref{twoactive} rules out active
+bridges at a block with only one bridge.
+
+\hd{One bridge.}
+For $x=1,y=0$ it suffices to have $h\ge2$. If $h\le1$ there is
+no pair, since two disjoint sectors cannot share the one $X$ mark
+and one $Y$ mark would not suffice for the other sector. By
+\eqref{mod} we then have $h=1$. Use ordinary labels, determining
+the bridge bit by the outside parity equation. Apply
+Lemma~\ref{two} in $D$. The exterior sums have the prescribed
+parities, so this gives the desired one exception. For $y=1,x=0$
+we need $h\ge1$, which follows by the sector bound and
+\eqref{mod}.
+
+\hd{At least two bridges and $h\ge1$.}
+Only $\lambda=2,3$ with $h=1$ remain. Each has a pair by
+\eqref{mod}, and each shore must have a bridge, since a single
+$Y$ mark is insufficient. If there are two bridges then neither
+is active. With three bridges all are at $X$ and at most two
+can be active by Lemma~\ref{twoactive}. This proves \eqref{local}.
+
+\hd{No external contacts, with a pair.}
+Here $2\le\lambda\le5$. With no crossing pairs the two disjoint
+minimal shores of Lemma~\ref{sectors} have weights one or four.
+For $\lambda\le4$ both have weight one, giving two inactive
+$X$ bridges. For $\lambda=5$ at least one has weight one. At
+$\lambda=3$ a lone remaining bridge cannot be active. With
+crossing pairs, at least four units are required. At $\lambda=4$
+every sector has a single $X$ mark, hence no active bridge.
+At $\lambda=5$ at least one such inactive mark exists. Inserting
+these bounds in \eqref{gross} gives the claim.
+
+\hd{No regular contacts.}
+By \eqref{mod} only $\lambda=3$ remains. The components outside
+$D$ each meet it at one bridge. Choose ordinary roles and set the
+bridge bits by parity completion in those components. Since $|Y|$
+is odd, the remaining congruence in $D$ fails. If $x=y=1$,
+Lemma~\ref{two} suffices.
+
+If $x=3$, suppose $b_D>0$. A charge at a source in $D$ identifies
+an incident bridge to a private leaf. Before completing the exterior,
+choose both terminal inputs at that leaf to be zero. This forces
+its bridge bit to be one and its sum to be one. With at least two
+incoming ones apply Lemma~\ref{manyones}. With just the chosen one
+apply Lemma~\ref{oneone}. Thus $b_D=0$ as required.
+\end{proof}
+
+\section{The remaining block and the total count}\label{sec:final}
+Consider a block with $x=2,y=h=0$. Its two marks are on $X$.
+By \eqref{mod} at least one pair occurs. Every pair separates
+the marks, by Lemma~\ref{sectors}. There are no crossing pairs.
+
+Order the pairs by inclusion of their shores containing the first
+mark. These shores are strictly nested. Indeed, if another pair lies
+in such a shore, the complementary shore together with the first
+pair stays connected on deletion of the other pair. Consecutive
+pairs in this order would bound a portion with no marks or
+paired contacts between them. This portion is nonempty because
+the pairs are in $Y$. Its four edges to the pairs have all their
+inner ends on $X$, violating degree balance modulo three.
+Thus there is a unique pair $v,w$, at a terminal $U$ with mate $V$.
+
+Removing $v,w$ gives two shores, each with three positions on $X$
+leading to $v,w$ and to an exiting bridge. Each enlarged shore has
+zero row. Thus both contacts at $V$ occur on the same side.
+Call the other shore $P_0$, with bridge $p_0T$ at $p_0\in P_0$,
+and call the shore on the side of $V$ the second shore.
+
+The terminal change at $U$ would send two zeros into each shore
+from $v,w$ and put different bits on the two contacts of $V$.
+Both enlarged shores must fail their parity equations, since
+their combined congruence holds and a successful change was
+excluded. Now put $U,V$ in their ordinary roles, with $U$ sending
+zero and $V$ sending one. Send ones from $v,w$ to $P_0$ and zeros
+from them into the second shore, so $v,w$ have sum one. The second
+enlarged shore now meets its equation, as the total from $V$ has
+changed by one. The first still fails. Complete the exterior branch
+at $T$ by choosing its bridge bit to meet its equation. Only the
+congruence in $P_0$ fails.
+
+If $P_0$ has more than one vertex, its two incidences to $v,w$ have
+distinct ends. Otherwise the edge from their shared end into the rest
+of $P_0$ would be a bridge of $D$. All vertices other than $p_0$ thus
+have at least two internal neighbors. Lemma~\ref{manyones} gives
+a solution with one exception. We conclude that $P_0=\{p_0\}$.
+Its incoming bridge bit is one by the failed congruence. Give
+$p_0$ sum three. We need $T$ to have sum one.
+
+If $T$ has a terminal neighbor, choose all its terminal inputs
+zero at the outset, possible since the label of $U$ does not occur
+in this branch. Its odd target then gives sum one. If $T$ lies on
+a cycle, its other two bits agree and can be made zero by toggling
+that cycle. Thus $T$ must be a full singleton in $Y$. Reserve the
+incidence of $p_0T$ at $T$. It can receive no charge since $p_0$
+has no leaf neighbor in $H$. Different exceptional blocks reserve
+distinct incidences.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Let $J$ count these exceptional blocks. Bound \eqref{local} costs
+two extra units at each of them, and the reservations just proved
+save two units each at full singletons. Lemma~\ref{charging}, the
+unused cut contacts paired to external regular contacts, and
+Lemma~\ref{blockbound} now give
+\[
+\begin{aligned}
+ 2d &\le 2\Bigl(I-\sum_D h_D\Bigr)+6Q-2J+\sum_D b_D\\
+    &\le 2I+6Q+\sum_D(2\lambda_D-6).
+\end{aligned}
+\]
+This contradicts \eqref{account}, with a deficit of at least six.
+All constructions keep every prescribed parity except the indicated
+one or three, which proves the theorem.
+\end{proof}
+
+\section{Sharpness for snarks}\label{sec:sharp}
+We construct the graphs of Theorem~\ref{sharp} in two stages.
+A proper three-edge coloring of a cubic graph uses each color once
+at every vertex. For any vertex set each color occurs on its edge
+boundary with the parity of the size of the set. Consequently a
+two-edge cut carries one color and a three-edge cut carries three
+different colors.
+
+\hd{An auxiliary cubic graph.}
+Start with the Petersen graph. Use a vertex $w$, its three neighbors,
+and a six-cycle on the remaining vertices. Each neighbor of $w$
+is also joined to one of the three pairs of opposite cycle vertices.
+For completeness, the Petersen graph has no proper three-edge
+coloring. In its usual representation by an outer pentagon, an
+inner pentagram and five spokes, a color class would be a perfect
+matching whose complement consists of even cycles. Such a matching
+uses one, three or five spokes. Three are impossible because the
+remaining two indices would need to be adjacent both on the
+pentagon and on the pentagram. Five leave two odd cycles. With
+only spoke zero in the matching, the other matching edges have
+outer index pairs $12,34$ and inner pairs $13,24$. The remaining
+edges include the five-cycle through outer vertices $1,0,4$
+and inner vertices $4,1$. Rotation covers every single spoke.
+
+Give the three neighbors of $w$ type $X$ and the remaining vertices
+type $Y$. The $XY$ edges form a spanning tree and the six-cycle
+consists of $YY$ edges. Replace $w$ with the following seven vertices.
+Give $L,R$ type $X$ and $a,b,c,d,e$ type $Y$. Use the edges
+\[
+ La,\ Lb,\ Lc,\ Rc,\ Rd,\ Re,\ ce,\ ae,\ bd .
+\]
+Attach the three old edges bijectively at $a,b,d$. Every internal
+edge lies on a cycle, as seen from $LbdRcL$, $L ae cL$ and $R ecR$.
+Each old cycle can be routed through the connected replacement.
+Thus there is no bridge. The three-edge cut implies that a proper
+three-edge coloring would induce one before replacement. The
+$XY$ edges still form a spanning tree, and now every $Y$ vertex
+meets a $YY$ edge.
+
+Repeat this replacement $t$ more times at any vertex of type $Y$.
+In each step the internal $XY$ tree replaces one vertex of the
+old $XY$ tree. Old incident edges keep their types. Connectivity,
+simplicity, bridgelessness, absence of a proper three-edge coloring
+and the property of the $Y$ vertices persist. Call the resulting
+graph $S_t$. It has $16+6t$ vertices, of which $11+4t$ have type $Y$,
+and $9+3t$ edges of type $YY$.
+
+\hd{Replacing the $YY$ edges.}
+For each $YY$ edge take a fresh copy of the square of
+Table~\ref{tab:square} with its eight vertices and ten internal
+edges. Add vertices $P,R$ of type $X$ and edges
+\[
+                      Pl,\ Pm,\ Rr,\ Rn .
+\]
+The terminals have type $X$ and the four leaves type $Y$.
+Replace the $YY$ edge by this piece, attaching $P,R$ to its two
+old ends with one edge each. This gives $G_t$ on
+\[
+                  16+6t+10(9+3t)=106+36t
+\]
+vertices. Each internal edge lies on a cycle. The attachment edges
+and the surviving old edges lie on rerouted cycles of $S_t$.
+A proper three-edge coloring would have equal colors on the two
+attachments to each piece, inducing a coloring of $S_t$. The graph
+is simple and cubic. There is no triangle: only $01$ and $23$ in
+each piece are uncut and their ends have no common neighbor.
+Thus $G_t$ is a triangle-free snark.
+
+\hd{The maximum cut.}
+In each piece the odd cycles $Pl01mP$ and $Rn01rR$ share only
+the edge $01$, which is avoided by $2m1r32$. Therefore at least two
+uncut edges are needed inside the piece. The type assignment
+attains this lower bound, so the index equals $18+6t$. In any
+maximum cut all edges outside the pieces cross. The spanning $XY$
+tree fixes the old vertices up to complementation and then fixes
+both $P,R$ on side zero.
+
+Here is a direct check of uniqueness inside a piece. Fix $P=R=0$.
+With terminal sides $s_0,s_1,s_2,s_3$, the minimum cost on the
+three edges at any of the four leaves equals zero when both adjacent
+terminals have side zero, and one otherwise. The minimizing side of
+the leaf is unique, opposite the majority of its three neighbors.
+Including the two matching edges, all four terminal zeros give
+cost two. A single terminal one costs two at the leaves and one
+on the matching. Two or more terminal ones affect at least three
+leaves. Hence the minimizing assignment is unique.
+
+The remainder $H$ is the spanning $XY$ tree with two pendant stars
+per replaced edge, each center having two leaves and an edge to the
+tree. In particular $H$ is a tree. Its side $Y$ has odd cardinality.
+
+\hd{Excluding a single change.}
+On an edge whose ends have the same sum parity $c$, unequal sums
+force the edge bit to be $c$: the possible unequal sums are
+$c,c+2$. Thus if a vertex has two or more neighbors of its sum
+parity, all its incident bits must equal that parity.
+
+Suppose there is just one exception. If it is a terminal, the two
+incident leaves force it to have sum three. They then have sum one,
+forcing zero inputs from their other terminals. Those terminals are
+mates with even sums, so they must send opposite bits, a contradiction.
+
+Otherwise all terminals have even sums. On each matching edge their
+sums are zero and two, so both terminals use the ordinary rules. A
+leaf cannot be the exception: it would have even sum and both edges to
+its terminals would carry zero, forcing its sum to be two, which is
+impossible. Neither $P$ nor $R$ can be the exception, since sum three
+there would require two neighboring leaves to have sum one, again
+forcing zeros at mates.
+
+At $P$ the two bits from its leaves must differ. Indeed these leaves
+meet the same terminal on one label and different terminals on the
+other, and both have odd sums. The same holds at $R$. Hence every
+edge from a piece to an old $Y$ vertex has bit one. An old $Y$
+exception would need sum zero, impossible since every such vertex
+meets a piece. An old $X$ exception would need sum three with
+neighbors of sum one. Each neighbor already receives a one from
+a piece. This exhausts the possibilities.
+
+Equation~\eqref{total} and Theorem~\ref{main} now give exactly three
+exceptions. One can also realize them directly. Use row S1 on one
+piece and bits one and zero on its attachments at $P$ and $R$,
+respectively. In every other piece use the ordinary choices sending
+zero at $0,2$, give the four leaves outgoing bits $1010$ and both
+attachments bit one. The remaining $XY$ tree has an odd number of
+incoming ones and an odd number of vertices of type $Y$. Complete by
+Lemma~\ref{parity}. The exceptions are $0,2,l$ in the first piece.
+Complementation gives the same minimum for the swapped sides,
+proving Theorem~\ref{sharp}.
+
+\section*{Verification and status}
+The accompanying software checks the two local tables from the
+source of this paper and constructs explicit examples. The
+proofs above do not depend on those runs. OpenAI Codex was used to
+develop the arguments, write and run the software and prepare this
+manuscript. The manuscript has not undergone external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{OS} \emph{A matching in one side of a cut with a connected
+remainder}. Earlier working note and
+\href{https://github.com/averwyn/snark-coloring-notes/blob/716d690dbf2af3c5abb6b5c5d4e721b1e1909b2f/index-bounds/OneSide/OneSide.md}{proof}.
+\bibitem{CR} \emph{One exception when the remainder is connected}.
+Earlier \href{https://github.com/averwyn/snark-coloring-notes/blob/716d690dbf2af3c5abb6b5c5d4e721b1e1909b2f/unified-selection/Connected.md}{working note}.
+\end{thebibliography}
+\end{document}

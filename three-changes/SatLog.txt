@@ -1,0 +1,5 @@
+python-sat 1.9.dev27 solver cadical195
+order 106 at most 2 exceptions: UNSAT
+order 106 at most 3 exceptions: SAT
+model checked using integer sums
+proper three-edge coloring: UNSAT

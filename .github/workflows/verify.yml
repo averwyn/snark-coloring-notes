@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       full:
-        description: Run the full Exit and index enumerations and additional audits
+        description: Run Exit and indices 3 to 5 in full, the index-six sample and additional audits
         required: false
         default: false
         type: boolean
@@ -26,8 +26,24 @@ jobs:
         run: |
           python3 --version
           g++ --version
-      - name: Verify all top-level file manifests
+      - name: Verify the file manifests including the four-port companion
         run: python3 -B check_files.py
+      - name: Audit the complete first and partial second index-six records
+        run: |
+          python3 -B through-six/Audit.py --engine first
+          python3 -B through-six/Partial.py
+      - name: Verify the one-side, two-side and component examples
+        run: |
+          python3 -B three-changes/Verify.py
+          python3 -B mixed-leaves/Verify.py
+          python3 -B five-and-six/verify.py
+      - name: Check the small-piece certificates and four-position reductions
+        run: |
+          python3 -B small-ports/Verify.py
+          python3 -B four-ports/Run.py
+      - name: Regenerate both index-six input lists and sample both implementations
+        if: ${{ inputs.full }}
+        run: python3 -B through-six/Reproduce.py --sample --jobs 2 --work "$RUNNER_TEMP"
       - name: Check the joint selection theorem examples, including the two-terminal reduction
         run: python3 -B unified-selection/verify.py --with-poles
       - name: Test the index-three slice of the new cover

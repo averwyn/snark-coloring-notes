@@ -1,0 +1,24 @@
+- orbits 246609 ordered representatives 818428 leaves of canonicalization 9152471 nodes 1020231 elapsed 7.88231
+06 orbits 383508 ordered representatives 834814 leaves of canonicalization 1261850 nodes 1049436 elapsed 11.8067
+0617 orbits 14002 ordered representatives 48259 leaves of canonicalization 72419 nodes 59998 elapsed 12.0522
+061728 orbits 12325 ordered representatives 37729 leaves of canonicalization 52595 nodes 47246 elapsed 12.1933
+06172839 orbits 464 ordered representatives 3684 leaves of canonicalization 5440 nodes 4470 elapsed 12.2086
+061728394a orbits 144 ordered representatives 961 leaves of canonicalization 1296 nodes 1295 elapsed 12.213
+061728394a5b orbits 16 ordered representatives 156 leaves of canonicalization 386 nodes 217 elapsed 12.2142
+0617283a orbits 1750 ordered representatives 4858 leaves of canonicalization 6955 nodes 5961 elapsed 12.2342
+0617283a49 orbits 242 ordered representatives 609 leaves of canonicalization 936 nodes 783 elapsed 12.2377
+0617283a495b orbits 15 ordered representatives 56 leaves of canonicalization 116 nodes 79 elapsed 12.2384
+0617284a orbits 1544 ordered representatives 8142 leaves of canonicalization 11532 nodes 10830 elapsed 12.2642
+0618 orbits 79906 ordered representatives 170681 leaves of canonicalization 260589 nodes 211790 elapsed 12.9629
+061827 orbits 16624 ordered representatives 33063 leaves of canonicalization 50779 nodes 40885 elapsed 13.1026
+06182739 orbits 380 ordered representatives 2290 leaves of canonicalization 3348 nodes 2767 elapsed 13.1095
+061827394a orbits 81 ordered representatives 377 leaves of canonicalization 540 nodes 445 elapsed 13.1112
+0618273a orbits 1843 ordered representatives 3581 leaves of canonicalization 5693 nodes 4369 elapsed 13.1248
+0618273a49 orbits 204 ordered representatives 369 leaves of canonicalization 625 nodes 454 elapsed 13.1274
+0618273a495b orbits 10 ordered representatives 27 leaves of canonicalization 97 nodes 50 elapsed 13.128
+0618274a orbits 2870 ordered representatives 5590 leaves of canonicalization 8937 nodes 7079 elapsed 13.1538
+06182a orbits 28999 ordered representatives 56410 leaves of canonicalization 86999 nodes 70453 elapsed 13.3976
+06182a4b orbits 885 ordered representatives 5761 leaves of canonicalization 7627 nodes 7061 elapsed 13.4227
+0628 orbits 138503 ordered representatives 554383 leaves of canonicalization 723909 nodes 696235 elapsed 15.5665
+06284a orbits 8474 ordered representatives 96838 leaves of canonicalization 126695 nodes 125451 elapsed 15.875
+Verified 939398 layouts.

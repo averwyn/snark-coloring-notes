@@ -1,5 +1,13 @@
 # Changes
 
+## [v0.3.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.3.0)
+
+- Added six working papers and their verification packages. The [Chinese overview](docs/Progress-zh-CN.pdf) summarizes the two main results and the status of the computations.
+- Extended the index argument from five to six without an order bound. The first implementation closed 19,493,767 roots. The second closed 14,634,069 before it was paused. The [two records](through-six/README.md) remain separate.
+- Added sufficient conditions for at most three parity exceptions on one or both sides of a cut, with sharp examples including a [70-vertex graph](mixed-leaves/Example70.txt). The component results distinguish a fixed cut from a change of cut.
+- Added reductions for bipartite pieces with two, three or four boundary edges. There is still no bound here on the four-position core or a proof of the unrestricted conjecture.
+- Preserved the two previous releases. The new combined archive includes the six additions and the earlier ThroughFive and UnifiedSelection packages. The six new papers are also available individually.
+
 ## [v0.2.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.2.0)
 
 - Added 13 working papers in 11 verification packages, preserving the original v0.1.0 files and release.

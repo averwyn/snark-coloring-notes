@@ -2,21 +2,35 @@
 
 [![Verify research artifacts](https://github.com/averwyn/snark-coloring-notes/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/averwyn/snark-coloring-notes/actions/workflows/verify.yml)
 
-[中文导读](README.zh-CN.md) · [Papers](#reading-guide) · [Proof dependencies](docs/proof-map.md) · [Reproduction](REPRODUCTION.md) · [Downloads](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.2.0) · [Changes](CHANGELOG.md) · [Citation](#citation-and-reuse)
+[中文导读](README.zh-CN.md) · [Papers](#reading-guide) · [Proof dependencies](docs/proof-map.md) · [Reproduction](REPRODUCTION.md) · [v0.3.0 downloads](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.3.0) · [Changes](CHANGELOG.md) · [Citation](#citation-and-reuse)
 
-**The working papers give a computer-assisted proof through bipartite index five.** The [index-five manuscript, Theorem 1](index-bounds/ThroughFive/ThroughFive.pdf) allows arbitrary graph order, four-cycles and two-edge cuts. [Botler and Lomenha’s Conjecture 2](https://arxiv.org/pdf/2612.37965#page=15) remains open in this collection at unrestricted index.
+**The working papers give a computer-assisted proof for every triangle-free snark of bipartite index at most six.** The [new argument at six](through-six/ThroughSix.pdf) and the [earlier proof through five](index-bounds/ThroughFive/ThroughFive.pdf) allow arbitrary graph order, four-cycles and two-edge cuts. The unrestricted case of [Botler and Lomenha’s Conjecture 2](https://arxiv.org/pdf/2612.37965#page=15) remains open here. These AI-assisted manuscripts have not undergone external peer review.
 
-A snark here is a finite, simple, connected, bridgeless cubic graph with no proper three-edge-coloring. We additionally exclude triangles. The bipartite index is the minimum number of edges whose removal makes a graph bipartite. To find a locally irregular coloring with two colors, give each edge a bit and make the three incident bits sum to different integers at adjacent vertices.
+[Download the combined verification archive](https://github.com/averwyn/snark-coloring-notes/releases/download/v0.3.0/Snark-Checkpoint.zip) · [Six new papers and individual packages](#additions-in-v030) · [Three-page overview in Chinese](docs/Progress-zh-CN.pdf)
 
-## Three starting points
+A snark here is a finite, simple, connected, bridgeless cubic graph with no proper three-edge-coloring. We additionally exclude triangles. The bipartite index is the fewest edges one must delete to make a graph bipartite. Give each edge a bit. The goal is for adjacent vertices to have different sums of their three incident bits. In a cubic graph this is equivalent to a locally irregular edge coloring with two colors.
 
-| Question | Result | Evidence |
+## What was checked at index six
+
+A maximum cut misses six edges. The two sides contain either six and zero or three and three of them. Section 3 of [ThroughSix](through-six/ThroughSix.pdf) reduces both cases to 1,024,868 boundary layouts. Allowing all relevant parity choices gives 19,493,767 initial states. One state can stand for graphs of unbounded order. Sections 5 and 6 explain why the cases checked cover every possible failure of an extension.
+
+| Implementation | Status | Evidence |
 |---|---|---|
-| How far does the index argument go? | Through index 5 without the small-cut assumption of the earlier note. The recursive check covers 197,299 of 197,300 initial states. Section 8 handles the remaining state by a graph argument. | [Proof map](index-bounds/ThroughFive/Proof-map.md) · [Run log](index-bounds/ThroughFive/Reproduction.txt) |
-| Can a block offer one of the two boundary sets P or N? | Yes under the block hypotheses when deleting the exit and at most one further edge makes the block bipartite. Different boundary states may use different witnesses. | [AfterExit, Theorem 3](after-exit/AfterExit.pdf) · [Cases](after-exit/Proof-map.md) |
-| Which vertices can change parity together? | [UnifiedSelection, Theorem 2](unified-selection/UnifiedSelection.pdf) combines terminal, contact and interior changes. Its refinement allows disconnection when the new equations have enough independent columns. Theorem 5 gives every optimal count triple on an infinite family. | [Selection code](unified-selection/Select.py) · [160-vertex weighting](unified-selection/Ring160.txt) · [Checks](unified-selection/Reproduction.txt) |
+| First | All 19,493,767 states closed. The four passes left 2,354, 73, 2 and 0 states open. | [Proof map](through-six/Proof-map.md) · [Run log](through-six/Reproduction.txt) |
+| Second | Paused after 14,634,069 distinct states closed (75.07%). The remaining 4,859,698 include 950 awaiting another attempt. | [Status](through-six/SecondStatus.txt) · [206 batches](through-six/Recorded/Checkpoint.tsv) · [Retry list](through-six/Recorded/Pending.tsv) |
 
-These AI-assisted manuscripts have not undergone external peer review. The [index-three paper](https://github.com/averwyn/snarks-bipartite-index-three/releases/tag/v1.0.0) and [Petersen study](https://github.com/averwyn/petersen-locally-irregular-coloring) are maintained separately.
+The proof uses the first run. The second implementation shares candidate generation and checks acceptance separately. The automated checks audit the saved records. [Full reproduction](REPRODUCTION.md#index-six) reruns the derivations.
+
+## Results without an index bound
+
+[MixedLeaves, Theorem 1](mixed-leaves/MixedLeaves.pdf) starts with a cut whose uncut edges form an induced matching. Delete their endpoints, called terminals, and suppose the remainder is nonempty and connected. A **cut contact** is a degree-two vertex of the remainder lying on no cycle there. At most three vertices need to differ in sum parity from their cut side if either of the following holds.
+
+- At most one terminal has two cut contacts as neighbors.
+- There are at most seven cut contacts in total.
+
+Both sides may contain arbitrarily many uncut edges. The [70-vertex example](mixed-leaves/Example70.txt) has index 12 and requires three exceptions at its unique maximum cut up to reversal. [Theorem 2](mixed-leaves/MixedLeaves.pdf#page=10) proves sharpness for an infinite family. The [one-sided result](three-changes/ThreeChanges.pdf) needs no restriction on cut contacts when the uncut matching lies on one side and the remainder is nonempty and connected.
+
+Other approaches address [several remainder components](five-and-six/FiveAndSix.pdf) and [joint changes at three types of vertices](unified-selection/UnifiedSelection.pdf). Under the port hypotheses of [AfterExit, Theorem 3](after-exit/AfterExit.pdf), a block can offer P or N if deleting the exit and at most one more edge makes it bipartite. Different states may use different weightings. The [index-three paper](https://github.com/averwyn/snarks-bipartite-index-three/releases/tag/v1.0.0) and [Petersen study](https://github.com/averwyn/petersen-locally-irregular-coloring) are maintained separately.
 
 ## What the parity results measure
 
@@ -33,11 +47,14 @@ Here $m\ge1$. All these graphs have valid colorings. The lower bounds concern ho
 
 ```sh
 python -B check_files.py
+python -B mixed-leaves/Verify.py
+python -B through-six/Audit.py --engine first
+python -B through-six/Partial.py
 python -B unified-selection/verify.py
 python -B unified-selection/Optimal.py 3 0 2 2
 ```
 
-The last command prints the 160-vertex example with two exceptions of each type. See [reproduction instructions](REPRODUCTION.md) for the full index calculation and the supplementary C++ checks.
+Run these commands from the repository root. The last one prints the 160-vertex example with two exceptions of each type. For the combined archive, enter the extracted Snark-Checkpoint directory and run `python -B VerifyArchive.py`. See the [reproduction instructions](REPRODUCTION.md) for the full index calculations and supplementary C++ checks.
 
 ## Earlier results and limits
 
@@ -72,6 +89,19 @@ The edge list has 89 internal edges. Adding the edge between 0 and 59 gives a tr
 For a separate check of the unsatisfiability certificate and the cutwidth argument, run `python -B prescribed-exits/verify.py --cert`. For all finite checks in the prescribed-exit note use `--full`. These modes also require a GNU-compatible C++20 compiler. See the [recorded output](prescribed-exits/verified.txt) and [verification instructions](prescribed-exits/README.md) for the distinction between computations and general proofs.
 
 ## Reading guide
+
+### Additions in v0.3.0
+
+| Paper | Contribution | Verification |
+|---|---|---|
+| [Locally irregular edge colorings at bipartite index six](through-six/ThroughSix.pdf) | Complete first computation at index six, with no order bound | [Guide](through-six/README.md) |
+| [Three parity changes across both sides of a cut](mixed-leaves/MixedLeaves.pdf) | A sufficient condition for induced matchings on both sides and a sharp family of order 70 + 36(k + l) | [Guide](mixed-leaves/README.md) |
+| [Three parity changes suffice for a matching on one side with connected remainder](three-changes/ThreeChanges.pdf) | Sharp control of the number and location of changes for one-sided matchings | [Guide](three-changes/README.md) |
+| [When one parity exception suffices in cubic graphs](five-and-six/FiveAndSix.pdf) | Under the component and discrepancy hypotheses, one exception through five components and existence through six, allowing a change of cut | [Guide](five-and-six/README.md) |
+| [Binary edge weights on bipartite pieces with two or three positions](small-ports/SmallPorts.pdf) | Hidden pieces in a smallest counterexample at fixed index have order at most eight and nine respectively | [Guide](small-ports/README.md) |
+| [Four boundary edges in a smallest counterexample](four-ports/FourPorts.pdf) | Order at most ten for a hidden piece with a bridge. A larger bridgeless piece reduces to a core by removing at most eight vertices. The core size is still unrestricted. | [Guide](four-ports/README.md) |
+
+A hidden piece is connected and induced, with all internal and outgoing edges crossing the chosen maximum cut. The [two- and three-position reductions](small-ports/Proof-map.md) are used at index six. The four-position result is separate.
 
 ### Additions in v0.2.0
 
@@ -112,7 +142,9 @@ In a cubic graph with binary edge labels, a vertex is mixed if it sees both bits
 
 The [original release](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.1.0) contains the eight PDFs, seven original verification archives, the example edge list and a SHA-256 manifest. Each directory above preserves the corresponding archive contents, including any earlier notes bundled with it. Statements in older drafts describe the results available when those drafts were prepared.
 
-[Version 0.2.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.2.0) adds 13 papers in 11 verification packages. The archive Snark-progress.zip contains the three index-bounds papers and the OneSide notes. Run `python -B check_files.py` to check all 18 top-level manifests after cloning. This checks file integrity. The proof checks are separate and documented in each guide.
+[Version 0.2.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.2.0) adds 13 papers in 11 verification packages. The archive Snark-progress.zip contains the three index-bounds papers and the OneSide notes.
+
+[Version 0.3.0](https://github.com/averwyn/snark-coloring-notes/releases/tag/v0.3.0) adds six working papers and six verification packages. The combined archive also includes the previously published ThroughFive and UnifiedSelection packages. The [release manifest](https://github.com/averwyn/snark-coloring-notes/releases/download/v0.3.0/SHA256SUMS.txt) lists the 14 downloads. Run `python -B check_files.py` after cloning to verify 1,165 file entries across 25 manifests. The proof checks are separate and documented in each guide.
 
 OpenAI Codex was used to develop the arguments, prepare the manuscripts and verification programs, run the computations and review the results in separate sessions. External mathematical review is welcome.
 
@@ -122,6 +154,6 @@ For the verification collection, see [CITATION.cff](CITATION.cff). For a mathema
 
 > *A prescribed exit can fail in a bridgeless block*, Theorem 2, in *Locally irregular colorings of triangle-free snarks*, v0.1.0, [archived manuscript](https://github.com/averwyn/snark-coloring-notes/blob/v0.1.0/prescribed-exits/Exit.pdf).
 
-Original verification code in Python and C++ is available under the [MIT License](LICENSE-MIT). Manuscripts, standalone documentation, data and certificates remain outside that grant. See [license scope](LICENSE), including identical copies in both releases.
+Original verification code in Python and C++ is available under the [MIT License](LICENSE-MIT). Manuscripts, standalone documentation, data and certificates remain outside that grant. See [license scope](LICENSE), including identical copies in the release archives.
 
 To report a gap or contribute a counterexample, [open an issue](https://github.com/averwyn/snark-coloring-notes/issues) with the theorem number and relevant argument or edge list.

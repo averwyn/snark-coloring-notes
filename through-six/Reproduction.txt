@@ -1,0 +1,14 @@
+pure 85470 layouts 1542475 roots
+  first stage 1 roots=1542475 remaining=266 calls=35540056 plans=17474151 hits=1349354 tait=15
+  first stage 2 roots=266 remaining=8 calls=29921917 plans=14191582 hits=1534366 tait=0
+  first stage 3 roots=8 remaining=0 calls=15063558 plans=7041793 hits=797808 tait=0
+  first stage 4 roots=0 remaining=0 calls=0 plans=0 hits=0 tait=0
+  first max explicit 51 max depth 25
+bal 939398 layouts 17951292 roots
+  first stage 1 roots=17951292 remaining=2088 calls=380429958 plans=209558135 hits=7769299 tait=162
+  first stage 2 roots=2088 remaining=65 calls=194354057 plans=103551970 hits=5854774 tait=33
+  first stage 3 roots=65 remaining=2 calls=158917997 plans=84519227 hits=4719927 tait=0
+  first stage 4 roots=2 remaining=0 calls=28490430 plans=15132152 hits=714229 tait=0
+  first max explicit 60 max depth 29
+first total calls 842717973 pending 0
+PASS: recorded coverage and transfers only. For derivations use Reproduce.py --full with the corresponding engine.

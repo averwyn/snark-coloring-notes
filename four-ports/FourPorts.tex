@@ -1,0 +1,703 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[width=158mm,height=245mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{21,63,100}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Four boundary edges in a smallest counterexample},pdfauthor={}}
+\urlstyle{same}
+\pagestyle{myheadings}
+\markright{\small\itshape Four boundary edges in a smallest counterexample}
+\setlength{\emergencystretch}{1.7em}
+\linespread{1.015}
+\widowpenalty=6500
+\clubpenalty=6500
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\FF}{\mathbb F_2}
+\newcommand{\hd}[1]{\medskip\noindent\textbf{#1}\enspace}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\dd}{\partial}
+\newcommand{\sig}{\sigma}
+\newcommand{\del}{\delta}
+\newcommand{\wrd}[1]{\textnormal{\texttt{#1}}}
+\renewcommand{\labelitemi}{\(\bullet\)}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\LARGE\bfseries Four boundary edges in a smallest counterexample}\\[8pt]
+{\large Local reductions for the triangle-free snark conjecture}\\[5pt]
+{\itshape Working paper with a computational supplement}
+\end{center}
+\begin{abstract}
+Fix a bipartite index and a smallest triangle-free snark at that
+index with no locally irregular two-edge coloring, if one exists.
+Consider any connected induced subgraph with four outgoing edges,
+all its internal and outgoing edges crossing a fixed maximum cut.
+If it has a bridge, it has at most ten vertices. Otherwise it has
+at most ten vertices or can be reduced to a connected core by
+deleting at most eight vertices in at most three steps. The four
+contacts of the core are distinct and independent, no two have
+two common neighbors, and deleting two contacts in one class
+together with the neighbors of one of them preserves connectivity.
+We also restrict the possible pieces on two and three outgoing
+edges. The proof uses finite tables of binary weights and checks
+8,836 ordered joins. The order of the core remains unrestricted.
+\end{abstract}
+
+\section{The problem and the reductions}\label{intro}
+A snark here is a finite, simple, connected bridgeless cubic graph
+with no proper three-edge coloring, also called a Tait coloring.
+We impose triangle-freeness separately and allow four-cycles and
+small edge cuts. A weighting assigns a bit to each edge. Write $d(v)$
+for the integer sum of the three bits at $v$. Call a weighting valid
+if $d(u)\ne d(v)$ on every edge. Since the two color degrees at $v$
+are $d(v)$ and $3-d(v)$, validity is equivalent to a locally irregular
+two-edge coloring. Botler and Lomenha ask whether every
+triangle-free snark has such a coloring \cite[Conjecture~2]{BL}.
+
+The bipartite index is the minimum number of edges missed by a cut.
+Fix an integer $b$ and suppose $G$ is a counterexample of minimum order
+among those of index $b$. Fix any maximum cut. Its missed edges form a
+matching, since otherwise a single vertex switch improves the cut.
+Call the endpoints of a missed edge mates. A \emph{hidden piece}
+is a nonempty connected induced subgraph all of whose internal and
+outgoing edges cross the cut. In particular no vertex of a hidden
+piece is an endpoint of a missed edge.
+
+An outgoing edge is represented in the piece by a \emph{position}
+at its inner vertex, called a contact. For a vertex set $S$ inside
+a piece, $\dd S$ counts the edges to the rest of the piece and all
+positions in $S$. The two classes $X,Y$ of a hidden piece are given
+by the cut. If there are $t_X,t_Y$ positions in the respective classes,
+then
+\begin{equation}\label{balance}
+                3(|X|-|Y|)=t_X-t_Y .
+\end{equation}
+Thus four positions split two and two, and $|X|=|Y|=k$.
+
+\begin{thm}\label{main}
+Let $W$ be a hidden piece of $G$ with four positions.
+\begin{enumerate}
+\item If $W$ has a bridge, it has order at most ten.
+In fact some bridge separates the positions two and two.
+If neither shore is a singleton, both are $K_{2,3}$.
+\item If $W$ is bridgeless, every set of at least two vertices in $W$
+has boundary at least four. Either $|W|\le10$ or $W$ is obtained
+from a core by at most three operations of the types below, adding at
+most eight vertices in total.
+\end{enumerate}
+Here a \emph{core} is a connected four-position piece with the
+boundary bound in part 2, distinct independent contacts and the
+following two properties. Contacts in the same class have at most
+one common neighbor. For either ordering $x,z$ of either same-class
+pair of contacts, deleting $x,z$ and both neighbors of $x$ leaves a
+connected graph.
+\end{thm}
+
+\hd{Operation A.}
+Choose a position in each class. Attach a new vertex to each,
+join the two new vertices by an edge, and put one position on
+each new vertex. The other two positions stay as they were.
+
+\hd{Operation B.}
+Choose the two positions in one class. Attach a new vertex to
+each, then add two more vertices, each adjacent to both of these
+new neighbors. Put one position on each of the last two vertices.
+The other two old positions stay as they were.
+
+In both operations each old position used for an attachment becomes
+an edge. The reduction is local. In particular a core need not be
+the only hidden piece of its order, and we do not bound its order.
+Theorem~\ref{main} is a necessary condition on a putative smallest
+counterexample.
+
+\begin{thm}\label{small}
+With two positions and adjacent exterior endpoints a hidden piece
+of $G$ is $K_{3,3}$ minus one edge. With three positions at three
+distinct contacts it is $K_{2,3}$. With three positions and a
+repeated exterior endpoint it has order at most seven.
+\end{thm}
+
+\section{Boundary requests and earlier results}\label{prior}
+A request $(c,h)$ at a position supplies a bit $c$ and a sum
+$h\in\{c,c+1,c+2\}$ to avoid at the contact. A list of requests
+is admitted if all comparisons, both internal and at the positions,
+can be made true by assigning internal bits. We encode a request by
+$2c+h$, so the codes $0$ through $5$ stand for
+\[
+  (0,0),\ (0,1),\ (0,2),\ (1,1),\ (1,2),\ (1,3).
+\]
+A table is a set of admitted ordered lists. It may be a lower bound.
+Complementing all weights replaces a code $i$ by $5-i$.
+
+Suppose a replacement preserves the graph hypotheses, the index and
+the implication that a Tait coloring of the new graph gives one on
+the old graph. If the new graph is smaller, minimality gives it a
+valid weighting. It suffices to lift this weighting by keeping all
+exterior bits and admitting the resulting boundary requests on the
+old piece. Repetitions among exterior endpoints cause no difficulty
+since all bits there are preserved. One may enlarge the region used
+for comparing tables, keeping its new boundary bits fixed but
+allowing all edges within it to change.
+
+\hd{Two and three positions.}
+We use the following results of the companion paper
+\cite[Theorems~1--3 and Section~7]{SP}, included with the verification
+files. We state precisely which consequences are used.
+\begin{enumerate}
+\item A hidden two-position piece has exterior ends adjacent or
+with a common neighbor. Its only possibilities are $B_2$, obtained
+from $K_{3,3}$ by removing $xy$, and $A_2$, obtained from $B_2$ by
+adding the path $x,x',y',y$. The contacts are $x,y$ in $B_2$ and
+$x',y'$ in $A_2$. The exact tables omit respectively
+$\wrd{00},\wrd{55}$ and $\wrd{11},\wrd{44}$.
+\item A hidden three-position piece with distinct independent
+exterior ends is a singleton. At three distinct contacts the
+only possibilities are $E_3=K_{2,3}$ and $O_3$, the cube minus
+one vertex. If two contacts coincide in a nonsingleton the
+shared contact is a leaf, and removing that leaf gives a hidden
+two-position piece. These alternatives give order at most nine.
+\end{enumerate}
+
+For clarity we recall why the replacements of the given boundary
+sizes need only an inclusion of tables. Use a smaller bipartite
+piece with the same position classes, keeping the new graph simple
+and triangle-free. With exterior sides fixed, zero missed edges
+are possible exactly for opposite exterior sides at two positions
+and equal exterior sides at three. Otherwise one missed edge suffices
+by a choice of orientation. The minimum is therefore unchanged.
+The exterior is connected since each component requires at least
+two outgoing edges. Closing a piece with one edge at two positions
+or one new vertex at three gives a connected cubic bipartite
+multigraph. It is bridgeless by \eqref{balance} applied to a shore,
+and has a Tait coloring by bipartite edge coloring. Cycles through
+the closure can be completed through the exterior and exterior
+cycles can be rerouted through the replacement. This proves
+bridgelessness. In a Tait coloring, each color on a cut occurs with
+the parity of the shore size. Hence two boundary colors agree and
+three are all different. A permutation of the colors in the old
+closure gives the required lift.
+
+
+\section{Enlarging the boundary calculation}\label{enlarge}
+
+\begin{proof}[Proof of Theorem~\ref{small}]
+For two positions with adjacent exterior ends include both ends
+$u,v$ and their edge in the calculation. There is one remaining
+position at each. For incoming bits $i,j$, let the two bits going to
+the original piece be $a,b$ and the bit on $uv$ be $e$. The sums
+at $u,v$ are
+\[
+                x=i+a+e,\qquad y=j+b+e .
+\]
+Check $x\ne y$, the two exterior comparisons, and admission of
+$(a,x),(b,y)$ on the original piece. Trying the eight triples
+$a,b,e$ for each input list gives the same 34 entries for both
+pieces. Replace $A_2$ by $B_2$ if necessary. Its contacts are
+distinct and there is no triangle through the attachments.
+
+For three positions with three distinct contacts we can number the
+positions so that the first two exterior vertices either coincide
+(case R) or are mates (case M). Indeed three distinct independent
+exterior vertices would force a singleton. Three identical ones
+would exhaust the graph and give a bipartite cubic graph.
+In R include the repeated vertex in the calculation. In M include
+both mates and their edge. The third position remains a position.
+There are two positions in the enlarged region in R and three in M.
+
+To check the local tables, record for each assignment inside the
+three-position piece, including its three input bits, the actual sums
+at the three contacts. Reject any failed internal comparison. In R
+give the repeated vertex the two bits on its edges to the piece and
+one incoming bit. In M assign the mate edge and the two remaining
+incoming bits as well. Test every edge of this enlarged region and
+list every request it admits. This gives the inclusions below. Each
+row compares the entire sets of ordered lists.
+\[
+\begin{array}{lcc}
+ &\text{smaller region}&\text{larger region}\\ \toprule
+ \mathrm{R}& E_3\ (34)&O_3\ (36)\\
+ \mathrm{M}& E_3\ (180)&O_3\ (204)\\ \bottomrule
+\end{array}
+\]
+In each row the left set is contained in the right. Replacing the
+original $O_3$ by $E_3$ creates no triangle since its contacts are
+distinct. This leaves only $E_3$ at three distinct contacts.
+
+Finally suppose the exterior vertex is repeated and there is a
+shared contact in a nonsingleton. It must carry the third position
+and one of the first two, as a simple graph has no parallel edges.
+Removing it leaves $A_2$ or $B_2$. Keeping the shared contact in
+place, the R tables just described have 34 entries and agree for
+the two possibilities, in both orders. Replacing $A_2$ by $B_2$
+inside the three-position piece preserves the pattern of attachments.
+In particular any triangle through the shared contact and its two
+exterior ends would already have been present. The order is therefore
+at most seven. The calculations are given in \texttt{Narrow.py}.
+\end{proof}
+
+\section{When the four-position piece has a bridge}\label{bridge}
+Suppose $W$ has a bridge. Each shore must have at least one original
+position since a single position is impossible by \eqref{balance}.
+Suppose first a shore $S$ has just one, leading to $v$ outside $W$.
+Let $y$ be the bridge endpoint outside $S$. The two-position rule
+applied to $S$ makes $y,v$ adjacent or gives them a common neighbor.
+In the latter case the edge at $v$ to that neighbor is missed,
+since $y,v$ are on opposite sides and every edge at $y$ crosses.
+Thus $y$ is joined to $v$ or to a mate of $v$. This accounts for
+both positions in the class of $y$. Its last edge is a bridge
+separating the four positions two and two. We have proved that
+such a bridge always exists.
+
+Call its shores the halves. Each has three positions including
+the bridge position. A singleton half gives the desired order
+bound immediately by Section~\ref{prior}. Suppose both halves are
+nonsingletons. The exterior end of the bridge for either half
+lies inside $W$, distinct from the two old exterior vertices and
+nonadjacent to both. Indeed all three exterior vertices have the
+same side and the bridge endpoint is incident only with crossing
+edges. Thus the two old exterior vertices repeat or are mates.
+Enlarge each half by R or M as in Section~\ref{enlarge}.
+
+There are six local forms in the calculation. They are $E_3,O_3$
+and four forms with a shared contact. In those four the shared
+contact carries the bridge position and one old position. The two
+old positions cannot share a contact by simplicity in R and by
+triangle-freeness in M. Specify which old position is there and
+whether the rest is $A_2$ or $B_2$. We have kept all six forms to
+make the four-position check independent of the improvements in
+Theorem~\ref{small}.
+
+If no additional edge joins the two enlargements, each M contributes
+two remaining positions and each R contributes one. Otherwise, with
+one such edge and two M enlargements, denote the case by LL, ordering
+the mates at each end with that edge at the first. With one edge
+between M and R, only one edge would be left over, a bridge in $G$.
+When all remaining edges join the enlargements, they exhaust $G$
+by connectivity. This is impossible by a Tait coloring. Choose one
+color on the bridge. At R the remaining edge has the bridge color.
+At M give the mate edge that color. The two remaining edges can
+take the other two colors in either order, since the two attachment
+colors in the half can be interchanged. These prescribed colorings
+extend into each half by the bipartite closure argument.
+
+For each of the four cases below we compare the table of two
+$E_3$ halves with the tables for every ordered pair of the six
+forms. In every comparison the former is contained in the latter.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Case & Pairs tested & Two $E_3$ halves & Range over all pairs\\
+\midrule
+MM &36&1140&1140--1156\\
+MR &36&204&204\\
+RR &36&36&36\\
+LL &36&36&36\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here \texttt{Bridge.py} computes both tables as follows. Try both
+bits on the bridge. For each enlarged half list every feasible
+request on its remaining positions together with the \emph{actual}
+sum at its bridge end. Combine rows with distinct bridge-end sums.
+In LL try the same extra bit on the joining edge at both ends and
+require distinct sums there too. This last comparison matters as
+the enlarged vertices can change their sums.
+
+Replace both halves by $E_3$ halves, preserving the exterior vertices
+and their incidences. Each replacement at three positions preserves
+the index, lifts Tait colorings and keeps the graph simple, bridgeless
+and triangle-free. The table comparison lifts a weighting in one
+step across the two enlarged regions. Hence neither original half
+could have been larger than $E_3$. Both are $E_3$, proving
+part 1 of Theorem~\ref{main}.
+
+\section{The bridgeless case}\label{structure}
+A four-position piece will be called reduced here if it has order
+at least four and every set of two or more vertices, including the
+whole piece, has boundary at least four.
+
+\begin{lemma}\label{red}
+If $W$ is bridgeless, it is reduced. A reduced four-position
+piece is bridgeless, has distinct contacts, and every connected
+induced four-position subpiece of order at least four is reduced.
+\end{lemma}
+\begin{proof}
+A bridgeless $W$ cannot have order two or a shared contact.
+Suppose a connected induced subpiece $S$ has two positions. Neither
+is an old position, since a proper subpiece has at least two edges to
+the rest of $W$. Both exterior endpoints in $W$ are incident only
+with crossing edges. They are on opposite sides and cannot have
+a common neighbor. The two-position rule makes them adjacent.
+Adjoining both to $S$ gives a larger two-position piece inside
+$W$, impossible by maximality of the choice of $S$.
+
+Suppose a nonsingleton connected induced subpiece has three positions.
+At most one is old. A repeated exterior endpoint must be inside
+$W$. Adding it gives a two-position piece if two ends coincide,
+and three identical ends would disconnect the rest or exhaust the
+graph. Otherwise the three exterior vertices are independent since
+they lie on one side and at most one is outside $W$. This contradicts
+the three-position rule. Disconnected subsets have boundary at least
+four, as each component needs at least two.
+
+Conversely a bridge in a reduced piece would give two shores of
+total boundary six. Both would need to be singletons, excluded by
+the order. A shared contact would be a leaf. The final assertion
+follows by counting each inherited position in the boundary.
+\end{proof}
+
+\begin{lemma}\label{replace}
+A bridgeless hidden four-position piece cannot admit all requests
+of a strictly smaller simple connected bridgeless bipartite
+four-position piece with distinct contacts.
+\end{lemma}
+\begin{proof}
+Replace the piece matching its position classes. A triangle using
+two attachments would require two contacts at a common exterior
+vertex to be adjacent, impossible since such contacts lie in one
+class. The new piece is connected and bridgeless. Every edge
+outside it keeps an alternate route since paths through the old
+piece can be rerouted. This also works on the attachment edges.
+
+Fix the exterior sides, and let $j$ attachments disagree with a
+crossing orientation of the piece. Either orientation gives a cost
+of $j$ or $4-j$. A nonconstant switch inside a bridgeless connected
+piece costs at least two internal edges. Thus the minimum
+$\min(j,4-j)$ is unchanged.
+
+In a Tait coloring of a bipartite piece with equally many vertices
+on both sides, each color occurs equally often at the positions of
+the two classes. Either all four positions have one color or the
+colors follow a pairing between opposite classes, using two colors.
+Both pairings with different colors are always possible. Close the
+piece by adding the two pairing edges. There is an even cycle through
+the first added edge avoiding the second, by an internal path.
+Start with multiplicity one on each edge. Add and subtract one
+alternately around that cycle, adding on the first edge. The
+resulting cubic bipartite multigraph splits into three perfect
+matchings. Some matching uses the first edge and misses the second
+since their multiplicities are two and one. Return this matching
+to the original closure. The remaining even cycles take the other
+two colors.
+
+For the all-equal pattern remove the four contacts. A Hall
+obstruction would give a nonempty set $S$ of surviving $X$ vertices
+with fewer than $|S|$ surviving neighbors. In the original piece
+$S$ has at most $|S|+1$ neighbors and at least $|S|$ by degree.
+Equality would leave no edge or position at these neighbors outside
+$S$ and contradict connectivity. Thus there are exactly $|S|+1$,
+including both $Y$ contacts. Together with $S$ they have boundary
+three, including those two positions. The remaining edge is a
+bridge. This contradiction gives a perfect matching on the graph
+with contacts removed. Give the matching and all four positions
+one color and alternate the other colors on the remaining cycles.
+
+All patterns therefore lift after a possible color permutation.
+The assumed inclusion lifts the weighting. This contradicts
+minimality.
+\end{proof}
+
+
+\section{Peeling contacts and separating two pieces}\label{decomp}
+Write $C$ for the four-cycle with one position at every vertex
+and $K$ for $K_{3,3}$ minus two disjoint edges. These are the only
+reduced possibilities at $k=2,3$ respectively, by the degree
+sequences. Both are bridgeless. Suppose $W$ is reduced and $k\ge4$.
+The following deletions retain positions at the surviving ends of
+the edges to the deleted vertices.
+
+\hd{Adjacent contacts.}
+Delete the two adjacent contacts. This reverses A and leaves four
+positions. Every component needs at least three positions by
+reduction, so the remainder is connected. It is reduced by
+Lemma~\ref{red}.
+
+\hd{Two common neighbors.}
+Suppose all four contacts are independent. If two same-class
+contacts have both neighbors in common, delete the two contacts
+and their neighbors. The neighbors have no positions and each has
+one more edge. This reverses B and leaves four positions. The
+same argument gives a connected reduced remainder.
+
+\hd{A possible separation.}
+Now suppose the contacts are independent and have no such pair
+of common neighbors. Choose contacts $x,z$ in $X$ and let $p,q$
+be the neighbors of $x$. Delete $x,z,p,q$. If $x,z$ have $m$
+common neighbors, there are $8-2m$ positions left, where
+$m\in\{0,1\}$. No singleton can remain. A surviving $X$ vertex
+has no old position and can lose only $p,q$. A surviving $Y$
+vertex has at most one old position and can lose only $z$.
+
+If there is a separation, there must be two four-position pieces
+and $m=0$. Each of $p,q,z$ sends one edge into each piece.
+Otherwise adjoining that vertex to a piece it meets twice would
+give a set of boundary three. By \eqref{balance} each piece has
+one old position in $Y$, two new positions in $X$ going to $p,q$,
+and one new position in $Y$ going to $z$. Neither component has order two. Indeed if it consists of the edge $uv$ with $u\in X$,
+$v\in Y$, then $v$ carries the old $Y$ position and the edge to
+$z$. This is an edge joining original contacts, excluded in this
+case. Thus both components are reduced. We call the reverse of the separation operation D. It joins
+two pieces by the four vertices $x,z,p,q$, retaining positions
+at $x,z$ and one in each child. Interchanging the classes gives
+the other ordering. When no operation can be reversed we have
+a core.
+
+\section{Uniform tables on a core}\label{core}
+Order the positions as $X,X,Y,Y$. We give sufficient lists
+$L_0,L_1$ according to $k\bmod 2$. A list uses the same four
+slots for all graphs of the given type.
+
+\hd{Parity rule.}
+In any connected piece, target sum parities are attainable exactly
+when their total equals the sum of the given input bits modulo
+two. Internal bits count twice. Conversely assign the nontree
+edges zero and solve on a spanning tree from the leaves up.
+The root equation follows by summing.
+
+Prescribe target parities $r,1-r$ on $X,Y$ respectively, trying
+both $r$. Use no center or one center, chosen from the contacts.
+At any other position $(c,h)$ with $h$ of the target parity,
+called a pin, require $c$ to have that parity. Both internal edges
+of its contact must be given the common bit $a$ with
+$c+2a\ne h$, namely $a=1$ if $h=c$ and $a=0$ otherwise.
+If $h$ is of opposite parity to the target, the position needs
+no further condition.
+
+At a center $x$ require $c$ opposite the target parity of $x$
+and $3c\ne h$. Assign sum $3c$ at $x$ and sum $2-c$ at its
+neighbors by giving their other edges bit $1-c$. These neighbors
+are not contacts. Only $x$ has changed parity. Write $j$ for
+the number of centers. Require
+\begin{equation}\label{par}
+             k+j\equiv\sum c_i\pmod 2 .
+\end{equation}
+We accept the following cases.
+\begin{enumerate}
+\item No center and at most three pins.
+\item One center and no pin.
+\item One center with input $c$ and one pin with $a=1-c$.
+\end{enumerate}
+
+\begin{lemma}\label{ordinary}
+These rules give admitted requests in every core.
+\end{lemma}
+\begin{proof}
+Delete the vertices already filled. At every remaining vertex keep
+its target parity. The total congruence holds by \eqref{par}, and
+all comparisons follow from opposite parities or the assignments
+at the center and the pins. We check connectivity or the individual
+component equations.
+
+With pins only there are at most seven remaining positions, since
+deleting each pin increases the number by one. A singleton would
+be an old contact adjacent to a pin or a vertex adjacent to three
+pins. Neither is possible since the contacts are independent with
+at most two in each class. Thus the remainder is connected by
+reduction. With just a center, delete it and its two neighbors.
+There are seven positions left. A singleton would have to be
+another contact with both neighbors in common with the center.
+Again the remainder is connected.
+
+With a center and a pin in one class, the two prescriptions agree
+at any common neighbor. Connectivity is part of the core condition.
+For opposite classes take the center in $Y$, the pin in $X$.
+Delete them and the two neighbors of the center. There are
+seven positions in $Y$ and one in $X$. Two components of order
+at least two would each need four positions, two in each class.
+A singleton can only be a full vertex in $Y$ adjacent to all three
+deleted $X$ vertices. A contact in $Y$ would need either both
+neighbors of the center or an edge to the pin. Such a full
+singleton receives three $1-c$ bits and meets its target.
+There is at least one nonsingleton component since the total
+number of positions is eight. Its congruence follows by summation.
+\end{proof}
+
+\hd{An additional list for even $k$.}
+Consider $\wrd{0333}$. Denote the contacts in order by $u,z,s,t$.
+The inputs are $0,1,1,1$ and the forbidden sums are $0,1,1,1$.
+Prescribe odd sums on $X$ and even sums on $Y$. Use center $s$
+of sum three with neighbors $p,q$ of sum one. Pin $z$ to sum
+three. The overall congruence holds. This time $z$ sends ones,
+so the opposite-class argument in Lemma~\ref{ordinary} leaves
+the possibility of a singleton $v$ joined to $p,q,z$.
+
+When this happens start again. On the edges
+\[
+                  zv,\ vp,\ vq,\ sp,\ sq
+\]
+use the bits $\wrd{10101}$ in that order. On the three remaining
+edges from $z,p,q$ to the rest put $\wrd{101}$. The sums at
+$z,v,s,p,q$ are $3,2,2,0,3$. The remaining piece is connected,
+with five positions. Its unique $X$ position at $u$ has bit zero.
+In $Y$ the old position at $t$ and the new ones from $z,q$ have
+bit one. The position from $p$ has bit zero. There are $k-3$
+remaining vertices in $X$, an odd number. With $X$ odd and $Y$
+even the total congruence holds.
+
+Only the new position from $p$ needs attention. Its contact must
+have sum two. If shared, the other position there has bit one
+and parity suffices. Otherwise delete that contact, putting ones
+on its two internal edges. There are now three positions of
+each class. A split would require two singletons, both adjacent
+to the deleted $Y$ contact and therefore both in $X$, impossible.
+Parity completion proves admission of $\wrd{0333}$.
+
+Taking all lists given by Lemma~\ref{ordinary} and also the
+last list for even $k$, with permutations within classes,
+interchange of classes and simultaneous complementation, gives
+\begin{equation}\label{corecounts}
+                  |L_0|=898,\qquad |L_1|=834 .
+\end{equation}
+Before the last addition the even list has size 890.
+
+
+\section{Finite transfer and proof of the bound}\label{finite}
+All tables are subsets of the $6^4=1,296$ ordered requests.
+We keep the two possible labelings of the classes and both orders
+in each. These eight permutations need not give eight distinct
+tables. Identifying two tables under one of these permutations is
+safe provided all orders are restored before the next operation.
+We never take their union to obtain a guarantee on an individual
+piece.
+
+\hd{Transfers.}
+On $C$ and $K$ enumerate every bit assignment, including the four
+inputs, and retain assignments making all internal comparisons
+valid. For each position list all the forbidden sums it avoids.
+The resulting exact tables have 566 and 820 entries respectively.
+For $K$ there are two different tables under reordering.
+
+For an operation, try all bits on the new edges and the new
+positions. Check the sums on the new vertices, the comparisons
+between them, and the new requests. At every attachment to an
+old piece the bit on the attaching edge and the sum at the new
+end give the request to pass to the old table. Untouched requests
+pass unchanged. Accept if one trial passes these tests. This
+produces a valid lower bound by direct gluing.
+
+For A there are three new edges and two new positions. For B
+there are six new edges and two new positions. For D, order both
+children so that their first three positions lead to $p,q,z$.
+Their last positions survive. Try the two new inputs at $x,z$,
+the bits on $xp,xq$, and the six attachment bits. In particular
+the \emph{same} sum at $p$ is used as the forbidden sum in
+both children, and likewise at $q,z$.
+
+\hd{Enumeration.}
+Start from the exact $C,K$ tables and the two core tables.
+Apply A and B in all orders of contacts. When an output contains
+all of the $C$ table, it is ruled out by Lemma~\ref{replace}.
+Do the same with either $K$ table when the new order exceeds
+six. The only exception to the size comparison is A on $C$,
+which gives $K$ itself. We include $K$ as a starting row.
+The two core tables stand for cores of order at least eight.
+Each operation increases the order.
+
+The counts below come from \texttt{Verify.py}. The first three
+numeric columns count trials, before identifying equal results.
+The last column counts surviving pairs of operation histories and
+tables up to reordering. The $K$ entry at step one is the move
+from $C$ to the already listed $K$.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Step & Contains $C$ & Gives $K$ & Kept & After identification\\
+\midrule
+1 &3&1&6&5\\
+2 &15&0&13&9\\
+3 &77&0&9&5\\
+4 &64&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $E,O$ to denote $L_0,L_1$ respectively in the following list
+of histories. The outermost operation is written first.
+\[
+\begin{array}{cl}
+1 & BK,\ AE,\ BE,\ AO,\ BO\\
+2 & AAE,\ AAO,\ ABE,\ ABO,\ BBE\\
+3 & AAAE,\ AAAO,\ AABE
+\end{array}
+\]
+Together with the starting rows there are 23 pairs of histories
+and tables up to reordering. Restoring all orders and identifying
+only equal tables gives 94 ordered tables. Apply D to all $94^2$
+ordered pairs. In 8,832 cases the result contains the $C$ table.
+Each of the four remaining cases contains a $K$ table. Since D
+adds four vertices to two pieces of order at least four, all
+these results are excluded.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+Induct on the order of a reduced hidden piece. The two starting
+graphs and cores have the asserted tables. If a deletion from
+Section~\ref{decomp} is available, its child or children are
+strictly smaller reduced hidden pieces in the same graph. By
+induction their tables occur in the list just checked. Thus D
+cannot be necessary. Operations A and B give a history in the
+list, taking A on $C$ directly as $K$. The only surviving
+histories beginning with a graph of order at most six are
+$C,K,BK$, of orders $4,6,10$. The others have at most three
+operations with total cost at most eight, as A adds two vertices
+and B adds four. This proves the bridgeless assertion. The bridge
+case was proved in Section~\ref{bridge}.
+\end{proof}
+
+\section{Two checks on the remaining question}\label{limits}
+It would be useful to replace a core by a small graph according
+only to $k\bmod2$. Two simple choices fail even as inclusions of
+boundary tables. For an explicit example write the adjacency
+matrix from $X$ to $Y$ by its row values in base two, using the
+first column as the most significant bit. Use $k$ bits per row.
+The first two rows and columns correspond to the contacts.
+
+\begin{center}
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$k$ & Rows & Proposed table & Missing entries\\
+\midrule
+5 & $6,5,28,19,11$ & one edge &16\\
+6 & $12,3,42,37,25,22$ & $C$ &16\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the edge has two positions at each endpoint. Exhaustive
+enumeration gives 1,174 and 1,248 feasible requests on the two
+cores, respectively. The 16 missing requests in the first row
+are the orbits of $\wrd{0044},\wrd{0244},\wrd{1133}$ under the
+eight permutations and complementation. The second row misses
+the orbit of $\wrd{0314}$ from $C$. The script
+\texttt{Examples.py} checks the defining core properties, all
+subsets for the boundary bound, and all internal bit assignments.
+The comparison with the edge concerns only the weighting table.
+We make no assertion that either example occurs in a smallest
+counterexample. A bound on the sizes of all possible cores remains
+open here.
+
+\section*{Reproducibility and status}
+All four finite checks use the Python standard library. The
+companion proof and its verification files are supplied separately
+within the archive. The core lists are sufficient, so omitting
+other feasible requests cannot justify a false reduction.
+OpenAI Codex assisted in developing the arguments, writing and
+running the software, and preparing this manuscript. This is a
+working paper awaiting external review.
+
+\begin{thebibliography}{9}
+\bibitem{BL} F.~Botler and W.~Lomenha.
+Locally irregular coloring of some cubic graphs.
+Preprint (2026). \href{https://arxiv.org/abs/2612.37965}{arXiv:2612.37965}.
+\bibitem{SP} \emph{Binary edge weights on bipartite pieces with
+two or three positions}. Companion working paper, supplied with
+its verification package as \texttt{SmallPorts}.
+\end{thebibliography}
+\end{document}
+

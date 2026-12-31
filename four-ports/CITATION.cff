@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the verification software separately from the mathematical manuscript."
+title: "Verification software for Four boundary edges in a smallest counterexample"
+authors:
+  - name: "averwyn"
+    website: "https://github.com/averwyn"
+license: MIT
+keywords:
+  - graph theory
+  - locally irregular edge colorings
+  - snarks
+
